@@ -187,7 +187,7 @@
     {% else %}
     <section class="card writing-score-card">
       <h2>写作评分</h2>
-      <p class="muted">给学生「我的记录」里那只皮卡丘后面用的分数。四项填齐后按官方规则自动计算该题分数{% if teacher_score and teacher_score.mode == 'full' %}与总分（Task 2 双倍权重）{% elif teacher_score and teacher_score.mode == 'task1' %}；本题为仅 Task 1，总分等于 Task 1 分数{% elif teacher_score and teacher_score.mode == 'task2' %}；本题为仅 Task 2，总分等于 Task 2 分数{% endif %}。也可只填总分。分项、本题分数与评语仅教师可见。</p>
+      <p class="muted">给学生「我的记录」里那只皮卡丘后面用的分数。四项填齐后按官方规则自动计算该题分数{% if teacher_score and teacher_score.mode == 'full' %}与总分（Task 2 双倍权重）{% elif teacher_score and teacher_score.mode == 'task1' %}；本题为仅 Task 1，总分等于 Task 1 分数{% elif teacher_score and teacher_score.mode == 'task2' %}；本题为仅 Task 2，总分等于 Task 2 分数{% endif %}。也可只填总分。学生在「我的记录」中可看到总分；打开「查看整卷」后可看到分项分数与评语。</p>
       <form class="writing-score-form" method="post" action="{{ url_for('admin_submission_score', sid=record.id) }}" data-writing-mode="{{ teacher_score.mode if teacher_score else 'full' }}">
         <div class="writing-score-tasks">
           {% if teacher_score and teacher_score.show_task1 %}
@@ -240,7 +240,7 @@
           <span class="writing-score-overall-hint muted">四项填齐后自动计算；若未填分项，也可只填总分。</span>
         </label>
         <label class="writing-score-comment">
-          评语（可选，仅教师可见）
+          评语（可选，学生打开该篇作文后可见）
           <textarea name="teacher_comment" rows="4" maxlength="2000">{{ teacher_comment }}</textarea>
         </label>
         <div class="writing-score-action">

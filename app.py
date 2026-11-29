@@ -505,7 +505,7 @@ def student_home():
             error=None,
             next=safe_student_next(request.args.get("next")),
         )
-    attempts = sp.list_own_attempts(load_index(), ident)
+    attempts = sp.list_own_attempts(load_index(), ident, load_record=load_submission)
     theme, gallery = records_gallery(ident, attempts)
     growth_html = Markup(top_average.render(scores=sp.growth_stack_scores(attempts)))
     return render_template(
@@ -598,6 +598,7 @@ def render_attempt_exam(
         sets=prompt_set_summaries(),
         notion_on=notion_enabled(),
         review=review,
+        writing_feedback=sp.student_writing_feedback(record),
     )
 
 
@@ -1383,7 +1384,7 @@ def admin_student_records(cid: str):
     ident, invite = ident_for_invite(cid)
     if not ident:
         return "未找到该邀请码", 404
-    attempts = sp.list_own_attempts(load_index(), ident)
+    attempts = sp.list_own_attempts(load_index(), ident, load_record=load_submission)
     theme, gallery = records_gallery(ident, attempts)
     growth_html = Markup(top_average.render(scores=sp.growth_stack_scores(attempts)))
     return render_template(

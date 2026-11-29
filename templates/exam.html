@@ -87,6 +87,10 @@
       </div>
     </div>
 
+    {% if review %}
+    {% include "_writing_feedback.html" %}
+    {% endif %}
+
     <section id="examPanel" class="exam-shell{% if not review %} hidden{% endif %}">
       <div id="statusBanner" class="banner info hidden"></div>
 

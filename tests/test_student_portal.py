@@ -1266,6 +1266,7 @@ class PikachuProgressTests(StudentPortalTestCase):
         self.assertIn("写作 Set A · 6.5", self._plain_captions(home))
         self.assertNotIn("写作 Set A · 待评分", home)
         self.assertIn("教师评分 6.5", home)
+        self.assertIn("有评语", home)
         self.assertNotIn("Task 2 is stronger.", home)
 
     def test_teacher_writing_score_rejects_invalid_values_and_non_writing(self):
@@ -1383,6 +1384,7 @@ class PikachuProgressTests(StudentPortalTestCase):
         home = self.client.get("/me").get_data(as_text=True)
         self.assertIn("写作 Set A · 7", self._plain_captions(home))
         self.assertIn("教师评分 7", home)
+        self.assertIn("有评语", home)
         self.assertNotIn("Stronger on Task 2.", home)
         self.assertNotIn("任务完成", home)
         self.assertNotIn("Task Achievement", home)
@@ -1391,13 +1393,34 @@ class PikachuProgressTests(StudentPortalTestCase):
         self.assertNotIn("official_score", home)
 
         review = self.client.get(f"/me/submission/{sid}").get_data(as_text=True)
-        self.assertNotIn("任务完成", review)
-        self.assertNotIn("Stronger on Task 2.", review)
+        self.assertIn("教师评分与评语", review)
+        self.assertIn("总分", review)
+        self.assertIn("任务完成", review)
+        self.assertIn("任务回应", review)
+        self.assertIn("连贯与衔接", review)
+        self.assertIn("词汇资源", review)
+        self.assertIn("语法多样性及准确性", review)
+        self.assertIn("Stronger on Task 2.", review)
+        self.assertIn("评语 / 批注", review)
         self.assertNotIn("teacher_task1_ta", review)
         self.assertNotIn("official_score", review)
+        self.assertNotIn("参考分数", review)
 
         payload = self.client.get(f"/api/me/submission/{sid}").get_json()
         raw = self.client.get(f"/api/me/submission/{sid}").get_data(as_text=True)
+        feedback = payload["teacher_feedback"]
+        self.assertTrue(feedback["scored"])
+        self.assertEqual(feedback["overall_label"], "7")
+        self.assertEqual(feedback["task1"]["band_label"], "6.5")
+        self.assertEqual(feedback["task2"]["band_label"], "7")
+        self.assertEqual(feedback["comment"], "Stronger on Task 2.")
+        self.assertTrue(feedback["has_comment"])
+        self.assertEqual(
+            [row["code"] for row in feedback["task1"]["criteria"]],
+            ["TA", "CC", "LR", "GRA"],
+        )
+        self.assertEqual(feedback["task1"]["criteria"][0]["chinese"], "任务完成")
+        self.assertEqual(feedback["task2"]["criteria"][0]["code"], "TR")
         for key in (
             "teacher_task1_ta",
             "teacher_task2_tr",
@@ -1409,7 +1432,6 @@ class PikachuProgressTests(StudentPortalTestCase):
         ):
             self.assertNotIn(key, payload)
             self.assertNotIn(key, raw)
-        self.assertNotIn("Stronger on Task 2.", raw)
 
     def test_teacher_writing_partial_criteria_are_rejected(self):
         self._create_code()

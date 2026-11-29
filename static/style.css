@@ -1270,6 +1270,62 @@ body.attempt-review textarea.answer:disabled {
   cursor: default;
 }
 
+/* Student-visible teacher writing scores and comments */
+.writing-feedback-overall {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+.writing-feedback-overall strong { font-size: 22px; }
+.writing-feedback-pending { margin: 0 0 12px; }
+.writing-feedback-tasks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.writing-feedback-task h3 { margin-bottom: 8px; font-size: 16px; }
+.writing-feedback-criteria {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.writing-feedback-criteria th,
+.writing-feedback-criteria td {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.writing-feedback-criteria thead th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 12px;
+}
+.writing-feedback-criteria td:last-child,
+.writing-feedback-criteria thead th:last-child {
+  text-align: right;
+  white-space: nowrap;
+  width: 4em;
+}
+.writing-feedback-criteria .crit-code {
+  display: inline-block;
+  min-width: 2.4em;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+.writing-feedback-comment h3 { margin: 8px 0 8px; font-size: 16px; }
+.writing-feedback-comment-body {
+  white-space: pre-wrap;
+  background: #f7f4f0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  line-height: 1.55;
+}
+@media (max-width: 720px) {
+  .writing-feedback-tasks { grid-template-columns: 1fr; }
+}
+
 
 /* Listening notes table in teacher / review views */
 .notes-table-wrap { overflow-x: auto; }

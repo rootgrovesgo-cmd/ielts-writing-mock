@@ -36,7 +36,7 @@
     <section class="card setup-card hub-hero">
       <p class="eyebrow">My records</p>
       <h1>你好，{{ student_name }}</h1>
-      <p class="muted lead">这里只列出你已经交过的写作、阅读和听力答卷。点「查看整卷」会回到原来的机考界面回顾，答案已填入且不可修改；阅读和听力还可查看标准答案、解析和错题。口语练习不会保存在此。</p>
+      <p class="muted lead">这里只列出你已经交过的写作、阅读和听力答卷。点「查看整卷」会回到原来的机考界面回顾，答案已填入且不可修改；阅读和听力还可查看标准答案、解析和错题。写作在教师评分后，打开「查看整卷」即可看到总分、分项分数和评语。口语练习不会保存在此。</p>
       <div class="student-start-links">
         <a class="btn ghost sm" href="/writing">写作模考</a>
         <a class="btn ghost sm" href="/reading">阅读模考</a>
@@ -172,7 +172,7 @@
             {% if item.module in ['reading', 'listening'] and item.score_label %}
               · {{ item.score_label }}{% if item.band_label %} · 参考分数 {{ item.band_label }}{% endif %}
             {% elif item.module == 'writing' %}
-              · {% if item.teacher_band_label %}教师评分 {{ item.teacher_band_label }}{% else %}待评分{% endif %}
+              · {% if item.teacher_band_label %}教师评分 {{ item.teacher_band_label }}{% if item.has_teacher_comment %} · 有评语{% endif %}{% else %}待评分{% endif %}
               {% if item.task1_word_count is not none %} · Task 1 {{ item.task1_word_count }} 词{% endif %}
               {% if item.task2_word_count is not none %} · Task 2 {{ item.task2_word_count }} 词{% endif %}
             {% endif %}

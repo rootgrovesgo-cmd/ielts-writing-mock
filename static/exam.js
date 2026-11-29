@@ -1066,6 +1066,13 @@
         if (data.duration) bits.push("用时 " + data.duration);
         if (state.mode !== "task2") bits.push("Task 1 " + (data.task1_word_count || 0) + " 词");
         if (state.mode !== "task1") bits.push("Task 2 " + (data.task2_word_count || 0) + " 词");
+        const feedback = data.teacher_feedback || {};
+        if (feedback.scored && feedback.overall_label) {
+          bits.push("教师评分 " + feedback.overall_label);
+        } else if (Object.prototype.hasOwnProperty.call(data, "teacher_feedback")) {
+          bits.push("待评分");
+        }
+        if (feedback.has_comment) bits.push("有评语");
         el.reviewModeMeta.textContent = bits.join(" · ");
       }
     } catch (err) {

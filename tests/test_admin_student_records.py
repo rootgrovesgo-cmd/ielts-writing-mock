@@ -25,14 +25,19 @@ from test_student_portal import (  # noqa: E402
 )
 
 
-HIDDEN_WRITING_KEYS = (
-    *sp.WRITING_SCORE_KEYS,
-    *sp.TEACHER_CRITERION_KEYS,
+HIDDEN_AUTO_WRITING_KEYS = (
+    "official_score",
+    "official_band",
+    "band_estimate",
+    "task1_score",
+    "task2_score",
+    "task1_band",
+    "task2_band",
+    "band_descriptors",
     "teacher_comment",
     "teacher_task1_band",
     "teacher_task2_band",
-    "Task Achievement",
-    "任务完成",
+    *sp.TEACHER_CRITERION_KEYS,
 )
 
 
@@ -49,9 +54,14 @@ class AdminStudentRecordsTests(StudentPortalTestCase):
             data={"username": TEST_ADMIN_USER, "password": TEST_ADMIN_PASS},
         )
 
-    def _assert_hidden_teacher_fields(self, text: str, comment: str | None = None):
-        for key in HIDDEN_WRITING_KEYS:
+    def _assert_hidden_auto_scores(self, text: str):
+        for key in HIDDEN_AUTO_WRITING_KEYS:
             self.assertNotIn(key, text, key)
+
+    def _assert_list_hides_full_feedback(self, text: str, comment: str | None = None):
+        self._assert_hidden_auto_scores(text)
+        self.assertNotIn("任务完成", text)
+        self.assertNotIn("Task Achievement", text)
         if comment:
             self.assertNotIn(comment, text)
 
@@ -126,6 +136,7 @@ class AdminStudentRecordsTests(StudentPortalTestCase):
         self.assertIn("我的皮卡丘", html)
         self.assertIn("最高三项平均分", html)
         self.assertIn("教师评分 7", html)
+        self.assertIn("有评语", html)
         self.assertIn("查看整卷", html)
         self.assertIn(f"/admin/records/{rec['id']}/submission/{writing_sid}", html)
         self.assertIn(f"/admin/records/{rec['id']}/submission/{reading_sid}", html)
@@ -135,7 +146,7 @@ class AdminStudentRecordsTests(StudentPortalTestCase):
         self.assertIn("正在查看该学生的「我的记录」主页", html)
         self.assertIn("CLASS01", html)
         self.assertIn("A班", html)
-        self._assert_hidden_teacher_fields(html, comment)
+        self._assert_list_hides_full_feedback(html, comment)
 
         paper = admin.get(f"/admin/records/{rec['id']}/submission/{writing_sid}")
         self.assertEqual(paper.status_code, 200)
@@ -143,13 +154,25 @@ class AdminStudentRecordsTests(StudentPortalTestCase):
         self.assertIn("返回我的记录", paper_html)
         self.assertIn(f"/admin/records/{rec['id']}", paper_html)
         self.assertIn(f"/api/admin/submission/{writing_sid}", paper_html)
-        self._assert_hidden_teacher_fields(paper_html, comment)
+        self.assertIn("教师评分与评语", paper_html)
+        self.assertIn("任务完成", paper_html)
+        self.assertIn("任务回应", paper_html)
+        self.assertIn(comment, paper_html)
+        self.assertNotIn("writing-score-form", paper_html)
+        self.assertNotIn('name="teacher_band"', paper_html)
+        self._assert_hidden_auto_scores(paper_html)
 
         api = admin.get(f"/api/admin/submission/{writing_sid}")
         self.assertEqual(api.status_code, 200)
         payload = api.get_json()
         raw = api.get_data(as_text=True)
         self.assertTrue(payload.get("ok"))
+        feedback = payload["teacher_feedback"]
+        self.assertTrue(feedback["scored"])
+        self.assertEqual(feedback["overall_label"], "7")
+        self.assertEqual(feedback["comment"], comment)
+        self.assertEqual(feedback["task1"]["band_label"], "6.5")
+        self.assertEqual(feedback["task2"]["criteria"][0]["code"], "TR")
         for key in (
             "teacher_task1_ta",
             "teacher_task2_tr",
@@ -161,7 +184,7 @@ class AdminStudentRecordsTests(StudentPortalTestCase):
         ):
             self.assertNotIn(key, payload)
             self.assertNotIn(key, raw)
-        self.assertNotIn(comment, raw)
+        self.assertIn(comment, raw)
 
     def test_rainie_preview_keeps_sprout_gallery(self):
         rec = self._create_code(code="Rainie", note="Grove")
@@ -257,7 +280,7 @@ class AdminStudentRecordsTests(StudentPortalTestCase):
         self.assertNotIn("Ada Student", bob_home)
         self.assertNotIn(ada_sid, bob_home)
 
-        # Student-facing APIs still hide teacher score keys.
+        # Students see their own feedback, but not hidden auto scores or raw keys.
         admin = appmod.app.test_client()
         self._login_admin(admin)
         admin.post(
@@ -276,9 +299,13 @@ class AdminStudentRecordsTests(StudentPortalTestCase):
         )
         self._login(name="Ada Student", code="ADA01")
         student_page = self.client.get("/me").get_data(as_text=True)
-        self._assert_hidden_teacher_fields(student_page, "Teacher-only comment.")
+        self.assertIn("教师评分 7", student_page)
+        self.assertIn("有评语", student_page)
+        self._assert_list_hides_full_feedback(student_page, "Teacher-only comment.")
         payload = self.client.get(f"/api/me/submission/{ada_sid}").get_json()
         raw = self.client.get(f"/api/me/submission/{ada_sid}").get_data(as_text=True)
+        self.assertEqual(payload["teacher_feedback"]["comment"], "Teacher-only comment.")
+        self.assertIn("Teacher-only comment.", raw)
         for key in (
             "teacher_task1_ta",
             "teacher_task2_tr",
@@ -287,7 +314,6 @@ class AdminStudentRecordsTests(StudentPortalTestCase):
         ):
             self.assertNotIn(key, payload)
             self.assertNotIn(key, raw)
-        self.assertNotIn("Teacher-only comment.", raw)
 
         # Even a logged-in admin cannot attach another student's paper to the wrong code.
         wrong = admin.get(f"/admin/records/{bob['id']}/submission/{ada_sid}")

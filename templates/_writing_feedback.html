@@ -1,0 +1,62 @@
+{% set fb = writing_feedback if writing_feedback is defined and writing_feedback else (view.feedback if view is defined and view.get('feedback') else none) %}
+{% if fb %}
+<section class="card writing-feedback" aria-label="教师写作反馈">
+  <p class="eyebrow">Teacher feedback</p>
+  <h2>教师评分与评语</h2>
+  {% if fb.scored %}
+  <p class="writing-feedback-overall">总分 <strong>{{ fb.overall_label }}</strong></p>
+  {% if fb.task1 or fb.task2 %}
+  <div class="writing-feedback-tasks">
+    {% if fb.task1 %}
+    <div class="writing-feedback-task">
+      <h3>Task 1{% if fb.task1.band_label %} · {{ fb.task1.band_label }}{% endif %}</h3>
+      {% if fb.task1.criteria %}
+      <table class="writing-feedback-criteria">
+        <thead>
+          <tr><th>分项</th><th>分数</th></tr>
+        </thead>
+        <tbody>
+          {% for row in fb.task1.criteria %}
+          <tr>
+            <th scope="row"><span class="crit-code">{{ row.code }}</span> {{ row.chinese }}</th>
+            <td>{{ row.value_label }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+    {% endif %}
+    {% if fb.task2 %}
+    <div class="writing-feedback-task">
+      <h3>Task 2{% if fb.task2.band_label %} · {{ fb.task2.band_label }}{% endif %}</h3>
+      {% if fb.task2.criteria %}
+      <table class="writing-feedback-criteria">
+        <thead>
+          <tr><th>分项</th><th>分数</th></tr>
+        </thead>
+        <tbody>
+          {% for row in fb.task2.criteria %}
+          <tr>
+            <th scope="row"><span class="crit-code">{{ row.code }}</span> {{ row.chinese }}</th>
+            <td>{{ row.value_label }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% else %}
+  <p class="writing-feedback-pending muted">教师评分：待评分</p>
+  {% endif %}
+  {% if fb.has_comment %}
+  <div class="writing-feedback-comment">
+    <h3>评语 / 批注</h3>
+    <div class="writing-feedback-comment-body">{{ fb.comment }}</div>
+  </div>
+  {% endif %}
+</section>
+{% endif %}

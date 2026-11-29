@@ -256,7 +256,9 @@ def resolve_teacher_writing_score(form, *, mode: str = "full", comment_limit: in
 
 
 def teacher_writing_index_fields(fields: dict) -> dict:
-    return {key: fields.get(key) for key in TEACHER_WRITING_SCORE_KEYS}
+    out = {key: fields.get(key) for key in TEACHER_WRITING_SCORE_KEYS}
+    out["has_teacher_comment"] = bool((fields.get("teacher_comment") or "").strip())
+    return out
 
 
 def _criteria_context(record: dict | None, specs) -> list[dict]:
@@ -318,6 +320,50 @@ def teacher_writing_form_context(record: dict | None) -> dict:
         "header_task1": format_teacher_task_summary(task1, task1_criteria),
         "header_task2": format_teacher_task_summary(task2, task2_criteria),
         "comment": item.get("teacher_comment") or "",
+    }
+
+
+def student_writing_feedback(record: dict | None) -> dict:
+    """Teacher writing scores and comment the owning student may see.
+
+    Hidden automatic / unofficial writing scores are never included.
+    Criterion tables appear only when at least one official criterion was saved.
+    """
+    item = record or {}
+    overall = writing_teacher_band(item)
+    comment = (item.get("teacher_comment") or "").strip()
+    mode = (item.get("mode") or "full").strip().lower() or "full"
+
+    def task_block(band, specs, show_for_mode: bool) -> dict | None:
+        criteria = []
+        for _key, code, english, chinese in specs:
+            value = coerce_teacher_band(item.get(_key))
+            if value is None:
+                continue
+            criteria.append(
+                {
+                    "code": code,
+                    "english": english,
+                    "chinese": chinese,
+                    "value_label": format_teacher_band(value) or "",
+                }
+            )
+        if not show_for_mode or (band is None and not criteria):
+            return None
+        return {
+            "band_label": format_teacher_band(band) or "",
+            "criteria": criteria,
+        }
+
+    task1 = coerce_teacher_band(item.get("teacher_task1_band"))
+    task2 = coerce_teacher_band(item.get("teacher_task2_band"))
+    return {
+        "scored": overall is not None,
+        "overall_label": format_teacher_band(overall),
+        "has_comment": bool(comment),
+        "comment": comment,
+        "task1": task_block(task1, TEACHER_TASK1_CRITERIA, mode in {"full", "task1"}),
+        "task2": task_block(task2, TEACHER_TASK2_CRITERIA, mode in {"full", "task2"}),
     }
 
 
@@ -446,7 +492,7 @@ def records_module(item: dict | None) -> str:
     return module
 
 
-def list_own_attempts(index: dict, ident: dict) -> list[dict]:
+def list_own_attempts(index: dict, ident: dict, load_record=None) -> list[dict]:
     items = [
         item
         for item in (index.get("submissions") or [])
@@ -455,10 +501,28 @@ def list_own_attempts(index: dict, ident: dict) -> list[dict]:
         and records_module(item) in RECORDS_MODULES
     ]
     items.sort(key=lambda s: s.get("timestamp") or "", reverse=True)
-    return [summarize_attempt(item) for item in items]
+    return [summarize_attempt(item, load_record=load_record) for item in items]
 
 
-def summarize_attempt(item: dict) -> dict:
+def writing_has_teacher_comment(item: dict | None, load_record=None) -> bool:
+    """True when a teacher comment exists, using the index or the full record."""
+    record = item or {}
+    if record.get("has_teacher_comment") is True:
+        return True
+    if (record.get("teacher_comment") or "").strip():
+        return True
+    if record.get("has_teacher_comment") is False:
+        return False
+    sid = record.get("id")
+    if not load_record or not sid:
+        return False
+    full = load_record(sid)
+    if not full:
+        return False
+    return bool((full.get("teacher_comment") or "").strip())
+
+
+def summarize_attempt(item: dict, load_record=None) -> dict:
     module = module_of(item)
     band = None
     score_label = None
@@ -486,6 +550,9 @@ def summarize_attempt(item: dict) -> dict:
         "teacher_band": teacher_band,
         "teacher_band_label": format_teacher_band(teacher_band) if module == "writing" else None,
         "teacher_scored_at": item.get("teacher_scored_at") or "",
+        "has_teacher_comment": writing_has_teacher_comment(item, load_record=load_record)
+            if module == "writing"
+            else False,
         "task1_word_count": item.get("task1_word_count") if module == "writing" else None,
         "task2_word_count": item.get("task2_word_count") if module == "writing" else None,
         "auto_submitted": bool(item.get("auto_submitted")),
@@ -1107,7 +1174,10 @@ def format_task2_instruction(text: str | None) -> str:
 
 
 def writing_view(record: dict, prompts_data: dict) -> dict:
-    """Safe writing review: prompts and the student's text, never official scores."""
+    """Safe writing review: prompts, the student's text, and teacher feedback.
+
+    Hidden automatic / unofficial writing scores are never included.
+    """
     task1, task2, prompt_set = writing_prompts_for(record, prompts_data)
     mode = (record.get("mode") or "full").strip().lower()
     show_t1 = mode in {"full", "task1"} or bool((record.get("task1_text") or "").strip())
@@ -1129,6 +1199,7 @@ def writing_view(record: dict, prompts_data: dict) -> dict:
         "task2_instruction": format_task2_instruction((task2 or {}).get("instruction") or ""),
         "task2_text": record.get("task2_text") or "",
         "task2_word_count": int(record.get("task2_word_count") or 0),
+        "feedback": student_writing_feedback(record),
     }
 
 
@@ -1737,7 +1808,11 @@ def attempt_review_payload(
     keys: dict | None = None,
     prompts_data: dict | None = None,
 ) -> dict:
-    """Owner-scoped payload for the read-only exam-UI review. No teacher extras."""
+    """Owner-scoped payload for the read-only exam-UI review.
+
+    Writing includes student-visible teacher feedback, never hidden auto scores
+    or teacher-only field names.
+    """
     module = module_of(record)
     payload = {
         "ok": True,
@@ -1809,6 +1884,7 @@ def attempt_review_payload(
             "task2_text": record.get("task2_text") or "",
             "task1_word_count": int(record.get("task1_word_count") or 0),
             "task2_word_count": int(record.get("task2_word_count") or 0),
+            "teacher_feedback": student_writing_feedback(record),
         }
     )
     return payload

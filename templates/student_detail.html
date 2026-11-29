@@ -47,6 +47,10 @@
       </p>
     </section>
 
+    {% if not is_reading %}
+    {% include "_writing_feedback.html" %}
+    {% endif %}
+
     {% if is_reading %}
       {% for passage in view.passages %}
       <section class="card student-passage">

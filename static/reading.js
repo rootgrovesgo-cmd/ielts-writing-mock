@@ -29,6 +29,10 @@
     "set-e": { full: [1, 40], passage1: [1, 13], passage2: [14, 26], passage3: [27, 40] },
   };
   const THEME_CLASS = "reading-theme-c";
+  const SET_C_ID = "set-c";
+  const SET_C_EXTEND_SECONDS = 30 * 60;
+  const SET_C_EXTEND_PREVIEW_PARAM = "setcExtendPreview";
+  const SET_C_EXTEND_PREVIEW_SECONDS = 8;
 
   function applyReadingTheme(setId) {
     const id = setId || (paper && paper.id) || state.setId || selectedSetId() || "";
@@ -92,6 +96,9 @@
     noteText: document.getElementById("noteText"),
     btnNoteSave: document.getElementById("btnNoteSave"),
     btnNoteCancel: document.getElementById("btnNoteCancel"),
+    timeUpModal: document.getElementById("timeUpModal"),
+    btnExtendTime: document.getElementById("btnExtendTime"),
+    btnSubmitNow: document.getElementById("btnSubmitNow"),
   };
 
   const state = {
@@ -128,6 +135,8 @@
     allowPause: false,
     pendingNoteRange: null,
     pendingNoteMark: null,
+    extendedOnce: false,
+    timeUpPromptOpen: false,
   };
 
   el.modePills.addEventListener("change", (e) => {
@@ -337,6 +346,8 @@
       hlSeq: state.hlSeq,
       warned5: state.warned5,
       warned1: state.warned1,
+      extendedOnce: !!state.extendedOnce,
+      timeUpPromptOpen: !!state.timeUpPromptOpen,
     };
     try {
       localStorage.setItem(LS_KEY, JSON.stringify(payload));
@@ -1377,6 +1388,83 @@
     else enterReview();
   }
 
+  function currentSetId() {
+    return state.setId || (paper && paper.id) || selectedSetId() || "";
+  }
+
+  function isReadingSetC() {
+    return currentSetId() === SET_C_ID;
+  }
+
+  function canOfferSetCExtension() {
+    return isReadingSetC() && !state.extendedOnce && !state.attemptReview && !state.submitted;
+  }
+
+  function setCExtendPreviewSeconds() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get(SET_C_EXTEND_PREVIEW_PARAM) === "1") return SET_C_EXTEND_PREVIEW_SECONDS;
+    } catch (err) {
+      /* ignore */
+    }
+    return null;
+  }
+
+  function hideTimeUpModal() {
+    state.timeUpPromptOpen = false;
+    if (el.timeUpModal) el.timeUpModal.classList.add("hidden");
+  }
+
+  function showTimeUpModal() {
+    if (!el.timeUpModal) return;
+    el.timeUpModal.classList.remove("hidden");
+    if (el.btnExtendTime) el.btnExtendTime.focus();
+  }
+
+  function offerSetCExtension() {
+    if (!canOfferSetCExtension()) return false;
+    if (state.timeUpPromptOpen && el.timeUpModal && !el.timeUpModal.classList.contains("hidden")) {
+      return true;
+    }
+    state.remaining = 0;
+    state.timeUpPromptOpen = true;
+    renderTimer();
+    persist();
+    showBanner("时间到了。请选择加时 30 分钟继续答题，或现在交卷。", "warn");
+    showTimeUpModal();
+    return true;
+  }
+
+  function extendSetCTime() {
+    if (state.submitted || state.attemptReview) return;
+    if (state.extendedOnce || !isReadingSetC()) return;
+    state.extendedOnce = true;
+    state.timeUpPromptOpen = false;
+    state.remaining = Math.max(0, state.remaining) + SET_C_EXTEND_SECONDS;
+    state.duration = (Number(state.duration) || 0) + SET_C_EXTEND_SECONDS;
+    hideTimeUpModal();
+    showBanner("已加时 30 分钟，请继续留在本页答题。答案和划线都还在。", "info");
+    renderTimer();
+    persist();
+    if (state.running && !state.paused && !state.tickId) {
+      state.tickId = setInterval(tick, 1000);
+    }
+  }
+
+  function submitFromTimeUpModal() {
+    if (state.submitted || state.attemptReview) return;
+    hideTimeUpModal();
+    submitAnswers(false);
+  }
+
+  function handleTimeUp() {
+    state.remaining = 0;
+    renderTimer();
+    if (offerSetCExtension()) return;
+    showBanner("Time is up. Submitting now…", "warn");
+    submitAnswers(true);
+  }
+
   function stopTick() {
     if (state.tickId) {
       clearInterval(state.tickId);
@@ -1386,6 +1474,7 @@
 
   function tick() {
     if (!state.running || state.paused || state.submitted) return;
+    if (state.timeUpPromptOpen) return;
     creditPartTime();
     state.remaining -= 1;
     renderTimer();
@@ -1396,13 +1485,14 @@
     }
     if (!state.warned1 && state.remaining === 60) {
       state.warned1 = true;
-      showBanner("1 minute remaining. The test will be submitted automatically when time is up.", "warn");
+      if (canOfferSetCExtension()) {
+        showBanner("还剩 1 分钟。时间到后可以选择加时 30 分钟继续答题，或现在交卷。", "warn");
+      } else {
+        showBanner("1 minute remaining. The test will be submitted automatically when time is up.", "warn");
+      }
     }
     if (state.remaining <= 0) {
-      state.remaining = 0;
-      renderTimer();
-      showBanner("Time is up. Submitting now…", "warn");
-      submitAnswers(true);
+      handleTimeUp();
     }
   }
 
@@ -1417,6 +1507,7 @@
   }
 
   function leaveExamChrome() {
+    hideTimeUpModal();
     document.body.classList.remove("exam-on", "reviewing");
     el.exam.classList.add("hidden");
     if (el.footer) el.footer.classList.remove("hidden");
@@ -1447,8 +1538,7 @@
       if (state.running && !state.submitted) return "The test is in progress. Are you sure you want to leave?";
     };
     if (state.remaining <= 0) {
-      showBanner("Time is up. Submitting now…", "warn");
-      submitAnswers(true);
+      handleTimeUp();
     }
   }
 
@@ -1521,6 +1611,8 @@
     state.hlSeq = saved.hlSeq || 0;
     state.warned5 = !!saved.warned5;
     state.warned1 = !!saved.warned1;
+    state.extendedOnce = !!saved.extendedOnce;
+    state.timeUpPromptOpen = !!saved.timeUpPromptOpen;
     state.questions = questionList(state.mode);
     state.currentQ = state.questions.includes(saved.currentQ) ? saved.currentQ : state.questions[0];
     state.paused = !!saved.paused;
@@ -1570,6 +1662,11 @@
         state.setId = selectedSetId();
         state.duration = DURATIONS[state.mode] || DURATIONS.full;
         state.remaining = state.duration;
+        const previewSec = setCExtendPreviewSeconds();
+        if (previewSec != null && state.setId === SET_C_ID) {
+          state.duration = previewSec;
+          state.remaining = previewSec;
+        }
         state.pausedTotal = 0;
         state.pauseStartedAt = null;
         state.paused = false;
@@ -1583,6 +1680,8 @@
         state.hlSeq = 0;
         state.warned5 = false;
         state.warned1 = false;
+        state.extendedOnce = false;
+        state.timeUpPromptOpen = false;
         state.allowPause = !!(el.teacherPause && el.teacherPause.checked);
         state.questions = questionList(state.mode);
         state.currentQ = state.questions[0];
@@ -1747,6 +1846,7 @@
   async function submitAnswers(auto) {
     if (state.attemptReview) return;
     if (state.submitted) return;
+    hideTimeUpModal();
     state.submitted = true;
     state.running = false;
     stopTick();
@@ -1869,6 +1969,8 @@
   });
   el.btnQuit.addEventListener("click", resetToSetup);
   el.btnAgain.addEventListener("click", resetToSetup);
+  if (el.btnExtendTime) el.btnExtendTime.addEventListener("click", extendSetCTime);
+  if (el.btnSubmitNow) el.btnSubmitNow.addEventListener("click", submitFromTimeUpModal);
 
 
   function reviewRow(q) {
@@ -2257,6 +2359,9 @@
   }
 
   if (el.promptSet) {
+    if (setCExtendPreviewSeconds() != null) {
+      el.promptSet.value = SET_C_ID;
+    }
     el.promptSet.addEventListener("change", () => {
       const preset = SET_MODE_RANGES[el.promptSet.value];
       if (preset) applyModeRanges(preset);

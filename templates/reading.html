@@ -163,6 +163,18 @@
     </div>
   </div>
 
+  <div id="timeUpModal" class="timeup-modal hidden" role="dialog" aria-modal="true" aria-labelledby="timeUpTitle" aria-describedby="timeUpText">
+    <div class="timeup-modal-card">
+      <h3 id="timeUpTitle">时间到了</h3>
+      <p id="timeUpText">官方答题时间已经结束。你可以加时 30 分钟，继续留在本页答题；也可以现在交卷。答案、划线和笔记都会保留。</p>
+      <p class="timeup-modal-en">Time is up. Add 30 minutes and keep answering on this page, or submit now. Your answers, highlights and notes will be kept.</p>
+      <div class="actions">
+        <button type="button" id="btnExtendTime" class="btn ok sm">加时 30 分钟，继续答题</button>
+        <button type="button" id="btnSubmitNow" class="btn ghost sm">现在交卷</button>
+      </div>
+    </div>
+  </div>
+
   <section id="donePanel" class="wrap hidden">
     <div class="card done-card">
       <div class="done-icon" aria-hidden="true">✓</div>

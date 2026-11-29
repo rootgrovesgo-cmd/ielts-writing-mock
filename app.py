@@ -550,6 +550,7 @@ def _review_context(
     mistakes_only: bool = False,
     admin: bool = False,
     records_preview_cid: str | None = None,
+    resume_continue: bool = False,
 ) -> dict:
     sid = record.get("id") or ""
     if records_preview_cid:
@@ -572,6 +573,7 @@ def _review_context(
         "api_url": api_url,
         "back_href": back_href,
         "back_label": back_label,
+        "resume_continue": bool(resume_continue),
     }
 
 
@@ -581,13 +583,15 @@ def render_attempt_exam(
     mistakes_only: bool = False,
     admin: bool = False,
     records_preview_cid: str | None = None,
+    resume_continue: bool = False,
 ):
-    """Render the live exam templates in read-only review mode."""
+    """Render the live exam templates in read-only review or C/D resume mode."""
     review = _review_context(
         record,
         mistakes_only=mistakes_only,
         admin=admin,
         records_preview_cid=records_preview_cid,
+        resume_continue=resume_continue,
     )
     if sp.module_of(record) == "reading":
         return render_template("reading.html", review=review)
@@ -633,6 +637,19 @@ def student_submission_review(sid: str):
     return render_attempt_exam(record, mistakes_only=True)
 
 
+@app.route("/me/submission/<sid>/continue")
+def student_submission_continue(sid: str):
+    ident = current_student()
+    if not ident:
+        return redirect(url_for("student_home", next=f"/me/submission/{sid}/continue"))
+    record = load_owned_submission(sid, ident)
+    if record is None:
+        return "未找到该答卷", 404
+    if not sp.can_resume_reading(record):
+        return redirect(url_for("student_submission", sid=sid))
+    return render_attempt_exam(record, resume_continue=True)
+
+
 def attempt_review_payload(record: dict) -> dict:
     module = sp.module_of(record)
     if module == "reading":
@@ -660,6 +677,13 @@ def api_me_submission(sid: str):
     record = load_owned_submission(sid, ident)
     if record is None:
         return jsonify({"ok": False, "error": "未找到该答卷"}), 404
+    if (request.args.get("resume") or "").strip() == "1":
+        if not sp.can_resume_reading(record):
+            return jsonify({"ok": False, "error": "该答卷不可继续作答"}), 403
+        set_id = record.get("prompt_set_id") or "set-a"
+        return jsonify(
+            sp.reading_resume_payload(record, paper=load_reading_paper(set_id) or {})
+        )
     return jsonify(attempt_review_payload(record))
 
 
@@ -988,6 +1012,67 @@ def student_reading_result(record: dict) -> dict:
     }
 
 
+def _reading_resubmit(data: dict, ident: dict, sid: str):
+    """Update an owned unfinished Set C/D reading record in place."""
+    record = load_owned_submission(sid, ident)
+    if record is None:
+        return jsonify({"ok": False, "error": "未找到该答卷"}), 404
+    if not sp.can_resume_reading(record):
+        return jsonify({"ok": False, "error": "该答卷不可继续作答"}), 403
+
+    prompt_set_id = record.get("prompt_set_id") or "set-a"
+    mode = record.get("mode") or "full"
+    paper = load_reading_paper(prompt_set_id)
+    keys = load_reading_keys(prompt_set_id)
+    if not paper or not keys:
+        return jsonify({"ok": False, "error": "未找到该套题"}), 400
+
+    stored = record.get("answers") or {}
+    incoming = data.get("answers") or {}
+    if not isinstance(incoming, dict):
+        incoming = {}
+    merged = {str(k): ("" if v is None else str(v)) for k, v in stored.items()}
+    for q in sp.reading_question_numbers(record, paper):
+        key = str(q)
+        old = stored.get(key, stored.get(q, ""))
+        if not sp._answer_is_blank(old):
+            # Already answered questions stay locked.
+            if key not in merged:
+                merged[key] = "" if old is None else str(old)
+            continue
+        if key in incoming:
+            new = incoming[key]
+        elif q in incoming:
+            new = incoming[q]
+        else:
+            new = ""
+        merged[key] = "" if new is None else str(new)
+
+    flags = data.get("flags") or record.get("flags") or []
+    if not isinstance(flags, list):
+        flags = record.get("flags") or []
+    highlights = normalize_highlights(data.get("highlights"))
+    result = rs.score_paper(merged, mode=mode, keys=keys, paper=paper)
+    now = datetime.now(TZ_SHANGHAI)
+    record["answers"] = merged
+    record["flags"] = flags
+    record["marking"] = result["marking"]
+    record["score"] = result["score"]
+    record["total"] = result["total"]
+    record["band_estimate"] = result["band_estimate"]
+    record["updated_at"] = now.isoformat(timespec="seconds")
+    if highlights:
+        record["highlights"] = highlights
+    save_submission(record)
+    update_index_submission(
+        sid,
+        score=record["score"],
+        total=record["total"],
+        band_estimate=record["band_estimate"],
+    )
+    return jsonify(student_reading_result(record))
+
+
 @app.route("/api/reading/submit", methods=["POST"])
 def api_reading_submit():
     ensure_storage()
@@ -998,6 +1083,10 @@ def api_reading_submit():
     ident, err = ident_for_submit(data, "reading")
     if err:
         return err
+
+    resume_sid = (data.get("resume_sid") or data.get("continue_sid") or "").strip()
+    if resume_sid:
+        return _reading_resubmit(data, ident, resume_sid)
 
     candidate_name = ident["candidate_name"]
 

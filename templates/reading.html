@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='reading.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='score_celebrate.css') }}" />
 </head>
-<body class="reading-page{% if review %} attempt-review{% endif %}">
+<body class="reading-page{% if review and review.resume_continue %} resume-continue{% elif review %} attempt-review{% endif %}">
   <header class="topbar">
     <div class="brand-block">
       <a class="brand brand-link" href="/">Rosette Exclusive Mock Exam</a>
@@ -83,7 +83,7 @@
 
   <div id="reviewModeBanner" class="review-mode-banner{% if not review %} hidden{% endif %}">
     <div class="review-mode-inner">
-      <strong>回顾模式</strong>
+      <strong id="reviewModeTitle">{% if review and review.resume_continue %}继续作答{% else %}回顾模式{% endif %}</strong>
       <span id="reviewModeMeta"></span>
       <span class="review-mode-links">
         <a class="btn secondary sm" href="{{ review.back_href if review and review.back_href else '/me' }}">{{ review.back_label if review and review.back_label else '返回我的记录' }}</a>
@@ -211,7 +211,8 @@
       admin: {{ review.admin | tojson }},
       apiUrl: {{ review.api_url | tojson }},
       backHref: {{ review.back_href | tojson }},
-      backLabel: {{ review.back_label | tojson }}
+      backLabel: {{ review.back_label | tojson }},
+      resumeContinue: {{ review.resume_continue | tojson }}
     };
   </script>
   {% endif %}

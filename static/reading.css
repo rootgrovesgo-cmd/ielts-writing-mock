@@ -651,6 +651,27 @@ body.reading-page.attempt-review.exam-on .review-mode-banner { flex-shrink: 0; }
 body.reading-page.attempt-review.exam-on .reading-shell {
   height: calc(100vh - 64px - 48px);
 }
+
+/* Resume-after-submit for Reading Set C / Set D */
+body.reading-page.resume-continue.exam-on {
+  overflow: hidden;
+  height: 100vh;
+}
+body.reading-page.resume-continue.exam-on .review-mode-banner { flex-shrink: 0; }
+body.reading-page.resume-continue.exam-on .reading-shell {
+  height: calc(100vh - 64px - 48px);
+}
+body.resume-continue .timer-label,
+body.resume-continue #timer,
+body.resume-continue #btnPause { display: none !important; }
+body.resume-continue input:disabled,
+body.resume-continue select:disabled {
+  background: #f4f1ec;
+  color: var(--ink);
+  cursor: default;
+  opacity: 0.9;
+}
+
 body.attempt-review .hl-tools,
 body.attempt-review #hlMenu,
 body.attempt-review #noteModal,

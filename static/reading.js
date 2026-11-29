@@ -3,6 +3,7 @@
 
   let paper = window.READING_PAPER || null;
   const LS_KEY = "rosette-reading-exam-v1";
+  const RESUME_LS_KEY = "rosette-reading-resume-v1";
   const DURATIONS = {
     full: 60 * 60,
     passage1: 20 * 60,
@@ -137,6 +138,10 @@
     pendingNoteMark: null,
     extendedOnce: false,
     timeUpPromptOpen: false,
+    resumeContinue: false,
+    resumeSid: "",
+    lockedQuestions: {},
+    resumeTimeUsed: 0,
   };
 
   el.modePills.addEventListener("change", (e) => {
@@ -321,8 +326,61 @@
     el.statusBanner.classList.remove("hidden");
   }
 
+  function isQuestionLocked(q) {
+    if (state.attemptReview) return true;
+    if (state.resumeContinue && state.lockedQuestions && state.lockedQuestions[q]) return true;
+    return false;
+  }
+
+  function lockAttr(q) {
+    return isQuestionLocked(q) ? " disabled" : "";
+  }
+
+  function persistResume() {
+    if (!state.resumeContinue || !state.resumeSid) return;
+    const payload = {
+      sid: state.resumeSid,
+      answers: state.answers,
+      flags: state.flags,
+      passageHtml: snapshotPassageHtml(),
+      questionHtml: snapshotQuestionHtml(),
+      currentQ: state.currentQ,
+      hlSeq: state.hlSeq,
+      savedAt: Date.now(),
+    };
+    try {
+      localStorage.setItem(RESUME_LS_KEY, JSON.stringify(payload));
+    } catch (err) {
+      console.warn("localStorage resume save failed", err);
+    }
+  }
+
+  function loadResumePersist(sid) {
+    try {
+      const raw = localStorage.getItem(RESUME_LS_KEY);
+      if (!raw) return null;
+      const saved = JSON.parse(raw);
+      if (!saved || saved.sid !== sid) return null;
+      return saved;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function clearResumePersist() {
+    try {
+      localStorage.removeItem(RESUME_LS_KEY);
+    } catch (err) {
+      /* ignore */
+    }
+  }
+
   function persist() {
     if (state.attemptReview) return;
+    if (state.resumeContinue) {
+      persistResume();
+      return;
+    }
     if (!state.running || state.submitted) return;
     creditPartTime();
     const payload = {
@@ -442,6 +500,23 @@
   }
 
   function renderPassage(id, forceClean) {
+    if (state.resumeContinue && (forceClean || !state.passageHtml[id])) {
+      const p = findPassage(id);
+      if (!p) return;
+      if (state.currentPassage && el.passageBody && state.currentPassage !== id) {
+        state.passageHtml[state.currentPassage] = el.passageBody.innerHTML;
+      }
+      state.currentPassage = id;
+      setActivePart(id);
+      el.passageLabel.textContent = p.label || ("Reading Passage " + id);
+      el.passageGuidance.textContent = p.time_guidance || "";
+      el.passageTitle.textContent = p.title || "";
+      el.passageBody.innerHTML = passageParagraphHtml(p);
+      applyReviewHighlightsTo(el.passageBody, reviewHighlightTexts("passage", id));
+      state.passageHtml[id] = el.passageBody.innerHTML;
+      el.passageScroll.scrollTop = 0;
+      return;
+    }
     if (state.attemptReview) {
       const p = findPassage(id);
       if (!p) return;
@@ -488,7 +563,9 @@
       val +
       '" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Question ' +
       q +
-      '" /></span>'
+      '"' +
+      lockAttr(q) +
+      " /></span>"
     );
   }
 
@@ -549,7 +626,9 @@
       q +
       '" aria-label="Question ' +
       q +
-      '">';
+      '"' +
+      lockAttr(q) +
+      ">";
     html += '<option value="">Select…</option>';
     options.forEach((opt) => {
       const sel = cur === opt ? " selected" : "";
@@ -606,6 +685,7 @@
           item.q +
           "'" +
           checked +
+          lockAttr(item.q) +
           " /><span class='mcq-letter'>" +
           letter +
           "</span><span>" +
@@ -696,7 +776,7 @@
     const from = group.from;
     const to = group.to;
     const selected = chosenPairLetters(from, to);
-    const ro = state.attemptReview ? " disabled" : "";
+    const ro = isQuestionLocked(from) || isQuestionLocked(to) ? " disabled" : "";
     const options = group.options || {};
     let html =
       '<div class="choose-two-box q-item" id="q-' +
@@ -842,6 +922,8 @@
     if (state.attemptReview) {
       applyReviewHighlightsTo(el.questionScroll, reviewHighlightTexts("questions"));
       decorateReviewKeys();
+    } else if (state.resumeContinue) {
+      applyReviewHighlightsTo(el.questionScroll, reviewHighlightTexts("questions"));
     }
     updateCurrentHighlight();
   }
@@ -851,6 +933,7 @@
       const handler = () => {
         if (state.attemptReview) return;
         const q = Number(node.getAttribute("data-q"));
+        if (isQuestionLocked(q)) return;
         let val = "";
         if (node.type === "radio") {
           if (!node.checked) return;
@@ -884,6 +967,7 @@
         if (state.attemptReview) return;
         const from = Number(node.getAttribute("data-pair-from"));
         const to = Number(node.getAttribute("data-pair-to"));
+        if (isQuestionLocked(from) || isQuestionLocked(to)) return;
         const box = node.closest(".choose-two-box");
         if (!box) return;
         const boxes = Array.prototype.slice.call(box.querySelectorAll("input[type=checkbox]"));
@@ -1397,7 +1481,7 @@
   }
 
   function canOfferSetCExtension() {
-    return isReadingSetC() && !state.extendedOnce && !state.attemptReview && !state.submitted;
+    return isReadingSetC() && !state.extendedOnce && !state.attemptReview && !state.resumeContinue && !state.submitted;
   }
 
   function setCExtendPreviewSeconds() {
@@ -1508,7 +1592,7 @@
 
   function leaveExamChrome() {
     hideTimeUpModal();
-    document.body.classList.remove("exam-on", "reviewing");
+    document.body.classList.remove("exam-on", "reviewing", "resume-continue");
     el.exam.classList.add("hidden");
     if (el.footer) el.footer.classList.remove("hidden");
     el.btnPause.classList.add("hidden");
@@ -1864,14 +1948,16 @@
     });
 
     const payload = {
-      candidate_name: state.name || (el.candidateName.value || "").trim(),
+      candidate_name: state.name || (el.candidateName && el.candidateName.value || "").trim(),
       mode: state.mode,
       prompt_set_id: state.setId || "set-a",
       answers: answers,
       flags: flags,
       duration_seconds: state.duration,
       time_remaining_seconds: Math.max(0, state.remaining),
-      time_used_seconds: Math.max(0, state.duration - state.remaining),
+      time_used_seconds: state.resumeContinue
+        ? (state.resumeTimeUsed || 0)
+        : Math.max(0, state.duration - state.remaining),
       paused_total_seconds: state.pausedTotal,
       part_times: {
         "1": state.partTimes[1] || 0,
@@ -1884,6 +1970,9 @@
       },
       auto_submitted: !!auto,
     };
+    if (state.resumeContinue && state.resumeSid) {
+      payload.resume_sid = state.resumeSid;
+    }
 
     el.btnSubmit.disabled = true;
     try {
@@ -1894,14 +1983,27 @@
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error((data && data.error) || "submit failed");
-      clearPersist();
+      if (state.resumeContinue) clearResumePersist();
+      else clearPersist();
+      const wasResume = state.resumeContinue;
+      state.resumeContinue = false;
       leaveExamChrome();
       el.done.classList.remove("hidden");
       renderDoneResult(data, payload, auto);
+      if (wasResume && el.doneMsg) {
+        const name = payload.candidate_name || "";
+        el.doneMsg.innerHTML =
+          "再次交卷成功，成绩已更新。" + (name ? "<br/>Name: " + escapeHtml(name) : "");
+      }
     } catch (err) {
       state.submitted = false;
-      state.running = true;
-      state.tickId = setInterval(tick, 1000);
+      if (state.resumeContinue) {
+        state.running = false;
+        stopTick();
+      } else {
+        state.running = true;
+        state.tickId = setInterval(tick, 1000);
+      }
       showBanner("Submission failed. Please check your connection and try again, or contact your teacher.", "error");
       el.btnSubmit.disabled = false;
       window.onbeforeunload = function () {
@@ -1967,7 +2069,13 @@
     if (!confirm(msg)) return;
     submitAnswers(false);
   });
-  el.btnQuit.addEventListener("click", resetToSetup);
+  el.btnQuit.addEventListener("click", () => {
+    if (state.resumeContinue) {
+      window.location.href = reviewBackHref();
+      return;
+    }
+    resetToSetup();
+  });
   el.btnAgain.addEventListener("click", resetToSetup);
   if (el.btnExtendTime) el.btnExtendTime.addEventListener("click", extendSetCTime);
   if (el.btnSubmitNow) el.btnSubmitNow.addEventListener("click", submitFromTimeUpModal);
@@ -2282,6 +2390,144 @@
     return cfg.backLabel || "返回我的记录";
   }
 
+  function applyResumeChrome(data) {
+    document.body.classList.add("resume-continue", "exam-on");
+    document.body.classList.remove("attempt-review");
+    if (el.reviewModeBanner) el.reviewModeBanner.classList.remove("hidden");
+    const title = document.getElementById("reviewModeTitle");
+    if (title) title.textContent = "继续作答";
+    if (el.reviewModeMeta) {
+      const bits = [];
+      const blanks = (data && data.unanswered_count) || 0;
+      if (blanks) bits.push("还有 " + blanks + " 题未作答");
+      if (data && data.score_label) bits.push("当前成绩 " + data.score_label);
+      if (data && data.band_label) bits.push("参考分数 " + data.band_label);
+      if (data && data.duration) bits.push("原用时 " + data.duration);
+      bits.push("已作答的题目已锁定");
+      el.reviewModeMeta.textContent = bits.join(" · ");
+    }
+    if (el.modeLabel) el.modeLabel.textContent = "继续作答";
+    if (el.btnPause) el.btnPause.classList.add("hidden");
+    if (el.btnSubmit) {
+      el.btnSubmit.classList.remove("hidden");
+      el.btnSubmit.disabled = false;
+      el.btnSubmit.textContent = "再次交卷";
+    }
+    if (el.btnQuit) {
+      el.btnQuit.classList.remove("hidden");
+      el.btnQuit.textContent = "返回记录";
+    }
+    if (el.btnFlag) el.btnFlag.classList.remove("hidden");
+    if (el.btnReview) {
+      el.btnReview.classList.remove("hidden");
+      el.btnReview.textContent = "Review";
+    }
+    const tools = document.querySelector(".hl-tools");
+    if (tools) tools.classList.remove("hidden");
+    showBanner("你可以补做未答的题目，然后再次交卷。已经作答的题目不能修改。计时已结束，不会自动交卷。", "info");
+  }
+
+  async function enterResumeContinue() {
+    const cfg = window.REVIEW_CONFIG || {};
+    const sid = cfg.sid;
+    if (!sid) return;
+    state.resumeContinue = true;
+    state.resumeSid = sid;
+    state.attemptReview = false;
+    state.running = false;
+    state.submitted = false;
+    state.paused = false;
+    state.allowPause = false;
+    state.extendedOnce = true;
+    state.timeUpPromptOpen = false;
+    window.onbeforeunload = null;
+    stopTick();
+    hideTimeUpModal();
+    try {
+      const url = reviewApiUrl(sid);
+      const join = url.indexOf("?") >= 0 ? "&" : "?";
+      const res = await fetch(url + join + "resume=1", { credentials: "same-origin" });
+      if (res.status === 401 || res.status === 403) {
+        if (res.status === 403) {
+          window.location.href = "/me/submission/" + encodeURIComponent(sid);
+          return;
+        }
+        window.location.href = reviewAuthRedirect(sid);
+        return;
+      }
+      if (res.status === 404) {
+        document.body.innerHTML = "<p style='padding:24px'>未找到该答卷</p>";
+        return;
+      }
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error((data && data.error) || "resume load failed");
+      if (data.questions) data.questions = [];
+      paper = data.paper;
+      state.name = data.candidate_name || "";
+      state.mode = data.mode || "full";
+      state.setId = (data.paper && data.paper.id) || data.prompt_set_id || "set-c";
+      applyModeRangesFromPaper(paper);
+      state.questions = questionList(state.mode);
+      state.answers = {};
+      state.lockedQuestions = {};
+      (data.locked_questions || []).forEach((q) => {
+        state.lockedQuestions[Number(q)] = true;
+      });
+      Object.keys(data.answers || {}).forEach((k) => {
+        const q = Number(k);
+        state.answers[q] = data.answers[k] == null ? "" : String(data.answers[k]);
+        if (state.answers[q].trim() !== "") state.lockedQuestions[q] = true;
+      });
+      state.flags = {};
+      (data.flags || []).forEach((q) => {
+        const n = Number(q);
+        if (n) state.flags[n] = true;
+      });
+      state.passageHtml = {};
+      state.questionHtml = "";
+      const rh = data.review_highlights || {};
+      state.reviewHighlights = {
+        passage: rh.passage || {},
+        questions: Array.isArray(rh.questions) ? rh.questions : [],
+      };
+      state.resumeTimeUsed = Number(data.time_used_seconds || 0);
+      state.duration = state.resumeTimeUsed;
+      state.remaining = 0;
+      const local = loadResumePersist(sid);
+      if (local) {
+        Object.keys(local.answers || {}).forEach((k) => {
+          const q = Number(k);
+          if (isQuestionLocked(q)) return;
+          if (local.answers[k] != null) state.answers[q] = String(local.answers[k]);
+        });
+        (Object.keys(local.flags || {})).forEach((k) => {
+          const n = Number(k);
+          if (n && local.flags[k]) state.flags[n] = true;
+        });
+        if (local.passageHtml) state.passageHtml = local.passageHtml;
+        if (local.questionHtml) state.questionHtml = local.questionHtml;
+        if (local.hlSeq) state.hlSeq = local.hlSeq;
+      }
+      const firstBlank = state.questions.find((q) => !isQuestionLocked(q) && !isAnswered(q)) ||
+        state.questions.find((q) => !isQuestionLocked(q)) ||
+        state.questions[0];
+      state.currentQ = local && state.questions.includes(local.currentQ) ? local.currentQ : firstBlank;
+      state.currentPassage = 0;
+      applyReadingTheme((data.paper && data.paper.id) || state.setId);
+      enterExamChrome();
+      applyResumeChrome(data);
+      renderPassage(passageForQuestion(state.currentQ), false);
+      renderQuestions();
+      if (state.questionHtml) restoreQuestionHtml(state.questionHtml);
+      renderPalette();
+      setCurrent(state.currentQ, true);
+    } catch (err) {
+      console.error(err);
+      showSetupError("无法打开继续作答，请返回我的记录后重试。");
+      if (el.setup) el.setup.classList.remove("hidden");
+    }
+  }
+
   async function enterAttemptReview() {
     const cfg = window.REVIEW_CONFIG || {};
     const sid = cfg.sid;
@@ -2377,7 +2623,8 @@
   startSplitter();
   showMobilePane("passage");
   if (window.REVIEW_CONFIG && window.REVIEW_CONFIG.sid) {
-    enterAttemptReview();
+    if (window.REVIEW_CONFIG.resumeContinue) enterResumeContinue();
+    else enterAttemptReview();
   } else {
     resumeIfNeeded();
   }

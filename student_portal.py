@@ -59,6 +59,10 @@ WRITING_SCORE_KEYS = (
 
 
 
+# Reading Set C and Set D may be reopened after submit to finish blank questions.
+RESUMABLE_READING_SETS = frozenset({"set-c", "set-d"})
+
+
 def set_label(prompt_set_id: str | None) -> str:
     """Human set name, e.g. set-a → Set A."""
     token = (prompt_set_id or "").strip().lower()
@@ -522,6 +526,121 @@ def writing_has_teacher_comment(item: dict | None, load_record=None) -> bool:
     return bool((full.get("teacher_comment") or "").strip())
 
 
+def _answer_is_blank(answer) -> bool:
+    return not ("" if answer is None else str(answer)).strip()
+
+
+def is_resumable_reading_set(record: dict | None) -> bool:
+    """True for Reading Set C or Set D (any mode). Other modules/sets are review-only."""
+    if not record or module_of(record) != "reading":
+        return False
+    set_id = (record.get("prompt_set_id") or "").strip().lower()
+    return set_id in RESUMABLE_READING_SETS
+
+
+def reading_expected_question_count(record: dict | None) -> int:
+    if not record:
+        return 0
+    try:
+        total = int(record.get("total") or 0)
+    except (TypeError, ValueError):
+        total = 0
+    if total > 0:
+        return total
+    answers = record.get("answers") or {}
+    nums = []
+    for key in answers:
+        try:
+            nums.append(int(key))
+        except (TypeError, ValueError):
+            continue
+    return max(nums) if nums else 0
+
+
+def reading_filled_count(record: dict | None) -> int:
+    answers = (record or {}).get("answers") or {}
+    return sum(1 for value in answers.values() if not _answer_is_blank(value))
+
+
+def reading_unanswered_count(record: dict | None) -> int:
+    """How many questions in this attempt still have no answer."""
+    if not record:
+        return 0
+    expected = reading_expected_question_count(record)
+    filled = reading_filled_count(record)
+    if expected:
+        return max(0, expected - filled)
+    answers = record.get("answers") or {}
+    return sum(1 for value in answers.values() if _answer_is_blank(value))
+
+
+def reading_locked_question_numbers(record: dict | None) -> list[int]:
+    """Question numbers that already have an answer and must stay locked on resume."""
+    locked = []
+    for key, value in ((record or {}).get("answers") or {}).items():
+        if _answer_is_blank(value):
+            continue
+        try:
+            locked.append(int(key))
+        except (TypeError, ValueError):
+            continue
+    locked.sort()
+    return locked
+
+
+def can_resume_reading(record: dict | None) -> bool:
+    """Unfinished Reading Set C/D papers can be continued from 我的记录."""
+    return is_resumable_reading_set(record) and reading_unanswered_count(record) > 0
+
+
+def reading_question_numbers(record: dict | None, paper: dict | None = None) -> list[int]:
+    mode = (record or {}).get("mode") or "full"
+    modes = rs.modes_for_paper(paper) if paper else rs.MODES
+    info = modes.get(mode) or modes.get("full") or {}
+    return list(info.get("questions") or [])
+
+
+def reading_resume_payload(record: dict, paper: dict | None = None) -> dict:
+    """Owner payload for continue-after-submit: answers and highlights, never keys."""
+    paper = paper or {}
+    detail = {
+        "score": record.get("score"),
+        "total": record.get("total"),
+        "time_used_seconds": record.get("time_used_seconds") or 0,
+        "duration": duration_label(record.get("time_used_seconds")),
+    }
+    return {
+        "ok": True,
+        "id": record.get("id"),
+        "module": "reading",
+        "module_label": module_label("reading"),
+        "mode": record.get("mode") or "full",
+        "mode_label": mode_label("reading", record.get("mode")),
+        "prompt_set_id": record.get("prompt_set_id") or "",
+        "candidate_name": record.get("candidate_name") or "",
+        "timestamp": record.get("timestamp") or "",
+        "when": format_shanghai(record.get("timestamp")),
+        "time_used_seconds": detail["time_used_seconds"],
+        "duration": detail["duration"],
+        "score": record.get("score"),
+        "total": record.get("total"),
+        "score_label": (
+            f"{record.get('score')}/{record.get('total')}"
+            if record.get("score") is not None and record.get("total") is not None
+            else None
+        ),
+        "band_label": rs.format_band(record.get("band_estimate")),
+        "answers": _answer_map(record),
+        "flags": record.get("flags") or [],
+        "paper": paper,
+        "review_highlights": rr.review_highlights(record, paper=paper),
+        "locked_questions": reading_locked_question_numbers(record),
+        "unanswered_count": reading_unanswered_count(record),
+        "can_resume": True,
+        "resume_continue": True,
+    }
+
+
 def summarize_attempt(item: dict, load_record=None) -> dict:
     module = module_of(item)
     band = None
@@ -557,6 +676,16 @@ def summarize_attempt(item: dict, load_record=None) -> dict:
         "task2_word_count": item.get("task2_word_count") if module == "writing" else None,
         "auto_submitted": bool(item.get("auto_submitted")),
     }
+    can_resume = False
+    resume_blank_count = 0
+    if is_resumable_reading_set(item):
+        full = item
+        if "answers" not in item and load_record and item.get("id"):
+            full = load_record(item["id"]) or item
+        resume_blank_count = reading_unanswered_count(full)
+        can_resume = can_resume_reading(full)
+    summary["can_resume"] = can_resume
+    summary["resume_blank_count"] = resume_blank_count
     summary["caption"] = attempt_caption({**item, **summary})
     return summary
 

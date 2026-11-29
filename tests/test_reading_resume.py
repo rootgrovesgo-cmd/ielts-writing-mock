@@ -72,6 +72,28 @@ class ReadingResumeHelpersTests(unittest.TestCase):
         listening = {"module": "listening", "prompt_set_id": "set-c", "total": 40, "answers": {"1": ""}}
         self.assertFalse(sp.can_resume_reading(listening))
 
+    def test_resume_answers_keep_blanks_empty_and_drop_key_rows(self):
+        official = official_for("set-c")
+        record = {
+            "module": "reading",
+            "prompt_set_id": "set-c",
+            "mode": "full",
+            "total": 40,
+            "answers": {str(q): (official[q] if q <= 4 else "") for q in official},
+            "marking": {"5": official[5]},
+            "questions": [{"q": 5, "correct": official[5], "explanation": "secret key"}],
+        }
+        answers = sp.reading_resume_answers(record)
+        self.assertEqual(answers["1"], official[1])
+        self.assertEqual(answers["4"], official[4])
+        self.assertEqual(answers.get("5", ""), "")
+        self.assertNotEqual(answers.get("5", ""), official[5])
+        payload = sp.reading_resume_payload(record, paper={})
+        self.assertNotIn("questions", payload)
+        self.assertNotIn("marking", payload)
+        self.assertEqual(payload["answers"]["5"], "")
+        self.assertEqual(payload["locked_questions"], [1, 2, 3, 4])
+
 
 class ReadingResumeFlowTests(StudentPortalTestCase):
     def _partial_answers(self, set_id: str, filled: int = 5) -> dict[str, str]:
@@ -137,8 +159,20 @@ class ReadingResumeFlowTests(StudentPortalTestCase):
             self.assertNotIn("解析", raw)
             self.assertIn("locked_questions", payload)
             self.assertEqual(sorted(payload["locked_questions"]), [1, 2, 3, 4])
-            self.assertEqual(payload["answers"]["1"], official_for(set_id)[1])
+            official = official_for(set_id)
+            self.assertEqual(payload["answers"]["1"], official[1])
             self.assertEqual((payload["answers"].get("5") or "").strip(), "")
+            for q, ans in official.items():
+                got = (payload["answers"].get(str(q)) or "").strip()
+                if q <= 4:
+                    self.assertEqual(got, ans, f"{set_id} Q{q} should keep the student answer")
+                else:
+                    self.assertEqual(got, "", f"{set_id} Q{q} must stay blank on resume")
+            self.assertNotIn("标准答案", raw)
+            page_html = html
+            self.assertNotIn("标准答案", page_html)
+            self.assertNotIn("q-review-key", page_html)
+            self.assertIn("reading.js?v=", page_html)
 
     def test_completed_set_c_stays_review_only(self):
         self._create_code()
@@ -320,6 +354,29 @@ class ReadingResumeFlowTests(StudentPortalTestCase):
         self.assertEqual(no_flag.status_code, 403)
         self.assertIn("不可继续作答", no_flag.get_json()["error"])
 
+    def test_review_mode_still_shows_keys_for_unanswered_items(self):
+        """查看整卷 / 查看错题 may still show official keys; only 继续作答 must not."""
+        self._create_code()
+        self._login()
+        self._start(module="reading")
+        official = official_for("set-c")
+        sid = self._submit_set("set-c", self._partial_answers("set-c", 4)).get_json()["id"]
+        review = self.client.get(f"/api/me/submission/{sid}")
+        self.assertEqual(review.status_code, 200)
+        payload = review.get_json()
+        self.assertTrue(payload["ok"])
+        self.assertIn("questions", payload)
+        rows = {int(row["q"]): row for row in payload["questions"]}
+        self.assertEqual((rows[5].get("student") or "").strip(), "")
+        self.assertTrue(rows[5].get("student_blank") or rows[5].get("correct"))
+        self.assertEqual((rows[5].get("correct") or "").strip(), official[5].strip())
+        page = self.client.get(f"/me/submission/{sid}")
+        self.assertEqual(page.status_code, 200)
+        html = page.get_data(as_text=True)
+        self.assertIn("attempt-review", html)
+        self.assertNotIn("resumeContinue: true", html)
+        self.assertIn("reading.js?v=", html)
+
     def test_admin_preview_stays_review_only(self):
         os.environ["IELTS_ADMIN_USERNAME"] = TEST_ADMIN_USER
         os.environ["IELTS_ADMIN_PASSWORD"] = TEST_ADMIN_PASS
@@ -360,6 +417,8 @@ class ReadingResumeClientTests(unittest.TestCase):
         self.assertIn("item.can_resume and not admin_preview", self.home)
         self.assertIn("resumeContinue", self.html)
         self.assertIn("resume-continue", self.html)
+        self.assertIn("reading.js", self.html)
+        self.assertIn("reading_js_v", self.html)
 
     def test_resume_does_not_use_timer_or_set_c_extension(self):
         offer = function_body(self.js, "canOfferSetCExtension")
@@ -383,6 +442,27 @@ class ReadingResumeClientTests(unittest.TestCase):
         self.assertIn("clearResumePersist()", submit)
         extend = function_body(self.js, "extendSetCTime")
         self.assertIn("state.attemptReview", extend)
+
+    def test_continue_mode_does_not_fill_or_show_keys_on_blanks(self):
+        should = function_body(self.js, "shouldResumeContinue")
+        self.assertIn("cfg.resumeContinue", should)
+        self.assertIn("/continue", should)
+        decorate = function_body(self.js, "decorateReviewKeys")
+        self.assertIn("shouldResumeContinue()", decorate)
+        self.assertIn("state.resumeContinue", decorate)
+        render_key = function_body(self.js, "renderReviewKey")
+        self.assertIn("shouldResumeContinue()", render_key)
+        enter = function_body(self.js, "enterResumeContinue")
+        self.assertIn("state.lockedQuestions[q] && val.trim() !== """, enter)
+        self.assertIn('state.answers[q] = ""', enter)
+        self.assertIn("state.reviewByQ = {}", enter)
+        self.assertIn('.q-review-key', enter)
+        self.assertIn("reviewBackHref()", enter)
+        self.assertNotIn('"/me/submission/" + encodeURIComponent(sid)', enter)
+        review = function_body(self.js, "enterAttemptReview")
+        self.assertIn("if (shouldResumeContinue()) return enterResumeContinue()", review)
+        self.assertIn("shouldResumeContinue()", self.js)
+        self.assertIn("if (shouldResumeContinue()) enterResumeContinue()", self.js)
 
     def test_css_resume_rules_do_not_revert_yellow_highlights(self):
         css = (ROOT / "static" / "reading.css").read_text(encoding="utf-8")

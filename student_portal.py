@@ -600,6 +600,33 @@ def reading_question_numbers(record: dict | None, paper: dict | None = None) -> 
     return list(info.get("questions") or [])
 
 
+def reading_resume_answers(record: dict | None, paper: dict | None = None) -> dict[str, str]:
+    """Student answers for continue mode: keep locked replies, force blanks to empty.
+
+    Official keys, marking, and explanations must never be copied into unanswered
+    questions.
+    """
+    raw = _answer_map(record or {})
+    locked = set(reading_locked_question_numbers(record))
+    out: dict[str, str] = {}
+    numbers = reading_question_numbers(record, paper)
+    if not numbers:
+        numbers = []
+        for key in raw:
+            try:
+                numbers.append(int(key))
+            except (TypeError, ValueError):
+                continue
+        numbers.sort()
+    for q in numbers:
+        key = str(q)
+        if q in locked:
+            out[key] = raw.get(key, "")
+        else:
+            out[key] = ""
+    return out
+
+
 def reading_resume_payload(record: dict, paper: dict | None = None) -> dict:
     """Owner payload for continue-after-submit: answers and highlights, never keys."""
     paper = paper or {}
@@ -630,7 +657,7 @@ def reading_resume_payload(record: dict, paper: dict | None = None) -> dict:
             else None
         ),
         "band_label": rs.format_band(record.get("band_estimate")),
-        "answers": _answer_map(record),
+        "answers": reading_resume_answers(record, paper),
         "flags": record.get("flags") or [],
         "paper": paper,
         "review_highlights": rr.review_highlights(record, paper=paper),

@@ -263,6 +263,20 @@ def inject_student_nav():
     return {"student_logged_in": False, "student_name": ""}
 
 
+def reading_asset_version() -> str:
+    """Cache-bust reading.js so a stale review-mode script cannot open 继续作答."""
+    path = BASE_DIR / "static" / "reading.js"
+    try:
+        return str(int(path.stat().st_mtime))
+    except OSError:
+        return "1"
+
+
+@app.context_processor
+def inject_reading_asset_version():
+    return {"reading_js_v": reading_asset_version()}
+
+
 def current_student() -> dict | None:
     if not access.session_is_valid(session):
         return None

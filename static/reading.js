@@ -2171,6 +2171,7 @@
   }
 
   function renderReviewKey(q) {
+    if (state.resumeContinue || shouldResumeContinue()) return "";
     const row = reviewRow(q);
     if (!row) return "";
     const ok = !!row.ok;
@@ -2295,6 +2296,7 @@
   }
 
   function decorateReviewKeys() {
+    if (state.resumeContinue || shouldResumeContinue()) return;
     if (!state.attemptReview || !el.questionScroll) return;
     const placed = {};
     state.questions.forEach((q) => {
@@ -2390,6 +2392,17 @@
     return cfg.backLabel || "返回我的记录";
   }
 
+  function shouldResumeContinue() {
+    const cfg = reviewConfig();
+    if (cfg.resumeContinue) return true;
+    try {
+      const path = (window.location && window.location.pathname) || "";
+      return /\/me\/submission\/[^/]+\/continue\/?$/.test(path);
+    } catch (err) {
+      return false;
+    }
+  }
+
   function applyResumeChrome(data) {
     document.body.classList.add("resume-continue", "exam-on");
     document.body.classList.remove("attempt-review");
@@ -2448,11 +2461,8 @@
       const join = url.indexOf("?") >= 0 ? "&" : "?";
       const res = await fetch(url + join + "resume=1", { credentials: "same-origin" });
       if (res.status === 401 || res.status === 403) {
-        if (res.status === 403) {
-          window.location.href = "/me/submission/" + encodeURIComponent(sid);
-          return;
-        }
-        window.location.href = reviewAuthRedirect(sid);
+        // Never fall through to 查看整卷: that page shows official keys.
+        window.location.href = res.status === 403 ? reviewBackHref() : reviewAuthRedirect(sid);
         return;
       }
       if (res.status === 404) {
@@ -2469,14 +2479,20 @@
       applyModeRangesFromPaper(paper);
       state.questions = questionList(state.mode);
       state.answers = {};
+      state.reviewByQ = {};
+      state.reviewMistakeQs = [];
       state.lockedQuestions = {};
       (data.locked_questions || []).forEach((q) => {
-        state.lockedQuestions[Number(q)] = true;
+        const n = Number(q);
+        if (n) state.lockedQuestions[n] = true;
       });
       Object.keys(data.answers || {}).forEach((k) => {
         const q = Number(k);
-        state.answers[q] = data.answers[k] == null ? "" : String(data.answers[k]);
-        if (state.answers[q].trim() !== "") state.lockedQuestions[q] = true;
+        const val = data.answers[k] == null ? "" : String(data.answers[k]);
+        // Prefill only previously answered (locked) questions with the student's
+        // own reply. Unanswered items stay blank — never fill official keys.
+        if (state.lockedQuestions[q] && val.trim() !== "") state.answers[q] = val;
+        else state.answers[q] = "";
       });
       state.flags = {};
       (data.flags || []).forEach((q) => {
@@ -2519,6 +2535,9 @@
       renderPassage(passageForQuestion(state.currentQ), false);
       renderQuestions();
       if (state.questionHtml) restoreQuestionHtml(state.questionHtml);
+      if (el.questionScroll) {
+        el.questionScroll.querySelectorAll(".q-review-key").forEach((node) => node.remove());
+      }
       renderPalette();
       setCurrent(state.currentQ, true);
     } catch (err) {
@@ -2529,6 +2548,7 @@
   }
 
   async function enterAttemptReview() {
+    if (shouldResumeContinue()) return enterResumeContinue();
     const cfg = window.REVIEW_CONFIG || {};
     const sid = cfg.sid;
     if (!sid) return;
@@ -2623,7 +2643,7 @@
   startSplitter();
   showMobilePane("passage");
   if (window.REVIEW_CONFIG && window.REVIEW_CONFIG.sid) {
-    if (window.REVIEW_CONFIG.resumeContinue) enterResumeContinue();
+    if (shouldResumeContinue()) enterResumeContinue();
     else enterAttemptReview();
   } else {
     resumeIfNeeded();

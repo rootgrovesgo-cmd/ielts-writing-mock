@@ -1,0 +1,365 @@
+{
+  "set_id": "set-f",
+  "questions": {
+    "1": {
+      "answer": "C",
+      "type": "matching_info",
+      "stem_keywords": "an explanation of the industrial processes; produce the surfaces used in structural colour",
+      "locate": "定位 Passage 1 Section C：The industrial processes now being adapted for this work are, in many cases, ones that factories already use for other products. 随后依次说明用金属 **roller** 压出微观图案、在真空室沉积氧化层、以及让 **silica** 颗粒在液体中沉降后再用粘结剂固定。",
+      "paraphrase": "题干 an explanation of the industrial processes ↔ 原文 The industrial processes now being adapted，并分述三种工艺；题干 produce the surfaces used in structural colour ↔ 原文 divert existing equipment towards a surface that colours itself",
+      "judgment": "C 段说明工厂如何把已有工艺转用于制造结构色表面，并具体解释三条工艺路线。该说明只出现在 C 段，故答案为 **C**。",
+      "explanation": "题干关键词：an explanation of the industrial processes; produce the surfaces used in structural colour\n原文定位：定位 Passage 1 Section C：The industrial processes now being adapted for this work are, in many cases, ones that factories already use for other products. 随后依次说明用金属 **roller** 压出微观图案、在真空室沉积氧化层、以及让 **silica** 颗粒在液体中沉降后再用粘结剂固定。\n关键词替换：题干 an explanation of the industrial processes ↔ 原文 The industrial processes now being adapted，并分述三种工艺；题干 produce the surfaces used in structural colour ↔ 原文 divert existing equipment towards a surface that colours itself\n判定点：C 段说明工厂如何把已有工艺转用于制造结构色表面，并具体解释三条工艺路线。该说明只出现在 C 段，故答案为 **C**。"
+    },
+    "2": {
+      "answer": "E",
+      "type": "matching_info",
+      "stem_keywords": "a reference to the various locations; structural-colour products can already be found",
+      "locate": "定位 Passage 1 Section E：Structural-colour film has appeared on cosmetic packaging in **Osaka and Milan**; a sportswear company in **Portland** has issued a jacket ...; a manufacturer in **Port Sannel** now sells bicycle reflectors ... Architects have also specified iridescent panels for office façades in **Rotterdam and Melbourne**.",
+      "paraphrase": "题干 various locations ↔ 原文 Osaka, Milan, Portland, Port Sannel, Rotterdam, Melbourne；题干 structural-colour products can already be found ↔ 原文 film has appeared / has issued a jacket / now sells / have also specified",
+      "judgment": "E 段列举结构色产品已经出现的多处地点与用途。其他段落没有这样的地名清单，故答案为 **E**。",
+      "explanation": "题干关键词：a reference to the various locations; structural-colour products can already be found\n原文定位：定位 Passage 1 Section E：Structural-colour film has appeared on cosmetic packaging in **Osaka and Milan**; a sportswear company in **Portland** has issued a jacket ...; a manufacturer in **Port Sannel** now sells bicycle reflectors ... Architects have also specified iridescent panels for office façades in **Rotterdam and Melbourne**.\n关键词替换：题干 various locations ↔ 原文 Osaka, Milan, Portland, Port Sannel, Rotterdam, Melbourne；题干 structural-colour products can already be found ↔ 原文 film has appeared / has issued a jacket / now sells / have also specified\n判定点：E 段列举结构色产品已经出现的多处地点与用途。其他段落没有这样的地名清单，故答案为 **E**。"
+    },
+    "3": {
+      "answer": "D",
+      "type": "matching_info",
+      "stem_keywords": "an indication of how widely available; the raw materials for the technique",
+      "locate": "定位 Passage 1 Section D：A further attraction is that the **raw materials are not scarce**. Silica is among the most abundant substances ... polymers ... are commodity plastics already produced in huge volumes ... oxides ... are traded as ordinary industrial chemicals. Anika Voss ... notes that this **wide availability** is 'the feature that first made manufacturers look twice'.",
+      "paraphrase": "题干 how widely available the raw materials are ↔ 原文 raw materials are not scarce / wide availability / most abundant / commodity plastics / ordinary industrial chemicals",
+      "judgment": "D 段明确指出原料并不稀缺，并以二氧化硅、大宗塑料和普通工业氧化物为例，说明其来源广泛。该信息只在此段给出，故答案为 **D**。",
+      "explanation": "题干关键词：an indication of how widely available; the raw materials for the technique\n原文定位：定位 Passage 1 Section D：A further attraction is that the **raw materials are not scarce**. Silica is among the most abundant substances ... polymers ... are commodity plastics already produced in huge volumes ... oxides ... are traded as ordinary industrial chemicals. Anika Voss ... notes that this **wide availability** is 'the feature that first made manufacturers look twice'.\n关键词替换：题干 how widely available the raw materials are ↔ 原文 raw materials are not scarce / wide availability / most abundant / commodity plastics / ordinary industrial chemicals\n判定点：D 段明确指出原料并不稀缺，并以二氧化硅、大宗塑料和普通工业氧化物为例，说明其来源广泛。该信息只在此段给出，故答案为 **D**。"
+    },
+    "4": {
+      "answer": "F",
+      "type": "matching_info",
+      "stem_keywords": "the belief that more high-volume commercial uses are needed; before the method can be regarded as a practical substitute",
+      "locate": "定位 Passage 1 Section F：Luis Cabrera ... argues that this scattered record is not yet enough. 'Until there are **many more high-volume product lines**,' he writes, 'it is **premature to treat structural colour as a realistic substitute** for pigment.' ... before the method is described as **commercially mature**.",
+      "paraphrase": "题干 more high-volume commercial uses are needed ↔ 原文 many more high-volume product lines / everyday items produced continuously；题干 regarded as a practical substitute ↔ 原文 treat ... as a realistic substitute / described as commercially mature",
+      "judgment": "F 段记录 Cabrera 的看法：在出现更多大批量产品线之前，把结构色当作颜料的现实替代还为时过早。这是关于“还需更多高产量应用才能视为可行替代”的明确主张，故答案为 **F**。",
+      "explanation": "题干关键词：the belief that more high-volume commercial uses are needed; before the method can be regarded as a practical substitute\n原文定位：定位 Passage 1 Section F：Luis Cabrera ... argues that this scattered record is not yet enough. 'Until there are **many more high-volume product lines**,' he writes, 'it is **premature to treat structural colour as a realistic substitute** for pigment.' ... before the method is described as **commercially mature**.\n关键词替换：题干 more high-volume commercial uses are needed ↔ 原文 many more high-volume product lines / everyday items produced continuously；题干 regarded as a practical substitute ↔ 原文 treat ... as a realistic substitute / described as commercially mature\n判定点：F 段记录 Cabrera 的看法：在出现更多大批量产品线之前，把结构色当作颜料的现实替代还为时过早。这是关于“还需更多高产量应用才能视为可行替代”的明确主张，故答案为 **F**。"
+    },
+    "5": {
+      "answer": "polymer",
+      "type": "summary",
+      "stem_keywords": "assembled films of glass or; Early laboratory demonstrations",
+      "locate": "定位 Passage 1 Section B：Early laboratory demonstrations used painstakingly assembled films of glass or **polymer**, impressive under a microscope but hopelessly slow to make.",
+      "paraphrase": "题干 Early laboratory demonstrations used assembled films of glass or ↔ 原文 Early laboratory demonstrations used painstakingly assembled films of glass or polymer",
+      "judgment": "摘要问的是早期实验室演示中与玻璃一起做成薄膜的材料。原文写明是 **polymer**，因此空格应填 **polymer**。",
+      "explanation": "题干关键词：assembled films of glass or; Early laboratory demonstrations\n原文定位：定位 Passage 1 Section B：Early laboratory demonstrations used painstakingly assembled films of glass or **polymer**, impressive under a microscope but hopelessly slow to make.\n关键词替换：题干 Early laboratory demonstrations used assembled films of glass or ↔ 原文 Early laboratory demonstrations used painstakingly assembled films of glass or polymer\n判定点：摘要问的是早期实验室演示中与玻璃一起做成薄膜的材料。原文写明是 **polymer**，因此空格应填 **polymer**。"
+    },
+    "6": {
+      "answer": "roller",
+      "type": "summary",
+      "stem_keywords": "presses a pattern into plastic with a metal",
+      "locate": "定位 Passage 1 Section C：One route takes a clear polymer and embosses it with a microscopic pattern using a metal **roller**",
+      "paraphrase": "题干 presses a pattern into plastic ↔ 原文 embosses it with a microscopic pattern；题干 with a metal ____ ↔ 原文 using a metal roller",
+      "judgment": "摘要说工厂用金属工具把图案压到塑料上。原文对应的工具是 metal **roller**，因此空格应填 **roller**。",
+      "explanation": "题干关键词：presses a pattern into plastic with a metal\n原文定位：定位 Passage 1 Section C：One route takes a clear polymer and embosses it with a microscopic pattern using a metal **roller**\n关键词替换：题干 presses a pattern into plastic ↔ 原文 embosses it with a microscopic pattern；题干 with a metal ____ ↔ 原文 using a metal roller\n判定点：摘要说工厂用金属工具把图案压到塑料上。原文对应的工具是 metal **roller**，因此空格应填 **roller**。"
+    },
+    "7": {
+      "answer": "lenses",
+      "type": "summary",
+      "stem_keywords": "Vacuum chambers; used to coat camera",
+      "locate": "定位 Passage 1 Section C：Another deposits ultra-thin layers of oxide in a vacuum chamber of the kind already used to coat camera **lenses** and solar glass.",
+      "paraphrase": "题干 Vacuum chambers of the kind used to coat camera ____ ↔ 原文 a vacuum chamber of the kind already used to coat camera lenses",
+      "judgment": "摘要问这类真空室本来用来镀膜的对象。原文写的是 camera **lenses**（以及太阳能玻璃），空格前是 camera，因此应填 **lenses**。",
+      "explanation": "题干关键词：Vacuum chambers; used to coat camera\n原文定位：定位 Passage 1 Section C：Another deposits ultra-thin layers of oxide in a vacuum chamber of the kind already used to coat camera **lenses** and solar glass.\n关键词替换：题干 Vacuum chambers of the kind used to coat camera ____ ↔ 原文 a vacuum chamber of the kind already used to coat camera lenses\n判定点：摘要问这类真空室本来用来镀膜的对象。原文写的是 camera **lenses**（以及太阳能玻璃），空格前是 camera，因此应填 **lenses**。"
+    },
+    "8": {
+      "answer": "silica",
+      "type": "summary",
+      "stem_keywords": "particles of; to settle in a liquid",
+      "locate": "定位 Passage 1 Section C：A third, still less common, grows a regular pattern by allowing particles of **silica** to settle in a liquid and then locking them in place with a binder.",
+      "paraphrase": "题干 particles of ____ to settle in a liquid ↔ 原文 particles of silica to settle in a liquid",
+      "judgment": "摘要第三种方法是让某种颗粒在液体中沉降。原文写明这些颗粒是 **silica**，因此空格应填 **silica**。",
+      "explanation": "题干关键词：particles of; to settle in a liquid\n原文定位：定位 Passage 1 Section C：A third, still less common, grows a regular pattern by allowing particles of **silica** to settle in a liquid and then locking them in place with a binder.\n关键词替换：题干 particles of ____ to settle in a liquid ↔ 原文 particles of silica to settle in a liquid\n判定点：摘要第三种方法是让某种颗粒在液体中沉降。原文写明这些颗粒是 **silica**，因此空格应填 **silica**。"
+    },
+    "9": {
+      "answer": "B",
+      "type": "matching_features",
+      "stem_keywords": "The environmental advantage of dye-free colour; may not be as great as initially assumed",
+      "locate": "定位 Passage 1 Section G：Tomas Reddy ... Early promotional literature sometimes implied that a dye-free surface was automatically a cleaner one. ... The advantage over conventional dyeing, he suggests, '**may be narrower than the first reports invited readers to believe**'",
+      "paraphrase": "题干 The environmental advantage of dye-free colour ↔ 原文 The advantage over conventional dyeing / a dye-free surface was automatically a cleaner one；题干 may not be as great as initially assumed ↔ 原文 may be narrower than the first reports invited readers to believe",
+      "judgment": "Reddy 指出，无染料表面并不自动更清洁，其相对于传统染色的优势可能比最初报道让读者相信的更窄。这与“环境优势可能没有起初设想的那么大”一致，对应选项 **B** Tomas Reddy。",
+      "explanation": "题干关键词：The environmental advantage of dye-free colour; may not be as great as initially assumed\n原文定位：定位 Passage 1 Section G：Tomas Reddy ... Early promotional literature sometimes implied that a dye-free surface was automatically a cleaner one. ... The advantage over conventional dyeing, he suggests, '**may be narrower than the first reports invited readers to believe**'\n关键词替换：题干 The environmental advantage of dye-free colour ↔ 原文 The advantage over conventional dyeing / a dye-free surface was automatically a cleaner one；题干 may not be as great as initially assumed ↔ 原文 may be narrower than the first reports invited readers to believe\n判定点：Reddy 指出，无染料表面并不自动更清洁，其相对于传统染色的优势可能比最初报道让读者相信的更窄。这与“环境优势可能没有起初设想的那么大”一致，对应选项 **B** Tomas Reddy。"
+    },
+    "10": {
+      "answer": "A",
+      "type": "matching_features",
+      "stem_keywords": "hard to invent a colouring method; offers as many practical benefits as conventional pigments",
+      "locate": "定位 Passage 1 Section D：She also argues that it would be **difficult to devise a substitute** that simultaneously offers the low price, colour consistency and ease of handling that manufacturers already obtain from **conventional pigments**.",
+      "paraphrase": "题干 hard to invent a colouring method ↔ 原文 difficult to devise a substitute；题干 offers as many practical benefits as conventional pigments ↔ 原文 simultaneously offers the low price, colour consistency and ease of handling ... from conventional pigments",
+      "judgment": "Voss 认为很难设计出一种替代方案，能同时具备传统颜料已经提供的低价、色差稳定和易于处理。这与题干一致，对应选项 **A** Anika Voss。",
+      "explanation": "题干关键词：hard to invent a colouring method; offers as many practical benefits as conventional pigments\n原文定位：定位 Passage 1 Section D：She also argues that it would be **difficult to devise a substitute** that simultaneously offers the low price, colour consistency and ease of handling that manufacturers already obtain from **conventional pigments**.\n关键词替换：题干 hard to invent a colouring method ↔ 原文 difficult to devise a substitute；题干 offers as many practical benefits as conventional pigments ↔ 原文 simultaneously offers the low price, colour consistency and ease of handling ... from conventional pigments\n判定点：Voss 认为很难设计出一种替代方案，能同时具备传统颜料已经提供的低价、色差稳定和易于处理。这与题干一致，对应选项 **A** Anika Voss。"
+    },
+    "11": {
+      "answer": "C",
+      "type": "matching_features",
+      "stem_keywords": "Worries about the environment; have led to increased interest in structural colour",
+      "locate": "定位 Passage 1 Section H：Environmental concern, she adds, is nevertheless what **brought structural colour onto those firms' agendas** in the first place: managers who had shown little interest in surface physics began to ask for briefings once dyehouse regulation tightened and retailers requested lower-impact finishes.",
+      "paraphrase": "题干 Worries about the environment ↔ 原文 Environmental concern / dyehouse regulation tightened / lower-impact finishes；题干 have led to increased interest ↔ 原文 brought structural colour onto those firms' agendas / began to ask for briefings",
+      "judgment": "Okada 指出，正是环境方面的关切，才使结构色第一次进入这些公司的议程。对应选项 **C** Hanae Okada。",
+      "explanation": "题干关键词：Worries about the environment; have led to increased interest in structural colour\n原文定位：定位 Passage 1 Section H：Environmental concern, she adds, is nevertheless what **brought structural colour onto those firms' agendas** in the first place: managers who had shown little interest in surface physics began to ask for briefings once dyehouse regulation tightened and retailers requested lower-impact finishes.\n关键词替换：题干 Worries about the environment ↔ 原文 Environmental concern / dyehouse regulation tightened / lower-impact finishes；题干 have led to increased interest ↔ 原文 brought structural colour onto those firms' agendas / began to ask for briefings\n判定点：Okada 指出，正是环境方面的关切，才使结构色第一次进入这些公司的议程。对应选项 **C** Hanae Okada。"
+    },
+    "12": {
+      "answer": "C",
+      "type": "matching_features",
+      "stem_keywords": "Expense; delayed response to the new coatings",
+      "locate": "定位 Passage 1 Section H：Hanae Okada ... found that several furniture and automotive suppliers **delayed trials because the first quotations were substantially higher** than their existing paint contracts.",
+      "paraphrase": "题干 Expense ↔ 原文 the first quotations were substantially higher；题干 delayed response to the new coatings ↔ 原文 delayed trials",
+      "judgment": "Okada 发现，若干供应商推迟试验，是因为最初报价明显高于现有油漆合同。费用是推迟回应的原因，对应选项 **C** Hanae Okada。",
+      "explanation": "题干关键词：Expense; delayed response to the new coatings\n原文定位：定位 Passage 1 Section H：Hanae Okada ... found that several furniture and automotive suppliers **delayed trials because the first quotations were substantially higher** than their existing paint contracts.\n关键词替换：题干 Expense ↔ 原文 the first quotations were substantially higher；题干 delayed response to the new coatings ↔ 原文 delayed trials\n判定点：Okada 发现，若干供应商推迟试验，是因为最初报价明显高于现有油漆合同。费用是推迟回应的原因，对应选项 **C** Hanae Okada。"
+    },
+    "13": {
+      "answer": "B",
+      "type": "matching_features",
+      "stem_keywords": "The environmental damage caused by conventional dyes; due to them being produced in large quantities",
+      "locate": "定位 Passage 1 Section G：The ecological harm associated with conventional dyes, he argues, arises less from any uniquely toxic molecule than from the **enormous quantities** in which those dyes are manufactured and washed out.",
+      "paraphrase": "题干 The environmental damage caused by conventional dyes ↔ 原文 The ecological harm associated with conventional dyes；题干 due to them being produced in large quantities ↔ 原文 arises ... from the enormous quantities in which those dyes are manufactured",
+      "judgment": "Reddy 认为，传统染料的生态损害主要来自其生产和排放的巨大数量，而不是某种特别有毒的分子。对应选项 **B** Tomas Reddy。",
+      "explanation": "题干关键词：The environmental damage caused by conventional dyes; due to them being produced in large quantities\n原文定位：定位 Passage 1 Section G：The ecological harm associated with conventional dyes, he argues, arises less from any uniquely toxic molecule than from the **enormous quantities** in which those dyes are manufactured and washed out.\n关键词替换：题干 The environmental damage caused by conventional dyes ↔ 原文 The ecological harm associated with conventional dyes；题干 due to them being produced in large quantities ↔ 原文 arises ... from the enormous quantities in which those dyes are manufactured\n判定点：Reddy 认为，传统染料的生态损害主要来自其生产和排放的巨大数量，而不是某种特别有毒的分子。对应选项 **B** Tomas Reddy。"
+    },
+    "14": {
+      "answer": "iii",
+      "type": "matching_headings",
+      "stem_keywords": "Paragraph A; Early strengths and weaknesses; inherited by later networks",
+      "locate": "定位 Passage 2 Paragraph A：先写 1863 年霍尔姆伯里首条管道的优点（行程不到一分钟、埋入后几乎不占街道）和缺陷（管内结露、胶囊相撞、堵塞难找），随后写 Later, when other cities copied Holmbury's idea, they **inherited this mixture of genuine speed and awkward unreliability**. The same virtues and faults later reappeared in other European networks.",
+      "paraphrase": "题干 Early strengths and weaknesses ↔ 原文 Its advantages ... The defects ... genuine speed and awkward unreliability；题干 are inherited by later networks ↔ 原文 they inherited this mixture / The same virtues and faults later reappeared",
+      "judgment": "A 段的中心不是首条线路本身的细节，而是早期管道的优点与缺陷一并被后来的城市网络继承。整段落在这一主旨上，对应标题 **iii**。",
+      "explanation": "题干关键词：Paragraph A; Early strengths and weaknesses; inherited by later networks\n原文定位：定位 Passage 2 Paragraph A：先写 1863 年霍尔姆伯里首条管道的优点（行程不到一分钟、埋入后几乎不占街道）和缺陷（管内结露、胶囊相撞、堵塞难找），随后写 Later, when other cities copied Holmbury's idea, they **inherited this mixture of genuine speed and awkward unreliability**. The same virtues and faults later reappeared in other European networks.\n关键词替换：题干 Early strengths and weaknesses ↔ 原文 Its advantages ... The defects ... genuine speed and awkward unreliability；题干 are inherited by later networks ↔ 原文 they inherited this mixture / The same virtues and faults later reappeared\n判定点：A 段的中心不是首条线路本身的细节，而是早期管道的优点与缺陷一并被后来的城市网络继承。整段落在这一主旨上，对应标题 **iii**。"
+    },
+    "15": {
+      "answer": "v",
+      "type": "matching_headings",
+      "stem_keywords": "Paragraph B; Technical refinements; bring paid contracts",
+      "locate": "定位 Passage 2 Paragraph B：Renshaw ... introduced a drier air supply, leather seals ... and automatic switches ... These were not glamorous changes, but they were the ones that finally persuaded banks, newspaper offices and large department stores to **sign contracts** for private branches. ... the Type 4 carrier of 1890 ... drew a **fresh round of orders** from regional post offices.",
+      "paraphrase": "题干 Technical refinements ↔ 原文 a drier air supply, leather seals, automatic switches / a further revision, the Type 4；题干 bring paid contracts ↔ 原文 sign contracts / paying clients / a fresh round of orders",
+      "judgment": "B 段写的是并不炫目的技术改进，以及这些改进如何带来付费合同与新订单。整段主旨对应标题 **v**。",
+      "explanation": "题干关键词：Paragraph B; Technical refinements; bring paid contracts\n原文定位：定位 Passage 2 Paragraph B：Renshaw ... introduced a drier air supply, leather seals ... and automatic switches ... These were not glamorous changes, but they were the ones that finally persuaded banks, newspaper offices and large department stores to **sign contracts** for private branches. ... the Type 4 carrier of 1890 ... drew a **fresh round of orders** from regional post offices.\n关键词替换：题干 Technical refinements ↔ 原文 a drier air supply, leather seals, automatic switches / a further revision, the Type 4；题干 bring paid contracts ↔ 原文 sign contracts / paying clients / a fresh round of orders\n判定点：B 段写的是并不炫目的技术改进，以及这些改进如何带来付费合同与新订单。整段主旨对应标题 **v**。"
+    },
+    "16": {
+      "answer": "vi",
+      "type": "matching_headings",
+      "stem_keywords": "Paragraph C; Favourable attention at last; swift and unobtrusive service",
+      "locate": "定位 Passage 2 Paragraph C：Favourable publicity came **later than the contracts**. ... a '**swift, silent and surprisingly clean**' service ... The coverage emphasised qualities the public could appreciate: the system made little noise, produced no manure or coal smoke, and was faster, over a short distance, than a cab.",
+      "paraphrase": "题干 Favourable attention at last ↔ 原文 Favourable publicity came later than the contracts；题干 a swift and unobtrusive service ↔ 原文 swift, silent and surprisingly clean / made little noise / faster ... than a cab",
+      "judgment": "C 段强调有利的公众报道来得比合同更晚，并且集中于这项服务迅速、安静、相对清洁的特点。整段主旨对应标题 **vi**。",
+      "explanation": "题干关键词：Paragraph C; Favourable attention at last; swift and unobtrusive service\n原文定位：定位 Passage 2 Paragraph C：Favourable publicity came **later than the contracts**. ... a '**swift, silent and surprisingly clean**' service ... The coverage emphasised qualities the public could appreciate: the system made little noise, produced no manure or coal smoke, and was faster, over a short distance, than a cab.\n关键词替换：题干 Favourable attention at last ↔ 原文 Favourable publicity came later than the contracts；题干 a swift and unobtrusive service ↔ 原文 swift, silent and surprisingly clean / made little noise / faster ... than a cab\n判定点：C 段强调有利的公众报道来得比合同更晚，并且集中于这项服务迅速、安静、相对清洁的特点。整段主旨对应标题 **vi**。"
+    },
+    "17": {
+      "answer": "viii",
+      "type": "matching_headings",
+      "stem_keywords": "Paragraph D; A more attractive alternative becomes available",
+      "locate": "定位 Passage 2 Paragraph D：the electric telephone ... offered many clients a **more convenient way** to send a short message. ... the telephone was simpler to staff and cheaper to extend to a new desk. ... The newer option did not fail; it simply **fitted the changing office better**.",
+      "paraphrase": "题干 A more attractive alternative ↔ 原文 a more convenient way / simpler to staff and cheaper / fitted the changing office better；题干 becomes available ↔ 原文 offered many clients",
+      "judgment": "D 段写电话（以及办公室打字员）成为许多客户更便捷的选择，气动邮政在日常短信上被这一替代方案比下去。整段主旨对应标题 **viii**。",
+      "explanation": "题干关键词：Paragraph D; A more attractive alternative becomes available\n原文定位：定位 Passage 2 Paragraph D：the electric telephone ... offered many clients a **more convenient way** to send a short message. ... the telephone was simpler to staff and cheaper to extend to a new desk. ... The newer option did not fail; it simply **fitted the changing office better**.\n关键词替换：题干 A more attractive alternative ↔ 原文 a more convenient way / simpler to staff and cheaper / fitted the changing office better；题干 becomes available ↔ 原文 offered many clients\n判定点：D 段写电话（以及办公室打字员）成为许多客户更便捷的选择，气动邮政在日常短信上被这一替代方案比下去。整段主旨对应标题 **viii**。"
+    },
+    "18": {
+      "answer": "ii",
+      "type": "matching_headings",
+      "stem_keywords": "Paragraph E; Promotional mistakes; contribute to decline",
+      "locate": "定位 Passage 2 Paragraph E：Renshaw's **advertising promised house-to-house delivery** in districts where the pipes had never been laid, and it sold annual subscriptions as if the network were already as dense as the water supply. ... The firm spent heavily on posters and exhibition stands, yet failed to renegotiate these charges or to **correct the impression it had given to households**. Orders from private houses ... dried up. What failed here was less the physics of compressed air than **the way the service was sold** and the way its rights of way were managed.",
+      "paraphrase": "题干 Promotional mistakes ↔ 原文 advertising promised ... pipes had never been laid / failed ... to correct the impression / the way the service was sold；题干 contribute to decline ↔ 原文 Orders from private houses ... dried up / later difficulties",
+      "judgment": "E 段的核心是宣传承诺超出实际管网、加上市政租费谈判失败，导致家庭订户市场萎缩。整段主旨是推销与经营上的失误促成衰落，对应标题 **ii**。",
+      "explanation": "题干关键词：Paragraph E; Promotional mistakes; contribute to decline\n原文定位：定位 Passage 2 Paragraph E：Renshaw's **advertising promised house-to-house delivery** in districts where the pipes had never been laid, and it sold annual subscriptions as if the network were already as dense as the water supply. ... The firm spent heavily on posters and exhibition stands, yet failed to renegotiate these charges or to **correct the impression it had given to households**. Orders from private houses ... dried up. What failed here was less the physics of compressed air than **the way the service was sold** and the way its rights of way were managed.\n关键词替换：题干 Promotional mistakes ↔ 原文 advertising promised ... pipes had never been laid / failed ... to correct the impression / the way the service was sold；题干 contribute to decline ↔ 原文 Orders from private houses ... dried up / later difficulties\n判定点：E 段的核心是宣传承诺超出实际管网、加上市政租费谈判失败，导致家庭订户市场萎缩。整段主旨是推销与经营上的失误促成衰落，对应标题 **ii**。"
+    },
+    "19": {
+      "answer": "i",
+      "type": "matching_headings",
+      "stem_keywords": "Paragraph F; A long interval out of use; before the system is assessed",
+      "locate": "定位 Passage 2 Paragraph F：After 1914, many urban tubes were closed, and for decades the remaining pipes were used only in a few government buildings, or were simply left in the ground. ... The pipes had sat **unused** ... for more than forty years. Only after that **long interval**, and after a programme of pressure tests, did the city council agree to fund a limited **study**. The **assessment** itself was sober",
+      "paraphrase": "题干 A long interval out of use ↔ 原文 for decades / sat unused ... for more than forty years / that long interval；题干 before the system is assessed ↔ 原文 Only after that long interval ... fund a limited study / The assessment itself",
+      "judgment": "F 段写管道停用数十年之后，卡珀伦的工程师才对其进行系统检查与评估。整段主旨对应标题 **i**。",
+      "explanation": "题干关键词：Paragraph F; A long interval out of use; before the system is assessed\n原文定位：定位 Passage 2 Paragraph F：After 1914, many urban tubes were closed, and for decades the remaining pipes were used only in a few government buildings, or were simply left in the ground. ... The pipes had sat **unused** ... for more than forty years. Only after that **long interval**, and after a programme of pressure tests, did the city council agree to fund a limited **study**. The **assessment** itself was sober\n关键词替换：题干 A long interval out of use ↔ 原文 for decades / sat unused ... for more than forty years / that long interval；题干 before the system is assessed ↔ 原文 Only after that long interval ... fund a limited study / The assessment itself\n判定点：F 段写管道停用数十年之后，卡珀伦的工程师才对其进行系统检查与评估。整段主旨对应标题 **i**。"
+    },
+    "20": {
+      "answer": "iv",
+      "type": "matching_headings",
+      "stem_keywords": "Paragraph G; A possible answer to a present-day problem",
+      "locate": "定位 Passage 2 Paragraph G：Today the idea has been revived for a different reason. City-centre roads are once again clogged, this time with vans delivering small parcels and medical samples. ... It does, however, treat a nineteenth-century solution as a **possible answer to a very contemporary congestion problem**.",
+      "paraphrase": "题干 A possible answer ↔ 原文 a possible answer / may be a more civil way；题干 a present-day problem ↔ 原文 Today / City-centre roads are once again clogged / a very contemporary congestion problem",
+      "judgment": "G 段把埋地管道重新提出，作为应对当今城市中心拥堵、运送紧急轻量货物的一种可能办法。整段主旨对应标题 **iv**。",
+      "explanation": "题干关键词：Paragraph G; A possible answer to a present-day problem\n原文定位：定位 Passage 2 Paragraph G：Today the idea has been revived for a different reason. City-centre roads are once again clogged, this time with vans delivering small parcels and medical samples. ... It does, however, treat a nineteenth-century solution as a **possible answer to a very contemporary congestion problem**.\n关键词替换：题干 A possible answer ↔ 原文 a possible answer / may be a more civil way；题干 a present-day problem ↔ 原文 Today / City-centre roads are once again clogged / a very contemporary congestion problem\n判定点：G 段把埋地管道重新提出，作为应对当今城市中心拥堵、运送紧急轻量货物的一种可能办法。整段主旨对应标题 **iv**。"
+    },
+    "21": {
+      "answer": "B",
+      "type": "mcq",
+      "stem_keywords": "What point does the writer make; in Paragraph B",
+      "locate": "定位 Passage 2 Paragraph B：These were **not glamorous changes**, but they were the ones that finally persuaded banks, newspaper offices and large department stores to **sign contracts** for private branches.",
+      "paraphrase": "选项 Commercial orders followed modest technical improvements rather than a single spectacular invention ↔ 原文 These were not glamorous changes, but they were the ones that finally persuaded ... to sign contracts",
+      "judgment": "B 段要说明的是：并不炫目的改进最终带来了付费合同，而不是某一次惊人发明。选项 **B** 与此一致。",
+      "explanation": "题干关键词：What point does the writer make; in Paragraph B\n原文定位：定位 Passage 2 Paragraph B：These were **not glamorous changes**, but they were the ones that finally persuaded banks, newspaper offices and large department stores to **sign contracts** for private branches.\n关键词替换：选项 Commercial orders followed modest technical improvements rather than a single spectacular invention ↔ 原文 These were not glamorous changes, but they were the ones that finally persuaded ... to sign contracts\n判定点：B 段要说明的是：并不炫目的改进最终带来了付费合同，而不是某一次惊人发明。选项 **B** 与此一致。"
+    },
+    "22": {
+      "answer": "A",
+      "type": "mcq",
+      "stem_keywords": "When building their first public line; Renshaw's engineers",
+      "locate": "定位 Passage 2 Paragraph C：The demonstration ran on Renshaw's **first public line** ... When building that line, the engineers rejected a plan to construct dedicated compressor houses and instead **installed the pumps in the basements of cooperating shops**",
+      "paraphrase": "题干 When building their first public line ↔ 原文 When building that line；选项 installed the pumps in the basements of cooperating shops ↔ 原文 installed the pumps in the basements of cooperating shops",
+      "judgment": "修建第一条公共线路时，工程师放弃了专门建造压缩机房的方案，改把泵安装在合作店铺的地下室。选项 **A** 与原文一致。",
+      "explanation": "题干关键词：When building their first public line; Renshaw's engineers\n原文定位：定位 Passage 2 Paragraph C：The demonstration ran on Renshaw's **first public line** ... When building that line, the engineers rejected a plan to construct dedicated compressor houses and instead **installed the pumps in the basements of cooperating shops**\n关键词替换：题干 When building their first public line ↔ 原文 When building that line；选项 installed the pumps in the basements of cooperating shops ↔ 原文 installed the pumps in the basements of cooperating shops\n判定点：修建第一条公共线路时，工程师放弃了专门建造压缩机房的方案，改把泵安装在合作店铺的地下室。选项 **A** 与原文一致。"
+    },
+    "23": {
+      "answer": "A",
+      "type": "mcq",
+      "stem_keywords": "In order to produce the Type 4 carrier; Renshaw",
+      "locate": "定位 Passage 2 Paragraph B：**In order to produce it**, Renshaw **licensed a method for spinning thin aluminium from a cookware firm** and shortened the capsule so that it would brake more reliably.",
+      "paraphrase": "题干 In order to produce the Type 4 carrier ↔ 原文 In order to produce it（前文即 Type 4 carrier）；选项 licensed a method for forming aluminium from a cookware firm ↔ 原文 licensed a method for spinning thin aluminium from a cookware firm",
+      "judgment": "为了生产 Type 4，Renshaw 向一家厨具公司取得了把铝旋压成薄壳的工艺许可。选项 **A** 与原文一致。",
+      "explanation": "题干关键词：In order to produce the Type 4 carrier; Renshaw\n原文定位：定位 Passage 2 Paragraph B：**In order to produce it**, Renshaw **licensed a method for spinning thin aluminium from a cookware firm** and shortened the capsule so that it would brake more reliably.\n关键词替换：题干 In order to produce the Type 4 carrier ↔ 原文 In order to produce it（前文即 Type 4 carrier）；选项 licensed a method for forming aluminium from a cookware firm ↔ 原文 licensed a method for spinning thin aluminium from a cookware firm\n判定点：为了生产 Type 4，Renshaw 向一家厨具公司取得了把铝旋压成薄壳的工艺许可。选项 **A** 与原文一致。"
+    },
+    "24": {
+      "answer": "1890",
+      "type": "summary",
+      "stem_keywords": "The Type 4 carrier was introduced in",
+      "locate": "定位 Passage 2 Paragraph B：A further revision, the Type 4 carrier of **1890**, was designed for quicker manufacture",
+      "paraphrase": "题干 The Type 4 carrier was introduced in ↔ 原文 the Type 4 carrier of 1890",
+      "judgment": "摘要问 Type 4 推出的年份。原文写的是 1890 年，因此空格应填 **1890**。",
+      "explanation": "题干关键词：The Type 4 carrier was introduced in\n原文定位：定位 Passage 2 Paragraph B：A further revision, the Type 4 carrier of **1890**, was designed for quicker manufacture\n关键词替换：题干 The Type 4 carrier was introduced in ↔ 原文 the Type 4 carrier of 1890\n判定点：摘要问 Type 4 推出的年份。原文写的是 1890 年，因此空格应填 **1890**。"
+    },
+    "25": {
+      "answer": "60",
+      "type": "summary",
+      "stem_keywords": "could travel at; kilometres an hour",
+      "locate": "定位 Passage 2 Paragraph B：The Type 4 could travel at **60** kilometres an hour, and each body was lined with felt.",
+      "paraphrase": "题干 It could travel at ____ kilometres an hour ↔ 原文 The Type 4 could travel at 60 kilometres an hour",
+      "judgment": "摘要问 Type 4 的时速。原文给出 **60** kilometres an hour，因此空格应填 **60**。",
+      "explanation": "题干关键词：could travel at; kilometres an hour\n原文定位：定位 Passage 2 Paragraph B：The Type 4 could travel at **60** kilometres an hour, and each body was lined with felt.\n关键词替换：题干 It could travel at ____ kilometres an hour ↔ 原文 The Type 4 could travel at 60 kilometres an hour\n判定点：摘要问 Type 4 的时速。原文给出 **60** kilometres an hour，因此空格应填 **60**。"
+    },
+    "26": {
+      "answer": "aluminium",
+      "type": "summary",
+      "stem_keywords": "The body of the capsule was made by spinning thin",
+      "locate": "定位 Passage 2 Paragraph B：In order to produce it, Renshaw licensed a method for **spinning thin aluminium** from a cookware firm",
+      "paraphrase": "题干 The body of the capsule was made by spinning thin ____ ↔ 原文 a method for spinning thin aluminium",
+      "judgment": "摘要说囊体是用旋压薄材料制成的。原文中的材料是 **aluminium**，因此空格应填 **aluminium**。",
+      "explanation": "题干关键词：The body of the capsule was made by spinning thin\n原文定位：定位 Passage 2 Paragraph B：In order to produce it, Renshaw licensed a method for **spinning thin aluminium** from a cookware firm\n关键词替换：题干 The body of the capsule was made by spinning thin ____ ↔ 原文 a method for spinning thin aluminium\n判定点：摘要说囊体是用旋压薄材料制成的。原文中的材料是 **aluminium**，因此空格应填 **aluminium**。"
+    },
+    "27": {
+      "answer": "B",
+      "type": "mcq",
+      "stem_keywords": "The writer describes the history viva; in order to demonstrate",
+      "locate": "定位 Passage 3 第1段：一位学生被追问会怎样改变自己的判断，另一位学生则被要求为不同主张辩护并被允许停顿。It is also, this writer would suggest, doing something that a stacked pile of scripts cannot easily do: it **lets a question follow the thought that has just been offered**, and it asks two students for **different kinds of proof**.",
+      "paraphrase": "题干 in order to demonstrate ↔ 原文 this writer would suggest, doing something ...；选项 how an oral examination can follow and test a candidate's own reasoning ↔ 原文 lets a question follow the thought that has just been offered / asks two students for different kinds of proof / asks what would change her mind",
+      "judgment": "作者写这场历史口试，是为了说明口试可以跟住考生刚刚给出的思路，并针对不同学生要求不同种类的证明。选项 **B** 与这一目的一致。",
+      "explanation": "题干关键词：The writer describes the history viva; in order to demonstrate\n原文定位：定位 Passage 3 第1段：一位学生被追问会怎样改变自己的判断，另一位学生则被要求为不同主张辩护并被允许停顿。It is also, this writer would suggest, doing something that a stacked pile of scripts cannot easily do: it **lets a question follow the thought that has just been offered**, and it asks two students for **different kinds of proof**.\n关键词替换：题干 in order to demonstrate ↔ 原文 this writer would suggest, doing something ...；选项 how an oral examination can follow and test a candidate's own reasoning ↔ 原文 lets a question follow the thought that has just been offered / asks two students for different kinds of proof / asks what would change her mind\n判定点：作者写这场历史口试，是为了说明口试可以跟住考生刚刚给出的思路，并针对不同学生要求不同种类的证明。选项 **B** 与这一目的一致。"
+    },
+    "28": {
+      "answer": "B",
+      "type": "mcq",
+      "stem_keywords": "What does the writer say about written-only assessment; in the third paragraph",
+      "locate": "定位 Passage 3 第3段：Institutions that have dropped orals sometimes speak as if they had removed a source of bias and kept only a neutral measure. In fact they have simply changed the kind of performance they know how to mark, and have called that change **an improvement in validity**. **Convenience**, in this account, **has been mistaken for rigour**.",
+      "paraphrase": "选项 Its practical advantages have been treated as if they were proof of greater validity ↔ 原文 called that change an improvement in validity / Convenience ... has been mistaken for rigour",
+      "judgment": "第三段指出，放弃口试的机构把所改变的可评分表现称作效度提升，而便利被误当成了严谨。选项 **B** 概括了这一点。",
+      "explanation": "题干关键词：What does the writer say about written-only assessment; in the third paragraph\n原文定位：定位 Passage 3 第3段：Institutions that have dropped orals sometimes speak as if they had removed a source of bias and kept only a neutral measure. In fact they have simply changed the kind of performance they know how to mark, and have called that change **an improvement in validity**. **Convenience**, in this account, **has been mistaken for rigour**.\n关键词替换：选项 Its practical advantages have been treated as if they were proof of greater validity ↔ 原文 called that change an improvement in validity / Convenience ... has been mistaken for rigour\n判定点：第三段指出，放弃口试的机构把所改变的可评分表现称作效度提升，而便利被误当成了严谨。选项 **B** 概括了这一点。"
+    },
+    "29": {
+      "answer": "C",
+      "type": "mcq",
+      "stem_keywords": "What does the writer suggest; the risks of oral examinations",
+      "locate": "定位 Passage 3 第4段：**These risks are real**, and they explain why some departments regard the viva as an antique. The question is whether the right response is to abandon the form, or to **take the risks seriously enough to manage them**.",
+      "paraphrase": "选项 They are genuine and should be managed rather than used as a reason to abandon orals ↔ 原文 These risks are real / whether the right response is to abandon the form, or to take the risks seriously enough to manage them",
+      "judgment": "作者承认口试风险是真实的，并认为应认真管理这些风险，而不是据此放弃这种形式。选项 **C** 与此一致。",
+      "explanation": "题干关键词：What does the writer suggest; the risks of oral examinations\n原文定位：定位 Passage 3 第4段：**These risks are real**, and they explain why some departments regard the viva as an antique. The question is whether the right response is to abandon the form, or to **take the risks seriously enough to manage them**.\n关键词替换：选项 They are genuine and should be managed rather than used as a reason to abandon orals ↔ 原文 These risks are real / whether the right response is to abandon the form, or to take the risks seriously enough to manage them\n判定点：作者承认口试风险是真实的，并认为应认真管理这些风险，而不是据此放弃这种形式。选项 **C** 与此一致。"
+    },
+    "30": {
+      "answer": "B",
+      "type": "mcq",
+      "stem_keywords": "the word 'elicitation'; in the sixth paragraph; refer to",
+      "locate": "定位 Passage 3 第6段：the recommended practice is often called **elicitation**: the examiner offers a **short prompt** ... that is meant to **draw out further thought rather than to supply the missing answer**. Elicitation is not a hint in the ordinary sense, and it is not a lecture.",
+      "paraphrase": "选项 a short prompt designed to draw out further thought without supplying the answer ↔ 原文 a short prompt ... to draw out further thought rather than to supply the missing answer",
+      "judgment": "第六段把 elicitation 定义为考官发出的简短提示，目的是引出进一步思考，而不是把缺失的答案提供给学生。选项 **B** 与这一定义一致。",
+      "explanation": "题干关键词：the word 'elicitation'; in the sixth paragraph; refer to\n原文定位：定位 Passage 3 第6段：the recommended practice is often called **elicitation**: the examiner offers a **short prompt** ... that is meant to **draw out further thought rather than to supply the missing answer**. Elicitation is not a hint in the ordinary sense, and it is not a lecture.\n关键词替换：选项 a short prompt designed to draw out further thought without supplying the answer ↔ 原文 a short prompt ... to draw out further thought rather than to supply the missing answer\n判定点：第六段把 elicitation 定义为考官发出的简短提示，目的是引出进一步思考，而不是把缺失的答案提供给学生。选项 **B** 与这一定义一致。"
+    },
+    "31": {
+      "answer": "A",
+      "type": "summary",
+      "stem_keywords": "very little indication that oral examinations produce",
+      "locate": "定位 Passage 3 第5段：Professor Irene Pavlik ... finds very little indication that oral examinations produce **a more stable rank order** than written papers do.",
+      "paraphrase": "题干 there is very little indication that oral examinations produce ____ ↔ 原文 finds very little indication that oral examinations produce a more stable rank order；选项 A a more stable rank order ↔ 原文 a more stable rank order",
+      "judgment": "Pavlik 的结论是，几乎没有迹象表明口试能产生比笔试更稳定的排名。空格应选 **A**。",
+      "explanation": "题干关键词：very little indication that oral examinations produce\n原文定位：定位 Passage 3 第5段：Professor Irene Pavlik ... finds very little indication that oral examinations produce **a more stable rank order** than written papers do.\n关键词替换：题干 there is very little indication that oral examinations produce ____ ↔ 原文 finds very little indication that oral examinations produce a more stable rank order；选项 A a more stable rank order ↔ 原文 a more stable rank order\n判定点：Pavlik 的结论是，几乎没有迹象表明口试能产生比笔试更稳定的排名。空格应选 **A**。"
+    },
+    "32": {
+      "answer": "B",
+      "type": "summary",
+      "stem_keywords": "the most noticeable effect is on students left in",
+      "locate": "定位 Passage 3 第5段：the most noticeable effect is on students whose written work is polished but who struggle when they must justify a claim aloud — a group she describes as being **left in 'unexamined fluency'**.",
+      "paraphrase": "题干 the most noticeable effect is on students left in ____ ↔ 原文 the most noticeable effect is on students ... left in 'unexamined fluency'；选项 B unexamined fluency ↔ 原文 unexamined fluency",
+      "judgment": "Pavlik 把受影响最明显的那类学生称作处于 unexamined fluency 之中。空格应选 **B**。",
+      "explanation": "题干关键词：the most noticeable effect is on students left in\n原文定位：定位 Passage 3 第5段：the most noticeable effect is on students whose written work is polished but who struggle when they must justify a claim aloud — a group she describes as being **left in 'unexamined fluency'**.\n关键词替换：题干 the most noticeable effect is on students left in ____ ↔ 原文 the most noticeable effect is on students ... left in 'unexamined fluency'；选项 B unexamined fluency ↔ 原文 unexamined fluency\n判定点：Pavlik 把受影响最明显的那类学生称作处于 unexamined fluency 之中。空格应选 **B**。"
+    },
+    "33": {
+      "answer": "C",
+      "type": "summary",
+      "stem_keywords": "institutions often overestimate; they will obtain by relying on scripts alone",
+      "locate": "定位 Passage 3 第5段：institutions often overestimate **the gain in reliability** they will obtain by relying on scripts alone",
+      "paraphrase": "题干 institutions often overestimate ____ they will obtain by relying on scripts alone ↔ 原文 institutions often overestimate the gain in reliability they will obtain by relying on scripts alone；选项 C the gain in reliability ↔ 原文 the gain in reliability",
+      "judgment": "Pavlik 指出，机构常常高估仅靠笔试试卷所能获得的信度收益。空格应选 **C**。",
+      "explanation": "题干关键词：institutions often overestimate; they will obtain by relying on scripts alone\n原文定位：定位 Passage 3 第5段：institutions often overestimate **the gain in reliability** they will obtain by relying on scripts alone\n关键词替换：题干 institutions often overestimate ____ they will obtain by relying on scripts alone ↔ 原文 institutions often overestimate the gain in reliability they will obtain by relying on scripts alone；选项 C the gain in reliability ↔ 原文 the gain in reliability\n判定点：Pavlik 指出，机构常常高估仅靠笔试试卷所能获得的信度收益。空格应选 **C**。"
+    },
+    "34": {
+      "answer": "D",
+      "type": "summary",
+      "stem_keywords": "the strongest benefits appear when an oral is used to",
+      "locate": "定位 Passage 3 第5段：the strongest benefits of an oral appear when it is used to **probe a candidate's reasoning**",
+      "paraphrase": "题干 the strongest benefits appear when an oral is used to ____ ↔ 原文 the strongest benefits of an oral appear when it is used to probe a candidate's reasoning；选项 D probe a candidate's reasoning ↔ 原文 probe a candidate's reasoning",
+      "judgment": "Pavlik 认为，口试的最大益处出现在用它探查考生推理的时候。空格应选 **D**。",
+      "explanation": "题干关键词：the strongest benefits appear when an oral is used to\n原文定位：定位 Passage 3 第5段：the strongest benefits of an oral appear when it is used to **probe a candidate's reasoning**\n关键词替换：题干 the strongest benefits appear when an oral is used to ____ ↔ 原文 the strongest benefits of an oral appear when it is used to probe a candidate's reasoning；选项 D probe a candidate's reasoning ↔ 原文 probe a candidate's reasoning\n判定点：Pavlik 认为，口试的最大益处出现在用它探查考生推理的时候。空格应选 **D**。"
+    },
+    "35": {
+      "answer": "E",
+      "type": "summary",
+      "stem_keywords": "not when it is treated as",
+      "locate": "定位 Passage 3 第5段：not when it is treated as **a brief ceremonial conversation** at the end of a degree.",
+      "paraphrase": "题干 not when it is treated as ____ ↔ 原文 not when it is treated as a brief ceremonial conversation；选项 E a brief ceremonial conversation ↔ 原文 a brief ceremonial conversation",
+      "judgment": "与“探查推理”相对的，是把口试当成学位结束时的一番简短仪式性谈话。空格应选 **E**。",
+      "explanation": "题干关键词：not when it is treated as\n原文定位：定位 Passage 3 第5段：not when it is treated as **a brief ceremonial conversation** at the end of a degree.\n关键词替换：题干 not when it is treated as ____ ↔ 原文 not when it is treated as a brief ceremonial conversation；选项 E a brief ceremonial conversation ↔ 原文 a brief ceremonial conversation\n判定点：与“探查推理”相对的，是把口试当成学位结束时的一番简短仪式性谈话。空格应选 **E**。"
+    },
+    "36": {
+      "answer": "NO",
+      "type": "ynng",
+      "stem_keywords": "practical advantages of written examinations; to be unimportant",
+      "locate": "定位 Passage 3 第2段：A written paper can be sat by hundreds of candidates at once; it leaves a script that can be re-read, remarked and, if necessary, produced in an appeal. It is also cheaper to staff. In an age that prizes standardisation, these are **not trivial virtues, and they should not be dismissed**.",
+      "paraphrase": "题干 The writer considers the practical advantages ... to be unimportant ↔ 原文 these are not trivial virtues, and they should not be dismissed",
+      "judgment": "题干称作者认为笔试的实际优点并不重要。原文明确把这些优点称为并非微不足道，并且不应当被否定。二者互相矛盾，故为 **NO**。",
+      "explanation": "题干关键词：practical advantages of written examinations; to be unimportant\n原文定位：定位 Passage 3 第2段：A written paper can be sat by hundreds of candidates at once; it leaves a script that can be re-read, remarked and, if necessary, produced in an appeal. It is also cheaper to staff. In an age that prizes standardisation, these are **not trivial virtues, and they should not be dismissed**.\n关键词替换：题干 The writer considers the practical advantages ... to be unimportant ↔ 原文 these are not trivial virtues, and they should not be dismissed\n判定点：题干称作者认为笔试的实际优点并不重要。原文明确把这些优点称为并非微不足道，并且不应当被否定。二者互相矛盾，故为 **NO**。"
+    },
+    "37": {
+      "answer": "YES",
+      "type": "ynng",
+      "stem_keywords": "some institutions have mistaken convenience for greater validity",
+      "locate": "定位 Passage 3 第3段：In fact they have simply changed the kind of performance they know how to mark, and have called that change **an improvement in validity**. **Convenience**, in this account, **has been mistaken for rigour**.",
+      "paraphrase": "题干 mistaken convenience for greater validity ↔ 原文 called that change an improvement in validity / Convenience ... has been mistaken for rigour",
+      "judgment": "作者主张，一些放弃口试的机构把便利误当成了严谨，并把这种变化称作效度的提升。题干与作者观点一致，故为 **YES**。",
+      "explanation": "题干关键词：some institutions have mistaken convenience for greater validity\n原文定位：定位 Passage 3 第3段：In fact they have simply changed the kind of performance they know how to mark, and have called that change **an improvement in validity**. **Convenience**, in this account, **has been mistaken for rigour**.\n关键词替换：题干 mistaken convenience for greater validity ↔ 原文 called that change an improvement in validity / Convenience ... has been mistaken for rigour\n判定点：作者主张，一些放弃口试的机构把便利误当成了严谨，并把这种变化称作效度的提升。题干与作者观点一致，故为 **YES**。"
+    },
+    "38": {
+      "answer": "YES",
+      "type": "ynng",
+      "stem_keywords": "Recording an oral examination; makes a private impression harder to defend",
+      "locate": "定位 Passage 3 第7段：Recording does not eliminate prejudice, but it **makes a private impression harder to defend**.",
+      "paraphrase": "题干 Recording an oral examination ... makes a private impression harder to defend ↔ 原文 Recording ... makes a private impression harder to defend",
+      "judgment": "作者认为录音并不能消除偏见，但会使主观印象更难站得住脚。题干所取的后半句与作者主张一致，故为 **YES**。",
+      "explanation": "题干关键词：Recording an oral examination; makes a private impression harder to defend\n原文定位：定位 Passage 3 第7段：Recording does not eliminate prejudice, but it **makes a private impression harder to defend**.\n关键词替换：题干 Recording an oral examination ... makes a private impression harder to defend ↔ 原文 Recording ... makes a private impression harder to defend\n判定点：作者认为录音并不能消除偏见，但会使主观印象更难站得住脚。题干所取的后半句与作者主张一致，故为 **YES**。"
+    },
+    "39": {
+      "answer": "NO",
+      "type": "ynng",
+      "stem_keywords": "recorded orals remove all prejudice from marking",
+      "locate": "定位 Passage 3 第7段：**Recording does not eliminate prejudice**, but it makes a private impression harder to defend.",
+      "paraphrase": "题干 recorded orals remove all prejudice from marking ↔ 原文 Recording does not eliminate prejudice",
+      "judgment": "题干称作者确信录音口试能去掉评分中的全部偏见。原文明确写录音并不能消除偏见。二者互相矛盾，故为 **NO**。",
+      "explanation": "题干关键词：recorded orals remove all prejudice from marking\n原文定位：定位 Passage 3 第7段：**Recording does not eliminate prejudice**, but it makes a private impression harder to defend.\n关键词替换：题干 recorded orals remove all prejudice from marking ↔ 原文 Recording does not eliminate prejudice\n判定点：题干称作者确信录音口试能去掉评分中的全部偏见。原文明确写录音并不能消除偏见。二者互相矛盾，故为 **NO**。"
+    },
+    "40": {
+      "answer": "NOT GIVEN",
+      "type": "ynng",
+      "stem_keywords": "provides figures for the cost; a twenty-minute oral for each undergraduate",
+      "locate": "定位 Passage 3 第7段：A twenty-minute oral for every undergraduate would be **expensive**, and no serious advocate is asking for that.",
+      "paraphrase": "题干 provides figures for the cost ↔ 原文只说 would be expensive，没有给出数额或计算",
+      "judgment": "作者只说给每位本科生安排二十分钟口试会很昂贵，并且没有人认真主张这样做，但全文没有提供这项成本的具体数字。因此无法从作者陈述中判断任何费用数据，故为 **NOT GIVEN**。",
+      "explanation": "题干关键词：provides figures for the cost; a twenty-minute oral for each undergraduate\n原文定位：定位 Passage 3 第7段：A twenty-minute oral for every undergraduate would be **expensive**, and no serious advocate is asking for that.\n关键词替换：题干 provides figures for the cost ↔ 原文只说 would be expensive，没有给出数额或计算\n判定点：作者只说给每位本科生安排二十分钟口试会很昂贵，并且没有人认真主张这样做，但全文没有提供这项成本的具体数字。因此无法从作者陈述中判断任何费用数据，故为 **NOT GIVEN**。"
+    }
+  }
+}

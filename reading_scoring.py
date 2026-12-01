@@ -52,7 +52,7 @@ _WORD_NUMBERS = {
     "ten": 10,
 }
 _WORD_LIMIT_RE = re.compile(
-    r"ONE WORD ONLY|NO MORE THAN\s+(\w+)\s+WORDS?",
+    r"ONE WORD ONLY|ONE WORD AND/?OR A NUMBER|NO MORE THAN\s+(\w+)\s+WORDS?",
     re.IGNORECASE,
 )
 
@@ -75,7 +75,7 @@ _ALIASES = {
     "n": "NO",
 }
 
-_CHOICE_TYPES = {"tfng", "ynng", "mcq", "matching_endings", "matching_features", "matching_info", "choose_two"}
+_CHOICE_TYPES = {"tfng", "ynng", "mcq", "matching_endings", "matching_features", "matching_info", "matching_headings", "choose_two"}
 _COMPLETION_TYPES = {"notes", "summary", "table"}
 
 

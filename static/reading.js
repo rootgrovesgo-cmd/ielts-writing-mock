@@ -28,6 +28,7 @@
     "set-c": { full: [1, 40], passage1: [1, 13], passage2: [14, 26], passage3: [27, 40] },
     "set-d": { full: [1, 42], passage1: [1, 14], passage2: [15, 28], passage3: [29, 42] },
     "set-e": { full: [1, 40], passage1: [1, 13], passage2: [14, 26], passage3: [27, 40] },
+    "set-f": { full: [1, 40], passage1: [1, 13], passage2: [14, 26], passage3: [27, 40] },
   };
   const THEME_CLASS = "reading-theme-c";
   const SET_C_ID = "set-c";
@@ -569,10 +570,13 @@
     );
   }
 
-  function renderParts(parts) {
+  function renderParts(parts, selectOptions) {
     return (parts || [])
       .map((part) => {
-        if (part && typeof part === "object" && part.q) return renderBlank(part.q);
+        if (part && typeof part === "object" && part.q) {
+          if (selectOptions && selectOptions.length) return renderSelect(part.q, selectOptions);
+          return renderBlank(part.q);
+        }
         return escapeHtml(part == null ? "" : String(part));
       })
       .join("");
@@ -631,7 +635,7 @@
       ">";
     html += '<option value="">Select…</option>';
     options.forEach((opt) => {
-      const sel = cur === opt ? " selected" : "";
+      const sel = cur === String(opt).toUpperCase() ? " selected" : "";
       html += '<option value="' + opt + '"' + sel + ">" + opt + "</option>";
     });
     html += "</select>";
@@ -727,12 +731,32 @@
     return html;
   }
 
-  function renderSummary(summary) {
-    let html = '<div class="summary-box">';
+  function renderSummary(group) {
+    const summary = group && group.summary ? group.summary : group || {};
+    const options = (group && group.options) || summary.options;
+    let html = "";
+    if (options) {
+      html += '<div class="endings-box features-box">';
+      if (group && group.box_title) {
+        html += '<div class="endings-title">' + escapeHtml(group.box_title) + "</div>";
+      }
+      html += "<ol>";
+      Object.keys(options).forEach((letter) => {
+        html +=
+          '<li><span class="end-letter">' +
+          letter +
+          "</span><span>" +
+          escapeHtml(options[letter]) +
+          "</span></li>";
+      });
+      html += "</ol></div>";
+    }
+    html += '<div class="summary-box">';
     if (summary && summary.title) {
       html += '<div class="summary-title">' + escapeHtml(summary.title) + "</div>";
     }
-    html += '<div class="summary-text">' + renderParts((summary && summary.parts) || []) + "</div>";
+    const letters = options ? Object.keys(options) : null;
+    html += '<div class="summary-text">' + renderParts((summary && summary.parts) || [], letters) + "</div>";
     html += "</div>";
     return html;
   }
@@ -849,8 +873,11 @@
         '</span><span class="q-stem-text">' +
         escapeHtml(item.stem) +
         "</span></div>" +
-        renderSelect(item.q, letters) +
-        "</div>";
+        renderSelect(item.q, letters);
+      if (group.type === "matching_headings") {
+        html += '<div class="dup-hint">This heading is already used. In the real test each heading is usually used once.</div>';
+      }
+      html += "</div>";
     });
     return html;
   }
@@ -904,7 +931,7 @@
       });
       html += "</div>";
       if (g.type === "notes") html += renderNotes(g.notes || {});
-      else if (g.type === "summary") html += renderSummary(g.summary || {});
+      else if (g.type === "summary") html += renderSummary(g);
       else if (g.type === "table") html += renderTable(g.table || {});
       else if (g.type === "choose_two") html += renderChooseTwo(g);
       else if (g.type === "tfng" || g.type === "ynng") {
@@ -912,7 +939,7 @@
         html += renderTfngLike(g);
       } else if (g.type === "mcq") html += renderMcq(g);
       else if (g.type === "matching_endings") html += renderMatching(g);
-      else if (g.type === "matching_features") html += renderFeatureMatching(g);
+      else if (g.type === "matching_features" || g.type === "matching_headings") html += renderFeatureMatching(g);
       else if (g.type === "matching_info") html += renderMatchingInfo(g);
       html += "</section>";
     });
@@ -994,27 +1021,27 @@
     });
   }
 
-  function matchingQuestions() {
-    const g = (paper.groups || []).find((x) => x.type === "matching_endings");
-    if (!g) return [];
-    return state.questions.filter((q) => q >= g.from && q <= g.to);
+  function matchingOnceGroups() {
+    return (paper.groups || []).filter((x) => x.type === "matching_endings" || x.type === "matching_headings");
   }
 
   function checkMatchingDups() {
-    const qs = matchingQuestions();
-    const used = {};
-    qs.forEach((q) => {
-      const v = String(state.answers[q] || "").trim().toUpperCase();
-      if (!v) return;
-      (used[v] || (used[v] = [])).push(q);
-    });
-    qs.forEach((q) => {
-      const item = document.getElementById("q-" + q);
-      const sel = item ? item.querySelector("select") : null;
-      const v = String(state.answers[q] || "").trim().toUpperCase();
-      const dup = !!(v && used[v] && used[v].length > 1);
-      if (sel) sel.classList.toggle("dup-warn", dup);
-      if (item) item.classList.toggle("select-warn", dup);
+    matchingOnceGroups().forEach((g) => {
+      const qs = state.questions.filter((q) => q >= g.from && q <= g.to);
+      const used = {};
+      qs.forEach((q) => {
+        const v = String(state.answers[q] || "").trim().toUpperCase();
+        if (!v) return;
+        (used[v] || (used[v] = [])).push(q);
+      });
+      qs.forEach((q) => {
+        const item = document.getElementById("q-" + q);
+        const sel = item ? item.querySelector("select") : null;
+        const v = String(state.answers[q] || "").trim().toUpperCase();
+        const dup = !!(v && used[v] && used[v].length > 1);
+        if (sel) sel.classList.toggle("dup-warn", dup);
+        if (item) item.classList.toggle("select-warn", dup);
+      });
     });
   }
 

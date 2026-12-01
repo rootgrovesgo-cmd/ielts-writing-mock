@@ -1,0 +1,461 @@
+{
+  "id": "set-f",
+  "title": "Set F · Academic Reading",
+  "subtitle": "Academic Reading",
+  "instructions": {
+    "time": "1 hour",
+    "to_candidates": [
+      "Answer all the questions.",
+      "You may write on this question paper.",
+      "You must write your answers clearly.",
+      "In a real test you would transfer your answers to an answer sheet within the time allowed."
+    ],
+    "information": [
+      "There are 40 questions on this question paper.",
+      "Each question carries one mark."
+    ]
+  },
+  "passages": [
+    {
+      "id": 1,
+      "label": "READING PASSAGE 1",
+      "time_guidance": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 below.",
+      "title": "Colour without pigment",
+      "lettered": true,
+      "paragraphs": [
+        "For more than a century, manufacturers have relied on chemical dyes and finely ground pigments to colour almost everything that is sold. These substances are inexpensive, familiar to factory engineers, and able to produce a consistent shade under ordinary lighting. Their environmental record, however, is far less reassuring. Dyehouse effluent has long polluted waterways, and the sheer quantity of coloured waste remains difficult to handle. In recent years a different approach has attracted industrial attention. Instead of adding a coloured chemical, it seeks to create colour from the way a surface is structured, much as some beetles and butterflies appear brilliantly coloured although their wings contain little or no pigment.",
+        "The physics is relatively straightforward, even if the engineering is not. When light hits a surface patterned with ridges or cavities smaller than the wavelength of visible light, some wavelengths are reflected strongly and others are cancelled. The eye reads this selective reflection as colour. In nature the effect is often produced by stacks of transparent layers, or by scales whose spacing is remarkably uniform. Researchers have spent two decades trying to copy these arrangements with materials a factory can handle. Early laboratory demonstrations used painstakingly assembled films of glass or polymer, impressive under a microscope but hopelessly slow to make.",
+        "The industrial processes now being adapted for this work are, in many cases, ones that factories already use for other products. One route takes a clear polymer and embosses it with a microscopic pattern using a metal roller, a method borrowed from the manufacture of holographic security labels. Another deposits ultra-thin layers of oxide in a vacuum chamber of the kind already used to coat camera lenses and solar glass. A third, still less common, grows a regular pattern by allowing particles of silica to settle in a liquid and then locking them in place with a binder. The aim is not to invent an entirely new factory, but to divert existing equipment towards a surface that colours itself.",
+        "A further attraction is that the raw materials are not scarce. Silica is among the most abundant substances in the Earth's crust, and the polymers used for embossed film are commodity plastics already produced in huge volumes for packaging. The oxides used in vacuum stacks are traded as ordinary industrial chemicals. Anika Voss, of the Velcourt Institute of Surface Science, notes that this wide availability is 'the feature that first made manufacturers look twice'. It does not follow, she adds, that the finished coating will be cheap, because the cost lies less in the ingredients than in the precision with which they must be arranged. She also argues that it would be difficult to devise a substitute that simultaneously offers the low price, colour consistency and ease of handling that manufacturers already obtain from conventional pigments.",
+        "Commercial examples, though still limited, are no longer confined to a single showroom. Structural-colour film has appeared on cosmetic packaging in Osaka and Milan; a sportswear company in Portland has issued a jacket that shifts from green to violet without any dye in the fabric; and a manufacturer in Port Sannel now sells bicycle reflectors whose brightness comes from an embossed sheet rather than a painted coating. Architects have also specified iridescent panels for office façades in Rotterdam and Melbourne. These scattered cases show that the technique can survive weather, handling and retail use, not merely laboratory lighting.",
+        "Luis Cabrera, a consultant who has advised two packaging groups, argues that this scattered record is not yet enough. 'Until there are many more high-volume product lines,' he writes, 'it is premature to treat structural colour as a realistic substitute for pigment.' A handful of jackets and perfume boxes, in his view, cannot tell a factory manager whether a process will run for ten million units without drift in shade. He wants to see structural colour used on everyday items produced continuously, such as detergent bottles or standard postal packaging, before the method is described as commercially mature.",
+        "Tomas Reddy, an environmental chemist, has been more sceptical still about the green claims that surround the technology. Early promotional literature sometimes implied that a dye-free surface was automatically a cleaner one. Reddy points out that vacuum deposition is energy-intensive, and that some embossing lines still use solvents to prepare the polymer sheet. The advantage over conventional dyeing, he suggests, 'may be narrower than the first reports invited readers to believe', particularly where electricity is generated from coal. He does accept one qualification. The ecological harm associated with conventional dyes, he argues, arises less from any uniquely toxic molecule than from the enormous quantities in which those dyes are manufactured and washed out.",
+        "Cost has also shaped the reception of the new coatings. Hanae Okada, who studies industrial adoption at a trade college in Nagoya, found that several furniture and automotive suppliers delayed trials because the first quotations were substantially higher than their existing paint contracts. Environmental concern, she adds, is nevertheless what brought structural colour onto those firms' agendas in the first place: managers who had shown little interest in surface physics began to ask for briefings once dyehouse regulation tightened and retailers requested lower-impact finishes. Okada expects prices to fall if production volumes rise, but she does not pretend that this has already happened."
+      ]
+    },
+    {
+      "id": 2,
+      "label": "READING PASSAGE 2",
+      "time_guidance": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.",
+      "title": "The pneumatic post",
+      "lettered": true,
+      "paragraphs": [
+        "In the 1850s, engineers in Holmbury proposed a short underground tube to carry telegraph forms between the stock exchange and the central post office, a journey that messengers could take a quarter of an hour to complete in heavy traffic. The first line, opened in 1863, used pressurised air to push a tightly fitting cylinder along a cast-iron pipe. Its advantages were obvious to anyone who had waited behind a stalled cart: the trip took less than a minute, and once the tube was buried, the service was almost invisible at street level. The defects were just as quickly noticed. Moisture condensed inside the pipe and stained the documents; two capsules sent in quick succession could collide; and a blockage might take hours to locate. Later, when other cities copied Holmbury's idea, they inherited this mixture of genuine speed and awkward unreliability. The same virtues and faults later reappeared in other European networks.",
+        "The companies that took the idea up did not leave those faults untouched. In the 1870s, the Renshaw firm in Varrin introduced a drier air supply, leather seals that reduced leakage, and automatic switches at junctions, so that a capsule could be routed without being unpacked. These were not glamorous changes, but they were the ones that finally persuaded banks, newspaper offices and large department stores to sign contracts for private branches. By 1881, Renshaw had more than forty paying clients in Varrin alone. A further revision, the Type 4 carrier of 1890, was designed for quicker manufacture and drew a fresh round of orders from regional post offices. In order to produce it, Renshaw licensed a method for spinning thin aluminium from a cookware firm and shortened the capsule so that it would brake more reliably. The Type 4 could travel at 60 kilometres an hour, and each body was lined with felt.",
+        "Favourable publicity came later than the contracts. For years the tubes were treated as an in-house curiosity of banks. That changed when a Varrin evening paper, granted a demonstration in 1884, published a delighted account of a 'swift, silent and surprisingly clean' service that delivered a reporter's copy during a downpour without a single smudge. The demonstration ran on Renshaw's first public line, which the firm had opened the previous year. When building that line, the engineers rejected a plan to construct dedicated compressor houses and instead installed the pumps in the basements of cooperating shops, a decision that kept costs down but later made maintenance awkward. Other newspapers repeated the story. The coverage emphasised qualities the public could appreciate: the system made little noise, produced no manure or coal smoke, and was faster, over a short distance, than a cab.",
+        "By the mid-1890s, the electric telephone, and the growing habit of putting typists in a company's front office, offered many clients a more convenient way to send a short message. A spoken instruction could be given at once, without the need to roll a sheet into a cylinder or walk to a tube station. The pneumatic post remained faster for certain bundles of documents, but for the everyday purposes that had first attracted banks, the telephone was simpler to staff and cheaper to extend to a new desk. Several Renshaw clients kept their tubes for parcels and ledgers while shifting ordinary correspondence onto the phone. The newer option did not fail; it simply fitted the changing office better.",
+        "The company's later difficulties were not caused only by the telephone. In the early 1900s, Renshaw's advertising promised house-to-house delivery in districts where the pipes had never been laid, and it sold annual subscriptions as if the network were already as dense as the water supply. Municipal authorities, meanwhile, began to charge much higher rents for the use of subways and river bridges. The firm spent heavily on posters and exhibition stands, yet failed to renegotiate these charges or to correct the impression it had given to households. Orders from private houses, which the marketing department had treated as the next great market, dried up. What failed here was less the physics of compressed air than the way the service was sold and the way its rights of way were managed.",
+        "After 1914, many urban tubes were closed, and for decades the remaining pipes were used only in a few government buildings, or were simply left in the ground. It was not until the late 1960s that municipal engineers in Capelund systematically inspected a mothballed branch and tried to measure what a restored service might achieve. The pipes had sat unused, in some stretches, for more than forty years. Only after that long interval, and after a programme of pressure tests, did the city council agree to fund a limited study. The assessment itself was sober: some lines were too corroded to save, but a surprising number were still airtight.",
+        "Today the idea has been revived for a different reason. City-centre roads are once again clogged, this time with vans delivering small parcels and medical samples. A handful of hospitals, including a trial at Capelund General, now use modern tubes to move blood and tissue between laboratories, and a logistics company has proposed a deeper network for pharmacy products that ought not to sit in traffic. Supporters argue that a buried tube may be a more civil way to move urgent, lightweight goods than another fleet of motorcycles. The suggestion is modest, and it does not pretend to replace every delivery van. It does, however, treat a nineteenth-century solution as a possible answer to a very contemporary congestion problem."
+      ]
+    },
+    {
+      "id": 3,
+      "label": "READING PASSAGE 3",
+      "time_guidance": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.",
+      "title": "The case for keeping the oral examination",
+      "paragraphs": [
+        "In a small room at Keld University, a history student is asked to explain how she knows that a farmer's diary was written in a particular week of 1916. She begins with the ink and the harvest entries; the examiner waits, then asks what would change her mind. Across the table, another candidate, whose written work is fluent but cautious, is invited to defend a different claim and is allowed a long pause before he answers. The session looks informal, even slightly uneven. It is also, this writer would suggest, doing something that a stacked pile of scripts cannot easily do: it lets a question follow the thought that has just been offered, and it asks two students for different kinds of proof.",
+        "Over the last half-century, many universities and professional bodies have quietly reduced their use of oral examinations, or have confined them to doctorates and a few clinical subjects. The reasons are easy to list. A written paper can be sat by hundreds of candidates at once; it leaves a script that can be re-read, remarked and, if necessary, produced in an appeal. It is also cheaper to staff. In an age that prizes standardisation, these are not trivial virtues, and they should not be dismissed.",
+        "What should be questioned, however, is the assumption that a script-only system is automatically fairer, or that it yields a more trustworthy rank order. Written papers are good at testing whether a student can assemble a rehearsed argument in a fixed time. They are much less good at showing whether that argument can survive a request for a different example, or a polite 'how do you know?'. Institutions that have dropped orals sometimes speak as if they had removed a source of bias and kept only a neutral measure. In fact they have simply changed the kind of performance they know how to mark, and have called that change an improvement in validity. Convenience, in this account, has been mistaken for rigour.",
+        "None of this means that orals are a simple good. A poorly trained examiner can steer a favourite candidate towards a safe harbour, or cut short an answer that needed time. Candidates who are shy, or who are working in a second language, may show less of what they know than they would on paper. These risks are real, and they explain why some departments regard the viva as an antique. The question is whether the right response is to abandon the form, or to take the risks seriously enough to manage them.",
+        "Research does not settle the argument as cleanly as either side would like. Professor Irene Pavlik, of the Orlic Institute for Assessment, has reviewed dozens of studies and finds very little indication that oral examinations produce a more stable rank order than written papers do. She points out that, in departments which have dropped orals, the most noticeable effect is on students whose written work is polished but who struggle when they must justify a claim aloud — a group she describes as being left in 'unexamined fluency'. Pavlik does not conclude that orals should be restored everywhere. She does say that institutions often overestimate the gain in reliability they will obtain by relying on scripts alone, and that the strongest benefits of an oral appear when it is used to probe a candidate's reasoning, not when it is treated as a brief ceremonial conversation at the end of a degree.",
+        "A second issue is how an examiner should speak. In the training literature, the recommended practice is often called elicitation: the examiner offers a short prompt — a request for an example, a restatement of the student's last sentence, a question about a possible objection — that is meant to draw out further thought rather than to supply the missing answer. Elicitation is not a hint in the ordinary sense, and it is not a lecture. It is a way of keeping the candidate in motion without taking over the argument. When it is done well, the student who was silent for a moment can recover, and the examiner learns whether the knowledge was shallow or merely slow to surface. When it is done badly, it collapses into either rescue or interrogation.",
+        "Critics still worry about cost and about bias that training may not remove. A twenty-minute oral for every undergraduate would be expensive, and no serious advocate is asking for that. A more realistic proposal is to keep a short oral in subjects where judgement, diagnosis, or the defence of a claim is part of the discipline's everyday work — history, medicine, architecture, law — and to record those sessions so that a second marker can review them. Recording does not eliminate prejudice, but it makes a private impression harder to defend. This is a practical compromise, not a romantic return to a golden age of the tutorial.",
+        "There is, finally, a question of what an assessment system is for. If the sole aim is to produce a tidy list of marks that can be published on a fixed date, the written paper will almost always win. If the aim is also to find out whether a student can hold a claim under pressure, and can notice when that claim should be withdrawn, then some form of oral evidence still has a place. The argument here is not that orals are kinder, or that they should be restored as a universal gate. It is narrower, and perhaps harder to dramatise: a system that never asks a student to answer back will keep certain kinds of misunderstanding out of sight, and will then congratulate itself on being objective."
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "q1-4",
+      "passage": 1,
+      "from": 1,
+      "to": 4,
+      "type": "matching_info",
+      "heading": "Questions 1–4",
+      "instructions": [
+        "Reading Passage 1 has eight sections, A–H.",
+        "Which section contains the following information?",
+        "Write the correct letter, A–H, in boxes 1–4 on your answer sheet."
+      ],
+      "items": [
+        {
+          "q": 1,
+          "stem": "an explanation of the industrial processes that produce the surfaces used in structural colour"
+        },
+        {
+          "q": 2,
+          "stem": "a reference to the various locations where structural-colour products can already be found"
+        },
+        {
+          "q": 3,
+          "stem": "an indication of how widely available the raw materials for the technique are"
+        },
+        {
+          "q": 4,
+          "stem": "the belief that more high-volume commercial uses are needed before the method can be regarded as a practical substitute"
+        }
+      ]
+    },
+    {
+      "id": "q5-8",
+      "passage": 1,
+      "from": 5,
+      "to": 8,
+      "type": "summary",
+      "heading": "Questions 5–8",
+      "instructions": [
+        "Complete the summary below.",
+        "Choose ONE WORD ONLY from the passage for each answer.",
+        "Write your answers in boxes 5–8 on your answer sheet."
+      ],
+      "summary": {
+        "title": "Producing structural colour",
+        "parts": [
+          "Early laboratory demonstrations used assembled films of glass or ",
+          {
+            "q": 5
+          },
+          ". One factory method presses a pattern into plastic with a metal ",
+          {
+            "q": 6
+          },
+          ". Vacuum chambers of the kind used to coat camera ",
+          {
+            "q": 7
+          },
+          " can deposit thin oxide stacks. A third method allows particles of ",
+          {
+            "q": 8
+          },
+          " to settle in a liquid."
+        ]
+      }
+    },
+    {
+      "id": "q9-13",
+      "passage": 1,
+      "from": 9,
+      "to": 13,
+      "type": "matching_features",
+      "heading": "Questions 9–13",
+      "instructions": [
+        "Look at the following statements (Questions 9–13) and the list of people below.",
+        "Match each statement with the correct person, A–D.",
+        "Write the correct letter, A–D, in boxes 9–13 on your answer sheet.",
+        "NB You may use any letter more than once."
+      ],
+      "box_title": "List of people",
+      "options": {
+        "A": "Anika Voss",
+        "B": "Tomas Reddy",
+        "C": "Hanae Okada",
+        "D": "Luis Cabrera"
+      },
+      "items": [
+        {
+          "q": 9,
+          "stem": "The environmental advantage of dye-free colour may not be as great as initially assumed."
+        },
+        {
+          "q": 10,
+          "stem": "It would be hard to invent a colouring method that offers as many practical benefits as conventional pigments."
+        },
+        {
+          "q": 11,
+          "stem": "Worries about the environment have led to increased interest in structural colour."
+        },
+        {
+          "q": 12,
+          "stem": "Expense has been a factor in the delayed response to the new coatings."
+        },
+        {
+          "q": 13,
+          "stem": "The environmental damage caused by conventional dyes is due to them being produced in large quantities."
+        }
+      ]
+    },
+    {
+      "id": "q14-20",
+      "passage": 2,
+      "from": 14,
+      "to": 20,
+      "type": "matching_headings",
+      "heading": "Questions 14–20",
+      "instructions": [
+        "Reading Passage 2 has seven paragraphs, A–G.",
+        "Choose the correct heading for each paragraph from the list of headings below.",
+        "Write the correct number, i–viii, in boxes 14–20 on your answer sheet."
+      ],
+      "box_title": "List of Headings",
+      "options": {
+        "i": "A long interval out of use before the system is assessed",
+        "ii": "Promotional mistakes contribute to decline",
+        "iii": "Early strengths and weaknesses are inherited by later networks",
+        "iv": "A possible answer to a present-day problem",
+        "v": "Technical refinements bring paid contracts",
+        "vi": "Favourable attention at last for a swift and unobtrusive service",
+        "vii": "Users are left dissatisfied with the result",
+        "viii": "A more attractive alternative becomes available"
+      },
+      "items": [
+        {
+          "q": 14,
+          "stem": "Paragraph A"
+        },
+        {
+          "q": 15,
+          "stem": "Paragraph B"
+        },
+        {
+          "q": 16,
+          "stem": "Paragraph C"
+        },
+        {
+          "q": 17,
+          "stem": "Paragraph D"
+        },
+        {
+          "q": 18,
+          "stem": "Paragraph E"
+        },
+        {
+          "q": 19,
+          "stem": "Paragraph F"
+        },
+        {
+          "q": 20,
+          "stem": "Paragraph G"
+        }
+      ]
+    },
+    {
+      "id": "q21-23",
+      "passage": 2,
+      "from": 21,
+      "to": 23,
+      "type": "mcq",
+      "heading": "Questions 21–23",
+      "instructions": [
+        "Choose the correct letter, A, B, C or D.",
+        "Write the correct letter in boxes 21–23 on your answer sheet."
+      ],
+      "items": [
+        {
+          "q": 21,
+          "stem": "What point does the writer make about the pneumatic post in Paragraph B?",
+          "options": {
+            "A": "Its most important advances were made by government engineers.",
+            "B": "Commercial orders followed modest technical improvements rather than a single spectacular invention.",
+            "C": "Private customers were the first to pay for the original Holmbury line.",
+            "D": "Automatic switches made the earlier defects irrelevant."
+          }
+        },
+        {
+          "q": 22,
+          "stem": "When building their first public line, Renshaw's engineers",
+          "options": {
+            "A": "installed the pumps in the basements of cooperating shops",
+            "B": "constructed dedicated compressor houses along the route",
+            "C": "abandoned leather seals in favour of a new design",
+            "D": "restricted the service to telegraph forms only"
+          }
+        },
+        {
+          "q": 23,
+          "stem": "In order to produce the Type 4 carrier, Renshaw",
+          "options": {
+            "A": "licensed a method for forming aluminium from a cookware firm",
+            "B": "returned to making capsules from cast iron",
+            "C": "reduced the speed of the earlier models",
+            "D": "stopped selling private branches to banks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q24-26",
+      "passage": 2,
+      "from": 24,
+      "to": 26,
+      "type": "summary",
+      "heading": "Questions 24–26",
+      "instructions": [
+        "Complete the summary below.",
+        "Choose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+        "Write your answers in boxes 24–26 on your answer sheet."
+      ],
+      "summary": {
+        "title": "The Type 4 carrier",
+        "parts": [
+          "The Type 4 carrier was introduced in ",
+          {
+            "q": 24
+          },
+          ". It could travel at ",
+          {
+            "q": 25
+          },
+          " kilometres an hour. The body of the capsule was made by spinning thin ",
+          {
+            "q": 26
+          },
+          "."
+        ]
+      }
+    },
+    {
+      "id": "q27-30",
+      "passage": 3,
+      "from": 27,
+      "to": 30,
+      "type": "mcq",
+      "heading": "Questions 27–30",
+      "instructions": [
+        "Choose the correct letter, A, B, C or D.",
+        "Write the correct letter in boxes 27–30 on your answer sheet."
+      ],
+      "items": [
+        {
+          "q": 27,
+          "stem": "The writer describes the history viva in order to demonstrate",
+          "options": {
+            "A": "how rarely students are interested in historical evidence",
+            "B": "how an oral examination can follow and test a candidate's own reasoning",
+            "C": "how weaker students prevent others from finishing their answers",
+            "D": "how examiners are required to put the same question to every candidate"
+          }
+        },
+        {
+          "q": 28,
+          "stem": "What does the writer say about written-only assessment in the third paragraph?",
+          "options": {
+            "A": "It should be abandoned in every subject.",
+            "B": "Its practical advantages have been treated as if they were proof of greater validity.",
+            "C": "It is more biased than an oral examination in every respect.",
+            "D": "It cannot test whether a student can assemble an argument."
+          }
+        },
+        {
+          "q": 29,
+          "stem": "What does the writer suggest about the risks of oral examinations?",
+          "options": {
+            "A": "They are trivial compared with the risks of written papers.",
+            "B": "They justify ending the use of orals in taught degree courses.",
+            "C": "They are genuine and should be managed rather than used as a reason to abandon orals.",
+            "D": "They arise only when candidates are working in a second language."
+          }
+        },
+        {
+          "q": 30,
+          "stem": "What does the word 'elicitation' in the sixth paragraph refer to?",
+          "options": {
+            "A": "a method of giving candidates the answers they have forgotten",
+            "B": "a short prompt designed to draw out further thought without supplying the answer",
+            "C": "a formal lecture delivered during the examination",
+            "D": "a system for ranking candidates by how quickly they reply"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q31-35",
+      "passage": 3,
+      "from": 31,
+      "to": 35,
+      "type": "summary",
+      "heading": "Questions 31–35",
+      "instructions": [
+        "Complete the summary using the list of phrases, A–I, below.",
+        "Write the correct letter, A–I, in boxes 31–35 on your answer sheet."
+      ],
+      "box_title": "List of phrases",
+      "options": {
+        "A": "a more stable rank order",
+        "B": "unexamined fluency",
+        "C": "the gain in reliability",
+        "D": "probe a candidate's reasoning",
+        "E": "a brief ceremonial conversation",
+        "F": "higher final marks",
+        "G": "greater student enjoyment",
+        "H": "a shorter written paper",
+        "I": "stricter entrance requirements"
+      },
+      "summary": {
+        "title": "Are oral examinations effective?",
+        "parts": [
+          "According to Professor Irene Pavlik of the Orlic Institute for Assessment, there is very little indication that oral examinations produce ",
+          {
+            "q": 31
+          },
+          ". She points out that, in departments which have dropped orals, the most noticeable effect is on students left in ",
+          {
+            "q": 32
+          },
+          ". She says that institutions often overestimate ",
+          {
+            "q": 33
+          },
+          " they will obtain by relying on scripts alone. In her view, the strongest benefits appear when an oral is used to ",
+          {
+            "q": 34
+          },
+          ", not when it is treated as ",
+          {
+            "q": 35
+          },
+          "."
+        ]
+      }
+    },
+    {
+      "id": "q36-40",
+      "passage": 3,
+      "from": 36,
+      "to": 40,
+      "type": "ynng",
+      "heading": "Questions 36–40",
+      "instructions": [
+        "Do the following statements agree with the claims of the writer in Reading Passage 3?",
+        "In boxes 36–40 on your answer sheet, write"
+      ],
+      "legend": [
+        {
+          "value": "YES",
+          "meaning": "if the statement agrees with the claims of the writer"
+        },
+        {
+          "value": "NO",
+          "meaning": "if the statement contradicts the claims of the writer"
+        },
+        {
+          "value": "NOT GIVEN",
+          "meaning": "if it is impossible to say what the writer thinks about this"
+        }
+      ],
+      "items": [
+        {
+          "q": 36,
+          "stem": "The writer considers the practical advantages of written examinations to be unimportant."
+        },
+        {
+          "q": 37,
+          "stem": "The writer argues that some institutions have mistaken convenience for greater validity."
+        },
+        {
+          "q": 38,
+          "stem": "Recording an oral examination, in the writer's view, makes a private impression harder to defend."
+        },
+        {
+          "q": 39,
+          "stem": "The writer is convinced that recorded orals remove all prejudice from marking."
+        },
+        {
+          "q": 40,
+          "stem": "The writer provides figures for the cost of a twenty-minute oral for each undergraduate."
+        }
+      ]
+    }
+  ]
+}

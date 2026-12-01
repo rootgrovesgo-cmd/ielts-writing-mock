@@ -1474,6 +1474,8 @@ def question_context(paper: dict, qnum: int) -> dict:
             title = summary.get("title")
             if title:
                 ctx["notes_title"] = title
+            if group.get("options"):
+                ctx["options"] = group.get("options")
         elif gtype in {"choose_two", "choose_three"}:
             ctx["stem"] = group.get("stem") or ""
             if group.get("options"):
@@ -1487,7 +1489,7 @@ def question_context(paper: dict, qnum: int) -> dict:
                     break
             if gtype == "matching_endings" and group.get("endings"):
                 ctx["endings"] = group.get("endings")
-            if gtype == "matching_features" and group.get("options") and not ctx["options"]:
+            if gtype in {"matching_features", "matching_headings"} and group.get("options") and not ctx["options"]:
                 ctx["options"] = group.get("options")
             if group.get("legend"):
                 ctx["legend"] = group.get("legend")

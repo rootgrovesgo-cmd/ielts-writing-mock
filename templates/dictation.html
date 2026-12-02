@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>听写训练 · Rosette Exclusive Mock Exam</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='dictation.css') }}" />
+</head>
+<body class="dictation-page">
+  <header class="topbar">
+    <div class="brand-block">
+      <a class="brand brand-link" href="/">Rosette Exclusive Mock Exam</a>
+      <div class="brand-sub">IELTS Academic Listening · Dictation practice</div>
+    </div>
+    <div class="meta">
+      {% if student_logged_in %}
+      <span class="student-chip">{{ student_name }}</span>
+      {% endif %}
+      <a class="btn secondary sm" href="/listening">听力模考</a>
+      <a class="btn secondary sm" href="/me">我的记录</a>
+      {% if student_logged_in %}
+      <a class="btn secondary sm" href="{{ url_for('student_logout') }}">退出</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="wrap dictation-wrap">
+    <section id="setupPanel" class="card setup-card dictation-setup">
+      <p class="eyebrow">Academic Listening</p>
+      <h1>听写训练</h1>
+      <p class="muted lead">播放短音频，立即键入你听到的单词或词组，当场判断对错。可重播，不限时，不计分数段。答错的词会自动进入「我的记录」里的错题本。</p>
+
+      <div class="muted" style="margin-bottom:8px;font-weight:600">本轮类别</div>
+      <div class="mode-pills dictation-modes" id="modePills">
+        {% for mode in modes %}
+        <label{% if mode.id == default_mode %} class="active"{% endif %}>
+          <input type="radio" name="dictationMode" value="{{ mode.id }}"{% if mode.id == default_mode %} checked{% endif %} />
+          {{ mode.label }}
+        </label>
+        {% endfor %}
+      </div>
+
+      <p class="hint" style="margin-top:14px">每轮约 10 题，可连续再来一轮。「练习错题」只抽你错题本里还未掌握的词（听写中累计答对 2 次即视为已掌握）。音频为英式发音，答案按听力填空的规则判分。</p>
+
+      <div id="setupError" class="banner error hidden" style="margin-top:14px"></div>
+
+      <div class="actions start-actions">
+        <button type="button" id="btnStart" class="btn btn-start">开始本轮</button>
+        <a class="btn ghost" href="/me">查看错题本</a>
+      </div>
+    </section>
+
+    <section id="practicePanel" class="card dictation-practice hidden">
+      <div class="dictation-progress">
+        <p class="eyebrow" id="practiceEyebrow">听写训练</p>
+        <p class="dictation-count" id="progressLabel">第 1 / 10 题</p>
+      </div>
+      <p class="muted" id="playHint">点击播放，听完后键入你听到的内容。可以重播。</p>
+
+      <div class="dictation-player">
+        <button type="button" id="btnPlay" class="btn btn-start dictation-play">播放</button>
+        <button type="button" id="btnReplay" class="btn secondary dictation-replay">重播</button>
+      </div>
+      <audio id="clip" preload="auto"></audio>
+
+      <form id="answerForm" class="dictation-form" autocomplete="off">
+        <label class="field dictation-field">
+          你的答案
+          <input type="text" id="answerInput" maxlength="80" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="键入听到的单词或词组" />
+        </label>
+        <button type="submit" id="btnCheck" class="btn btn-start">提交</button>
+      </form>
+
+      <div id="feedback" class="dictation-feedback hidden" role="status"></div>
+      <div class="actions dictation-next-row">
+        <button type="button" id="btnNext" class="btn hidden">下一题</button>
+      </div>
+    </section>
+
+    <section id="summaryPanel" class="card dictation-summary hidden">
+      <p class="eyebrow">本轮结束</p>
+      <h2 id="summaryHeading">本轮练习已完成</h2>
+      <p class="dictation-score" id="summaryScore"></p>
+      <p class="muted" id="summaryHint">答错的词已写入错题本。掌握前，同一词需在听写里累计答对 2 次。</p>
+      <div class="actions start-actions">
+        <button type="button" id="btnAgain" class="btn btn-start">再来一轮</button>
+        <a class="btn ghost" href="/me">查看错题本</a>
+        <button type="button" id="btnBackSetup" class="btn secondary">更换类别</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Rosette Exclusive Mock Exam</span>
+    <a href="/" class="footer-admin">Home</a>
+  </footer>
+
+  <script>
+    window.DICTATION_CONFIG = {
+      startUrl: {{ url_for('api_dictation_start') | tojson }},
+      checkUrl: {{ url_for('api_dictation_check') | tojson }},
+      defaultMode: {{ default_mode | tojson }}
+    };
+  </script>
+  <script src="{{ url_for('static', filename='dictation.js') }}"></script>
+</body>
+</html>

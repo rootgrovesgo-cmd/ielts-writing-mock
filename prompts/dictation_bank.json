@@ -1,0 +1,1261 @@
+{
+  "title": "IELTS listening dictation bank",
+  "disclaimer": "Original high-frequency answer words and phrases for practice. This bank is not taken from the official listening papers on this site.",
+  "voice": "en-GB-LibbyNeural",
+  "rate": "+0%",
+  "categories": {
+    "numbers": [
+      "number",
+      "date",
+      "time",
+      "price",
+      "address"
+    ],
+    "names": [
+      "name",
+      "place"
+    ],
+    "nouns": [
+      "noun",
+      "phrase"
+    ]
+  },
+  "items": [
+    {
+      "id": "d001",
+      "answer": "3 January",
+      "spoken": "the third of January",
+      "category": "date",
+      "audio": "d001.mp3",
+      "alternatives": [
+        "3rd January",
+        "January 3",
+        "January 3rd",
+        "the 3rd of January",
+        "3rd of January",
+        "3 Jan",
+        "3rd Jan"
+      ]
+    },
+    {
+      "id": "d002",
+      "answer": "12 March",
+      "spoken": "the twelfth of March",
+      "category": "date",
+      "audio": "d002.mp3",
+      "alternatives": [
+        "12th March",
+        "March 12",
+        "March 12th",
+        "the 12th of March",
+        "12th of March",
+        "12 Mar",
+        "12th Mar"
+      ]
+    },
+    {
+      "id": "d003",
+      "answer": "21 April",
+      "spoken": "the twenty-first of April",
+      "category": "date",
+      "audio": "d003.mp3",
+      "alternatives": [
+        "21st April",
+        "April 21",
+        "April 21st",
+        "the 21st of April",
+        "21st of April",
+        "21 Apr",
+        "21st Apr"
+      ]
+    },
+    {
+      "id": "d004",
+      "answer": "6 May",
+      "spoken": "the sixth of May",
+      "category": "date",
+      "audio": "d004.mp3",
+      "alternatives": [
+        "6th May",
+        "May 6",
+        "May 6th",
+        "the 6th of May",
+        "6th of May"
+      ]
+    },
+    {
+      "id": "d005",
+      "answer": "15 June",
+      "spoken": "the fifteenth of June",
+      "category": "date",
+      "audio": "d005.mp3",
+      "alternatives": [
+        "15th June",
+        "June 15",
+        "June 15th",
+        "the 15th of June",
+        "15th of June",
+        "15 Jun",
+        "15th Jun"
+      ]
+    },
+    {
+      "id": "d006",
+      "answer": "2 August",
+      "spoken": "the second of August",
+      "category": "date",
+      "audio": "d006.mp3",
+      "alternatives": [
+        "2nd August",
+        "August 2",
+        "August 2nd",
+        "the 2nd of August",
+        "2nd of August",
+        "2 Aug",
+        "2nd Aug"
+      ]
+    },
+    {
+      "id": "d007",
+      "answer": "30 September",
+      "spoken": "the thirtieth of September",
+      "category": "date",
+      "audio": "d007.mp3",
+      "alternatives": [
+        "30th September",
+        "September 30",
+        "September 30th",
+        "the 30th of September",
+        "30th of September",
+        "30 Sep",
+        "30th Sep"
+      ]
+    },
+    {
+      "id": "d008",
+      "answer": "11 December",
+      "spoken": "the eleventh of December",
+      "category": "date",
+      "audio": "d008.mp3",
+      "alternatives": [
+        "11th December",
+        "December 11",
+        "December 11th",
+        "the 11th of December",
+        "11th of December",
+        "11 Dec",
+        "11th Dec"
+      ]
+    },
+    {
+      "id": "d009",
+      "answer": "Wednesday",
+      "spoken": "Wednesday",
+      "category": "date",
+      "audio": "d009.mp3",
+      "alternatives": [
+        "Wed"
+      ]
+    },
+    {
+      "id": "d010",
+      "answer": "Saturday morning",
+      "spoken": "Saturday morning",
+      "category": "date",
+      "audio": "d010.mp3",
+      "alternatives": [
+        "Saturday morning"
+      ]
+    },
+    {
+      "id": "d011",
+      "answer": "9.30",
+      "spoken": "half past nine",
+      "category": "time",
+      "audio": "d011.mp3",
+      "alternatives": [
+        "9:30",
+        "09.30",
+        "09:30",
+        "9.30am",
+        "9:30am",
+        "9.30 am"
+      ]
+    },
+    {
+      "id": "d012",
+      "answer": "10.45",
+      "spoken": "a quarter to eleven",
+      "category": "time",
+      "audio": "d012.mp3",
+      "alternatives": [
+        "10:45",
+        "10.45am",
+        "10:45am",
+        "quarter to eleven"
+      ]
+    },
+    {
+      "id": "d013",
+      "answer": "2.20 pm",
+      "spoken": "twenty past two in the afternoon",
+      "category": "time",
+      "audio": "d013.mp3",
+      "alternatives": [
+        "2:20pm",
+        "2.20pm",
+        "14.20",
+        "14:20",
+        "2:20 pm"
+      ]
+    },
+    {
+      "id": "d014",
+      "answer": "6.05",
+      "spoken": "five past six",
+      "category": "time",
+      "audio": "d014.mp3",
+      "alternatives": [
+        "6:05",
+        "06.05",
+        "06:05",
+        "6.05am",
+        "6:05am"
+      ]
+    },
+    {
+      "id": "d015",
+      "answer": "4.45",
+      "spoken": "a quarter to five",
+      "category": "time",
+      "audio": "d015.mp3",
+      "alternatives": [
+        "4:45",
+        "16.45",
+        "16:45",
+        "quarter to five"
+      ]
+    },
+    {
+      "id": "d016",
+      "answer": "7.30",
+      "spoken": "half past seven",
+      "category": "time",
+      "audio": "d016.mp3",
+      "alternatives": [
+        "7:30",
+        "19.30",
+        "19:30",
+        "7.30pm",
+        "7:30pm"
+      ]
+    },
+    {
+      "id": "d017",
+      "answer": "midnight",
+      "spoken": "midnight",
+      "category": "time",
+      "audio": "d017.mp3",
+      "alternatives": [
+        "12.00",
+        "12:00",
+        "00.00",
+        "00:00",
+        "12 midnight"
+      ]
+    },
+    {
+      "id": "d018",
+      "answer": "midday",
+      "spoken": "midday",
+      "category": "time",
+      "audio": "d018.mp3",
+      "alternatives": [
+        "noon",
+        "12 noon",
+        "12.00 noon"
+      ]
+    },
+    {
+      "id": "d019",
+      "answer": "240",
+      "spoken": "two hundred and forty",
+      "category": "number",
+      "audio": "d019.mp3",
+      "alternatives": [
+        "two hundred forty"
+      ]
+    },
+    {
+      "id": "d020",
+      "answer": "1500",
+      "spoken": "one thousand five hundred",
+      "category": "number",
+      "audio": "d020.mp3",
+      "alternatives": [
+        "1,500",
+        "1.500",
+        "fifteen hundred"
+      ]
+    },
+    {
+      "id": "d021",
+      "answer": "63",
+      "spoken": "sixty-three",
+      "category": "number",
+      "audio": "d021.mp3",
+      "alternatives": [
+        "sixty three"
+      ]
+    },
+    {
+      "id": "d022",
+      "answer": "18",
+      "spoken": "eighteen",
+      "category": "number",
+      "audio": "d022.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d023",
+      "answer": "40%",
+      "spoken": "forty percent",
+      "category": "number",
+      "audio": "d023.mp3",
+      "alternatives": [
+        "40 percent",
+        "40 per cent",
+        "forty per cent",
+        "40 pc"
+      ]
+    },
+    {
+      "id": "d024",
+      "answer": "2.5 km",
+      "spoken": "two point five kilometres",
+      "category": "number",
+      "audio": "d024.mp3",
+      "alternatives": [
+        "2.5 kilometres",
+        "2.5 kilometers",
+        "2.5km",
+        "2.5 kilometres"
+      ]
+    },
+    {
+      "id": "d025",
+      "answer": "07564 331290",
+      "spoken": "oh seven five six four, double three one two nine oh",
+      "category": "number",
+      "audio": "d025.mp3",
+      "alternatives": [
+        "07564331290",
+        "07564-331290",
+        "07564 331 290"
+      ]
+    },
+    {
+      "id": "d026",
+      "answer": "third floor",
+      "spoken": "the third floor",
+      "category": "number",
+      "audio": "d026.mp3",
+      "alternatives": [
+        "3rd floor",
+        "floor 3"
+      ]
+    },
+    {
+      "id": "d027",
+      "answer": "£12.50",
+      "spoken": "twelve pounds fifty",
+      "category": "price",
+      "audio": "d027.mp3",
+      "alternatives": [
+        "12.50",
+        "12.50 pounds",
+        "12 pounds 50",
+        "£12.5"
+      ]
+    },
+    {
+      "id": "d028",
+      "answer": "£6.90",
+      "spoken": "six pounds ninety",
+      "category": "price",
+      "audio": "d028.mp3",
+      "alternatives": [
+        "6.90",
+        "6.90 pounds",
+        "£6.9"
+      ]
+    },
+    {
+      "id": "d029",
+      "answer": "£45",
+      "spoken": "forty-five pounds",
+      "category": "price",
+      "audio": "d029.mp3",
+      "alternatives": [
+        "45",
+        "45 pounds",
+        "£45.00"
+      ]
+    },
+    {
+      "id": "d030",
+      "answer": "£120",
+      "spoken": "one hundred and twenty pounds",
+      "category": "price",
+      "audio": "d030.mp3",
+      "alternatives": [
+        "120",
+        "120 pounds",
+        "£120.00"
+      ]
+    },
+    {
+      "id": "d031",
+      "answer": "75p",
+      "spoken": "seventy-five pence",
+      "category": "price",
+      "audio": "d031.mp3",
+      "alternatives": [
+        "75 pence",
+        "£0.75",
+        "0.75"
+      ]
+    },
+    {
+      "id": "d032",
+      "answer": "£9.99",
+      "spoken": "nine pounds ninety-nine",
+      "category": "price",
+      "audio": "d032.mp3",
+      "alternatives": [
+        "9.99",
+        "9.99 pounds"
+      ]
+    },
+    {
+      "id": "d033",
+      "answer": "17 Harbledown Road",
+      "spoken": "seventeen Harbledown Road",
+      "category": "address",
+      "audio": "d033.mp3",
+      "alternatives": [
+        "17 Harbledown Rd"
+      ]
+    },
+    {
+      "id": "d034",
+      "answer": "Flat 4B",
+      "spoken": "Flat four B",
+      "category": "address",
+      "audio": "d034.mp3",
+      "alternatives": [
+        "flat 4b",
+        "4B",
+        "Apt 4B",
+        "Apartment 4B"
+      ]
+    },
+    {
+      "id": "d035",
+      "answer": "SW9 3LT",
+      "spoken": "S W 9 3 L T",
+      "category": "address",
+      "audio": "d035.mp3",
+      "alternatives": [
+        "SW93LT",
+        "sw9 3lt"
+      ]
+    },
+    {
+      "id": "d036",
+      "answer": "48 Greenfield Avenue",
+      "spoken": "forty-eight Greenfield Avenue",
+      "category": "address",
+      "audio": "d036.mp3",
+      "alternatives": [
+        "48 Greenfield Ave",
+        "48 Greenfield Av"
+      ]
+    },
+    {
+      "id": "d037",
+      "answer": "Unit 12",
+      "spoken": "Unit twelve",
+      "category": "address",
+      "audio": "d037.mp3",
+      "alternatives": [
+        "unit 12"
+      ]
+    },
+    {
+      "id": "d038",
+      "answer": "PO Box 278",
+      "spoken": "P O Box two seven eight",
+      "category": "address",
+      "audio": "d038.mp3",
+      "alternatives": [
+        "P.O. Box 278",
+        "PO Box 278",
+        "P O Box 278",
+        "Post Office Box 278"
+      ]
+    },
+    {
+      "id": "d039",
+      "answer": "Harriet Bloom",
+      "spoken": "Harriet Bloom",
+      "category": "name",
+      "audio": "d039.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d040",
+      "answer": "Callum Pryce",
+      "spoken": "Callum Pryce",
+      "category": "name",
+      "audio": "d040.mp3",
+      "alternatives": [
+        "Calum Pryce"
+      ]
+    },
+    {
+      "id": "d041",
+      "answer": "Nia Okoye",
+      "spoken": "Nia Okoye",
+      "category": "name",
+      "audio": "d041.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d042",
+      "answer": "Edmund Voss",
+      "spoken": "Edmund Voss",
+      "category": "name",
+      "audio": "d042.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d043",
+      "answer": "Priya Chandran",
+      "spoken": "Priya Chandran",
+      "category": "name",
+      "audio": "d043.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d044",
+      "answer": "Tomasz Weller",
+      "spoken": "Tomash Weller",
+      "category": "name",
+      "audio": "d044.mp3",
+      "alternatives": [
+        "Tomas Weller"
+      ]
+    },
+    {
+      "id": "d045",
+      "answer": "Bridie Lang",
+      "spoken": "Bridy Lang",
+      "category": "name",
+      "audio": "d045.mp3",
+      "alternatives": [
+        "Bridy Lang"
+      ]
+    },
+    {
+      "id": "d046",
+      "answer": "Yusuf Elman",
+      "spoken": "Yusuf Elman",
+      "category": "name",
+      "audio": "d046.mp3",
+      "alternatives": [
+        "Yousef Elman"
+      ]
+    },
+    {
+      "id": "d047",
+      "answer": "Cora Fenwick",
+      "spoken": "Cora Fenwick",
+      "category": "name",
+      "audio": "d047.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d048",
+      "answer": "Julian Teague",
+      "spoken": "Julian Teague",
+      "category": "name",
+      "audio": "d048.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d049",
+      "answer": "Saffron Pike",
+      "spoken": "Saffron Pike",
+      "category": "name",
+      "audio": "d049.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d050",
+      "answer": "Benedict Crowe",
+      "spoken": "Benedict Crowe",
+      "category": "name",
+      "audio": "d050.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d051",
+      "answer": "Meera Solanki",
+      "spoken": "Meera Solanki",
+      "category": "name",
+      "audio": "d051.mp3",
+      "alternatives": [
+        "Mira Solanki"
+      ]
+    },
+    {
+      "id": "d052",
+      "answer": "Isla Penrose",
+      "spoken": "Isla Penrose",
+      "category": "name",
+      "audio": "d052.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d053",
+      "answer": "Hartwell",
+      "spoken": "Hartwell",
+      "category": "place",
+      "audio": "d053.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d054",
+      "answer": "Port Kestrel",
+      "spoken": "Port Kestrel",
+      "category": "place",
+      "audio": "d054.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d055",
+      "answer": "Rivermead",
+      "spoken": "Rivermead",
+      "category": "place",
+      "audio": "d055.mp3",
+      "alternatives": [
+        "River Mead"
+      ]
+    },
+    {
+      "id": "d056",
+      "answer": "Dunleigh",
+      "spoken": "Dunley",
+      "category": "place",
+      "audio": "d056.mp3",
+      "alternatives": [
+        "Dunley"
+      ]
+    },
+    {
+      "id": "d057",
+      "answer": "Ashcombe",
+      "spoken": "Ashcom",
+      "category": "place",
+      "audio": "d057.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d058",
+      "answer": "Kelvingate",
+      "spoken": "Kelvingate",
+      "category": "place",
+      "audio": "d058.mp3",
+      "alternatives": [
+        "Kelvin Gate"
+      ]
+    },
+    {
+      "id": "d059",
+      "answer": "Thornbury Park",
+      "spoken": "Thornbury Park",
+      "category": "place",
+      "audio": "d059.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d060",
+      "answer": "Queensferry",
+      "spoken": "Queensferry",
+      "category": "place",
+      "audio": "d060.mp3",
+      "alternatives": [
+        "Queens Ferry"
+      ]
+    },
+    {
+      "id": "d061",
+      "answer": "Linton Bridge",
+      "spoken": "Linton Bridge",
+      "category": "place",
+      "audio": "d061.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d062",
+      "answer": "Redminster",
+      "spoken": "Redminster",
+      "category": "place",
+      "audio": "d062.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d063",
+      "answer": "Casterlow",
+      "spoken": "Casterlow",
+      "category": "place",
+      "audio": "d063.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d064",
+      "answer": "Northaven",
+      "spoken": "Northaven",
+      "category": "place",
+      "audio": "d064.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d065",
+      "answer": "Sandholt",
+      "spoken": "Sandholt",
+      "category": "place",
+      "audio": "d065.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d066",
+      "answer": "Whitlock Farm",
+      "spoken": "Whitlock Farm",
+      "category": "place",
+      "audio": "d066.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d067",
+      "answer": "Granby Street",
+      "spoken": "Granby Street",
+      "category": "place",
+      "audio": "d067.mp3",
+      "alternatives": [
+        "Granby St"
+      ]
+    },
+    {
+      "id": "d068",
+      "answer": "Hollowmere",
+      "spoken": "Hollowmere",
+      "category": "place",
+      "audio": "d068.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d069",
+      "answer": "Stonecross Library",
+      "spoken": "Stonecross Library",
+      "category": "place",
+      "audio": "d069.mp3",
+      "alternatives": [
+        "Stone Cross Library"
+      ]
+    },
+    {
+      "id": "d070",
+      "answer": "Cape Meridian",
+      "spoken": "Cape Meridian",
+      "category": "place",
+      "audio": "d070.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d071",
+      "answer": "Old Ferry Lane",
+      "spoken": "Old Ferry Lane",
+      "category": "place",
+      "audio": "d071.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d072",
+      "answer": "registration",
+      "spoken": "registration",
+      "category": "noun",
+      "audio": "d072.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d073",
+      "answer": "deposit",
+      "spoken": "deposit",
+      "category": "noun",
+      "audio": "d073.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d074",
+      "answer": "refund",
+      "spoken": "refund",
+      "category": "noun",
+      "audio": "d074.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d075",
+      "answer": "membership",
+      "spoken": "membership",
+      "category": "noun",
+      "audio": "d075.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d076",
+      "answer": "orientation",
+      "spoken": "orientation",
+      "category": "noun",
+      "audio": "d076.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d077",
+      "answer": "field trip",
+      "spoken": "field trip",
+      "category": "phrase",
+      "audio": "d077.mp3",
+      "alternatives": [
+        "fieldtrip",
+        "field-trip"
+      ]
+    },
+    {
+      "id": "d078",
+      "answer": "cafeteria",
+      "spoken": "cafeteria",
+      "category": "noun",
+      "audio": "d078.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d079",
+      "answer": "laboratory",
+      "spoken": "laboratory",
+      "category": "noun",
+      "audio": "d079.mp3",
+      "alternatives": [
+        "lab"
+      ]
+    },
+    {
+      "id": "d080",
+      "answer": "workshop",
+      "spoken": "workshop",
+      "category": "noun",
+      "audio": "d080.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d081",
+      "answer": "seminar",
+      "spoken": "seminar",
+      "category": "noun",
+      "audio": "d081.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d082",
+      "answer": "internship",
+      "spoken": "internship",
+      "category": "noun",
+      "audio": "d082.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d083",
+      "answer": "brochure",
+      "spoken": "brochure",
+      "category": "noun",
+      "audio": "d083.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d084",
+      "answer": "timetable",
+      "spoken": "timetable",
+      "category": "noun",
+      "audio": "d084.mp3",
+      "alternatives": [
+        "time-table",
+        "time table"
+      ]
+    },
+    {
+      "id": "d085",
+      "answer": "appointment",
+      "spoken": "appointment",
+      "category": "noun",
+      "audio": "d085.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d086",
+      "answer": "reservation",
+      "spoken": "reservation",
+      "category": "noun",
+      "audio": "d086.mp3",
+      "alternatives": [
+        "booking"
+      ]
+    },
+    {
+      "id": "d087",
+      "answer": "accommodation",
+      "spoken": "accommodation",
+      "category": "noun",
+      "audio": "d087.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d088",
+      "answer": "luggage",
+      "spoken": "luggage",
+      "category": "noun",
+      "audio": "d088.mp3",
+      "alternatives": [
+        "baggage"
+      ]
+    },
+    {
+      "id": "d089",
+      "answer": "waterproof",
+      "spoken": "waterproof",
+      "category": "noun",
+      "audio": "d089.mp3",
+      "alternatives": [
+        "water-proof",
+        "water proof"
+      ]
+    },
+    {
+      "id": "d090",
+      "answer": "first aid",
+      "spoken": "first aid",
+      "category": "phrase",
+      "audio": "d090.mp3",
+      "alternatives": [
+        "first-aid"
+      ]
+    },
+    {
+      "id": "d091",
+      "answer": "car park",
+      "spoken": "car park",
+      "category": "phrase",
+      "audio": "d091.mp3",
+      "alternatives": [
+        "carpark"
+      ]
+    },
+    {
+      "id": "d092",
+      "answer": "cycle lane",
+      "spoken": "cycle lane",
+      "category": "phrase",
+      "audio": "d092.mp3",
+      "alternatives": [
+        "cycle-lane"
+      ]
+    },
+    {
+      "id": "d093",
+      "answer": "footbridge",
+      "spoken": "footbridge",
+      "category": "noun",
+      "audio": "d093.mp3",
+      "alternatives": [
+        "foot bridge",
+        "foot-bridge"
+      ]
+    },
+    {
+      "id": "d094",
+      "answer": "roundabout",
+      "spoken": "roundabout",
+      "category": "noun",
+      "audio": "d094.mp3",
+      "alternatives": [
+        "round about"
+      ]
+    },
+    {
+      "id": "d095",
+      "answer": "town hall",
+      "spoken": "town hall",
+      "category": "phrase",
+      "audio": "d095.mp3",
+      "alternatives": [
+        "townhall",
+        "town-hall"
+      ]
+    },
+    {
+      "id": "d096",
+      "answer": "leisure centre",
+      "spoken": "leisure centre",
+      "category": "phrase",
+      "audio": "d096.mp3",
+      "alternatives": [
+        "leisure center",
+        "leisure-centre"
+      ]
+    },
+    {
+      "id": "d097",
+      "answer": "swimming pool",
+      "spoken": "swimming pool",
+      "category": "phrase",
+      "audio": "d097.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d098",
+      "answer": "lecture hall",
+      "spoken": "lecture hall",
+      "category": "phrase",
+      "audio": "d098.mp3",
+      "alternatives": [
+        "lecture-hall"
+      ]
+    },
+    {
+      "id": "d099",
+      "answer": "student card",
+      "spoken": "student card",
+      "category": "phrase",
+      "audio": "d099.mp3",
+      "alternatives": [
+        "student ID",
+        "student ID card"
+      ]
+    },
+    {
+      "id": "d100",
+      "answer": "reference letter",
+      "spoken": "reference letter",
+      "category": "phrase",
+      "audio": "d100.mp3",
+      "alternatives": [
+        "letter of reference"
+      ]
+    },
+    {
+      "id": "d101",
+      "answer": "part-time",
+      "spoken": "part-time",
+      "category": "phrase",
+      "audio": "d101.mp3",
+      "alternatives": [
+        "part time",
+        "parttime"
+      ]
+    },
+    {
+      "id": "d102",
+      "answer": "self-catering",
+      "spoken": "self-catering",
+      "category": "phrase",
+      "audio": "d102.mp3",
+      "alternatives": [
+        "self catering",
+        "selfcatering"
+      ]
+    },
+    {
+      "id": "d103",
+      "answer": "ground floor",
+      "spoken": "ground floor",
+      "category": "phrase",
+      "audio": "d103.mp3",
+      "alternatives": [
+        "ground-floor"
+      ]
+    },
+    {
+      "id": "d104",
+      "answer": "waiting list",
+      "spoken": "waiting list",
+      "category": "phrase",
+      "audio": "d104.mp3",
+      "alternatives": [
+        "waiting-list",
+        "waitlist"
+      ]
+    },
+    {
+      "id": "d105",
+      "answer": "opening hours",
+      "spoken": "opening hours",
+      "category": "phrase",
+      "audio": "d105.mp3",
+      "alternatives": [
+        "opening times"
+      ]
+    },
+    {
+      "id": "d106",
+      "answer": "annual fee",
+      "spoken": "annual fee",
+      "category": "phrase",
+      "audio": "d106.mp3",
+      "alternatives": [
+        "yearly fee"
+      ]
+    },
+    {
+      "id": "d107",
+      "answer": "application form",
+      "spoken": "application form",
+      "category": "phrase",
+      "audio": "d107.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d108",
+      "answer": "fire escape",
+      "spoken": "fire escape",
+      "category": "phrase",
+      "audio": "d108.mp3",
+      "alternatives": [
+        "fire-escape"
+      ]
+    },
+    {
+      "id": "d109",
+      "answer": "noticeboard",
+      "spoken": "noticeboard",
+      "category": "noun",
+      "audio": "d109.mp3",
+      "alternatives": [
+        "notice board",
+        "notice-board"
+      ]
+    },
+    {
+      "id": "d110",
+      "answer": "microscope",
+      "spoken": "microscope",
+      "category": "noun",
+      "audio": "d110.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d111",
+      "answer": "greenhouse",
+      "spoken": "greenhouse",
+      "category": "noun",
+      "audio": "d111.mp3",
+      "alternatives": [
+        "green house",
+        "green-house"
+      ]
+    },
+    {
+      "id": "d112",
+      "answer": "rainfall",
+      "spoken": "rainfall",
+      "category": "noun",
+      "audio": "d112.mp3",
+      "alternatives": [
+        "rain fall",
+        "rain-fall"
+      ]
+    },
+    {
+      "id": "d113",
+      "answer": "wind turbine",
+      "spoken": "wind turbine",
+      "category": "phrase",
+      "audio": "d113.mp3",
+      "alternatives": [
+        "wind-turbine"
+      ]
+    },
+    {
+      "id": "d114",
+      "answer": "solar panel",
+      "spoken": "solar panel",
+      "category": "phrase",
+      "audio": "d114.mp3",
+      "alternatives": [
+        "solar-panel"
+      ]
+    },
+    {
+      "id": "d115",
+      "answer": "recycling",
+      "spoken": "recycling",
+      "category": "noun",
+      "audio": "d115.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d116",
+      "answer": "case study",
+      "spoken": "case study",
+      "category": "phrase",
+      "audio": "d116.mp3",
+      "alternatives": [
+        "case-study"
+      ]
+    },
+    {
+      "id": "d117",
+      "answer": "questionnaire",
+      "spoken": "questionnaire",
+      "category": "noun",
+      "audio": "d117.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d118",
+      "answer": "exhibition",
+      "spoken": "exhibition",
+      "category": "noun",
+      "audio": "d118.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d119",
+      "answer": "prescription",
+      "spoken": "prescription",
+      "category": "noun",
+      "audio": "d119.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d120",
+      "answer": "gluten-free",
+      "spoken": "gluten-free",
+      "category": "phrase",
+      "audio": "d120.mp3",
+      "alternatives": [
+        "gluten free",
+        "glutenfree"
+      ]
+    }
+  ]
+}

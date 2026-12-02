@@ -1,0 +1,220 @@
+/* Dictation practice + records-page mistake notebook. Do not edit reading.css. */
+
+.dictation-wrap { max-width: 760px; }
+
+.dictation-modes label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dictation-practice,
+.dictation-summary {
+  padding: 28px 26px 24px;
+}
+
+.dictation-progress {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.dictation-count {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--accent-deep);
+}
+
+.dictation-player {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+
+.dictation-play,
+.dictation-replay {
+  min-width: 108px;
+}
+
+.dictation-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.dictation-field {
+  flex: 1 1 240px;
+  margin: 0;
+}
+
+.dictation-field input {
+  width: 100%;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+
+.dictation-form .btn { margin-bottom: 1px; }
+
+.dictation-feedback {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.dictation-feedback.is-ok {
+  border-color: #c5d6c9;
+  background: #f3f7f4;
+  color: var(--ok);
+}
+
+.dictation-feedback.is-bad {
+  border-color: #e2cfcf;
+  background: #f8f3f3;
+  color: var(--danger);
+}
+
+.dictation-feedback .spelling {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.dictation-feedback .spelling strong {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.dictation-next-row { margin-top: 14px; }
+
+.dictation-score {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 8px 0 10px;
+  color: var(--accent-deep);
+}
+
+.dictation-page .hidden { display: none !important; }
+
+/* Mistake notebook on /me */
+.notebook-card {
+  margin: 0 0 18px;
+  padding: 22px 22px 18px;
+}
+
+.notebook-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin-bottom: 12px;
+}
+
+.notebook-head h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.notebook-lead { margin: 0; max-width: 46rem; }
+
+.notebook-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.notebook-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.notebook-filter {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.notebook-filter:hover { text-decoration: none; border-color: var(--accent); color: var(--ink); }
+
+.notebook-filter.is-active {
+  border-color: var(--accent-deep);
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.notebook-table-wrap {
+  overflow-x: auto;
+}
+
+.notebook-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.notebook-table th,
+.notebook-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.notebook-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.notebook-table .spelling { font-weight: 700; }
+
+.notebook-table .wrong { color: var(--danger); }
+
+.notebook-empty {
+  margin: 8px 0 0;
+}
+
+.notebook-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.notebook-row.is-mastered .spelling,
+.notebook-row.is-mastered td {
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .notebook-table th:nth-child(5),
+  .notebook-table td:nth-child(5) {
+    /* keep source visible; allow wrap */
+    white-space: normal;
+  }
+}

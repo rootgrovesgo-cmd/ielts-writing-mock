@@ -618,11 +618,11 @@ a.brand-link:hover { text-decoration: none; opacity: .9; }
 .hub-hero { margin-bottom: 16px; }
 .hub-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
   margin-bottom: 8px;
 }
-@media (max-width: 960px) {
+@media (max-width: 720px) {
   .hub-grid { grid-template-columns: 1fr; }
 }
 .hub-card {

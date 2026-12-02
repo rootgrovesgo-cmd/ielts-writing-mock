@@ -36,6 +36,7 @@ import listening_scoring as ls
 import report_pdf
 import reading_review as rr
 import student_portal as sp
+import dictation
 import pikachu
 import sprout
 import top_average
@@ -68,6 +69,7 @@ NOTION_TOKEN = (os.environ.get("NOTION_TOKEN") or "").strip()
 NOTION_DATABASE_ID = (os.environ.get("NOTION_DATABASE_ID") or "").strip()
 
 access.bind(DATA_DIR)
+dictation.bind(DATA_DIR)
 
 
 @app.template_filter("duration")
@@ -136,6 +138,7 @@ def ensure_storage() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     SUBMISSIONS_DIR.mkdir(parents=True, exist_ok=True)
     access.bind(DATA_DIR)
+    dictation.bind(DATA_DIR)
     if not INDEX_PATH.exists():
         access.atomic_write_json(INDEX_PATH, {"submissions": []})
 
@@ -305,7 +308,11 @@ def clear_student_session() -> None:
 
 def safe_student_next(raw: str | None) -> str:
     nxt = (raw or "").strip()
-    if nxt.startswith("/me") and not nxt.startswith("//") and "\\" not in nxt and ":" not in nxt:
+    if nxt.startswith("//") or "\\" in nxt or ":" in nxt:
+        return url_for("student_home")
+    if nxt == "/dictation" or nxt.startswith("/dictation?"):
+        return nxt
+    if nxt.startswith("/me"):
         return nxt
     return url_for("student_home")
 
@@ -489,6 +496,23 @@ def listening():
     return render_template("listening.html")
 
 
+@app.route("/dictation")
+def dictation_practice():
+    ident = current_student()
+    if not ident:
+        return redirect(url_for("student_home", next="/dictation"))
+    mode = (request.args.get("mode") or "").strip().lower()
+    allowed = {item["id"] for item in dictation.modes_public()}
+    if mode not in allowed:
+        mode = "mixed"
+    return render_template(
+        "dictation.html",
+        modes=dictation.modes_public(),
+        default_mode=mode,
+        student_name=ident.get("candidate_name") or "",
+    )
+
+
 @app.route("/speaking")
 def speaking():
     return render_template("speaking.html")
@@ -510,6 +534,37 @@ def records_gallery(ident: dict | None, attempts: list[dict]) -> tuple[str, dict
     return "pikachu", pikachu.gallery(items)
 
 
+def student_notebook_context(ident: dict | None, attempts: list[dict] | None = None) -> dict:
+    """Backfill historical listening fill-in mistakes, then render this student's notebook."""
+    code_id = (ident or {}).get("invite_code_id") or ""
+    if not code_id:
+        return dictation.notebook_view("")
+    rows = []
+    for item in attempts or []:
+        if (item.get("module") or "").strip().lower() == "listening":
+            rows.append(item)
+    if not rows:
+        for item in (load_index().get("submissions") or []):
+            if item.get("invite_code_id") == code_id and (item.get("module") or "") == "listening":
+                rows.append(item)
+    try:
+        dictation.backfill_listening(
+            code_id,
+            submissions=rows,
+            load_record=load_submission,
+            load_keys_fn=load_listening_keys,
+        )
+    except OSError:
+        log.exception("dictation notebook backfill failed")
+    sort = (request.args.get("nb_sort") or "recent").strip().lower()
+    show = (request.args.get("nb_show") or "all").strip().lower()
+    if sort not in {"recent", "count"}:
+        sort = "recent"
+    if show not in {"all", "open", "mastered"}:
+        show = "all"
+    return dictation.notebook_view(code_id, sort=sort, show=show)
+
+
 @app.route("/me")
 def student_home():
     ident = current_student()
@@ -522,6 +577,7 @@ def student_home():
     attempts = sp.list_own_attempts(load_index(), ident, load_record=load_submission)
     theme, gallery = records_gallery(ident, attempts)
     growth_html = Markup(top_average.render(scores=sp.growth_stack_scores(attempts)))
+    notebook = student_notebook_context(ident, attempts)
     return render_template(
         "student_home.html",
         student_name=ident.get("candidate_name") or "",
@@ -529,6 +585,7 @@ def student_home():
         gallery=gallery,
         gallery_theme=theme,
         top_average_html=growth_html,
+        notebook=notebook,
     )
 
 
@@ -819,6 +876,80 @@ def api_listening_audio(section: str):
     if path.parent != audio_dir.resolve() or not path.is_file():
         return jsonify({"ok": False, "error": "未找到该音频"}), 404
     return send_file(path, mimetype="audio/mpeg", conditional=True, max_age=0, download_name=f"section{token}.mp3")
+
+
+@app.route("/api/dictation/start", methods=["POST"])
+def api_dictation_start():
+    """Start a practice round. Returns item ids and audio URLs, never answers."""
+    err = student_session_error()
+    if err:
+        return err
+    ident = current_student()
+    data = request.get_json(silent=True) or {}
+    mode = data.get("mode") or request.args.get("mode") or "mixed"
+    result = dictation.pick_round(mode, invite_code_id=(ident or {}).get("invite_code_id"))
+    session["dictation_round"] = {
+        "ids": [item["id"] for item in result.get("items") or []],
+        "mode": result.get("mode"),
+    }
+    return jsonify({"ok": True, **result})
+
+
+@app.route("/api/dictation/check", methods=["POST"])
+def api_dictation_check():
+    """Mark one attempt and update the student's notebook. Returns this item's spelling only."""
+    err = student_session_error()
+    if err:
+        return err
+    ident = current_student()
+    data = request.get_json(silent=True) or {}
+    item_id = str(data.get("id") or "").strip()
+    round_info = session.get("dictation_round") or {}
+    allowed = {str(x) for x in (round_info.get("ids") or [])}
+    if not item_id or item_id not in allowed:
+        return jsonify({"ok": False, "error": "本题不在本轮练习中"}), 400
+    item = dictation.get_item(item_id)
+    if not item:
+        return jsonify({"ok": False, "error": "未找到该题"}), 404
+    student = data.get("answer")
+    correct = dictation.mark_attempt(student, item)
+    try:
+        dictation.record_dictation_attempt(
+            (ident or {}).get("invite_code_id") or "",
+            item,
+            student,
+            correct,
+        )
+    except (OSError, ValueError):
+        log.exception("dictation notebook update failed")
+    your = ls.normalize_answer("" if student is None else str(student)) or "未作答"
+    return jsonify(
+        {
+            "ok": True,
+            "correct": bool(correct),
+            "answer": item.get("answer"),
+            "your_answer": your,
+        }
+    )
+
+
+@app.route("/api/dictation/audio/<item_id>")
+def api_dictation_audio(item_id: str):
+    """Stream one dictation clip. Requires a student session or a teacher login."""
+    is_admin = bool(session.get("admin_ok") and admin_credentials_configured())
+    if not is_admin:
+        err = student_session_error()
+        if err:
+            return err
+    if not dictation.valid_item_id(item_id):
+        return jsonify({"ok": False, "error": "未找到该音频"}), 404
+    item = dictation.get_item(item_id)
+    if not item:
+        return jsonify({"ok": False, "error": "未找到该音频"}), 404
+    path = dictation.audio_file_for(item)
+    if not path or not path.is_file():
+        return jsonify({"ok": False, "error": "未找到该音频"}), 404
+    return send_file(path, mimetype="audio/mpeg", conditional=True, max_age=0, download_name=path.name)
 
 
 @app.route("/api/speaking/bank")
@@ -1331,6 +1462,10 @@ def api_listening_submit():
         user_agent=request.headers.get("User-Agent"),
         mode=mode,
     )
+    try:
+        dictation.ingest_listening_submission(ident.get("invite_code_id") or "", record, keys=keys)
+    except OSError:
+        log.exception("dictation notebook ingest failed")
     return jsonify(student_listening_result(record))
 
 
@@ -1490,6 +1625,7 @@ def admin_student_records(cid: str):
     attempts = sp.list_own_attempts(load_index(), ident, load_record=load_submission)
     theme, gallery = records_gallery(ident, attempts)
     growth_html = Markup(top_average.render(scores=sp.growth_stack_scores(attempts)))
+    notebook = student_notebook_context(ident, attempts)
     return render_template(
         "student_home.html",
         student_name=ident.get("candidate_name") or "",
@@ -1497,6 +1633,7 @@ def admin_student_records(cid: str):
         gallery=gallery,
         gallery_theme=theme,
         top_average_html=growth_html,
+        notebook=notebook,
         admin_preview=True,
         preview_code_id=cid,
         preview_code=invite.get("code") or "",

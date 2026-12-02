@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{% if admin_preview %}学生记录主页 · {{ student_name }}{% else %}我的记录{% endif %} · Rosette Exclusive Mock Exam</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='dictation.css') }}" />
 </head>
 <body>
   {% if admin_preview %}
@@ -36,14 +37,69 @@
     <section class="card setup-card hub-hero">
       <p class="eyebrow">My records</p>
       <h1>你好，{{ student_name }}</h1>
-      <p class="muted lead">这里只列出你已经交过的写作、阅读和听力答卷。点「查看整卷」会回到原来的机考界面回顾，答案已填入且不可修改；阅读和听力还可查看标准答案、解析和错题。阅读 C 套、D 套如果还有没做完的题，可以点「继续作答」补做未答的题目，再次交卷后同一条记录的成绩会更新。写作在教师评分后，打开「查看整卷」即可看到总分、分项分数和评语。口语练习不会保存在此。</p>
+      <p class="muted lead">这里只列出你已经交过的写作、阅读和听力答卷。点「查看整卷」会回到原来的机考界面回顾，答案已填入且不可修改；阅读和听力还可查看标准答案、解析和错题。阅读 C 套、D 套如果还有没做完的题，可以点「继续作答」补做未答的题目，再次交卷后同一条记录的成绩会更新。写作在教师评分后，打开「查看整卷」即可看到总分、分项分数和评语。听写训练里答错的词，以及听力模考填空题答错或空着的词，会自动整理到本页的错题本。口语练习不会保存在此。</p>
       <div class="student-start-links">
         <a class="btn ghost sm" href="/writing">写作模考</a>
         <a class="btn ghost sm" href="/reading">阅读模考</a>
         <a class="btn ghost sm" href="/listening">听力模考</a>
+        <a class="btn ghost sm" href="/dictation">听写训练</a>
         <a class="btn ghost sm" href="/speaking">口语题库</a>
         <a class="btn ghost sm" href="/">返回首页</a>
       </div>
+    </section>
+
+
+    <section class="card notebook-card" aria-label="听写与听力填空错题本">
+      <div class="notebook-head">
+        <div>
+          <p class="eyebrow">Mistake notebook</p>
+          <h2>错题本</h2>
+          <p class="muted notebook-lead">听写训练里键错的单词或词组，以及听力模考中填空、完成类题目答错或未作答的正确答案，会按词归并到这里。选择题不会进入错题本。同一词在听写里累计答对 2 次后标为已掌握，并退出默认练习队列。</p>
+        </div>
+        <div class="notebook-actions">
+          {% if not admin_preview %}
+          <a class="btn sm" href="/dictation?mode=mistakes">练习这些错题</a>
+          <a class="btn ghost sm" href="/dictation">听写训练</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="notebook-filters">
+        {% set qs_base = "?nb_sort=" ~ notebook.sort ~ "&nb_show=" %}
+        {% set qs_sort = "?nb_show=" ~ notebook.show ~ "&nb_sort=" %}
+        <a class="notebook-filter{% if notebook.sort == 'recent' %} is-active{% endif %}" href="{{ qs_sort }}recent">按最近</a>
+        <a class="notebook-filter{% if notebook.sort == 'count' %} is-active{% endif %}" href="{{ qs_sort }}count">按次数</a>
+        <a class="notebook-filter{% if notebook.show == 'all' %} is-active{% endif %}" href="{{ qs_base }}all">全部</a>
+        <a class="notebook-filter{% if notebook.show == 'open' %} is-active{% endif %}" href="{{ qs_base }}open">未掌握</a>
+        <a class="notebook-filter{% if notebook.show == 'mastered' %} is-active{% endif %}" href="{{ qs_base }}mastered">已掌握</a>
+      </div>
+      {% if notebook.entries %}
+      <div class="notebook-table-wrap">
+        <table class="notebook-table">
+          <thead>
+            <tr>
+              <th>正确拼写</th>
+              <th>最近一次错写</th>
+              <th>错误次数</th>
+              <th>来源</th>
+              <th>最近时间</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in notebook.entries %}
+            <tr class="notebook-row{% if row.mastered %} is-mastered{% endif %}">
+              <td class="spelling">{{ row.answer }}{% if row.mastered %}<span class="notebook-badge">已掌握</span>{% endif %}</td>
+              <td class="wrong">{{ row.last_wrong }}</td>
+              <td>{{ row.wrong_count }}</td>
+              <td>{{ row.source_label }}</td>
+              <td>{{ row.last_at_label }} · Asia/Shanghai</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="muted notebook-empty">还没有听写或听力填空错题。听写练错的词，以及听力模考里填空题答错或空着的词，会自动出现在这里。</p>
+      {% endif %}
     </section>
 
     <div class="records-progress-row">

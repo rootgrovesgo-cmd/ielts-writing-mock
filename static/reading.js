@@ -52,6 +52,7 @@
     btnStart: document.getElementById("btnStart"),
     btnPause: document.getElementById("btnPause"),
     btnSubmit: document.getElementById("btnSubmit"),
+    btnResumeSubmit: document.getElementById("btnResumeSubmit"),
     btnQuit: document.getElementById("btnQuit"),
     btnAgain: document.getElementById("btnAgain"),
     btnReviewMistakes: document.getElementById("btnReviewMistakes"),
@@ -1626,7 +1627,7 @@
     el.timer.textContent = "--:--";
     el.timer.classList.remove("warn", "danger");
     el.modeLabel.textContent = "Ready";
-    el.btnSubmit.disabled = false;
+    setSubmitButtonsDisabled(false);
   }
 
   function beginFromState() {
@@ -1954,6 +1955,11 @@
     }
   }
 
+  function setSubmitButtonsDisabled(disabled) {
+    if (el.btnSubmit) el.btnSubmit.disabled = !!disabled;
+    if (el.btnResumeSubmit) el.btnResumeSubmit.disabled = !!disabled;
+  }
+
   async function submitAnswers(auto) {
     if (state.attemptReview) return;
     if (state.submitted) return;
@@ -2001,7 +2007,7 @@
       payload.resume_sid = state.resumeSid;
     }
 
-    el.btnSubmit.disabled = true;
+    setSubmitButtonsDisabled(true);
     try {
       const res = await fetch("/api/reading/submit", {
         method: "POST",
@@ -2032,7 +2038,7 @@
         state.tickId = setInterval(tick, 1000);
       }
       showBanner("Submission failed. Please check your connection and try again, or contact your teacher.", "error");
-      el.btnSubmit.disabled = false;
+      setSubmitButtonsDisabled(false);
       window.onbeforeunload = function () {
         if (state.running && !state.submitted) return "The test is in progress. Are you sure you want to leave?";
       };
@@ -2084,10 +2090,14 @@
       setCurrent(nav[idx + 1], true);
     }
   });
-  el.btnSubmit.addEventListener("click", () => {
+  function confirmAndSubmit() {
+    if (state.attemptReview) return;
     const u = unansweredCount();
     const f = flaggedCount();
     let msg = "Are you sure you want to submit? You cannot change your answers after submitting.";
+    if (state.resumeContinue) {
+      msg = "确定再次交卷吗？同一条记录的成绩会更新，已作答的题目不会被改动。";
+    }
     if (u || f) {
       msg += "\n\n";
       if (u) msg += u + " question(s) not answered. ";
@@ -2095,7 +2105,9 @@
     }
     if (!confirm(msg)) return;
     submitAnswers(false);
-  });
+  }
+  el.btnSubmit.addEventListener("click", confirmAndSubmit);
+  if (el.btnResumeSubmit) el.btnResumeSubmit.addEventListener("click", confirmAndSubmit);
   el.btnQuit.addEventListener("click", () => {
     if (state.resumeContinue) {
       window.location.href = reviewBackHref();
@@ -2381,6 +2393,7 @@
     if (el.modeLabel) el.modeLabel.textContent = "回顾模式";
     if (el.btnPause) el.btnPause.classList.add("hidden");
     if (el.btnSubmit) el.btnSubmit.classList.add("hidden");
+    if (el.btnResumeSubmit) el.btnResumeSubmit.classList.add("hidden");
     if (el.btnQuit) el.btnQuit.classList.add("hidden");
     if (el.btnFlag) el.btnFlag.classList.add("hidden");
     if (el.btnReview) {
@@ -2452,6 +2465,11 @@
       el.btnSubmit.classList.remove("hidden");
       el.btnSubmit.disabled = false;
       el.btnSubmit.textContent = "再次交卷";
+    }
+    if (el.btnResumeSubmit) {
+      el.btnResumeSubmit.classList.remove("hidden");
+      el.btnResumeSubmit.disabled = false;
+      el.btnResumeSubmit.textContent = "再次交卷";
     }
     if (el.btnQuit) {
       el.btnQuit.classList.remove("hidden");

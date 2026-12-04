@@ -3,11 +3,18 @@
 body.reading-page.exam-on {
   overflow: hidden;
   height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 body.reading-page.exam-on .site-footer { display: none; }
 body.reading-page.exam-on .topbar {
   position: relative;
   flex-shrink: 0;
+}
+body.reading-page.exam-on .reading-shell {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
 }
 
 .reading-shell {
@@ -649,7 +656,9 @@ body.reading-page.attempt-review.exam-on {
 }
 body.reading-page.attempt-review.exam-on .review-mode-banner { flex-shrink: 0; }
 body.reading-page.attempt-review.exam-on .reading-shell {
-  height: calc(100vh - 64px - 48px);
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
 }
 
 /* Resume-after-submit for Reading Set C / Set D */
@@ -659,8 +668,14 @@ body.reading-page.resume-continue.exam-on {
 }
 body.reading-page.resume-continue.exam-on .review-mode-banner { flex-shrink: 0; }
 body.reading-page.resume-continue.exam-on .reading-shell {
-  height: calc(100vh - 64px - 48px);
+  /* Fill leftover viewport so the palette 「再次交卷」 is not clipped
+     when the resume banner wraps taller than a fixed 48px offset. */
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
 }
+body.resume-continue #btnResumeSubmit { display: inline-flex; }
+body.attempt-review #btnResumeSubmit { display: none !important; }
 body.resume-continue .timer-label,
 body.resume-continue #timer,
 body.resume-continue #btnPause { display: none !important; }

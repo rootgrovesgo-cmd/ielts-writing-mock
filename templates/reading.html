@@ -89,6 +89,7 @@
       <span class="review-mode-links">
         <a class="btn secondary sm" href="{{ review.back_href if review and review.back_href else '/me' }}">{{ review.back_label if review and review.back_label else '返回我的记录' }}</a>
         <a class="btn secondary sm" href="/reading">再做一套新题</a>
+        <button type="button" id="btnResumeSubmit" class="btn ok sm{% if not review or not review.resume_continue %} hidden{% endif %}">再次交卷</button>
       </span>
     </div>
   </div>

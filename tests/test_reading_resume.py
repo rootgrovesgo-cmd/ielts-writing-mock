@@ -144,6 +144,9 @@ class ReadingResumeFlowTests(StudentPortalTestCase):
             self.assertIn("继续作答", html)
             self.assertIn("resume-continue", html)
             self.assertNotIn("attempt-review", html)
+            self.assertIn("再次交卷", html)
+            self.assertIn('id="btnSubmit"', html)
+            self.assertIn("btnResumeSubmit", html)
             # Continue mode must not dump keys into the page shell.
             self.assertNotIn("题干关键词", html)
 
@@ -275,6 +278,65 @@ class ReadingResumeFlowTests(StudentPortalTestCase):
         home = self.client.get("/me").get_data(as_text=True)
         self.assertNotIn(f"/me/submission/{sid}/continue", home)
         self.assertIn(f"{total}/{total}", home)
+
+    def test_resubmit_after_filling_remaining_can_leave_some_blank(self):
+        """Students may click 再次交卷 after continuing, even if some items stay blank."""
+        self._create_code()
+        self._login()
+        self._start(module="reading")
+        official = official_for("set-d")
+        first = self._submit_set("set-d", self._partial_answers("set-d", 2))
+        self.assertEqual(first.status_code, 200)
+        body = first.get_json()
+        sid = body["id"]
+        stamp = appmod.load_submission(sid)["timestamp"]
+        used = appmod.load_submission(sid)["time_used_seconds"]
+        score1 = body["score"]
+
+        filled = self._partial_answers("set-d", 2)
+        # Fill the next few blanks the way a student would after 继续作答.
+        filled["3"] = official[3]
+        filled["4"] = official[4]
+        # Leave the rest unanswered; current design still allows 再次交卷.
+        resub = self.client.post(
+            "/api/reading/submit",
+            json={
+                "candidate_name": "Ada Student",
+                "mode": "full",
+                "prompt_set_id": "set-d",
+                "resume_sid": sid,
+                "answers": filled,
+                "time_used_seconds": 1,
+            },
+        )
+        self.assertEqual(resub.status_code, 200)
+        out = resub.get_json()
+        self.assertTrue(out["ok"])
+        self.assertEqual(out["id"], sid)
+        self.assertGreater(out["score"], score1)
+        self.assertLess(out["score"], out["total"])
+
+        saved = appmod.load_submission(sid)
+        self.assertEqual(saved["timestamp"], stamp)
+        self.assertEqual(saved["time_used_seconds"], used)
+        self.assertEqual(saved["answers"]["1"], official[1])
+        self.assertEqual(saved["answers"]["2"], official[2])
+        self.assertEqual(saved["answers"]["3"], official[3])
+        self.assertEqual(saved["answers"]["4"], official[4])
+        self.assertEqual((saved["answers"].get("5") or "").strip(), "")
+        self.assertTrue(sp.can_resume_reading(saved))
+        home = self.client.get("/me").get_data(as_text=True)
+        self.assertIn(f"/me/submission/{sid}/continue", home)
+
+        page = self.client.get(f"/me/submission/{sid}/continue")
+        self.assertEqual(page.status_code, 200)
+        html = page.get_data(as_text=True)
+        self.assertIn("再次交卷", html)
+        self.assertIn("btnResumeSubmit", html)
+        self.assertIn('id="btnSubmit"', html)
+        # The banner button is visible in continue mode (not hidden).
+        self.assertRegex(html, r'id="btnResumeSubmit"[^>]*class="btn ok sm"')
+        self.assertNotIn('id="btnResumeSubmit" class="btn ok sm hidden"', html)
 
     def test_highlights_are_returned_on_resume_payload(self):
         self._create_code()
@@ -468,6 +530,37 @@ class ReadingResumeClientTests(unittest.TestCase):
         css = (ROOT / "static" / "reading.css").read_text(encoding="utf-8")
         self.assertIn("body.reading-page.resume-continue.exam-on", css)
         self.assertIn("body.reading-page.reading-theme-c .passage-body mark.hl", css)
+
+    def test_resume_submit_buttons_stay_visible_and_wired(self):
+        """After finishing remaining questions, 再次交卷 must stay clickable."""
+        css = (ROOT / "static" / "reading.css").read_text(encoding="utf-8")
+        # Flex layout fills leftover viewport; a fixed 64+48 offset clips the palette
+        # when the resume banner wraps taller than 48px.
+        self.assertIn("body.reading-page.exam-on", css)
+        self.assertIn("display: flex", css)
+        self.assertIn("flex-direction: column", css)
+        resume_shell = css.split("body.reading-page.resume-continue.exam-on .reading-shell")[1].split("}")[0]
+        self.assertIn("flex: 1 1 auto", resume_shell)
+        self.assertIn("height: auto", resume_shell)
+        self.assertNotIn("64px - 48px", resume_shell)
+        self.assertIn("body.resume-continue #btnResumeSubmit", css)
+
+        self.assertIn('id="btnResumeSubmit"', self.html)
+        self.assertIn("再次交卷", self.html)
+        self.assertIn("confirmAndSubmit", self.js)
+        chrome = function_body(self.js, "applyResumeChrome")
+        self.assertIn('el.btnSubmit.textContent = "再次交卷"', chrome)
+        self.assertIn("el.btnSubmit.disabled = false", chrome)
+        self.assertIn("el.btnResumeSubmit", chrome)
+        self.assertIn("classList.remove(\"hidden\")", chrome)
+        confirm = function_body(self.js, "confirmAndSubmit")
+        self.assertIn("submitAnswers(false)", confirm)
+        self.assertIn("if (state.attemptReview) return", confirm)
+        self.assertIn("el.btnSubmit.addEventListener(\"click\", confirmAndSubmit)", self.js)
+        self.assertIn("el.btnResumeSubmit.addEventListener(\"click\", confirmAndSubmit)", self.js)
+        submit = function_body(self.js, "submitAnswers")
+        self.assertIn("payload.resume_sid = state.resumeSid", submit)
+        self.assertIn("setSubmitButtonsDisabled(true)", submit)
 
 
 if __name__ == "__main__":

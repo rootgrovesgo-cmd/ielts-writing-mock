@@ -114,6 +114,7 @@
       else hide(hfGapHint);
     }
     syncPillActive(hfTypePills);
+    if (typeof measureTrackStage === "function") measureTrackStage();
   }
 
   function clearHfFormQuiet() {
@@ -136,35 +137,150 @@
     }
   }
 
+  var labelSwapTimer = null;
   function updateSelectedLabel() {
     if (!moduleSelected) return;
+    var next;
     if (selectedHfForm()) {
-      moduleSelected.textContent = "当前未选择此板块，请点选一个模块，或练习错题。";
+      next = "当前未选择此板块，请点选一个模块，或练习错题。";
+    } else if (mistakesMode && mistakesMode.checked) {
+      next = "已选：练习错题";
+    } else {
+      var input = selectedModuleInput();
+      var label = (input && input.getAttribute("data-label")) || "Part 1 · 6.5";
+      next = "已选：" + label;
+    }
+    if (moduleSelected.textContent === next) return;
+    if (labelSwapTimer) {
+      window.clearTimeout(labelSwapTimer);
+      labelSwapTimer = null;
+    }
+    var preferReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (preferReduce) {
+      moduleSelected.classList.remove("is-swap");
+      moduleSelected.textContent = next;
       return;
     }
-    if (mistakesMode && mistakesMode.checked) {
-      moduleSelected.textContent = "已选：练习错题";
-      return;
-    }
-    var input = selectedModuleInput();
-    var label = (input && input.getAttribute("data-label")) || "Part 1 · 6.5";
-    moduleSelected.textContent = "已选：" + label;
+    moduleSelected.classList.add("is-swap");
+    labelSwapTimer = window.setTimeout(function () {
+      moduleSelected.textContent = next;
+      void moduleSelected.offsetWidth;
+      moduleSelected.classList.remove("is-swap");
+      labelSwapTimer = null;
+    }, 140);
+  }
+
+  function triggerCellSheen(cell) {
+    if (!cell) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    cell.classList.remove("is-sheen");
+    void cell.offsetWidth;
+    cell.classList.add("is-sheen");
+    window.setTimeout(function () { cell.classList.remove("is-sheen"); }, 720);
   }
 
   function syncModuleCells() {
     var moduleOn = !selectedHfForm() && !(mistakesMode && mistakesMode.checked);
     document.querySelectorAll(".module-cell").forEach(function (label) {
       var input = label.querySelector("input");
-      label.classList.toggle("is-selected", !!(moduleOn && input && input.checked));
+      var on = !!(moduleOn && input && input.checked);
+      var was = label.classList.contains("is-selected");
+      label.classList.toggle("is-selected", on);
+      if (on && !was) triggerCellSheen(label);
     });
     if (moduleBlock) moduleBlock.classList.toggle("is-active", moduleOn || !!(mistakesMode && mistakesMode.checked));
     if (hfBlock) hfBlock.classList.toggle("is-active", !!selectedHfForm());
+    syncTrackTabs();
     updateSelectedLabel();
     updatePartHint();
+    moveSelectionPill();
   }
 
-  function setTrack(track) {
-    // track: "module" | "mistakes" | "hf"
+  var tabModule = document.getElementById("tabModule");
+  var tabHf = document.getElementById("tabHf");
+  var trackSwitch = document.getElementById("trackSwitch");
+  var trackStage = document.getElementById("trackStage");
+  var selectionPill = document.getElementById("moduleSelectionPill");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var trackHeightReady = false;
+  var pillReady = false;
+
+  function moveSelectionPill() {
+    if (!selectionPill || !moduleGrid) return;
+    var selected = moduleGrid.querySelector(".module-cell.is-selected");
+    if (!selected) {
+      selectionPill.classList.remove("is-on");
+      return;
+    }
+    var gr = moduleGrid.getBoundingClientRect();
+    var cr = selected.getBoundingClientRect();
+    var x = cr.left - gr.left;
+    var y = cr.top - gr.top;
+    if (!pillReady || reduceMotion) {
+      selectionPill.style.transition = "none";
+      selectionPill.style.width = cr.width + "px";
+      selectionPill.style.height = cr.height + "px";
+      selectionPill.style.transform = "translate(" + x + "px, " + y + "px)";
+      selectionPill.classList.add("is-on");
+      // force reflow then restore transition
+      void selectionPill.offsetWidth;
+      selectionPill.style.transition = "";
+      pillReady = true;
+      return;
+    }
+    selectionPill.style.width = cr.width + "px";
+    selectionPill.style.height = cr.height + "px";
+    selectionPill.style.transform = "translate(" + x + "px, " + y + "px)";
+    selectionPill.classList.add("is-on");
+  }
+
+  var panelSwitchTimer = null;
+  var panelEnterTimer = null;
+  var panelLeaveTimer = null;
+
+  function syncTrackChrome() {
+    var hfOn = !!selectedHfForm();
+    if (tabModule) tabModule.setAttribute("aria-selected", hfOn ? "false" : "true");
+    if (tabHf) tabHf.setAttribute("aria-selected", hfOn ? "true" : "false");
+    if (trackSwitch) trackSwitch.classList.toggle("is-hf", hfOn);
+  }
+
+  function syncTrackTabs(opts) {
+    opts = opts || {};
+    var hfOn = !!selectedHfForm();
+    syncTrackChrome();
+    if (!opts.skipPanels && !(trackStage && trackStage.classList.contains("is-switching"))) {
+      if (moduleBlock) {
+        moduleBlock.classList.toggle("is-shown", !hfOn);
+        moduleBlock.classList.remove("is-leaving", "is-entering");
+      }
+      if (hfBlock) {
+        hfBlock.classList.toggle("is-shown", hfOn);
+        hfBlock.classList.remove("is-leaving", "is-entering");
+      }
+    }
+    if (!opts.skipMeasure) measureTrackStage();
+  }
+
+  function measureTrackStage() {
+    if (!trackStage) return;
+    var shown = trackStage.querySelector(".setup-panel.is-shown:not(.is-leaving)") ||
+      trackStage.querySelector(".setup-panel.is-shown") ||
+      (!selectedHfForm() ? moduleBlock : hfBlock);
+    if (!shown) return;
+    if (reduceMotion || !trackHeightReady) {
+      trackStage.style.height = "auto";
+      return;
+    }
+    var from = trackStage.getBoundingClientRect().height;
+    trackStage.style.height = from + "px";
+    requestAnimationFrame(function () {
+      var to = shown.scrollHeight;
+      trackStage.style.height = to + "px";
+    });
+  }
+
+  function applyTrackInputs(track) {
     var hfOn = track === "hf";
     var mistakesOn = track === "mistakes";
     if (mistakesMode) mistakesMode.checked = mistakesOn;
@@ -177,8 +293,123 @@
     } else {
       restoreLastModule();
     }
+  }
+
+  function setTrack(track) {
+    // track: "module" | "mistakes" | "hf"
+    if (panelSwitchTimer) {
+      window.clearTimeout(panelSwitchTimer);
+      panelSwitchTimer = null;
+    }
+    if (panelEnterTimer) {
+      window.clearTimeout(panelEnterTimer);
+      panelEnterTimer = null;
+    }
+    if (panelLeaveTimer) {
+      window.clearTimeout(panelLeaveTimer);
+      panelLeaveTimer = null;
+    }
+
+    var toPanel = track === "hf" ? hfBlock : moduleBlock;
+    var fromPanel = trackStage ? trackStage.querySelector(".setup-panel.is-shown:not(.is-leaving)") : null;
+    if (!fromPanel && trackStage) fromPanel = trackStage.querySelector(".setup-panel.is-shown");
+    var canCrossfade = !reduceMotion && trackHeightReady && trackStage && toPanel && fromPanel &&
+      fromPanel !== toPanel && (track === "hf" || track === "module");
+
+    applyTrackInputs(track);
     updateHfUi();
-    syncModuleCells();
+    syncTrackChrome();
+    if (moduleBlock) moduleBlock.classList.toggle("is-active", track !== "hf");
+    if (hfBlock) hfBlock.classList.toggle("is-active", track === "hf");
+    updateSelectedLabel();
+    updatePartHint();
+
+    function syncCellSelection() {
+      document.querySelectorAll(".module-cell").forEach(function (label) {
+        var input = label.querySelector("input");
+        var moduleOn = track !== "hf" && !(mistakesMode && mistakesMode.checked);
+        var on = !!(moduleOn && input && input.checked);
+        var was = label.classList.contains("is-selected");
+        label.classList.toggle("is-selected", on);
+        if (on && !was) triggerCellSheen(label);
+      });
+    }
+
+    if (!canCrossfade) {
+      if (moduleBlock) {
+        moduleBlock.classList.toggle("is-shown", track !== "hf");
+        moduleBlock.classList.remove("is-leaving", "is-entering");
+      }
+      if (hfBlock) {
+        hfBlock.classList.toggle("is-shown", track === "hf");
+        hfBlock.classList.remove("is-leaving", "is-entering");
+      }
+      if (track === "mistakes" && moduleBlock) {
+        moduleBlock.classList.add("is-shown");
+        if (hfBlock) hfBlock.classList.remove("is-shown");
+      }
+      syncCellSelection();
+      measureTrackStage();
+      moveSelectionPill();
+      return;
+    }
+
+    // Sequential in-place fade: one panel at a time (no title stack). Shell stays put.
+    var fromH = Math.max(trackStage.getBoundingClientRect().height, 192);
+    toPanel.classList.remove("is-leaving", "is-entering");
+
+    // Measure target while hidden.
+    toPanel.style.display = "block";
+    toPanel.style.visibility = "hidden";
+    toPanel.style.position = "absolute";
+    toPanel.style.opacity = "0";
+    toPanel.style.pointerEvents = "none";
+    toPanel.classList.add("is-shown");
+    var toH = Math.max(toPanel.scrollHeight, 192);
+    toPanel.classList.remove("is-shown");
+    toPanel.style.display = "";
+    toPanel.style.visibility = "";
+    toPanel.style.position = "";
+    toPanel.style.opacity = "";
+    toPanel.style.pointerEvents = "";
+
+    trackStage.style.height = fromH + "px";
+    trackStage.classList.add("is-switching");
+    trackStage.classList.remove("to-module", "to-hf");
+
+    // Phase 1: fade old out in-flow (still the only shown panel).
+    fromPanel.classList.add("is-leaving");
+    fromPanel.classList.remove("is-entering");
+    toPanel.classList.remove("is-shown", "is-entering", "is-leaving");
+
+    syncCellSelection();
+    moveSelectionPill();
+
+    requestAnimationFrame(function () {
+      trackStage.style.height = toH + "px";
+    });
+
+    // Phase 2: only after leave finished — swap to new and fade in (never both readable).
+    panelSwitchTimer = window.setTimeout(function () {
+      fromPanel.classList.remove("is-shown", "is-leaving");
+      toPanel.classList.add("is-shown", "is-entering");
+      void toPanel.offsetWidth;
+      requestAnimationFrame(function () {
+        toPanel.classList.remove("is-entering");
+        moveSelectionPill();
+      });
+      panelSwitchTimer = null;
+    }, 130);
+
+    panelEnterTimer = window.setTimeout(function () {
+      trackStage.classList.remove("is-switching");
+      trackStage.style.height = Math.max(toPanel.scrollHeight, 192) + "px";
+      requestAnimationFrame(function () {
+        trackStage.style.height = "auto";
+        moveSelectionPill();
+      });
+      panelEnterTimer = null;
+    }, 360);
   }
 
   function selectedMode() {
@@ -596,18 +827,58 @@
   syncPillActive(hfFormPills);
   syncPillActive(hfTypePills);
 
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion) {
-    document.querySelectorAll(".setup-panel.magic-card").forEach(function (panel) {
-      panel.addEventListener("pointermove", function (event) {
-        var rect = panel.getBoundingClientRect();
-        panel.style.setProperty("--glow-x", event.clientX - rect.left + "px");
-        panel.style.setProperty("--glow-y", event.clientY - rect.top + "px");
-      });
-      panel.addEventListener("pointerleave", function () {
-        panel.style.setProperty("--glow-x", "50%");
-        panel.style.setProperty("--glow-y", "0px");
-      });
+  if (tabModule) {
+    tabModule.addEventListener("click", function () {
+      setTrack("module");
     });
   }
+  if (tabHf) {
+    tabHf.addEventListener("click", function () {
+      if (!selectedHfForm()) {
+        var choice = document.querySelector('input[name="dictationHfForm"][value="choice"]');
+        if (choice) choice.checked = true;
+        syncPillActive(hfFormPills);
+      }
+      setTrack("hf");
+    });
+  }
+  if (trackStage) {
+    trackStage.addEventListener("transitionend", function (event) {
+      if (event.target === trackStage && event.propertyName === "height") {
+        trackStage.style.height = "auto";
+      }
+    });
+  }
+
+  if (!reduceMotion) {
+    if (trackStage) {
+      trackStage.addEventListener("pointermove", function (event) {
+        var rect = trackStage.getBoundingClientRect();
+        trackStage.style.setProperty("--glow-x", event.clientX - rect.left + "px");
+        trackStage.style.setProperty("--glow-y", event.clientY - rect.top + "px");
+      });
+      trackStage.addEventListener("pointerleave", function () {
+        trackStage.style.setProperty("--glow-x", "50%");
+        trackStage.style.setProperty("--glow-y", "0px");
+      });
+    }
+    if (moduleGrid) {
+      moduleGrid.addEventListener("pointermove", function (event) {
+        var cell = event.target.closest ? event.target.closest(".module-cell") : null;
+        if (!cell || !moduleGrid.contains(cell)) return;
+        var rect = cell.getBoundingClientRect();
+        cell.style.setProperty("--glow-x", event.clientX - rect.left + "px");
+        cell.style.setProperty("--glow-y", event.clientY - rect.top + "px");
+      });
+    }
+  }
+
+  window.setTimeout(function () {
+    trackHeightReady = true;
+    moveSelectionPill();
+  }, 40);
+
+  window.addEventListener("resize", function () {
+    moveSelectionPill();
+  });
 })();

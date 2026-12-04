@@ -29,24 +29,94 @@
     <section id="setupPanel" class="card setup-card dictation-setup">
       <p class="eyebrow">Academic Listening</p>
       <h1>听写训练</h1>
-      <p class="muted lead">播放短音频，立即键入你听到的单词或词组，当场判断对错。可重播，不限时，不计分数段。答错的词会自动进入「我的记录」里的错题本。</p>
+      <p class="muted lead">直接点选一个听写模块，或改练错题、近期高频答案词。播放短音频后立即作答，当场判断对错。可重播，不限时，不计分数段。按 Part 与分数档练习时，答错的词会自动进入「我的记录」里的错题本。近期高频答案词的选择与整句填空暂不写入错题本。档次只按单词和词组难度划分，音频为同一英式发音、正常语速。</p>
 
-      <div class="muted" style="margin-bottom:8px;font-weight:600">本轮类别</div>
-      <div class="mode-pills dictation-modes" id="modePills">
-        {% for mode in modes %}
-        <label{% if mode.id == default_mode %} class="active"{% endif %}>
-          <input type="radio" name="dictationMode" value="{{ mode.id }}"{% if mode.id == default_mode %} checked{% endif %} />
-          {{ mode.label }}
-        </label>
-        {% endfor %}
-      </div>
+      <section class="setup-panel magic-card{% if default_mode != 'mistakes' and not default_hf_form %} is-active{% elif default_mode == 'mistakes' %} is-active{% endif %}" id="moduleBlock" aria-labelledby="modulePanelTitle">
+        <h2 class="setup-panel-title" id="modulePanelTitle">按 Part 与分数档听写</h2>
+        <p class="hint">十二个模块一次点选即可：行是 Part 1–4（对应听力 Section 1–4），列是 6.5 分、7.0–7.5 分、8.0 分。点中一格就同时选定 Part 和分数档。</p>
 
-      <p class="hint" style="margin-top:14px">每轮约 10 题，可连续再来一轮。「练习错题」只抽你错题本里还未掌握的词（听写中累计答对 2 次即视为已掌握）。音频为英式发音，答案按听力填空的规则判分。</p>
+        <div class="module-grid" id="moduleGrid">
+          <div class="module-grid-head" aria-hidden="true">
+            <div class="module-corner"></div>
+            <div class="module-col-heads">
+              {% for band in bands %}
+              <div class="module-col-head">{{ band.label }} 分</div>
+              {% endfor %}
+            </div>
+          </div>
+          {% for part in parts %}
+          <div class="module-row">
+            <div class="module-row-head">
+              <span class="module-row-title">Part {{ part.id }}</span>
+              <span class="module-row-sub">对应 Section {{ part.id }}</span>
+            </div>
+            <div class="module-row-cells">
+              {% for band in bands %}
+              {% set mode_id = 'p' ~ part.id ~ '-' ~ band.token %}
+              <label class="module-cell{% if default_mode == mode_id and not default_hf_form %} is-selected{% endif %}">
+                <input type="radio" name="dictationModule" value="{{ mode_id }}" data-part="{{ part.id }}" data-band="{{ band.id }}" data-label="Part {{ part.id }} · {{ band.label }}" aria-label="Part {{ part.id }} · {{ band.label }} 分"{% if default_mode == mode_id and not default_hf_form %} checked{% endif %} />
+                <span class="module-cell-band">{{ band.label }}</span>
+                <span class="module-cell-part">Part {{ part.id }}</span>
+                <span class="module-cell-mark" aria-hidden="true">已选</span>
+              </label>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <p class="module-selected" id="moduleSelected">{% if default_hf_form %}当前未选择此板块，请点选一个模块，或练习错题。{% elif default_mode == 'mistakes' %}已选：练习错题{% else %}已选：Part {{ default_part }} · {% for band in bands %}{% if band.id == default_band %}{{ band.label }}{% endif %}{% endfor %}{% endif %}</p>
+        <p class="hint part-hint{% if default_mode == 'mistakes' or default_hf_form %} hidden{% endif %}" id="partHint">{% for part in parts %}{% if part.id == default_part %}{{ part.hint }}{% endif %}{% endfor %}</p>
+
+        <div class="mode-block mistakes-block">
+          <div class="muted mode-heading">或练习错题</div>
+          <div class="mode-pills dictation-modes" id="mistakesPills">
+            <label{% if default_mode == 'mistakes' %} class="active"{% endif %}>
+              <input type="checkbox" name="dictationMistakes" id="mistakesMode"{% if default_mode == 'mistakes' %} checked{% endif %} />
+              练习错题
+            </label>
+          </div>
+          <p class="hint">只抽你错题本里还未掌握、且词库中有音频的词。听写中累计答对 2 次即视为已掌握。</p>
+        </div>
+      </section>
+
+      <section class="setup-panel hf-block magic-card{% if default_hf_form %} is-active{% endif %}" id="hfBlock" aria-labelledby="hfPanelTitle">
+        <h2 class="setup-panel-title" id="hfPanelTitle">近期高频答案词</h2>
+        <p class="hint">练近期听力里常见的答案词类型（名词、场景词、数字与日期等）。句子均为原创练习，不是某套官方真题的原句或原录音。本板块暂不写入错题本。</p>
+        <div class="mode-pills dictation-modes" id="hfFormPills">
+          <label{% if default_hf_form == 'choice' %} class="active"{% endif %}>
+            <input type="radio" name="dictationHfForm" value="choice"{% if default_hf_form == 'choice' %} checked{% endif %} />
+            选择
+          </label>
+          <label{% if default_hf_form == 'gap' %} class="active"{% endif %}>
+            <input type="radio" name="dictationHfForm" value="gap"{% if default_hf_form == 'gap' %} checked{% endif %} />
+            填空
+          </label>
+        </div>
+        <div id="hfTypeBlock" class="hf-type-block{% if default_hf_form != 'choice' %} hidden{% endif %}">
+          <div class="muted mode-heading">转换形式</div>
+          <div class="mode-pills dictation-modes" id="hfTypePills">
+            <label{% if default_hf_type == 'all' or not default_hf_type %} class="active"{% endif %}>
+              <input type="radio" name="dictationHfType" value="all"{% if default_hf_type == 'all' or not default_hf_type %} checked{% endif %} />
+              全部混合
+            </label>
+            {% for t in hf_types %}
+            <label{% if default_hf_type == t.id %} class="active"{% endif %}>
+              <input type="radio" name="dictationHfType" value="{{ t.id }}"{% if default_hf_type == t.id %} checked{% endif %} />
+              {{ t.label }}
+            </label>
+            {% endfor %}
+          </div>
+          <p class="hint">选择形式练习剑桥雅思真题里常见的同义替换与转换。选出与题干表达意义对应、并且在录音中出现的一项。提交后会说明本题的转换形式和对应关系。</p>
+        </div>
+        <p class="hint{% if default_hf_form != 'gap' %} hidden{% endif %}" id="hfGapHint">填空形式会播放一整句，屏幕显示这句话并把其中一个高频答案词挖空，听后键入该词。可以重播。</p>
+      </section>
+
+      <p class="hint" style="margin-top:14px">每轮 10 题（某一转换形式题量不足时会少一些）。结束后可再来一轮同一模块，或返回更换练习内容。</p>
 
       <div id="setupError" class="banner error hidden" style="margin-top:14px"></div>
 
       <div class="actions start-actions">
-        <button type="button" id="btnStart" class="btn btn-start">开始本轮</button>
+        <button type="button" id="btnStart" class="btn btn-start btn-shimmer">开始本轮</button>
         <a class="btn ghost" href="/me">查看错题本</a>
       </div>
     </section>
@@ -58,6 +128,14 @@
       </div>
       <p class="muted" id="playHint">点击播放，听完后键入你听到的内容。可以重播。</p>
 
+      <div id="choiceStem" class="hf-stem hidden">
+        <div class="muted mode-heading">题干表达</div>
+        <p id="stemText" class="hf-stem-text"></p>
+      </div>
+      <div id="gapPrompt" class="hf-gap hidden">
+        <p id="gapText" class="hf-gap-text"></p>
+      </div>
+
       <div class="dictation-player">
         <button type="button" id="btnPlay" class="btn btn-start dictation-play">播放</button>
         <button type="button" id="btnReplay" class="btn secondary dictation-replay">重播</button>
@@ -65,7 +143,8 @@
       <audio id="clip" preload="auto"></audio>
 
       <form id="answerForm" class="dictation-form" autocomplete="off">
-        <label class="field dictation-field">
+        <div id="choiceOptions" class="hf-options hidden" role="radiogroup" aria-label="选项"></div>
+        <label class="field dictation-field" id="answerField">
           你的答案
           <input type="text" id="answerInput" maxlength="80" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="键入听到的单词或词组" />
         </label>
@@ -82,11 +161,11 @@
       <p class="eyebrow">本轮结束</p>
       <h2 id="summaryHeading">本轮练习已完成</h2>
       <p class="dictation-score" id="summaryScore"></p>
-      <p class="muted" id="summaryHint">答错的词已写入错题本。掌握前，同一词需在听写里累计答对 2 次。</p>
+      <p class="muted" id="summaryHint">本轮对错只作练习记录，不换算分数段。答错的词已写入错题本。掌握前，同一词需在听写里累计答对 2 次。</p>
       <div class="actions start-actions">
         <button type="button" id="btnAgain" class="btn btn-start">再来一轮</button>
         <a class="btn ghost" href="/me">查看错题本</a>
-        <button type="button" id="btnBackSetup" class="btn secondary">更换类别</button>
+        <button type="button" id="btnBackSetup" class="btn secondary">更换模块</button>
       </div>
     </section>
   </main>
@@ -100,7 +179,13 @@
     window.DICTATION_CONFIG = {
       startUrl: {{ url_for('api_dictation_start') | tojson }},
       checkUrl: {{ url_for('api_dictation_check') | tojson }},
-      defaultMode: {{ default_mode | tojson }}
+      defaultMode: {{ default_mode | tojson }},
+      defaultPart: {{ default_part | tojson }},
+      defaultBand: {{ default_band | tojson }},
+      defaultHfForm: {{ default_hf_form | tojson }},
+      defaultHfType: {{ default_hf_type | tojson }},
+      partHints: {{ part_hints | tojson }},
+      hfTypes: {{ hf_types | tojson }}
     };
   </script>
   <script src="{{ url_for('static', filename='dictation.js') }}"></script>

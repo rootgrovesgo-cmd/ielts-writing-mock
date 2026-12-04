@@ -60,13 +60,15 @@ class BankTests(unittest.TestCase):
         self.items = dictation.all_items(self.bank)
 
     def test_bank_size_and_required_fields(self):
-        self.assertGreaterEqual(len(self.items), 80)
-        self.assertLessEqual(len(self.items), 120)
+        self.assertGreaterEqual(len(self.items), 180)
+        self.assertLessEqual(len(self.items), 240)
         ids = [item["id"] for item in self.items]
         self.assertEqual(len(ids), len(set(ids)))
         categories = {item["category"] for item in self.items}
         for required in ("date", "time", "number", "price", "name", "place", "noun", "phrase"):
             self.assertIn(required, categories)
+        bands = set(dictation.BANDS)
+        parts = set(dictation.PARTS)
         for item in self.items:
             self.assertTrue(item.get("id"))
             self.assertTrue(item.get("answer"))
@@ -74,6 +76,49 @@ class BankTests(unittest.TestCase):
             self.assertTrue(item.get("category"))
             self.assertTrue(item.get("audio"))
             self.assertTrue(dictation.valid_item_id(item["id"]))
+            self.assertIn(int(item.get("part") or 0), parts)
+            self.assertIn(item.get("band"), bands)
+
+    def test_twelve_modules_each_have_at_least_fifteen_items(self):
+        for part in dictation.PARTS:
+            for band in dictation.BANDS:
+                mode = dictation.mode_id_for(part, band)
+                pool = dictation.items_for_mode(mode, self.bank)
+                self.assertGreaterEqual(len(pool), 15, f"{mode} has {len(pool)}")
+                self.assertTrue(all(int(item["part"]) == part and item["band"] == band for item in pool))
+
+    def test_modes_public_lists_modules_without_answers(self):
+        public = dictation.modes_public()
+        ids = [row["id"] for row in public]
+        expected = [dictation.mode_id_for(part, band) for part in dictation.PARTS for band in dictation.BANDS]
+        expected.append("mistakes")
+        self.assertEqual(ids, expected)
+        self.assertEqual(len(public), 13)
+        dumped = json.dumps(public, ensure_ascii=False)
+        self.assertNotIn("spoken", dumped)
+        self.assertNotIn('"answer"', dumped)
+        self.assertNotIn("alternatives", dumped)
+        for word in DISTINCTIVE_BANK:
+            self.assertNotIn(word, dumped)
+        for word in FORBIDDEN_PROPER:
+            self.assertNotIn(word, dumped.lower())
+
+    def test_every_audio_file_exists_and_is_mpeg(self):
+        audio_ids = set()
+        for item in self.items:
+            path = dictation.audio_file_for(item)
+            self.assertIsNotNone(path, item["id"])
+            self.assertTrue(path.is_file(), item["id"])
+            self.assertGreater(path.stat().st_size, 200, item["id"])
+            header = path.read_bytes()[:10]
+            self.assertTrue(
+                header.startswith(b"ID3") or (len(header) >= 2 and header[0] == 0xFF and header[1] & 0xE0 == 0xE0),
+                f"{item['id']} is not MPEG audio",
+            )
+            audio_ids.add(path.name)
+        files = {path.name for path in dictation.AUDIO_DIR.glob("*.mp3")}
+        missing = {item["audio"] for item in self.items} - files
+        self.assertFalse(missing, f"bank ids missing mp3: {missing}")
 
     def test_public_bank_excludes_set_specific_answers(self):
         blob = json.dumps(self.bank, ensure_ascii=False).lower()
@@ -192,7 +237,7 @@ class DictationRouteTests(unittest.TestCase):
         self.assertEqual(page.status_code, 302)
         self.assertIn("/me", page.headers.get("Location", ""))
 
-        start = self.client.post("/api/dictation/start", json={"mode": "mixed"})
+        start = self.client.post("/api/dictation/start", json={"mode": "p1-65"})
         self.assertEqual(start.status_code, 403)
 
         check = self.client.post("/api/dictation/check", json={"id": "d001", "answer": "x"})
@@ -220,7 +265,7 @@ class DictationRouteTests(unittest.TestCase):
         for word in FORBIDDEN_PROPER:
             self.assertNotIn(word, html.lower())
 
-        res = self.client.post("/api/dictation/start", json={"mode": "names"})
+        res = self.client.post("/api/dictation/start", json={"mode": "p1-80"})
         self.assertEqual(res.status_code, 200)
         payload = res.get_json()
         self.assertTrue(payload["ok"])
@@ -236,6 +281,36 @@ class DictationRouteTests(unittest.TestCase):
             self.assertIn("id", item)
             self.assertTrue(item["audio"].startswith("/api/dictation/audio/"))
             self.assertEqual(set(item), {"id", "audio"})
+
+    def test_legacy_category_modes_fallback_without_leaking(self):
+        self._create_code()
+        self._start()
+        # Old bookmarks / leftover clients sending mixed, numbers, names, nouns
+        # must not crash; they fall back to Part 1 · 6.5.
+        for legacy in ("mixed", "numbers", "names", "nouns", "not-a-mode", ""):
+            res = self.client.post("/api/dictation/start", json={"mode": legacy})
+            self.assertEqual(res.status_code, 200, legacy)
+            payload = res.get_json()
+            self.assertTrue(payload["ok"], legacy)
+            self.assertEqual(payload["mode"], dictation.DEFAULT_MODE, legacy)
+            self.assertEqual(payload["mode_label"], "Part 1 · 6.5", legacy)
+            self.assertTrue(payload["items"], legacy)
+            self.assertLessEqual(len(payload["items"]), 10)
+            dumped = json.dumps(payload, ensure_ascii=False)
+            self.assertNotIn("spoken", dumped)
+            self.assertNotIn('"answer"', dumped)
+            self.assertNotIn("alternatives", dumped)
+            for word in DISTINCTIVE_BANK:
+                self.assertNotIn(word, dumped)
+            for item in payload["items"]:
+                self.assertEqual(set(item), {"id", "audio"})
+        page = self.client.get("/dictation?mode=names")
+        self.assertEqual(page.status_code, 200)
+        html = page.get_data(as_text=True)
+        self.assertIn("defaultMode: \"p1-65\"", html)
+        self.assertNotIn("defaultMode: \"names\"", html)
+        for word in DISTINCTIVE_BANK:
+            self.assertNotIn(word, html)
 
     def test_check_marks_variants_and_records_mistakes(self):
         rec = self._create_code()

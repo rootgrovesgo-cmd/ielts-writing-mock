@@ -87,7 +87,7 @@
           <tbody>
             {% for row in notebook.entries %}
             <tr class="notebook-row{% if row.mastered %} is-mastered{% endif %}">
-              <td class="spelling">{{ row.answer }}{% if row.mastered %}<span class="notebook-badge">已掌握</span>{% endif %}</td>
+              <td class="spelling">{{ row.answer }}{% if row.mastered %}<span class="notebook-badge">已掌握</span>{% endif %}{% if row.module_label %}<span class="notebook-module">{{ row.module_label }}</span>{% endif %}</td>
               <td class="wrong">{{ row.last_wrong }}</td>
               <td>{{ row.wrong_count }}</td>
               <td>{{ row.source_label }}</td>

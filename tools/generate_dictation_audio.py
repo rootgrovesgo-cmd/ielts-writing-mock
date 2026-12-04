@@ -22,7 +22,9 @@ sys.path.insert(0, str(ROOT))
 from generate_listening_audio import BITRATE, SAMPLE_RATE, normalize  # noqa: E402
 
 BANK_PATH = ROOT / "prompts" / "dictation_bank.json"
+HF_BANK_PATH = ROOT / "prompts" / "dictation_hf_bank.json"
 OUT_DIR = ROOT / "static" / "audio" / "dictation"
+HF_OUT_DIR = ROOT / "static" / "audio" / "dictation_hf"
 WORK_DIR = ROOT / "tools" / ".dictation-audio-work"
 
 VOICE = "en-GB-LibbyNeural"
@@ -54,14 +56,18 @@ async def tts_to_file(text: str, voice: str, dest: Path, rate: str = TTS_RATE, a
     raise last_error or RuntimeError("TTS failed")
 
 
-def load_items() -> list[dict]:
-    data = json.loads(BANK_PATH.read_text(encoding="utf-8"))
-    items = data.get("items") or []
-    return [item for item in items if item.get("id") and (item.get("spoken") or item.get("answer"))]
+def load_items(bank_path: Path) -> list[dict]:
+    data = json.loads(bank_path.read_text(encoding="utf-8"))
+    items = list(data.get("items") or [])
+    items.extend(data.get("choice_items") or [])
+    items.extend(data.get("gap_items") or [])
+    return [item for item in items if item.get("id") and (item.get("spoken") or item.get("answer") or item.get("sentence"))]
 
 
 async def main_async(args: argparse.Namespace) -> int:
-    items = load_items()
+    bank_path = Path(args.bank) if args.bank else (HF_BANK_PATH if args.hf else BANK_PATH)
+    out_dir = Path(args.out) if args.out else (HF_OUT_DIR if args.hf else OUT_DIR)
+    items = load_items(bank_path)
     if args.id:
         wanted = {token.strip() for token in args.id}
         items = [item for item in items if item.get("id") in wanted]
@@ -69,7 +75,7 @@ async def main_async(args: argparse.Namespace) -> int:
         if missing:
             print(f"Unknown id(s): {', '.join(sorted(missing))}", file=sys.stderr)
             return 2
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     work = Path(args.work or WORK_DIR)
     work.mkdir(parents=True, exist_ok=True)
     voice = args.voice or VOICE
@@ -78,8 +84,8 @@ async def main_async(args: argparse.Namespace) -> int:
     skipped = 0
     for item in items:
         item_id = item["id"]
-        spoken = (item.get("spoken") or item.get("answer") or "").strip()
-        dest = OUT_DIR / (item.get("audio") or f"{item_id}.mp3")
+        spoken = (item.get("spoken") or item.get("sentence") or item.get("answer") or "").strip()
+        dest = out_dir / (item.get("audio") or f"{item_id}.mp3")
         if dest.exists() and dest.stat().st_size > 200 and not args.force:
             skipped += 1
             continue
@@ -89,7 +95,7 @@ async def main_async(args: argparse.Namespace) -> int:
         # Copy the normalized cache file to the public audio dir (already mp3).
         dest.write_bytes(cache.read_bytes())
         built += 1
-    print(f"Built {built}, skipped {skipped}, total bank {len(load_items())} at rate {rate} ({voice})")
+    print(f"Built {built}, skipped {skipped}, total bank {len(load_items(bank_path))} at rate {rate} ({voice}) -> {out_dir}")
     return 0
 
 
@@ -100,6 +106,9 @@ def main() -> int:
     parser.add_argument("--voice", default=VOICE, help=f"edge-tts voice (default {VOICE})")
     parser.add_argument("--rate", default=TTS_RATE, help="edge-tts rate (default +0%)")
     parser.add_argument("--work", type=Path, help="Working directory for intermediate clips")
+    parser.add_argument("--hf", action="store_true", help="Build clips for the high-frequency sentence bank")
+    parser.add_argument("--bank", type=Path, help="Override bank JSON path")
+    parser.add_argument("--out", type=Path, help="Override output directory")
     args = parser.parse_args()
     return asyncio.run(main_async(args))
 

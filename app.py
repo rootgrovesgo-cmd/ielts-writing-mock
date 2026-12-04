@@ -501,14 +501,30 @@ def dictation_practice():
     ident = current_student()
     if not ident:
         return redirect(url_for("student_home", next="/dictation"))
-    mode = (request.args.get("mode") or "").strip().lower()
-    allowed = {item["id"] for item in dictation.modes_public()}
-    if mode not in allowed:
-        mode = "mixed"
+    mode = dictation.normalize_mode(request.args.get("mode") or "")
+    parsed = dictation.parse_mode(mode)
+    default_part = parsed[0] if parsed else 1
+    default_band = parsed[1] if parsed else "6.5"
+    default_hf_form = ""
+    if mode == dictation.HF_CHOICE_MODE:
+        default_hf_form = "choice"
+    elif mode == dictation.HF_GAP_MODE:
+        default_hf_form = "gap"
+    hf_type = (request.args.get("hf_type") or "all").strip().lower() or "all"
+    if hf_type != "all" and hf_type not in dictation.TRANSFORM_TYPE_IDS:
+        hf_type = "all"
     return render_template(
         "dictation.html",
         modes=dictation.modes_public(),
+        parts=dictation.parts_public(),
+        bands=[{"id": band, "label": dictation.BAND_LABELS[band], "token": dictation.BAND_TOKENS[band]} for band in dictation.BANDS],
+        part_hints={str(part): dictation.PART_HINTS[part] for part in dictation.PARTS},
+        hf_types=dictation.transform_types_public(),
         default_mode=mode,
+        default_part=default_part,
+        default_band=default_band,
+        default_hf_form=default_hf_form,
+        default_hf_type=hf_type,
         student_name=ident.get("candidate_name") or "",
     )
 
@@ -886,8 +902,13 @@ def api_dictation_start():
         return err
     ident = current_student()
     data = request.get_json(silent=True) or {}
-    mode = data.get("mode") or request.args.get("mode") or "mixed"
-    result = dictation.pick_round(mode, invite_code_id=(ident or {}).get("invite_code_id"))
+    mode = data.get("mode") or request.args.get("mode") or dictation.DEFAULT_MODE
+    hf_type = data.get("hf_type") or request.args.get("hf_type") or "all"
+    result = dictation.pick_round(
+        mode,
+        invite_code_id=(ident or {}).get("invite_code_id"),
+        hf_type=hf_type,
+    )
     session["dictation_round"] = {
         "ids": [item["id"] for item in result.get("items") or []],
         "mode": result.get("mode"),
@@ -912,25 +933,19 @@ def api_dictation_check():
     if not item:
         return jsonify({"ok": False, "error": "未找到该题"}), 404
     student = data.get("answer")
-    correct = dictation.mark_attempt(student, item)
-    try:
-        dictation.record_dictation_attempt(
-            (ident or {}).get("invite_code_id") or "",
-            item,
-            student,
-            correct,
-        )
-    except (OSError, ValueError):
-        log.exception("dictation notebook update failed")
-    your = ls.normalize_answer("" if student is None else str(student)) or "未作答"
-    return jsonify(
-        {
-            "ok": True,
-            "correct": bool(correct),
-            "answer": item.get("answer"),
-            "your_answer": your,
-        }
-    )
+    graded = dictation.check_item(item, student)
+    if graded.get("writes_notebook"):
+        try:
+            dictation.record_dictation_attempt(
+                (ident or {}).get("invite_code_id") or "",
+                item,
+                student,
+                bool(graded.get("correct")),
+            )
+        except (OSError, ValueError):
+            log.exception("dictation notebook update failed")
+    payload = {"ok": True, **graded}
+    return jsonify(payload)
 
 
 @app.route("/api/dictation/audio/<item_id>")

@@ -16,6 +16,8 @@ import listening_scoring as ls
 BASE_DIR = Path(__file__).resolve().parent
 BANK_PATH = BASE_DIR / "prompts" / "dictation_bank.json"
 AUDIO_DIR = BASE_DIR / "static" / "audio" / "dictation"
+HF_BANK_PATH = BASE_DIR / "prompts" / "dictation_hf_bank.json"
+HF_AUDIO_DIR = BASE_DIR / "static" / "audio" / "dictation_hf"
 
 TZ_SHANGHAI = timezone(timedelta(hours=8))
 
@@ -25,19 +27,75 @@ CHOICE_TYPES = {"mcq", "matching", "map", "choose_two", "choose_three", "tfng", 
 ROUND_SIZE = 10
 MASTERY_CORRECT = 2
 
-MODE_GROUPS = {
-    "mixed": None,
-    "numbers": ("number", "date", "time", "price", "address"),
-    "names": ("name", "place"),
-    "nouns": ("noun", "phrase"),
+# Practice modules are Listening Part × difficulty band. Old category mode ids
+# (mixed / numbers / names / nouns) fall back to DEFAULT_MODE so bookmarks and
+# leftover sessions do not crash.
+PARTS = (1, 2, 3, 4)
+BANDS = ("6.5", "7.0-7.5", "8.0")
+BAND_TOKENS = {"6.5": "65", "7.0-7.5": "70", "8.0": "80"}
+BAND_LABELS = {"6.5": "6.5", "7.0-7.5": "7.0–7.5", "8.0": "8.0"}
+TOKEN_TO_BAND = {token: band for band, token in BAND_TOKENS.items()}
+DEFAULT_MODE = "p1-65"
+LEGACY_MODES = frozenset({"mixed", "numbers", "names", "nouns"})
+MISTAKES_MODE = "mistakes"
+HF_CHOICE_MODE = "hf-choice"
+HF_GAP_MODE = "hf-gap"
+HF_MODES = frozenset({HF_CHOICE_MODE, HF_GAP_MODE})
+MODE_LABELS_HF = {
+    HF_CHOICE_MODE: "近期高频答案词 · 选择",
+    HF_GAP_MODE: "近期高频答案词 · 填空",
 }
 
-MODE_LABELS = {
-    "mixed": "混合",
-    "numbers": "数字与日期时间",
-    "names": "姓名与地名",
-    "nouns": "名词与词组",
-    "mistakes": "练习错题",
+# Ten paraphrase / transformation types used in Chinese IELTS teaching
+# of Cambridge-style synonym replacement. Not an official Cambridge list.
+TRANSFORM_TYPES = (
+    {"id": "synonym", "label": "同义词替换", "hint": "录音用另一个常用词或词组表达题干里的同一意思。"},
+    {"id": "paraphrase", "label": "近义/意义替换", "hint": "录音用另一套说法表达与题干相近的整体意思。"},
+    {"id": "word_form", "label": "词性转换", "hint": "同一词族，录音与题干的词性不同，例如名词与动词。"},
+    {"id": "structure", "label": "句式结构转换", "hint": "意思相同，但句式结构不同，例如短语与从句、There is 与其他表述。"},
+    {"id": "definition", "label": "解释说明", "hint": "录音用解释或定义说出题干中的那个词。"},
+    {"id": "hyponym", "label": "具体与概括（上下义）", "hint": "题干是概括类别，录音给出具体例子，或相反。"},
+    {"id": "negation", "label": "否定转换", "hint": "肯定与否定表达相互转换，但意思对应。"},
+    {"id": "voice", "label": "主动被动转换", "hint": "主动结构与被动结构相互转换。"},
+    {"id": "cause_effect", "label": "因果转换", "hint": "原因与结果的表达方式不同，例如 because 与 so、lead to 与 due to。"},
+    {"id": "logic", "label": "逻辑关系替换", "hint": "条件、让步、目的等逻辑关系用不同连接方式表达，例如 if not 与 unless。"},
+)
+TRANSFORM_TYPE_IDS = frozenset(row["id"] for row in TRANSFORM_TYPES)
+TRANSFORM_LABELS = {row["id"]: row["label"] for row in TRANSFORM_TYPES}
+
+
+def mode_id_for(part: int, band: str) -> str:
+    return f"p{int(part)}-{BAND_TOKENS[band]}"
+
+
+def parse_mode(mode: str) -> tuple[int, str] | None:
+    token = (mode or "").strip().lower()
+    if not token.startswith("p") or "-" not in token:
+        return None
+    left, right = token.split("-", 1)
+    if not left[1:].isdigit():
+        return None
+    part = int(left[1:])
+    band = TOKEN_TO_BAND.get(right)
+    if part not in PARTS or band is None:
+        return None
+    return part, band
+
+
+def module_label(part: int, band: str) -> str:
+    return f"Part {int(part)} · {BAND_LABELS[band]}"
+
+
+MODE_ORDER = [mode_id_for(part, band) for part in PARTS for band in BANDS] + [MISTAKES_MODE]
+
+MODE_LABELS = {mode_id_for(part, band): module_label(part, band) for part in PARTS for band in BANDS}
+MODE_LABELS[MISTAKES_MODE] = "练习错题"
+
+PART_HINTS = {
+    1: "对应 Section 1 · 日常对话、表格与登记信息",
+    2: "对应 Section 2 · 设施、活动与方位",
+    3: "对应 Section 3 · 学业讨论、课程与研究",
+    4: "对应 Section 4 · 讲座中的学术名词与词组",
 }
 
 SET_LABELS = {
@@ -49,8 +107,10 @@ SET_LABELS = {
 
 _DATA_DIR: Path | None = None
 _BANK_CACHE: dict | None = None
+_HF_BANK_CACHE: dict | None = None
 
 _ID_RE = re.compile(r"^d\d{3,4}$", re.IGNORECASE)
+_HF_ID_RE = re.compile(r"^[cf]\d{3}$", re.IGNORECASE)
 
 
 def bind(data_dir: Path | str | None) -> None:
@@ -92,6 +152,56 @@ def all_items(bank: dict | None = None) -> list[dict]:
     return [item for item in items if isinstance(item, dict) and item.get("id") and item.get("answer")]
 
 
+def load_hf_bank(path: Path | None = None) -> dict:
+    global _HF_BANK_CACHE
+    target = path or HF_BANK_PATH
+    if path is None and _HF_BANK_CACHE is not None:
+        return _HF_BANK_CACHE
+    with target.open(encoding="utf-8") as f:
+        data = json.load(f)
+    if path is None:
+        _HF_BANK_CACHE = data
+    return data
+
+
+def transform_types_public() -> list[dict]:
+    """Labels and short hints only — no answers or sentences."""
+    return [
+        {"id": row["id"], "label": row["label"], "hint": row["hint"]}
+        for row in TRANSFORM_TYPES
+    ]
+
+
+def hf_choice_items(bank: dict | None = None, transform_type: str | None = None) -> list[dict]:
+    data = bank or load_hf_bank()
+    items = [
+        item
+        for item in (data.get("choice_items") or [])
+        if isinstance(item, dict) and item.get("id") and item.get("stem") and item.get("correct") and item.get("spoken")
+    ]
+    wanted = (transform_type or "").strip().lower()
+    if wanted and wanted != "all":
+        items = [item for item in items if (item.get("type") or "") == wanted]
+    return items
+
+
+def hf_gap_items(bank: dict | None = None) -> list[dict]:
+    data = bank or load_hf_bank()
+    return [
+        item
+        for item in (data.get("gap_items") or [])
+        if isinstance(item, dict) and item.get("id") and item.get("answer") and (item.get("spoken") or item.get("sentence"))
+    ]
+
+
+def all_hf_items(bank: dict | None = None) -> list[dict]:
+    return hf_choice_items(bank) + hf_gap_items(bank)
+
+
+def hf_items_by_id(bank: dict | None = None) -> dict[str, dict]:
+    return {str(item["id"]): item for item in all_hf_items(bank)}
+
+
 def items_by_id(bank: dict | None = None) -> dict[str, dict]:
     return {str(item["id"]): item for item in all_items(bank)}
 
@@ -100,31 +210,66 @@ def get_item(item_id: str, bank: dict | None = None) -> dict | None:
     token = (item_id or "").strip()
     if not token:
         return None
-    return items_by_id(bank).get(token) or items_by_id(bank).get(token.lower())
+    found = items_by_id(bank).get(token) or items_by_id(bank).get(token.lower())
+    if found:
+        return found
+    if bank is not None:
+        return None
+    return hf_items_by_id().get(token) or hf_items_by_id().get(token.lower())
 
 
 def valid_item_id(item_id: str) -> bool:
-    return bool(_ID_RE.fullmatch((item_id or "").strip()))
+    token = (item_id or "").strip()
+    return bool(_ID_RE.fullmatch(token) or _HF_ID_RE.fullmatch(token))
+
+
+def normalize_mode(mode: str | None) -> str:
+    """Map a requested mode to a supported one. Legacy category ids become p1-65."""
+    token = (mode or "").strip().lower() or DEFAULT_MODE
+    if token == MISTAKES_MODE or token in HF_MODES:
+        return token
+    if token in LEGACY_MODES or parse_mode(token) is None:
+        return DEFAULT_MODE
+    return token
 
 
 def modes_public() -> list[dict]:
-    """Student-facing mode list: labels only, no bank answers."""
+    """Student-facing mode list: labels and part/band metadata only, no bank answers."""
     out = []
-    for key in ("mixed", "numbers", "names", "nouns", "mistakes"):
-        out.append({"id": key, "label": MODE_LABELS[key]})
+    for key in MODE_ORDER:
+        row = {"id": key, "label": MODE_LABELS[key]}
+        parsed = parse_mode(key)
+        if parsed:
+            part, band = parsed
+            row["part"] = part
+            row["band"] = band
+            row["part_label"] = f"Part {part}"
+            row["band_label"] = BAND_LABELS[band]
+        out.append(row)
     return out
 
 
+def parts_public() -> list[dict]:
+    """Part picker labels for the setup screen (no answers)."""
+    return [
+        {"id": part, "label": f"Part {part}", "hint": PART_HINTS[part]}
+        for part in PARTS
+    ]
+
+
 def items_for_mode(mode: str, bank: dict | None = None) -> list[dict]:
-    token = (mode or "mixed").strip().lower() or "mixed"
-    if token not in MODE_GROUPS:
-        token = "mixed"
-    groups = MODE_GROUPS[token]
-    items = all_items(bank)
-    if groups is None:
-        return list(items)
-    allowed = set(groups)
-    return [item for item in items if item.get("category") in allowed]
+    token = normalize_mode(mode)
+    if token == MISTAKES_MODE:
+        return []
+    parsed = parse_mode(token)
+    if not parsed:
+        return []
+    part, band = parsed
+    return [
+        item
+        for item in all_items(bank)
+        if int(item.get("part") or 0) == part and (item.get("band") or "") == band
+    ]
 
 
 def mark_attempt(student: str | None, item: dict) -> bool:
@@ -143,13 +288,24 @@ def entry_key(answer: str, qtype: str = "notes") -> str:
     return sorted(variants, key=len)[0]
 
 
+def is_hf_item(item: dict | None) -> bool:
+    if not item:
+        return False
+    kind = (item.get("kind") or "").strip().lower()
+    if kind in {"choice", "gap"}:
+        return True
+    token = str(item.get("id") or "")
+    return bool(_HF_ID_RE.fullmatch(token))
+
+
 def audio_file_for(item: dict) -> Path | None:
     name = (item.get("audio") or f"{item.get('id')}.mp3") if item else ""
     name = str(name).strip()
     if not name or "/" in name or "\\" in name or ".." in name:
         return None
-    path = (AUDIO_DIR / name).resolve()
-    if path.parent != AUDIO_DIR.resolve():
+    base = HF_AUDIO_DIR if is_hf_item(item) else AUDIO_DIR
+    path = (base / name).resolve()
+    if path.parent != base.resolve():
         return None
     return path
 
@@ -524,32 +680,69 @@ def practice_items_for_student(invite_code_id: str) -> list[dict]:
     return out
 
 
+def _normalize_choice_text(value: str | None) -> str:
+    text = " ".join((value or "").strip().split())
+    return text.casefold()
+
+
+def mark_hf_choice(student: str | None, item: dict) -> bool:
+    official = _normalize_choice_text(item.get("correct"))
+    if not official:
+        return False
+    return _normalize_choice_text(student) == official
+
+
 def public_round_items(items: list[dict], limit: int = ROUND_SIZE) -> list[dict]:
     """Strip answers, spoken forms and alternatives before sending to the browser."""
+    import random
+
     out = []
     for item in items[:limit]:
         item_id = str(item.get("id") or "")
         if not item_id:
             continue
-        out.append(
-            {
-                "id": item_id,
-                "audio": f"/api/dictation/audio/{item_id}",
-            }
-        )
+        row = {
+            "id": item_id,
+            "audio": f"/api/dictation/audio/{item_id}",
+        }
+        if (item.get("kind") or "") == "choice" or (item.get("stem") and item.get("options")):
+            options = [str(opt) for opt in (item.get("options") or []) if str(opt).strip()]
+            shuffled = list(options)
+            random.shuffle(shuffled)
+            row["stem"] = str(item.get("stem") or "")
+            row["options"] = shuffled
+            row["kind"] = "choice"
+        elif (item.get("kind") or "") == "gap" or item.get("blank"):
+            row["blank"] = str(item.get("blank") or "")
+            row["kind"] = "gap"
+        out.append(row)
     return out
 
 
-def pick_round(mode: str, invite_code_id: str | None = None, size: int = ROUND_SIZE) -> dict:
+def pick_round(
+    mode: str,
+    invite_code_id: str | None = None,
+    size: int = ROUND_SIZE,
+    hf_type: str | None = None,
+) -> dict:
     """Choose up to `size` items. For mistakes mode, only unmastered notebook words with audio."""
-    token = (mode or "mixed").strip().lower() or "mixed"
-    if token not in {*MODE_LABELS}:
-        token = "mixed"
+    token = normalize_mode(mode)
     empty_message = ""
-    if token == "mistakes":
+    type_token = (hf_type or "all").strip().lower() or "all"
+    if type_token != "all" and type_token not in TRANSFORM_TYPE_IDS:
+        type_token = "all"
+    if token == MISTAKES_MODE:
         pool = practice_items_for_student(invite_code_id or "")
         if not pool:
             empty_message = "错题本里暂时没有可练习的词。先做一轮听写，或完成一套听力填空练习，答错的词会自动出现在这里。"
+    elif token == HF_CHOICE_MODE:
+        pool = hf_choice_items(transform_type=type_token)
+        if not pool:
+            empty_message = "这一转换形式暂时没有可练习的题。"
+    elif token == HF_GAP_MODE:
+        pool = hf_gap_items()
+        if not pool:
+            empty_message = "填空练习暂时没有可练习的句子。"
     else:
         pool = items_for_mode(token)
     # Shuffle without revealing a fixed order.
@@ -558,13 +751,60 @@ def pick_round(mode: str, invite_code_id: str | None = None, size: int = ROUND_S
     chosen = list(pool)
     random.shuffle(chosen)
     chosen = chosen[: max(1, int(size or ROUND_SIZE)) if pool else 0]
+    kind = "choice" if token == HF_CHOICE_MODE else "gap" if token == HF_GAP_MODE else "word"
+    label = MODE_LABELS_HF.get(token) or MODE_LABELS.get(token, MODE_LABELS[DEFAULT_MODE])
+    if token == HF_CHOICE_MODE and type_token != "all":
+        label = f"{label} · {TRANSFORM_LABELS.get(type_token, type_token)}"
     return {
         "mode": token,
-        "mode_label": MODE_LABELS.get(token, MODE_LABELS["mixed"]),
+        "mode_label": label,
+        "kind": kind,
+        "hf_type": type_token if token == HF_CHOICE_MODE else "",
         "items": public_round_items(chosen),
         "total": len(chosen),
         "empty": not chosen,
         "message": empty_message if not chosen else "",
+        "writes_notebook": token not in HF_MODES and token != "" and kind == "word",
+    }
+
+
+def check_item(item: dict, student: str | None) -> dict:
+    """Mark one attempt. Does not update the notebook."""
+    your = ls.normalize_answer("" if student is None else str(student)) or "未作答"
+    if is_hf_item(item) and ((item.get("kind") or "") == "choice" or item.get("stem")):
+        correct = mark_hf_choice(student, item)
+        type_id = str(item.get("type") or "")
+        raw = " ".join((student or "").split())
+        return {
+            "correct": bool(correct),
+            "answer": item.get("correct") or "",
+            "your_answer": raw or "未作答",
+            "stem": item.get("stem") or "",
+            "type": type_id,
+            "type_label": TRANSFORM_LABELS.get(type_id, type_id),
+            "mapping_stem": item.get("stem") or "",
+            "mapping_spoken": item.get("correct") or "",
+            "sentence": item.get("spoken") or "",
+            "kind": "choice",
+            "writes_notebook": False,
+        }
+    if is_hf_item(item) and ((item.get("kind") or "") == "gap" or item.get("blank")):
+        correct = mark_attempt(student, item)
+        return {
+            "correct": bool(correct),
+            "answer": item.get("answer") or "",
+            "your_answer": your,
+            "sentence": item.get("sentence") or item.get("spoken") or "",
+            "kind": "gap",
+            "writes_notebook": False,
+        }
+    correct = mark_attempt(student, item)
+    return {
+        "correct": bool(correct),
+        "answer": item.get("answer") or "",
+        "your_answer": your,
+        "kind": "word",
+        "writes_notebook": True,
     }
 
 
@@ -598,9 +838,16 @@ def notebook_view(
                 labels.append(label)
         if not labels:
             labels = ["听写训练"]
-        has_audio = bool(entry.get("bank_id") and get_item(str(entry.get("bank_id"))))
-        if not has_audio:
-            has_audio = _find_bank_match(entry.get("answer") or "", entry.get("alternatives") or []) is not None
+        bank_item = get_item(str(entry.get("bank_id"))) if entry.get("bank_id") else None
+        if not bank_item:
+            bank_item = _find_bank_match(entry.get("answer") or "", entry.get("alternatives") or [])
+        has_audio = bank_item is not None
+        module = ""
+        if bank_item and bank_item.get("part") and bank_item.get("band") in BAND_LABELS:
+            try:
+                module = module_label(int(bank_item["part"]), str(bank_item["band"]))
+            except (TypeError, ValueError, KeyError):
+                module = ""
         rows.append(
             {
                 "answer": entry.get("answer") or "",
@@ -613,6 +860,7 @@ def notebook_view(
                 "sources": labels,
                 "source_label": "；".join(labels),
                 "has_audio": has_audio,
+                "module_label": module,
             }
         )
     sort_key = (sort or "recent").strip().lower()

@@ -13,7 +13,7 @@
 - **写作**：仅 Task 1（20 分钟）/ 仅 Task 2（40 分钟）/ 完整测试 60 分钟；左侧题目，右侧答题区
 - **阅读**：完整测试 60 分钟（Q1–40），或只考 Passage 1 / 2 / 3（各 20 分钟）；左文右题、底部题号面板、标记复查、文章高亮与笔记
 - **听力**：完整测试约为各部分录音时长之和再加 2 分钟检查（约 24–25 分钟听音 + 2 分钟检查；Q1–40），也可只考 Section 1 / 2 / 3 / 4。机考式界面、音量控制、题号面板；考试中录音只播一遍，不可回放或拖动进度。交卷后可回放、可拖动，并查看文本与解析
-- **听写训练**：高频答案词与词组的即时听写（`/dictation`），每轮约 10 题，可重播、当场判断对错，不计分数段。需有效邀请码会话。词库为独立原创练习库，不会把正式听力套题的答案表导入公共题库。答错的词，以及听力模考里填空 / 完成类题目答错或未作答的词，会按邀请码自动归入「我的记录」中的错题本（选择题不进入）；同一词在听写中累计答对 2 次后标为已掌握
+- **听写训练**：高频答案词与词组的即时听写（`/dictation`），设置页用 4×3 模块表一次点选 Part 1–4（对应听力 Section 1–4）与 6.5 / 7.0–7.5 / 8.0 分档，另可「练习错题」，并另有「近期高频答案词」板块（选择 / 填空）。每轮约 10 题，可重播、当场判断对错，不计分数段；档次只按词和词组难度划分，音频为同一英式发音、正常语速。需有效邀请码会话。词库为独立原创练习库，不会把正式听力套题的答案表导入公共题库。答错的词，以及听力模考里填空 / 完成类题目答错或未作答的词，会按邀请码自动归入「我的记录」中的错题本（选择题不进入）；同一词在听写中累计答对 2 次后标为已掌握。「近期高频答案词」的选择与整句填空暂不写入错题本。旧版类别链接（混合 / 数字 / 姓名 / 名词）会回到 Part 1 · 6.5
 - 倒计时、可选教师暂停、5 分钟 / 1 分钟提醒、到点自动提交
 - 姓名与**邀请码**必填；没有有效邀请码无法开始或交卷。进入「我的记录」只需校验姓名和已启用的邀请码，**不会占用邀请码使用次数**。
 - 阅读或听力交卷后立即显示分数、参考分数与各部分用时，并可点「Review mistakes」查看错题与解析。已交的写作、阅读和听力会出现在 `/me`（该页也有听写训练入口和错题本）：学生只能看到自己交过的答卷，点「查看整卷」会回到原来的机考界面回顾（答案已填入，不可修改或再次交卷）；阅读和听力还可查看标准答案、解析，并用「查看错题」筛选错题；听力回顾可以回放录音（可拖动）并查看文本。阅读做题时留下的黄色高亮也会在只读回顾中按官方题目重新套上（不会直接插入交卷时保存的 HTML 快照）。没做过的套题不会出现任何题目、答案或解析。写作不向学生展示官方分数或评分细则；教师在后台手动写入的写作分数会出现在「我的记录」的皮卡丘图鉴里，未评时显示「待评分」。口语练习不评分、也不保存记录。
@@ -183,7 +183,8 @@ Render 免费磁盘**不持久**，重启/重新部署后本地 JSON 可能丢�
 - 听力学生卷：Academic Listening 现有 Set A、Set B、Set C 与 Set D，分别为 `prompts/listening_set_a.json`、`prompts/listening_set_b.json`、`prompts/listening_set_c.json` 与 `prompts/listening_set_d.json`（只有题干、选项、笔记表格、平面图和音频文件名，不含答案或录音文本）。四套均为原创练习卷。Set D 为 40 题 Academic Listening 练习，音频为正常语速。
 - 听力标准答案、解析与录音文本（仅服务器使用）：Set A 为 `prompts/listening_keys.json`，Set B 为 `prompts/listening_keys_set_b.json`，Set C 为 `prompts/listening_keys_set_c.json`，Set D 为 `prompts/listening_keys_set_d.json`。切勿把这些文件的内容放进学生页面或前端初始配置。
 - 听力练习音频：`static/audio/listening_set_a/`、`static/audio/listening_set_b/`、`static/audio/listening_set_c/` 与 `static/audio/listening_set_d/` 下的 `section1.mp3` … `section4.mp3`。考试播放走需登录的 `/api/listening/audio/<section>`。可用 `tools/generate_listening_audio.py --set set-a|set-b|set-c|set-d` 从对应脚本重新生成。Set D 使用正常语速生成；不要对成品 mp3 再做变速。音频为原创 TTS 练习音频，不是剑桥官方录音。
-- 听写训练词库：`prompts/dictation_bank.json`（独立原创高频答案词 / 词组，含发音文本与分类）。短音频在 `static/audio/dictation/`，播放走需登录的 `/api/dictation/audio/<id>`。可用 `tools/generate_dictation_audio.py` 以英式发音、正常语速（+0%）重新生成；不要把 `edge-tts` 加进 `requirements.txt`，也不要对成品再做变速。学生错题本保存在 `data/dictation_notebook.json`（已 gitignore，按邀请码分户）。
+- 听写训练词库：`prompts/dictation_bank.json`（独立原创高频答案词 / 词组，含发音文本、分类、Part 与分数档）。短音频在 `static/audio/dictation/`，播放走需登录的 `/api/dictation/audio/<id>`。可用 `tools/generate_dictation_audio.py` 以英式发音、正常语速（+0%）重新生成；不要把 `edge-tts` 加进 `requirements.txt`，也不要对成品再做变速。学生错题本保存在 `data/dictation_notebook.json`（已 gitignore，按邀请码分户）。
+- 听写「近期高频答案词」题库：`prompts/dictation_hf_bank.json`（原创整句，练习同义替换选择与整句填空；优先复用主词库里的高频答案词，不声称来自某套官方真题）。句子音频在 `static/audio/dictation_hf/`（`c001.mp3` / `f001.mp3` 等，与 `d001`–`d216` 分开）。可用 `tools/generate_dictation_audio.py --hf` 生成。该板块暂不写入错题本。
 - 阅读篇章教师标注（题材、文章类型、结构类型）：`prompts/passage_meta.json`，按套卷 id（如 `set-a`）组织。新增套卷时在此补充对应条目即可，勿把标注写死在模板里。
 
 ---
@@ -197,9 +198,9 @@ Render 免费磁盘**不持久**，重启/重新部署后本地 JSON 可能丢�
 | `/reading` | 学术阅读模考（需邀请码后才能开始） |
 | `/listening` | 学术听力模考（需邀请码后才能开始） |
 | `/dictation` | 听力即时听写训练（需已登录的邀请码会话；答案不放进页面初始配置） |
-| `/api/dictation/start` | 开始一轮听写（返回题号与音频地址，不含答案；需学生会话） |
-| `/api/dictation/check` | 当场判分并更新错题本（只返回本题拼写；需学生会话，且题目须在本轮中） |
-| `/api/dictation/audio/<id>` | 流式播放听写短音频（需学生会话或教师登录） |
+| `/api/dictation/start` | 开始一轮听写（返回题号与音频地址，不含答案；需学生会话）。`mode` 为 `hf-choice` / `hf-gap` 时进入「近期高频答案词」；选择题可另传 `hf_type` 筛选转换形式。选择轮次会带题干与选项，填空轮次会带挖空后的句子，均不含正确答案或录音原文 |
+| `/api/dictation/check` | 当场判分（只返回本题结果；需学生会话，且题目须在本轮中）。Part 训练档与错题练习会更新错题本；近期高频答案词的选择 / 填空不写入错题本。选择题提交后会返回转换形式、对应关系和句子原文 |
+| `/api/dictation/audio/<id>` | 流式播放听写短音频（需学生会话或教师登录；含 `d` / `c` / `f` 编号） |
 | `/speaking` | 口语题库练习：完整 Part 1–3，或单项 Part 1 / Part 3（需邀请码后才能开始） |
 | `/me` | 学生个人入口：姓名 + 邀请码登录后查看已交答卷（可回到机考界面回顾，但不能改答案）和听写 / 听力填空错题本（不占用邀请次数） |
 | `/me/submission/<id>` | 在原来的机考界面只读回顾已交写作、阅读或听力（答案已填入，不可改）；阅读和听力另通过 `/api/me/submission/<id>` 提供标准答案和解析（听力还含录音文本）。他人或未交卷为 404 |
@@ -271,6 +272,9 @@ ielts-writing-mock/
   tests/test_listening_set_c.py
   tests/test_listening_set_d.py
   tests/test_dictation.py
+  tests/test_dictation_hf.py
+  prompts/dictation_hf_bank.json
+  static/audio/dictation_hf/
   prompts/speaking_sept2026.json
   templates/
   static/                 # 含 fonts/（Droid Sans Fallback + DejaVu Sans），供 PDF 中英排版

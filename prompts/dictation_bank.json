@@ -1,6 +1,6 @@
 {
   "title": "IELTS listening dictation bank",
-  "disclaimer": "Original high-frequency answer words and phrases for practice. This bank is not taken from the official listening papers on this site.",
+  "disclaimer": "Original high-frequency answer words and phrases for practice, organised by Listening Part and difficulty band. This bank is not taken from the official listening papers on this site.",
   "voice": "en-GB-LibbyNeural",
   "rate": "+0%",
   "categories": {
@@ -26,6 +26,8 @@
       "answer": "3 January",
       "spoken": "the third of January",
       "category": "date",
+      "part": 1,
+      "band": "6.5",
       "audio": "d001.mp3",
       "alternatives": [
         "3rd January",
@@ -42,6 +44,8 @@
       "answer": "12 March",
       "spoken": "the twelfth of March",
       "category": "date",
+      "part": 1,
+      "band": "6.5",
       "audio": "d002.mp3",
       "alternatives": [
         "12th March",
@@ -58,6 +62,8 @@
       "answer": "21 April",
       "spoken": "the twenty-first of April",
       "category": "date",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d003.mp3",
       "alternatives": [
         "21st April",
@@ -74,6 +80,8 @@
       "answer": "6 May",
       "spoken": "the sixth of May",
       "category": "date",
+      "part": 1,
+      "band": "6.5",
       "audio": "d004.mp3",
       "alternatives": [
         "6th May",
@@ -88,6 +96,8 @@
       "answer": "15 June",
       "spoken": "the fifteenth of June",
       "category": "date",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d005.mp3",
       "alternatives": [
         "15th June",
@@ -104,6 +114,8 @@
       "answer": "2 August",
       "spoken": "the second of August",
       "category": "date",
+      "part": 1,
+      "band": "6.5",
       "audio": "d006.mp3",
       "alternatives": [
         "2nd August",
@@ -120,6 +132,8 @@
       "answer": "30 September",
       "spoken": "the thirtieth of September",
       "category": "date",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d007.mp3",
       "alternatives": [
         "30th September",
@@ -136,6 +150,8 @@
       "answer": "11 December",
       "spoken": "the eleventh of December",
       "category": "date",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d008.mp3",
       "alternatives": [
         "11th December",
@@ -152,6 +168,8 @@
       "answer": "Wednesday",
       "spoken": "Wednesday",
       "category": "date",
+      "part": 1,
+      "band": "6.5",
       "audio": "d009.mp3",
       "alternatives": [
         "Wed"
@@ -162,6 +180,8 @@
       "answer": "Saturday morning",
       "spoken": "Saturday morning",
       "category": "date",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d010.mp3",
       "alternatives": [
         "Saturday morning"
@@ -172,6 +192,8 @@
       "answer": "9.30",
       "spoken": "half past nine",
       "category": "time",
+      "part": 1,
+      "band": "6.5",
       "audio": "d011.mp3",
       "alternatives": [
         "9:30",
@@ -187,6 +209,8 @@
       "answer": "10.45",
       "spoken": "a quarter to eleven",
       "category": "time",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d012.mp3",
       "alternatives": [
         "10:45",
@@ -200,6 +224,8 @@
       "answer": "2.20 pm",
       "spoken": "twenty past two in the afternoon",
       "category": "time",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d013.mp3",
       "alternatives": [
         "2:20pm",
@@ -214,6 +240,8 @@
       "answer": "6.05",
       "spoken": "five past six",
       "category": "time",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d014.mp3",
       "alternatives": [
         "6:05",
@@ -228,6 +256,8 @@
       "answer": "4.45",
       "spoken": "a quarter to five",
       "category": "time",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d015.mp3",
       "alternatives": [
         "4:45",
@@ -241,6 +271,8 @@
       "answer": "7.30",
       "spoken": "half past seven",
       "category": "time",
+      "part": 1,
+      "band": "6.5",
       "audio": "d016.mp3",
       "alternatives": [
         "7:30",
@@ -255,6 +287,8 @@
       "answer": "midnight",
       "spoken": "midnight",
       "category": "time",
+      "part": 2,
+      "band": "6.5",
       "audio": "d017.mp3",
       "alternatives": [
         "12.00",
@@ -269,6 +303,8 @@
       "answer": "midday",
       "spoken": "midday",
       "category": "time",
+      "part": 1,
+      "band": "6.5",
       "audio": "d018.mp3",
       "alternatives": [
         "noon",
@@ -281,6 +317,8 @@
       "answer": "240",
       "spoken": "two hundred and forty",
       "category": "number",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d019.mp3",
       "alternatives": [
         "two hundred forty"
@@ -291,6 +329,8 @@
       "answer": "1500",
       "spoken": "one thousand five hundred",
       "category": "number",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d020.mp3",
       "alternatives": [
         "1,500",
@@ -303,6 +343,8 @@
       "answer": "63",
       "spoken": "sixty-three",
       "category": "number",
+      "part": 1,
+      "band": "6.5",
       "audio": "d021.mp3",
       "alternatives": [
         "sixty three"
@@ -313,6 +355,8 @@
       "answer": "18",
       "spoken": "eighteen",
       "category": "number",
+      "part": 1,
+      "band": "6.5",
       "audio": "d022.mp3",
       "alternatives": []
     },
@@ -321,6 +365,8 @@
       "answer": "40%",
       "spoken": "forty percent",
       "category": "number",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d023.mp3",
       "alternatives": [
         "40 percent",
@@ -334,6 +380,8 @@
       "answer": "2.5 km",
       "spoken": "two point five kilometres",
       "category": "number",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d024.mp3",
       "alternatives": [
         "2.5 kilometres",
@@ -347,6 +395,8 @@
       "answer": "07564 331290",
       "spoken": "oh seven five six four, double three one two nine oh",
       "category": "number",
+      "part": 1,
+      "band": "8.0",
       "audio": "d025.mp3",
       "alternatives": [
         "07564331290",
@@ -359,6 +409,8 @@
       "answer": "third floor",
       "spoken": "the third floor",
       "category": "number",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d026.mp3",
       "alternatives": [
         "3rd floor",
@@ -370,6 +422,8 @@
       "answer": "£12.50",
       "spoken": "twelve pounds fifty",
       "category": "price",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d027.mp3",
       "alternatives": [
         "12.50",
@@ -383,6 +437,8 @@
       "answer": "£6.90",
       "spoken": "six pounds ninety",
       "category": "price",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d028.mp3",
       "alternatives": [
         "6.90",
@@ -395,6 +451,8 @@
       "answer": "£45",
       "spoken": "forty-five pounds",
       "category": "price",
+      "part": 1,
+      "band": "6.5",
       "audio": "d029.mp3",
       "alternatives": [
         "45",
@@ -407,6 +465,8 @@
       "answer": "£120",
       "spoken": "one hundred and twenty pounds",
       "category": "price",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d030.mp3",
       "alternatives": [
         "120",
@@ -419,6 +479,8 @@
       "answer": "75p",
       "spoken": "seventy-five pence",
       "category": "price",
+      "part": 1,
+      "band": "6.5",
       "audio": "d031.mp3",
       "alternatives": [
         "75 pence",
@@ -431,6 +493,8 @@
       "answer": "£9.99",
       "spoken": "nine pounds ninety-nine",
       "category": "price",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d032.mp3",
       "alternatives": [
         "9.99",
@@ -442,6 +506,8 @@
       "answer": "17 Harbledown Road",
       "spoken": "seventeen Harbledown Road",
       "category": "address",
+      "part": 1,
+      "band": "8.0",
       "audio": "d033.mp3",
       "alternatives": [
         "17 Harbledown Rd"
@@ -452,6 +518,8 @@
       "answer": "Flat 4B",
       "spoken": "Flat four B",
       "category": "address",
+      "part": 1,
+      "band": "6.5",
       "audio": "d034.mp3",
       "alternatives": [
         "flat 4b",
@@ -465,6 +533,8 @@
       "answer": "SW9 3LT",
       "spoken": "S W 9 3 L T",
       "category": "address",
+      "part": 1,
+      "band": "8.0",
       "audio": "d035.mp3",
       "alternatives": [
         "SW93LT",
@@ -476,6 +546,8 @@
       "answer": "48 Greenfield Avenue",
       "spoken": "forty-eight Greenfield Avenue",
       "category": "address",
+      "part": 1,
+      "band": "8.0",
       "audio": "d036.mp3",
       "alternatives": [
         "48 Greenfield Ave",
@@ -487,6 +559,8 @@
       "answer": "Unit 12",
       "spoken": "Unit twelve",
       "category": "address",
+      "part": 1,
+      "band": "6.5",
       "audio": "d037.mp3",
       "alternatives": [
         "unit 12"
@@ -497,6 +571,8 @@
       "answer": "PO Box 278",
       "spoken": "P O Box two seven eight",
       "category": "address",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d038.mp3",
       "alternatives": [
         "P.O. Box 278",
@@ -510,6 +586,8 @@
       "answer": "Harriet Bloom",
       "spoken": "Harriet Bloom",
       "category": "name",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d039.mp3",
       "alternatives": []
     },
@@ -518,6 +596,8 @@
       "answer": "Callum Pryce",
       "spoken": "Callum Pryce",
       "category": "name",
+      "part": 1,
+      "band": "8.0",
       "audio": "d040.mp3",
       "alternatives": [
         "Calum Pryce"
@@ -528,6 +608,8 @@
       "answer": "Nia Okoye",
       "spoken": "Nia Okoye",
       "category": "name",
+      "part": 1,
+      "band": "8.0",
       "audio": "d041.mp3",
       "alternatives": []
     },
@@ -536,6 +618,8 @@
       "answer": "Edmund Voss",
       "spoken": "Edmund Voss",
       "category": "name",
+      "part": 1,
+      "band": "8.0",
       "audio": "d042.mp3",
       "alternatives": []
     },
@@ -544,6 +628,8 @@
       "answer": "Priya Chandran",
       "spoken": "Priya Chandran",
       "category": "name",
+      "part": 1,
+      "band": "8.0",
       "audio": "d043.mp3",
       "alternatives": []
     },
@@ -552,6 +638,8 @@
       "answer": "Tomasz Weller",
       "spoken": "Tomash Weller",
       "category": "name",
+      "part": 1,
+      "band": "8.0",
       "audio": "d044.mp3",
       "alternatives": [
         "Tomas Weller"
@@ -562,6 +650,8 @@
       "answer": "Bridie Lang",
       "spoken": "Bridy Lang",
       "category": "name",
+      "part": 1,
+      "band": "8.0",
       "audio": "d045.mp3",
       "alternatives": [
         "Bridy Lang"
@@ -572,6 +662,8 @@
       "answer": "Yusuf Elman",
       "spoken": "Yusuf Elman",
       "category": "name",
+      "part": 1,
+      "band": "8.0",
       "audio": "d046.mp3",
       "alternatives": [
         "Yousef Elman"
@@ -582,6 +674,8 @@
       "answer": "Cora Fenwick",
       "spoken": "Cora Fenwick",
       "category": "name",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d047.mp3",
       "alternatives": []
     },
@@ -590,6 +684,8 @@
       "answer": "Julian Teague",
       "spoken": "Julian Teague",
       "category": "name",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d048.mp3",
       "alternatives": []
     },
@@ -598,6 +694,8 @@
       "answer": "Saffron Pike",
       "spoken": "Saffron Pike",
       "category": "name",
+      "part": 1,
+      "band": "8.0",
       "audio": "d049.mp3",
       "alternatives": []
     },
@@ -606,6 +704,8 @@
       "answer": "Benedict Crowe",
       "spoken": "Benedict Crowe",
       "category": "name",
+      "part": 1,
+      "band": "8.0",
       "audio": "d050.mp3",
       "alternatives": []
     },
@@ -614,6 +714,8 @@
       "answer": "Meera Solanki",
       "spoken": "Meera Solanki",
       "category": "name",
+      "part": 1,
+      "band": "8.0",
       "audio": "d051.mp3",
       "alternatives": [
         "Mira Solanki"
@@ -624,6 +726,8 @@
       "answer": "Isla Penrose",
       "spoken": "Isla Penrose",
       "category": "name",
+      "part": 1,
+      "band": "8.0",
       "audio": "d052.mp3",
       "alternatives": []
     },
@@ -632,6 +736,8 @@
       "answer": "Hartwell",
       "spoken": "Hartwell",
       "category": "place",
+      "part": 2,
+      "band": "6.5",
       "audio": "d053.mp3",
       "alternatives": []
     },
@@ -640,6 +746,8 @@
       "answer": "Port Kestrel",
       "spoken": "Port Kestrel",
       "category": "place",
+      "part": 2,
+      "band": "8.0",
       "audio": "d054.mp3",
       "alternatives": []
     },
@@ -648,6 +756,8 @@
       "answer": "Rivermead",
       "spoken": "Rivermead",
       "category": "place",
+      "part": 2,
+      "band": "6.5",
       "audio": "d055.mp3",
       "alternatives": [
         "River Mead"
@@ -658,6 +768,8 @@
       "answer": "Dunleigh",
       "spoken": "Dunley",
       "category": "place",
+      "part": 2,
+      "band": "8.0",
       "audio": "d056.mp3",
       "alternatives": [
         "Dunley"
@@ -668,6 +780,8 @@
       "answer": "Ashcombe",
       "spoken": "Ashcom",
       "category": "place",
+      "part": 2,
+      "band": "8.0",
       "audio": "d057.mp3",
       "alternatives": []
     },
@@ -676,6 +790,8 @@
       "answer": "Kelvingate",
       "spoken": "Kelvingate",
       "category": "place",
+      "part": 2,
+      "band": "8.0",
       "audio": "d058.mp3",
       "alternatives": [
         "Kelvin Gate"
@@ -686,6 +802,8 @@
       "answer": "Thornbury Park",
       "spoken": "Thornbury Park",
       "category": "place",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d059.mp3",
       "alternatives": []
     },
@@ -694,6 +812,8 @@
       "answer": "Queensferry",
       "spoken": "Queensferry",
       "category": "place",
+      "part": 2,
+      "band": "8.0",
       "audio": "d060.mp3",
       "alternatives": [
         "Queens Ferry"
@@ -704,6 +824,8 @@
       "answer": "Linton Bridge",
       "spoken": "Linton Bridge",
       "category": "place",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d061.mp3",
       "alternatives": []
     },
@@ -712,6 +834,8 @@
       "answer": "Redminster",
       "spoken": "Redminster",
       "category": "place",
+      "part": 2,
+      "band": "8.0",
       "audio": "d062.mp3",
       "alternatives": []
     },
@@ -720,6 +844,8 @@
       "answer": "Casterlow",
       "spoken": "Casterlow",
       "category": "place",
+      "part": 2,
+      "band": "8.0",
       "audio": "d063.mp3",
       "alternatives": []
     },
@@ -728,6 +854,8 @@
       "answer": "Northaven",
       "spoken": "Northaven",
       "category": "place",
+      "part": 2,
+      "band": "8.0",
       "audio": "d064.mp3",
       "alternatives": []
     },
@@ -736,6 +864,8 @@
       "answer": "Sandholt",
       "spoken": "Sandholt",
       "category": "place",
+      "part": 2,
+      "band": "8.0",
       "audio": "d065.mp3",
       "alternatives": []
     },
@@ -744,6 +874,8 @@
       "answer": "Whitlock Farm",
       "spoken": "Whitlock Farm",
       "category": "place",
+      "part": 2,
+      "band": "8.0",
       "audio": "d066.mp3",
       "alternatives": []
     },
@@ -752,6 +884,8 @@
       "answer": "Granby Street",
       "spoken": "Granby Street",
       "category": "place",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d067.mp3",
       "alternatives": [
         "Granby St"
@@ -762,6 +896,8 @@
       "answer": "Hollowmere",
       "spoken": "Hollowmere",
       "category": "place",
+      "part": 2,
+      "band": "8.0",
       "audio": "d068.mp3",
       "alternatives": []
     },
@@ -770,6 +906,8 @@
       "answer": "Stonecross Library",
       "spoken": "Stonecross Library",
       "category": "place",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d069.mp3",
       "alternatives": [
         "Stone Cross Library"
@@ -780,6 +918,8 @@
       "answer": "Cape Meridian",
       "spoken": "Cape Meridian",
       "category": "place",
+      "part": 2,
+      "band": "8.0",
       "audio": "d070.mp3",
       "alternatives": []
     },
@@ -788,6 +928,8 @@
       "answer": "Old Ferry Lane",
       "spoken": "Old Ferry Lane",
       "category": "place",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d071.mp3",
       "alternatives": []
     },
@@ -796,6 +938,8 @@
       "answer": "registration",
       "spoken": "registration",
       "category": "noun",
+      "part": 3,
+      "band": "7.0-7.5",
       "audio": "d072.mp3",
       "alternatives": []
     },
@@ -804,6 +948,8 @@
       "answer": "deposit",
       "spoken": "deposit",
       "category": "noun",
+      "part": 1,
+      "band": "6.5",
       "audio": "d073.mp3",
       "alternatives": []
     },
@@ -812,6 +958,8 @@
       "answer": "refund",
       "spoken": "refund",
       "category": "noun",
+      "part": 1,
+      "band": "6.5",
       "audio": "d074.mp3",
       "alternatives": []
     },
@@ -820,6 +968,8 @@
       "answer": "membership",
       "spoken": "membership",
       "category": "noun",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d075.mp3",
       "alternatives": []
     },
@@ -828,6 +978,8 @@
       "answer": "orientation",
       "spoken": "orientation",
       "category": "noun",
+      "part": 3,
+      "band": "7.0-7.5",
       "audio": "d076.mp3",
       "alternatives": []
     },
@@ -836,6 +988,8 @@
       "answer": "field trip",
       "spoken": "field trip",
       "category": "phrase",
+      "part": 3,
+      "band": "6.5",
       "audio": "d077.mp3",
       "alternatives": [
         "fieldtrip",
@@ -847,6 +1001,8 @@
       "answer": "cafeteria",
       "spoken": "cafeteria",
       "category": "noun",
+      "part": 2,
+      "band": "6.5",
       "audio": "d078.mp3",
       "alternatives": []
     },
@@ -855,6 +1011,8 @@
       "answer": "laboratory",
       "spoken": "laboratory",
       "category": "noun",
+      "part": 3,
+      "band": "7.0-7.5",
       "audio": "d079.mp3",
       "alternatives": [
         "lab"
@@ -865,6 +1023,8 @@
       "answer": "workshop",
       "spoken": "workshop",
       "category": "noun",
+      "part": 2,
+      "band": "6.5",
       "audio": "d080.mp3",
       "alternatives": []
     },
@@ -873,6 +1033,8 @@
       "answer": "seminar",
       "spoken": "seminar",
       "category": "noun",
+      "part": 3,
+      "band": "6.5",
       "audio": "d081.mp3",
       "alternatives": []
     },
@@ -881,6 +1043,8 @@
       "answer": "internship",
       "spoken": "internship",
       "category": "noun",
+      "part": 3,
+      "band": "7.0-7.5",
       "audio": "d082.mp3",
       "alternatives": []
     },
@@ -889,6 +1053,8 @@
       "answer": "brochure",
       "spoken": "brochure",
       "category": "noun",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d083.mp3",
       "alternatives": []
     },
@@ -897,6 +1063,8 @@
       "answer": "timetable",
       "spoken": "timetable",
       "category": "noun",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d084.mp3",
       "alternatives": [
         "time-table",
@@ -908,6 +1076,8 @@
       "answer": "appointment",
       "spoken": "appointment",
       "category": "noun",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d085.mp3",
       "alternatives": []
     },
@@ -916,6 +1086,8 @@
       "answer": "reservation",
       "spoken": "reservation",
       "category": "noun",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d086.mp3",
       "alternatives": [
         "booking"
@@ -926,6 +1098,8 @@
       "answer": "accommodation",
       "spoken": "accommodation",
       "category": "noun",
+      "part": 1,
+      "band": "8.0",
       "audio": "d087.mp3",
       "alternatives": []
     },
@@ -934,6 +1108,8 @@
       "answer": "luggage",
       "spoken": "luggage",
       "category": "noun",
+      "part": 2,
+      "band": "6.5",
       "audio": "d088.mp3",
       "alternatives": [
         "baggage"
@@ -944,6 +1120,8 @@
       "answer": "waterproof",
       "spoken": "waterproof",
       "category": "noun",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d089.mp3",
       "alternatives": [
         "water-proof",
@@ -955,6 +1133,8 @@
       "answer": "first aid",
       "spoken": "first aid",
       "category": "phrase",
+      "part": 2,
+      "band": "6.5",
       "audio": "d090.mp3",
       "alternatives": [
         "first-aid"
@@ -965,6 +1145,8 @@
       "answer": "car park",
       "spoken": "car park",
       "category": "phrase",
+      "part": 2,
+      "band": "6.5",
       "audio": "d091.mp3",
       "alternatives": [
         "carpark"
@@ -975,6 +1157,8 @@
       "answer": "cycle lane",
       "spoken": "cycle lane",
       "category": "phrase",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d092.mp3",
       "alternatives": [
         "cycle-lane"
@@ -985,6 +1169,8 @@
       "answer": "footbridge",
       "spoken": "footbridge",
       "category": "noun",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d093.mp3",
       "alternatives": [
         "foot bridge",
@@ -996,6 +1182,8 @@
       "answer": "roundabout",
       "spoken": "roundabout",
       "category": "noun",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d094.mp3",
       "alternatives": [
         "round about"
@@ -1006,6 +1194,8 @@
       "answer": "town hall",
       "spoken": "town hall",
       "category": "phrase",
+      "part": 2,
+      "band": "6.5",
       "audio": "d095.mp3",
       "alternatives": [
         "townhall",
@@ -1017,6 +1207,8 @@
       "answer": "leisure centre",
       "spoken": "leisure centre",
       "category": "phrase",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d096.mp3",
       "alternatives": [
         "leisure center",
@@ -1028,6 +1220,8 @@
       "answer": "swimming pool",
       "spoken": "swimming pool",
       "category": "phrase",
+      "part": 2,
+      "band": "6.5",
       "audio": "d097.mp3",
       "alternatives": []
     },
@@ -1036,6 +1230,8 @@
       "answer": "lecture hall",
       "spoken": "lecture hall",
       "category": "phrase",
+      "part": 3,
+      "band": "6.5",
       "audio": "d098.mp3",
       "alternatives": [
         "lecture-hall"
@@ -1046,6 +1242,8 @@
       "answer": "student card",
       "spoken": "student card",
       "category": "phrase",
+      "part": 3,
+      "band": "6.5",
       "audio": "d099.mp3",
       "alternatives": [
         "student ID",
@@ -1057,6 +1255,8 @@
       "answer": "reference letter",
       "spoken": "reference letter",
       "category": "phrase",
+      "part": 3,
+      "band": "7.0-7.5",
       "audio": "d100.mp3",
       "alternatives": [
         "letter of reference"
@@ -1067,6 +1267,8 @@
       "answer": "part-time",
       "spoken": "part-time",
       "category": "phrase",
+      "part": 3,
+      "band": "7.0-7.5",
       "audio": "d101.mp3",
       "alternatives": [
         "part time",
@@ -1078,6 +1280,8 @@
       "answer": "self-catering",
       "spoken": "self-catering",
       "category": "phrase",
+      "part": 1,
+      "band": "8.0",
       "audio": "d102.mp3",
       "alternatives": [
         "self catering",
@@ -1089,6 +1293,8 @@
       "answer": "ground floor",
       "spoken": "ground floor",
       "category": "phrase",
+      "part": 2,
+      "band": "6.5",
       "audio": "d103.mp3",
       "alternatives": [
         "ground-floor"
@@ -1099,6 +1305,8 @@
       "answer": "waiting list",
       "spoken": "waiting list",
       "category": "phrase",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d104.mp3",
       "alternatives": [
         "waiting-list",
@@ -1110,6 +1318,8 @@
       "answer": "opening hours",
       "spoken": "opening hours",
       "category": "phrase",
+      "part": 2,
+      "band": "6.5",
       "audio": "d105.mp3",
       "alternatives": [
         "opening times"
@@ -1120,6 +1330,8 @@
       "answer": "annual fee",
       "spoken": "annual fee",
       "category": "phrase",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d106.mp3",
       "alternatives": [
         "yearly fee"
@@ -1130,6 +1342,8 @@
       "answer": "application form",
       "spoken": "application form",
       "category": "phrase",
+      "part": 1,
+      "band": "7.0-7.5",
       "audio": "d107.mp3",
       "alternatives": []
     },
@@ -1138,6 +1352,8 @@
       "answer": "fire escape",
       "spoken": "fire escape",
       "category": "phrase",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d108.mp3",
       "alternatives": [
         "fire-escape"
@@ -1148,6 +1364,8 @@
       "answer": "noticeboard",
       "spoken": "noticeboard",
       "category": "noun",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d109.mp3",
       "alternatives": [
         "notice board",
@@ -1159,6 +1377,8 @@
       "answer": "microscope",
       "spoken": "microscope",
       "category": "noun",
+      "part": 3,
+      "band": "7.0-7.5",
       "audio": "d110.mp3",
       "alternatives": []
     },
@@ -1167,6 +1387,8 @@
       "answer": "greenhouse",
       "spoken": "greenhouse",
       "category": "noun",
+      "part": 2,
+      "band": "6.5",
       "audio": "d111.mp3",
       "alternatives": [
         "green house",
@@ -1178,6 +1400,8 @@
       "answer": "rainfall",
       "spoken": "rainfall",
       "category": "noun",
+      "part": 4,
+      "band": "6.5",
       "audio": "d112.mp3",
       "alternatives": [
         "rain fall",
@@ -1189,6 +1413,8 @@
       "answer": "wind turbine",
       "spoken": "wind turbine",
       "category": "phrase",
+      "part": 4,
+      "band": "7.0-7.5",
       "audio": "d113.mp3",
       "alternatives": [
         "wind-turbine"
@@ -1199,6 +1425,8 @@
       "answer": "solar panel",
       "spoken": "solar panel",
       "category": "phrase",
+      "part": 4,
+      "band": "7.0-7.5",
       "audio": "d114.mp3",
       "alternatives": [
         "solar-panel"
@@ -1209,6 +1437,8 @@
       "answer": "recycling",
       "spoken": "recycling",
       "category": "noun",
+      "part": 4,
+      "band": "6.5",
       "audio": "d115.mp3",
       "alternatives": []
     },
@@ -1217,6 +1447,8 @@
       "answer": "case study",
       "spoken": "case study",
       "category": "phrase",
+      "part": 3,
+      "band": "6.5",
       "audio": "d116.mp3",
       "alternatives": [
         "case-study"
@@ -1227,6 +1459,8 @@
       "answer": "questionnaire",
       "spoken": "questionnaire",
       "category": "noun",
+      "part": 3,
+      "band": "8.0",
       "audio": "d117.mp3",
       "alternatives": []
     },
@@ -1235,6 +1469,8 @@
       "answer": "exhibition",
       "spoken": "exhibition",
       "category": "noun",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d118.mp3",
       "alternatives": []
     },
@@ -1243,6 +1479,8 @@
       "answer": "prescription",
       "spoken": "prescription",
       "category": "noun",
+      "part": 2,
+      "band": "7.0-7.5",
       "audio": "d119.mp3",
       "alternatives": []
     },
@@ -1251,11 +1489,1092 @@
       "answer": "gluten-free",
       "spoken": "gluten-free",
       "category": "phrase",
+      "part": 1,
+      "band": "8.0",
       "audio": "d120.mp3",
       "alternatives": [
         "gluten free",
         "glutenfree"
       ]
+    },
+    {
+      "id": "d121",
+      "answer": "Helen Clark",
+      "spoken": "Helen Clark",
+      "category": "name",
+      "part": 1,
+      "band": "6.5",
+      "audio": "d121.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d122",
+      "answer": "David Shaw",
+      "spoken": "David Shaw",
+      "category": "name",
+      "part": 1,
+      "band": "6.5",
+      "audio": "d122.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d123",
+      "answer": "ticket office",
+      "spoken": "ticket office",
+      "category": "phrase",
+      "part": 2,
+      "band": "6.5",
+      "audio": "d123.mp3",
+      "alternatives": [
+        "ticket-office"
+      ]
+    },
+    {
+      "id": "d124",
+      "answer": "main entrance",
+      "spoken": "main entrance",
+      "category": "phrase",
+      "part": 2,
+      "band": "6.5",
+      "audio": "d124.mp3",
+      "alternatives": [
+        "main-entrance"
+      ]
+    },
+    {
+      "id": "d125",
+      "answer": "picnic area",
+      "spoken": "picnic area",
+      "category": "phrase",
+      "part": 2,
+      "band": "6.5",
+      "audio": "d125.mp3",
+      "alternatives": [
+        "picnic-area"
+      ]
+    },
+    {
+      "id": "d126",
+      "answer": "Fallowrigg Wharf",
+      "spoken": "Fallow-rig Wharf",
+      "category": "place",
+      "part": 2,
+      "band": "8.0",
+      "audio": "d126.mp3",
+      "alternatives": [
+        "Fallowrig Wharf"
+      ]
+    },
+    {
+      "id": "d127",
+      "answer": "Gildersleeve Close",
+      "spoken": "Gildersleeve Close",
+      "category": "place",
+      "part": 2,
+      "band": "8.0",
+      "audio": "d127.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d128",
+      "answer": "nineteenth-century mill",
+      "spoken": "nineteenth-century mill",
+      "category": "phrase",
+      "part": 2,
+      "band": "8.0",
+      "audio": "d128.mp3",
+      "alternatives": [
+        "19th-century mill",
+        "nineteenth century mill",
+        "19th century mill",
+        "nineteenth-century Mill"
+      ]
+    },
+    {
+      "id": "d129",
+      "answer": "half-timbered hall",
+      "spoken": "half-timbered hall",
+      "category": "phrase",
+      "part": 2,
+      "band": "8.0",
+      "audio": "d129.mp3",
+      "alternatives": [
+        "half timbered hall",
+        "half-timbered Hall",
+        "half timbered Hall"
+      ]
+    },
+    {
+      "id": "d130",
+      "answer": "essay",
+      "spoken": "essay",
+      "category": "noun",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d130.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d131",
+      "answer": "tutorial",
+      "spoken": "tutorial",
+      "category": "noun",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d131.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d132",
+      "answer": "deadline",
+      "spoken": "deadline",
+      "category": "noun",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d132.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d133",
+      "answer": "module",
+      "spoken": "module",
+      "category": "noun",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d133.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d134",
+      "answer": "campus",
+      "spoken": "campus",
+      "category": "noun",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d134.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d135",
+      "answer": "chapter",
+      "spoken": "chapter",
+      "category": "noun",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d135.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d136",
+      "answer": "draft",
+      "spoken": "draft",
+      "category": "noun",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d136.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d137",
+      "answer": "homework",
+      "spoken": "homework",
+      "category": "noun",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d137.mp3",
+      "alternatives": [
+        "home work",
+        "home-work"
+      ]
+    },
+    {
+      "id": "d138",
+      "answer": "presentation",
+      "spoken": "presentation",
+      "category": "noun",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d138.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d139",
+      "answer": "group work",
+      "spoken": "group work",
+      "category": "phrase",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d139.mp3",
+      "alternatives": [
+        "group-work",
+        "groupwork"
+      ]
+    },
+    {
+      "id": "d140",
+      "answer": "revision",
+      "spoken": "revision",
+      "category": "noun",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d140.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d141",
+      "answer": "feedback",
+      "spoken": "feedback",
+      "category": "noun",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d141.mp3",
+      "alternatives": [
+        "feed-back",
+        "feed back"
+      ]
+    },
+    {
+      "id": "d142",
+      "answer": "tutor",
+      "spoken": "tutor",
+      "category": "noun",
+      "part": 3,
+      "band": "6.5",
+      "audio": "d142.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d143",
+      "answer": "assessment",
+      "spoken": "assessment",
+      "category": "noun",
+      "part": 3,
+      "band": "7.0-7.5",
+      "audio": "d143.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d144",
+      "answer": "plagiarism",
+      "spoken": "plagiarism",
+      "category": "noun",
+      "part": 3,
+      "band": "7.0-7.5",
+      "audio": "d144.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d145",
+      "answer": "citation",
+      "spoken": "citation",
+      "category": "noun",
+      "part": 3,
+      "band": "7.0-7.5",
+      "audio": "d145.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d146",
+      "answer": "fieldwork",
+      "spoken": "fieldwork",
+      "category": "noun",
+      "part": 3,
+      "band": "7.0-7.5",
+      "audio": "d146.mp3",
+      "alternatives": [
+        "field work",
+        "field-work"
+      ]
+    },
+    {
+      "id": "d147",
+      "answer": "supervisor",
+      "spoken": "supervisor",
+      "category": "noun",
+      "part": 3,
+      "band": "7.0-7.5",
+      "audio": "d147.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d148",
+      "answer": "literature review",
+      "spoken": "literature review",
+      "category": "phrase",
+      "part": 3,
+      "band": "7.0-7.5",
+      "audio": "d148.mp3",
+      "alternatives": [
+        "literature-review"
+      ]
+    },
+    {
+      "id": "d149",
+      "answer": "peer review",
+      "spoken": "peer review",
+      "category": "phrase",
+      "part": 3,
+      "band": "7.0-7.5",
+      "audio": "d149.mp3",
+      "alternatives": [
+        "peer-review"
+      ]
+    },
+    {
+      "id": "d150",
+      "answer": "data analysis",
+      "spoken": "data analysis",
+      "category": "phrase",
+      "part": 3,
+      "band": "7.0-7.5",
+      "audio": "d150.mp3",
+      "alternatives": [
+        "data-analysis"
+      ]
+    },
+    {
+      "id": "d151",
+      "answer": "enrolment",
+      "spoken": "enrolment",
+      "category": "noun",
+      "part": 3,
+      "band": "7.0-7.5",
+      "audio": "d151.mp3",
+      "alternatives": [
+        "enrollment"
+      ]
+    },
+    {
+      "id": "d152",
+      "answer": "oral presentation",
+      "spoken": "oral presentation",
+      "category": "phrase",
+      "part": 3,
+      "band": "7.0-7.5",
+      "audio": "d152.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d153",
+      "answer": "statistics",
+      "spoken": "statistics",
+      "category": "noun",
+      "part": 3,
+      "band": "7.0-7.5",
+      "audio": "d153.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d154",
+      "answer": "optional module",
+      "spoken": "optional module",
+      "category": "phrase",
+      "part": 3,
+      "band": "7.0-7.5",
+      "audio": "d154.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d155",
+      "answer": "hypothesis",
+      "spoken": "hypothesis",
+      "category": "noun",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d155.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d156",
+      "answer": "methodology",
+      "spoken": "methodology",
+      "category": "noun",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d156.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d157",
+      "answer": "dissertation",
+      "spoken": "dissertation",
+      "category": "noun",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d157.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d158",
+      "answer": "qualitative data",
+      "spoken": "qualitative data",
+      "category": "phrase",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d158.mp3",
+      "alternatives": [
+        "qualitative"
+      ]
+    },
+    {
+      "id": "d159",
+      "answer": "quantitative data",
+      "spoken": "quantitative data",
+      "category": "phrase",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d159.mp3",
+      "alternatives": [
+        "quantitative"
+      ]
+    },
+    {
+      "id": "d160",
+      "answer": "theoretical framework",
+      "spoken": "theoretical framework",
+      "category": "phrase",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d160.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d161",
+      "answer": "longitudinal study",
+      "spoken": "longitudinal study",
+      "category": "phrase",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d161.mp3",
+      "alternatives": [
+        "longitudinal studies"
+      ]
+    },
+    {
+      "id": "d162",
+      "answer": "sampling bias",
+      "spoken": "sampling bias",
+      "category": "phrase",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d162.mp3",
+      "alternatives": [
+        "sample bias"
+      ]
+    },
+    {
+      "id": "d163",
+      "answer": "interdisciplinary approach",
+      "spoken": "interdisciplinary approach",
+      "category": "phrase",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d163.mp3",
+      "alternatives": [
+        "interdisciplinary",
+        "inter-disciplinary approach",
+        "inter disciplinary approach"
+      ]
+    },
+    {
+      "id": "d164",
+      "answer": "chronological order",
+      "spoken": "chronological order",
+      "category": "phrase",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d164.mp3",
+      "alternatives": [
+        "chronological"
+      ]
+    },
+    {
+      "id": "d165",
+      "answer": "socio-economic factors",
+      "spoken": "socio-economic factors",
+      "category": "phrase",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d165.mp3",
+      "alternatives": [
+        "socioeconomic factors",
+        "socio economic factors",
+        "socioeconomic factors"
+      ]
+    },
+    {
+      "id": "d166",
+      "answer": "bibliography",
+      "spoken": "bibliography",
+      "category": "noun",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d166.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d167",
+      "answer": "counter-argument",
+      "spoken": "counter-argument",
+      "category": "phrase",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d167.mp3",
+      "alternatives": [
+        "counter argument",
+        "counterargument"
+      ]
+    },
+    {
+      "id": "d168",
+      "answer": "peer-reviewed article",
+      "spoken": "peer-reviewed article",
+      "category": "phrase",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d168.mp3",
+      "alternatives": [
+        "peer reviewed article",
+        "peer-reviewed",
+        "peer reviewed"
+      ]
+    },
+    {
+      "id": "d169",
+      "answer": "research proposal",
+      "spoken": "research proposal",
+      "category": "phrase",
+      "part": 3,
+      "band": "8.0",
+      "audio": "d169.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d170",
+      "answer": "climate",
+      "spoken": "climate",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d170.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d171",
+      "answer": "energy",
+      "spoken": "energy",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d171.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d172",
+      "answer": "soil",
+      "spoken": "soil",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d172.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d173",
+      "answer": "wildlife",
+      "spoken": "wildlife",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d173.mp3",
+      "alternatives": [
+        "wild life",
+        "wild-life"
+      ]
+    },
+    {
+      "id": "d174",
+      "answer": "agriculture",
+      "spoken": "agriculture",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d174.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d175",
+      "answer": "temperature",
+      "spoken": "temperature",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d175.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d176",
+      "answer": "industry",
+      "spoken": "industry",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d176.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d177",
+      "answer": "population",
+      "spoken": "population",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d177.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d178",
+      "answer": "migration",
+      "spoken": "migration",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d178.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d179",
+      "answer": "pollution",
+      "spoken": "pollution",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d179.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d180",
+      "answer": "volcano",
+      "spoken": "volcano",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d180.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d181",
+      "answer": "ocean",
+      "spoken": "ocean",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d181.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d182",
+      "answer": "forest",
+      "spoken": "forest",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d182.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d183",
+      "answer": "protein",
+      "spoken": "protein",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d183.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d184",
+      "answer": "gravity",
+      "spoken": "gravity",
+      "category": "noun",
+      "part": 4,
+      "band": "6.5",
+      "audio": "d184.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d185",
+      "answer": "evaporation",
+      "spoken": "evaporation",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d185.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d186",
+      "answer": "condensation",
+      "spoken": "condensation",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d186.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d187",
+      "answer": "irrigation",
+      "spoken": "irrigation",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d187.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d188",
+      "answer": "erosion",
+      "spoken": "erosion",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d188.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d189",
+      "answer": "insulation",
+      "spoken": "insulation",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d189.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d190",
+      "answer": "fermentation",
+      "spoken": "fermentation",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d190.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d191",
+      "answer": "circulation",
+      "spoken": "circulation",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d191.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d192",
+      "answer": "decomposition",
+      "spoken": "decomposition",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d192.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d193",
+      "answer": "groundwater",
+      "spoken": "groundwater",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d193.mp3",
+      "alternatives": [
+        "ground water",
+        "ground-water"
+      ]
+    },
+    {
+      "id": "d194",
+      "answer": "carbon dioxide",
+      "spoken": "carbon dioxide",
+      "category": "phrase",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d194.mp3",
+      "alternatives": [
+        "carbon-dioxide",
+        "CO2",
+        "CO₂"
+      ]
+    },
+    {
+      "id": "d195",
+      "answer": "fossil fuels",
+      "spoken": "fossil fuels",
+      "category": "phrase",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d195.mp3",
+      "alternatives": [
+        "fossil fuel",
+        "fossil-fuels",
+        "fossil-fuel"
+      ]
+    },
+    {
+      "id": "d196",
+      "answer": "vibration",
+      "spoken": "vibration",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d196.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d197",
+      "answer": "frequency",
+      "spoken": "frequency",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d197.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d198",
+      "answer": "density",
+      "spoken": "density",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d198.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d199",
+      "answer": "nutrition",
+      "spoken": "nutrition",
+      "category": "noun",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d199.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d200",
+      "answer": "volcanic eruption",
+      "spoken": "volcanic eruption",
+      "category": "phrase",
+      "part": 4,
+      "band": "7.0-7.5",
+      "audio": "d200.mp3",
+      "alternatives": [
+        "volcanic eruptions"
+      ]
+    },
+    {
+      "id": "d201",
+      "answer": "photosynthesis",
+      "spoken": "photosynthesis",
+      "category": "noun",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d201.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d202",
+      "answer": "biodiversity",
+      "spoken": "biodiversity",
+      "category": "noun",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d202.mp3",
+      "alternatives": [
+        "bio-diversity",
+        "bio diversity"
+      ]
+    },
+    {
+      "id": "d203",
+      "answer": "desertification",
+      "spoken": "desertification",
+      "category": "noun",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d203.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d204",
+      "answer": "geothermal energy",
+      "spoken": "geothermal energy",
+      "category": "phrase",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d204.mp3",
+      "alternatives": [
+        "geothermal"
+      ]
+    },
+    {
+      "id": "d205",
+      "answer": "chlorophyll",
+      "spoken": "chlorophyll",
+      "category": "noun",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d205.mp3",
+      "alternatives": [
+        "chlorophyl"
+      ]
+    },
+    {
+      "id": "d206",
+      "answer": "tectonic plates",
+      "spoken": "tectonic plates",
+      "category": "phrase",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d206.mp3",
+      "alternatives": [
+        "tectonic plate"
+      ]
+    },
+    {
+      "id": "d207",
+      "answer": "microorganism",
+      "spoken": "microorganism",
+      "category": "noun",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d207.mp3",
+      "alternatives": [
+        "micro-organism",
+        "micro organism",
+        "microorganisms",
+        "micro-organisms"
+      ]
+    },
+    {
+      "id": "d208",
+      "answer": "infrared radiation",
+      "spoken": "infrared radiation",
+      "category": "phrase",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d208.mp3",
+      "alternatives": [
+        "infra-red radiation",
+        "infrared",
+        "infra red radiation"
+      ]
+    },
+    {
+      "id": "d209",
+      "answer": "equilibrium",
+      "spoken": "equilibrium",
+      "category": "noun",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d209.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d210",
+      "answer": "precipitation",
+      "spoken": "precipitation",
+      "category": "noun",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d210.mp3",
+      "alternatives": []
+    },
+    {
+      "id": "d211",
+      "answer": "palaeontology",
+      "spoken": "palaeontology",
+      "category": "noun",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d211.mp3",
+      "alternatives": [
+        "paleontology"
+      ]
+    },
+    {
+      "id": "d212",
+      "answer": "aquaculture",
+      "spoken": "aquaculture",
+      "category": "noun",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d212.mp3",
+      "alternatives": [
+        "aqua-culture",
+        "aqua culture"
+      ]
+    },
+    {
+      "id": "d213",
+      "answer": "hydroelectric power",
+      "spoken": "hydroelectric power",
+      "category": "phrase",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d213.mp3",
+      "alternatives": [
+        "hydro-electric power",
+        "hydroelectric"
+      ]
+    },
+    {
+      "id": "d214",
+      "answer": "neural pathway",
+      "spoken": "neural pathway",
+      "category": "phrase",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d214.mp3",
+      "alternatives": [
+        "neural pathways"
+      ]
+    },
+    {
+      "id": "d215",
+      "answer": "convection current",
+      "spoken": "convection current",
+      "category": "phrase",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d215.mp3",
+      "alternatives": [
+        "convection currents"
+      ]
+    },
+    {
+      "id": "d216",
+      "answer": "metamorphosis",
+      "spoken": "metamorphosis",
+      "category": "noun",
+      "part": 4,
+      "band": "8.0",
+      "audio": "d216.mp3",
+      "alternatives": []
     }
+  ],
+  "parts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "bands": [
+    "6.5",
+    "7.0-7.5",
+    "8.0"
   ]
 }

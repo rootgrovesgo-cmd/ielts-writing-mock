@@ -1,0 +1,1142 @@
+{
+  "title": "Recent high-frequency listening answer words",
+  "disclaimer": "Original practice sentences using recent high-frequency listening answer-word types (nouns, scene words, numbers and dates, and similar). This bank is not taken from official Cambridge papers or from the listening tests on this site.",
+  "voice": "en-GB-LibbyNeural",
+  "rate": "+0%",
+  "types": [
+    {
+      "id": "synonym",
+      "label": "同义词替换",
+      "hint": "录音用另一个常用词或词组表达题干里的同一意思。"
+    },
+    {
+      "id": "paraphrase",
+      "label": "近义/意义替换",
+      "hint": "录音用另一套说法表达与题干相近的整体意思。"
+    },
+    {
+      "id": "word_form",
+      "label": "词性转换",
+      "hint": "同一词族，录音与题干的词性不同，例如名词与动词。"
+    },
+    {
+      "id": "structure",
+      "label": "句式结构转换",
+      "hint": "意思相同，但句式结构不同，例如短语与从句、There is 与其他表述。"
+    },
+    {
+      "id": "definition",
+      "label": "解释说明",
+      "hint": "录音用解释或定义说出题干中的那个词。"
+    },
+    {
+      "id": "hyponym",
+      "label": "具体与概括（上下义）",
+      "hint": "题干是概括类别，录音给出具体例子，或相反。"
+    },
+    {
+      "id": "negation",
+      "label": "否定转换",
+      "hint": "肯定与否定表达相互转换，但意思对应。"
+    },
+    {
+      "id": "voice",
+      "label": "主动被动转换",
+      "hint": "主动结构与被动结构相互转换。"
+    },
+    {
+      "id": "cause_effect",
+      "label": "因果转换",
+      "hint": "原因与结果的表达方式不同，例如 because 与 so、lead to 与 due to。"
+    },
+    {
+      "id": "logic",
+      "label": "逻辑关系替换",
+      "hint": "条件、让步、目的等逻辑关系用不同连接方式表达，例如 if not 与 unless。"
+    }
+  ],
+  "choice_items": [
+    {
+      "id": "c001",
+      "type": "synonym",
+      "stem": "refund",
+      "spoken": "If the concert is cancelled, the ticket office will give you your money back.",
+      "correct": "give you your money back",
+      "options": [
+        "give you your money back",
+        "charge you an extra fee",
+        "keep your deposit",
+        "send you a brochure"
+      ],
+      "bank_word": "refund",
+      "audio": "c001.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c002",
+      "type": "synonym",
+      "stem": "luggage",
+      "spoken": "Please leave your bags in the lockers beside the main entrance.",
+      "correct": "your bags",
+      "options": [
+        "your bags",
+        "your coats",
+        "your tickets",
+        "your student card"
+      ],
+      "bank_word": "luggage",
+      "audio": "c002.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c003",
+      "type": "synonym",
+      "stem": "appointment",
+      "spoken": "You will need to make a booking before you see the nurse.",
+      "correct": "make a booking",
+      "options": [
+        "make a booking",
+        "pay a deposit",
+        "join the waiting list",
+        "fill in a questionnaire"
+      ],
+      "bank_word": "appointment",
+      "audio": "c003.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c004",
+      "type": "synonym",
+      "stem": "deadline",
+      "spoken": "The final date for submitting the essay is Friday.",
+      "correct": "The final date",
+      "options": [
+        "The final date",
+        "The first draft",
+        "The reading list",
+        "The word limit"
+      ],
+      "bank_word": "deadline",
+      "audio": "c004.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c005",
+      "type": "paraphrase",
+      "stem": "accommodation",
+      "spoken": "The college will help you find somewhere to stay near the campus.",
+      "correct": "somewhere to stay",
+      "options": [
+        "somewhere to stay",
+        "somewhere to park",
+        "a place to study",
+        "a seat in the lecture hall"
+      ],
+      "bank_word": "accommodation",
+      "audio": "c005.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c006",
+      "type": "paraphrase",
+      "stem": "opening hours",
+      "spoken": "You can check the times when the leisure centre is open on the noticeboard.",
+      "correct": "the times when the leisure centre is open",
+      "options": [
+        "the times when the leisure centre is open",
+        "the price of a membership",
+        "the location of the car park",
+        "the date of the next workshop"
+      ],
+      "bank_word": "opening hours",
+      "audio": "c006.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c007",
+      "type": "paraphrase",
+      "stem": "internship",
+      "spoken": "In the third year, every student does a period of work experience with a local company.",
+      "correct": "a period of work experience",
+      "options": [
+        "a period of work experience",
+        "a field trip overseas",
+        "a literature review",
+        "an optional module"
+      ],
+      "bank_word": "internship",
+      "audio": "c007.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c008",
+      "type": "paraphrase",
+      "stem": "timetable",
+      "spoken": "A copy of the schedule for next term is already on the website.",
+      "correct": "the schedule for next term",
+      "options": [
+        "the schedule for next term",
+        "the map of the campus",
+        "the list of textbooks",
+        "the application form"
+      ],
+      "bank_word": "timetable",
+      "audio": "c008.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c009",
+      "type": "word_form",
+      "stem": "reservation",
+      "spoken": "You should reserve a seat at least two days in advance.",
+      "correct": "reserve a seat",
+      "options": [
+        "reserve a seat",
+        "cancel a seat",
+        "share a seat",
+        "change a module"
+      ],
+      "bank_word": "reservation",
+      "audio": "c009.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c010",
+      "type": "word_form",
+      "stem": "application form",
+      "spoken": "You need to apply in writing before the course is full.",
+      "correct": "apply in writing",
+      "options": [
+        "apply in writing",
+        "register online",
+        "pay in cash",
+        "arrive in person"
+      ],
+      "bank_word": "application form",
+      "audio": "c010.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c011",
+      "type": "word_form",
+      "stem": "pollution",
+      "spoken": "Traffic in the city centre has polluted the air around the campus.",
+      "correct": "polluted the air",
+      "options": [
+        "polluted the air",
+        "cleaned the air",
+        "measured the rainfall",
+        "reduced the temperature"
+      ],
+      "bank_word": "pollution",
+      "audio": "c011.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c012",
+      "type": "word_form",
+      "stem": "assessment",
+      "spoken": "Your tutor will assess the presentation at the end of the module.",
+      "correct": "assess the presentation",
+      "options": [
+        "assess the presentation",
+        "record the presentation",
+        "postpone the presentation",
+        "attend the presentation"
+      ],
+      "bank_word": "assessment",
+      "audio": "c012.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c013",
+      "type": "structure",
+      "stem": "car park",
+      "spoken": "There is a place to leave your car behind the town hall.",
+      "correct": "a place to leave your car",
+      "options": [
+        "a place to leave your car",
+        "a place to buy tickets",
+        "a place to store luggage",
+        "a room for group work"
+      ],
+      "bank_word": "car park",
+      "audio": "c013.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c014",
+      "type": "structure",
+      "stem": "registration",
+      "spoken": "It is necessary to register at the front desk when you arrive.",
+      "correct": "register at the front desk",
+      "options": [
+        "register at the front desk",
+        "leave a deposit at the front desk",
+        "collect a brochure at the front desk",
+        "book a tour at the front desk"
+      ],
+      "bank_word": "registration",
+      "audio": "c014.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c015",
+      "type": "structure",
+      "stem": "waiting list",
+      "spoken": "If the workshop is full, you can ask to have your name added to the list of people waiting.",
+      "correct": "have your name added to the list of people waiting",
+      "options": [
+        "have your name added to the list of people waiting",
+        "have your fee returned in full",
+        "have your seat reserved automatically",
+        "have your essay marked again"
+      ],
+      "bank_word": "waiting list",
+      "audio": "c015.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c016",
+      "type": "structure",
+      "stem": "student card",
+      "spoken": "You cannot borrow books unless you have a card that shows you are a student.",
+      "correct": "a card that shows you are a student",
+      "options": [
+        "a card that shows you are a student",
+        "a letter from your tutor",
+        "a ticket for the exhibition",
+        "a copy of your timetable"
+      ],
+      "bank_word": "student card",
+      "audio": "c016.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c017",
+      "type": "definition",
+      "stem": "supervisor",
+      "spoken": "You should meet the person who oversees your research once a fortnight.",
+      "correct": "the person who oversees your research",
+      "options": [
+        "the person who oversees your research",
+        "the person who cleans the laboratory",
+        "the person who runs the cafeteria",
+        "the person who marks the attendance"
+      ],
+      "bank_word": "supervisor",
+      "audio": "c017.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c018",
+      "type": "definition",
+      "stem": "bibliography",
+      "spoken": "The last page must be a list of all the books and articles you have used.",
+      "correct": "a list of all the books and articles you have used",
+      "options": [
+        "a list of all the books and articles you have used",
+        "a summary of your main findings",
+        "a timetable for your fieldwork",
+        "a record of your attendance"
+      ],
+      "bank_word": "bibliography",
+      "audio": "c018.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c019",
+      "type": "definition",
+      "stem": "greenhouse",
+      "spoken": "The seeds are kept in a glass building where the temperature can be controlled.",
+      "correct": "a glass building where the temperature can be controlled",
+      "options": [
+        "a glass building where the temperature can be controlled",
+        "a wooden shed where tools are stored",
+        "a lecture hall where seminars are held",
+        "a library where drafts are kept"
+      ],
+      "bank_word": "greenhouse",
+      "audio": "c019.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c020",
+      "type": "definition",
+      "stem": "questionnaire",
+      "spoken": "Please fill in this set of questions about your eating habits.",
+      "correct": "this set of questions",
+      "options": [
+        "this set of questions",
+        "this application form",
+        "this reference letter",
+        "this case study"
+      ],
+      "bank_word": "questionnaire",
+      "audio": "c020.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c021",
+      "type": "hyponym",
+      "stem": "transport",
+      "spoken": "Students can get to the campus by bus, train or bicycle.",
+      "correct": "bus, train or bicycle",
+      "options": [
+        "bus, train or bicycle",
+        "lecture, tutorial or seminar",
+        "cash, card or cheque",
+        "essay, report or presentation"
+      ],
+      "bank_word": "transport",
+      "audio": "c021.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c022",
+      "type": "hyponym",
+      "stem": "wildlife",
+      "spoken": "The reserve is home to deer, foxes and a wide range of birds.",
+      "correct": "deer, foxes and a wide range of birds",
+      "options": [
+        "deer, foxes and a wide range of birds",
+        "oak, pine and beech trees",
+        "soil, rock and groundwater",
+        "protein, fat and vitamins"
+      ],
+      "bank_word": "wildlife",
+      "audio": "c022.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c023",
+      "type": "hyponym",
+      "stem": "fossil fuels",
+      "spoken": "The lecture compares the costs of coal, oil and natural gas.",
+      "correct": "coal, oil and natural gas",
+      "options": [
+        "coal, oil and natural gas",
+        "wind, solar and hydroelectric power",
+        "protein, vitamins and minerals",
+        "buses, trains and bicycles"
+      ],
+      "bank_word": "fossil fuels",
+      "audio": "c023.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c024",
+      "type": "hyponym",
+      "stem": "nutrition",
+      "spoken": "A healthy diet should include protein, vitamins and minerals.",
+      "correct": "protein, vitamins and minerals",
+      "options": [
+        "protein, vitamins and minerals",
+        "coal, oil and natural gas",
+        "deer, foxes and birds",
+        "buses, trains and bicycles"
+      ],
+      "bank_word": "nutrition",
+      "audio": "c024.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c025",
+      "type": "negation",
+      "stem": "optional module",
+      "spoken": "You do not have to take this module if you prefer another one.",
+      "correct": "You do not have to take this module",
+      "options": [
+        "You do not have to take this module",
+        "You must take this module",
+        "You cannot change this module",
+        "You have already failed this module"
+      ],
+      "bank_word": "optional module",
+      "audio": "c025.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c026",
+      "type": "negation",
+      "stem": "gluten-free",
+      "spoken": "The cafe does not use any wheat flour in this cake.",
+      "correct": "does not use any wheat flour",
+      "options": [
+        "does not use any wheat flour",
+        "does not use any sugar",
+        "does not serve hot drinks",
+        "does not open on Monday"
+      ],
+      "bank_word": "gluten-free",
+      "audio": "c026.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c027",
+      "type": "negation",
+      "stem": "plagiarism",
+      "spoken": "You must not copy another student's work in your essay.",
+      "correct": "must not copy another student's work",
+      "options": [
+        "must not copy another student's work",
+        "must not use any citations",
+        "must not submit a draft",
+        "must not ask your tutor"
+      ],
+      "bank_word": "plagiarism",
+      "audio": "c027.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c028",
+      "type": "negation",
+      "stem": "self-catering",
+      "spoken": "The rooms do not include meals, so you will need to cook for yourself.",
+      "correct": "do not include meals",
+      "options": [
+        "do not include meals",
+        "do not include furniture",
+        "do not include heating",
+        "do not include a timetable"
+      ],
+      "bank_word": "self-catering",
+      "audio": "c028.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c029",
+      "type": "voice",
+      "stem": "submit the draft",
+      "spoken": "The draft must be submitted to your supervisor by Friday.",
+      "correct": "The draft must be submitted",
+      "options": [
+        "The draft must be submitted",
+        "The draft must be written by your supervisor",
+        "The draft must be printed in the library",
+        "The draft must be booked at reception"
+      ],
+      "bank_word": "draft",
+      "audio": "c029.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c030",
+      "type": "voice",
+      "stem": "collect a prescription",
+      "spoken": "A prescription can be collected from the pharmacy after three o'clock.",
+      "correct": "A prescription can be collected",
+      "options": [
+        "A prescription can be collected",
+        "A prescription can be written by the nurse",
+        "A prescription can be posted to your tutor",
+        "A prescription can be booked online"
+      ],
+      "bank_word": "prescription",
+      "audio": "c030.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c031",
+      "type": "voice",
+      "stem": "analyse the data",
+      "spoken": "The data will be analysed by the research team next month.",
+      "correct": "The data will be analysed",
+      "options": [
+        "The data will be analysed",
+        "The data will be collected by students",
+        "The data will be published in a brochure",
+        "The data will be stored in the cafeteria"
+      ],
+      "bank_word": "data analysis",
+      "audio": "c031.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c032",
+      "type": "voice",
+      "stem": "write a literature review",
+      "spoken": "A literature review was written by the students before they began the experiment.",
+      "correct": "A literature review was written by the students",
+      "options": [
+        "A literature review was written by the students",
+        "A literature review was borrowed from the library",
+        "A literature review was cancelled by the tutor",
+        "A literature review was displayed in the exhibition"
+      ],
+      "bank_word": "literature review",
+      "audio": "c032.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c033",
+      "type": "cause_effect",
+      "stem": "due to rainfall",
+      "spoken": "It rained heavily all night, so the footbridge has been closed.",
+      "correct": "It rained heavily all night, so the footbridge has been closed",
+      "options": [
+        "It rained heavily all night, so the footbridge has been closed",
+        "The footbridge is old, so it has been replaced",
+        "The car park is full, so please use the side road",
+        "The laboratory is busy, so the class was moved"
+      ],
+      "bank_word": "rainfall",
+      "audio": "c033.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c034",
+      "type": "cause_effect",
+      "stem": "caused by pollution",
+      "spoken": "The air in the city is dirty, and as a result some students have breathing problems.",
+      "correct": "as a result some students have breathing problems",
+      "options": [
+        "as a result some students have breathing problems",
+        "as a result the cafeteria was enlarged",
+        "as a result the timetable was printed",
+        "as a result the membership was cheaper"
+      ],
+      "bank_word": "pollution",
+      "audio": "c034.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c035",
+      "type": "cause_effect",
+      "stem": "lead to erosion",
+      "spoken": "Trees were cut down on the hillside, and this caused the soil to be washed away.",
+      "correct": "this caused the soil to be washed away",
+      "options": [
+        "this caused the soil to be washed away",
+        "this caused the temperature to fall",
+        "this caused the wildlife to increase",
+        "this caused the rainfall to stop"
+      ],
+      "bank_word": "erosion",
+      "audio": "c035.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c036",
+      "type": "cause_effect",
+      "stem": "because of the deadline",
+      "spoken": "Friday is the last day for the essay, so you should finish your draft tonight.",
+      "correct": "so you should finish your draft tonight",
+      "options": [
+        "so you should finish your draft tonight",
+        "so you should book a campus tour",
+        "so you should collect a student card",
+        "so you should join the swimming pool"
+      ],
+      "bank_word": "deadline",
+      "audio": "c036.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c037",
+      "type": "logic",
+      "stem": "unless you have a reservation",
+      "spoken": "You will not get a seat if you do not book in advance.",
+      "correct": "if you do not book in advance",
+      "options": [
+        "if you do not book in advance",
+        "if you arrive after midday",
+        "if you pay the annual fee",
+        "if you bring your luggage"
+      ],
+      "bank_word": "reservation",
+      "audio": "c037.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c038",
+      "type": "logic",
+      "stem": "although it is optional",
+      "spoken": "Even if you do not have to attend the seminar, it is still useful.",
+      "correct": "Even if you do not have to attend the seminar",
+      "options": [
+        "Even if you do not have to attend the seminar",
+        "Even if the lecture hall is closed",
+        "Even if the field trip is cancelled",
+        "Even if the membership is expensive"
+      ],
+      "bank_word": "optional module",
+      "audio": "c038.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c039",
+      "type": "logic",
+      "stem": "in order to get feedback",
+      "spoken": "Leave a draft with your tutor so that you can get some comments.",
+      "correct": "so that you can get some comments",
+      "options": [
+        "so that you can get some comments",
+        "so that you can book a room",
+        "so that you can pay the deposit",
+        "so that you can collect your luggage"
+      ],
+      "bank_word": "feedback",
+      "audio": "c039.mp3",
+      "kind": "choice"
+    },
+    {
+      "id": "c040",
+      "type": "logic",
+      "stem": "if you miss the deadline",
+      "spoken": "You will lose marks unless the essay is submitted on time.",
+      "correct": "unless the essay is submitted on time",
+      "options": [
+        "unless the essay is submitted on time",
+        "unless the tutor is on campus",
+        "unless the library is open",
+        "unless the workshop is full"
+      ],
+      "bank_word": "deadline",
+      "audio": "c040.mp3",
+      "kind": "choice"
+    }
+  ],
+  "gap_items": [
+    {
+      "id": "f001",
+      "answer": "refund",
+      "sentence": "Please keep the receipt if you need a refund later.",
+      "spoken": "Please keep the receipt if you need a refund later.",
+      "blank": "Please keep the receipt if you need a ______ later.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "refund",
+      "audio": "f001.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f002",
+      "answer": "deposit",
+      "sentence": "You should pay a deposit when you book the room.",
+      "spoken": "You should pay a deposit when you book the room.",
+      "blank": "You should pay a ______ when you book the room.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "deposit",
+      "audio": "f002.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f003",
+      "answer": "registration",
+      "sentence": "New students must complete their registration at the front desk.",
+      "spoken": "New students must complete their registration at the front desk.",
+      "blank": "New students must complete their ______ at the front desk.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "registration",
+      "audio": "f003.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f004",
+      "answer": "car park",
+      "sentence": "There is a car park behind the leisure centre.",
+      "spoken": "There is a car park behind the leisure centre.",
+      "blank": "There is a ______ behind the leisure centre.",
+      "alternatives": [],
+      "category": "phrase",
+      "bank_word": "car park",
+      "audio": "f004.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f005",
+      "answer": "deadline",
+      "sentence": "The deadline for the essay is Friday afternoon.",
+      "spoken": "The deadline for the essay is Friday afternoon.",
+      "blank": "The ______ for the essay is Friday afternoon.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "deadline",
+      "audio": "f005.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f006",
+      "answer": "luggage",
+      "sentence": "Please leave your luggage in the lockers by the main entrance.",
+      "spoken": "Please leave your luggage in the lockers by the main entrance.",
+      "blank": "Please leave your ______ in the lockers by the main entrance.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "luggage",
+      "audio": "f006.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f007",
+      "answer": "student card",
+      "sentence": "You will need a student card to borrow books from the library.",
+      "spoken": "You will need a student card to borrow books from the library.",
+      "blank": "You will need a ______ to borrow books from the library.",
+      "alternatives": [],
+      "category": "phrase",
+      "bank_word": "student card",
+      "audio": "f007.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f008",
+      "answer": "exhibition",
+      "sentence": "The museum has a special exhibition on local wildlife this month.",
+      "spoken": "The museum has a special exhibition on local wildlife this month.",
+      "blank": "The museum has a special ______ on local wildlife this month.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "exhibition",
+      "audio": "f008.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f009",
+      "answer": "waiting list",
+      "sentence": "If the workshop is full, you can join the waiting list.",
+      "spoken": "If the workshop is full, you can join the waiting list.",
+      "blank": "If the workshop is full, you can join the ______.",
+      "alternatives": [],
+      "category": "phrase",
+      "bank_word": "waiting list",
+      "audio": "f009.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f010",
+      "answer": "accommodation",
+      "sentence": "The college will help you find accommodation near the campus.",
+      "spoken": "The college will help you find accommodation near the campus.",
+      "blank": "The college will help you find ______ near the campus.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "accommodation",
+      "audio": "f010.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f011",
+      "answer": "supervisor",
+      "sentence": "Your supervisor will meet you once a fortnight to discuss your research.",
+      "spoken": "Your supervisor will meet you once a fortnight to discuss your research.",
+      "blank": "Your ______ will meet you once a fortnight to discuss your research.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "supervisor",
+      "audio": "f011.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f012",
+      "answer": "noticeboard",
+      "sentence": "Please check the noticeboard for changes to the timetable.",
+      "spoken": "Please check the noticeboard for changes to the timetable.",
+      "blank": "Please check the ______ for changes to the timetable.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "noticeboard",
+      "audio": "f012.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f013",
+      "answer": "opening hours",
+      "sentence": "The opening hours of the swimming pool are posted on the door.",
+      "spoken": "The opening hours of the swimming pool are posted on the door.",
+      "blank": "The ______ of the swimming pool are posted on the door.",
+      "alternatives": [],
+      "category": "phrase",
+      "bank_word": "opening hours",
+      "audio": "f013.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f014",
+      "answer": "ticket office",
+      "sentence": "You can buy a ticket at the ticket office near the main entrance.",
+      "spoken": "You can buy a ticket at the ticket office near the main entrance.",
+      "blank": "You can buy a ticket at the ______ near the main entrance.",
+      "alternatives": [],
+      "category": "phrase",
+      "bank_word": "ticket office",
+      "audio": "f014.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f015",
+      "answer": "fire escape",
+      "sentence": "In case of fire, please use the fire escape at the end of the corridor.",
+      "spoken": "In case of fire, please use the fire escape at the end of the corridor.",
+      "blank": "In case of fire, please use the ______ at the end of the corridor.",
+      "alternatives": [],
+      "category": "phrase",
+      "bank_word": "fire escape",
+      "audio": "f015.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f016",
+      "answer": "12 March",
+      "sentence": "The library tour will take place on 12 March.",
+      "spoken": "The library tour will take place on the twelfth of March.",
+      "blank": "The library tour will take place on ______.",
+      "alternatives": [
+        "12th March",
+        "March 12",
+        "March 12th",
+        "the 12th of March",
+        "12th of March",
+        "12 Mar",
+        "12th Mar"
+      ],
+      "category": "date",
+      "bank_word": "12 March",
+      "audio": "f016.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f017",
+      "answer": "9.30",
+      "sentence": "The library tour starts at 9.30.",
+      "spoken": "The library tour starts at nine thirty.",
+      "blank": "The library tour starts at ______.",
+      "alternatives": [
+        "9:30",
+        "09.30",
+        "09:30",
+        "nine thirty",
+        "9.30 am",
+        "9:30 am"
+      ],
+      "category": "time",
+      "bank_word": "9.30",
+      "audio": "f017.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f018",
+      "answer": "£45",
+      "sentence": "The annual fee is £45.",
+      "spoken": "The annual fee is forty-five pounds.",
+      "blank": "The annual fee is ______.",
+      "alternatives": [
+        "45 pounds",
+        "45",
+        "£45.00",
+        "45.00",
+        "forty-five pounds",
+        "45 pounds sterling"
+      ],
+      "category": "price",
+      "bank_word": "£45",
+      "audio": "f018.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f019",
+      "answer": "third floor",
+      "sentence": "The seminar will be held on the third floor.",
+      "spoken": "The seminar will be held on the third floor.",
+      "blank": "The seminar will be held on the ______.",
+      "alternatives": [
+        "3rd floor",
+        "the third floor",
+        "3rd Floor",
+        "floor 3"
+      ],
+      "category": "number",
+      "bank_word": "third floor",
+      "audio": "f019.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f020",
+      "answer": "10.45",
+      "sentence": "Please arrive by 10.45 for the orientation.",
+      "spoken": "Please arrive by ten forty-five for the orientation.",
+      "blank": "Please arrive by ______ for the orientation.",
+      "alternatives": [
+        "10:45",
+        "ten forty-five",
+        "10.45 am",
+        "10:45 am"
+      ],
+      "category": "time",
+      "bank_word": "10.45",
+      "audio": "f020.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f021",
+      "answer": "timetable",
+      "sentence": "A copy of the timetable is available on the college website.",
+      "spoken": "A copy of the timetable is available on the college website.",
+      "blank": "A copy of the ______ is available on the college website.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "timetable",
+      "audio": "f021.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f022",
+      "answer": "plagiarism",
+      "sentence": "Students must avoid plagiarism when they write their essays.",
+      "spoken": "Students must avoid plagiarism when they write their essays.",
+      "blank": "Students must avoid ______ when they write their essays.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "plagiarism",
+      "audio": "f022.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f023",
+      "answer": "bibliography",
+      "sentence": "The last chapter should include a bibliography.",
+      "spoken": "The last chapter should include a bibliography.",
+      "blank": "The last chapter should include a ______.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "bibliography",
+      "audio": "f023.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f024",
+      "answer": "methodology",
+      "sentence": "The research methods are explained in the methodology.",
+      "spoken": "The research methods are explained in the methodology.",
+      "blank": "The research methods are explained in the ______.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "methodology",
+      "audio": "f024.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f025",
+      "answer": "irrigation",
+      "sentence": "Farmers in this area depend on irrigation during the dry season.",
+      "spoken": "Farmers in this area depend on irrigation during the dry season.",
+      "blank": "Farmers in this area depend on ______ during the dry season.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "irrigation",
+      "audio": "f025.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f026",
+      "answer": "photosynthesis",
+      "sentence": "The lecture is about photosynthesis and how plants make their own food.",
+      "spoken": "The lecture is about photosynthesis and how plants make their own food.",
+      "blank": "The lecture is about ______ and how plants make their own food.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "photosynthesis",
+      "audio": "f026.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f027",
+      "answer": "desertification",
+      "sentence": "The rise in temperature has increased the risk of desertification.",
+      "spoken": "The rise in temperature has increased the risk of desertification.",
+      "blank": "The rise in temperature has increased the risk of ______.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "desertification",
+      "audio": "f027.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f028",
+      "answer": "questionnaire",
+      "sentence": "Please complete the questionnaire and return it to the office.",
+      "spoken": "Please complete the questionnaire and return it to the office.",
+      "blank": "Please complete the ______ and return it to the office.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "questionnaire",
+      "audio": "f028.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f029",
+      "answer": "brochure",
+      "sentence": "You can pick up a brochure at the information desk.",
+      "spoken": "You can pick up a brochure at the information desk.",
+      "blank": "You can pick up a ______ at the information desk.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "brochure",
+      "audio": "f029.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f030",
+      "answer": "presentation",
+      "sentence": "The presentation will be given in the lecture hall at midday.",
+      "spoken": "The presentation will be given in the lecture hall at midday.",
+      "blank": "The ______ will be given in the lecture hall at midday.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "presentation",
+      "audio": "f030.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f031",
+      "answer": "optional module",
+      "sentence": "Next term I am taking an optional module in the business school.",
+      "spoken": "Next term I am taking an optional module in the business school.",
+      "blank": "Next term I am taking an ______ in the business school.",
+      "alternatives": [],
+      "category": "phrase",
+      "bank_word": "optional module",
+      "audio": "f031.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f032",
+      "answer": "footbridge",
+      "sentence": "There is a footbridge across the river near the sports field.",
+      "spoken": "There is a footbridge across the river near the sports field.",
+      "blank": "There is a ______ across the river near the sports field.",
+      "alternatives": [],
+      "category": "noun",
+      "bank_word": "footbridge",
+      "audio": "f032.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f033",
+      "answer": "first aid",
+      "sentence": "A first aid box is kept at the reception desk.",
+      "spoken": "A first aid box is kept at the reception desk.",
+      "blank": "A ______ box is kept at the reception desk.",
+      "alternatives": [],
+      "category": "phrase",
+      "bank_word": "first aid",
+      "audio": "f033.mp3",
+      "kind": "gap"
+    },
+    {
+      "id": "f034",
+      "answer": "solar panel",
+      "sentence": "A new solar panel was installed on the roof of the laboratory.",
+      "spoken": "A new solar panel was installed on the roof of the laboratory.",
+      "blank": "A new ______ was installed on the roof of the laboratory.",
+      "alternatives": [],
+      "category": "phrase",
+      "bank_word": "solar panel",
+      "audio": "f034.mp3",
+      "kind": "gap"
+    }
+  ]
+}

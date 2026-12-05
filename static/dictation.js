@@ -774,6 +774,12 @@
             spelling.appendChild(yours);
           }
           feedback.appendChild(spelling);
+          if (data.answer_zh) {
+            var zhLine = document.createElement("div");
+            zhLine.className = "answer-zh";
+            zhLine.appendChild(document.createTextNode("中文意思：" + data.answer_zh));
+            feedback.appendChild(zhLine);
+          }
           if (kind === "choice" || kind === "gap") {
             appendExplain(data);
           }
@@ -871,6 +877,47 @@
         cell.style.setProperty("--glow-y", event.clientY - rect.top + "px");
       });
     }
+
+    var ambient = document.querySelector(".dictation-ambient");
+    if (ambient) {
+      var targetX = 0;
+      var targetY = 0;
+      var curX = 0;
+      var curY = 0;
+      var ptrX = 0.72;
+      var ptrY = 0.38;
+      var curPtrX = 0.72;
+      var curPtrY = 0.38;
+      var ambientRaf = 0;
+      function writeAmbient() {
+        ambient.style.setProperty("--par-x", (curX * 18).toFixed(2) + "px");
+        ambient.style.setProperty("--par-y", (curY * 12).toFixed(2) + "px");
+        ambient.style.setProperty("--pointer-x", (curPtrX * 100).toFixed(2) + "%");
+        ambient.style.setProperty("--pointer-y", (curPtrY * 100).toFixed(2) + "%");
+      }
+      function tickAmbient() {
+        curX += (targetX - curX) * 0.075;
+        curY += (targetY - curY) * 0.075;
+        curPtrX += (ptrX - curPtrX) * 0.13;
+        curPtrY += (ptrY - curPtrY) * 0.13;
+        writeAmbient();
+        var busy =
+          Math.abs(targetX - curX) > 0.001 ||
+          Math.abs(targetY - curY) > 0.001 ||
+          Math.abs(ptrX - curPtrX) > 0.001 ||
+          Math.abs(ptrY - curPtrY) > 0.001;
+        ambientRaf = busy ? window.requestAnimationFrame(tickAmbient) : 0;
+      }
+      window.addEventListener("pointermove", function (event) {
+        var w = window.innerWidth || 1;
+        var h = window.innerHeight || 1;
+        targetX = (event.clientX / w) * 2 - 1;
+        targetY = (event.clientY / h) * 2 - 1;
+        ptrX = event.clientX / w;
+        ptrY = event.clientY / h;
+        if (!ambientRaf) ambientRaf = window.requestAnimationFrame(tickAmbient);
+      }, { passive: true });
+    }
   }
 
   window.setTimeout(function () {
@@ -879,6 +926,9 @@
   }, 40);
 
   window.addEventListener("resize", function () {
+    moveSelectionPill();
+  });
+  window.addEventListener("load", function () {
     moveSelectionPill();
   });
 })();

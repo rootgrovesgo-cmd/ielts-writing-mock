@@ -16,9 +16,12 @@ body.dictation-page {
   --card: rgba(16, 16, 18, 0.42);
   --surface: rgba(255, 255, 255, 0.08);
   --surface-strong: rgba(255, 255, 255, 0.16);
-  --accent: #0a84ff;
-  --accent-deep: #7ab8ff;
-  --accent-soft: rgba(10, 132, 255, 0.24);
+  --accent: #4a7694;
+  --accent-hover: #5a86a3;
+  --accent-deep: #9eb8ca;
+  --accent-soft: rgba(120, 158, 184, 0.22);
+  --accent-glass: rgba(150, 184, 206, 0.2);
+  --accent-rim: rgba(220, 234, 242, 0.55);
   --sage: #3db87a;
   --ok: #3dcf8a;
   --warn: #e8b931;
@@ -55,6 +58,10 @@ body.dictation-page {
   overflow-x: visible;
 }
 .dictation-ambient {
+  --par-x: 0px;
+  --par-y: 0px;
+  --pointer-x: 72%;
+  --pointer-y: 38%;
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -65,6 +72,7 @@ body.dictation-page {
 .dictation-space {
   position: absolute;
   inset: 0;
+  z-index: 0;
   background:
     radial-gradient(ellipse 70% 60% at 72% 42%, rgba(255, 255, 255, 0.05), transparent 55%),
     radial-gradient(ellipse 80% 70% at 20% 80%, rgba(255, 255, 255, 0.02), transparent 50%),
@@ -74,13 +82,22 @@ body.dictation-page {
 .dictation-orbits {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
+  will-change: transform;
+}
+.dictation-stars {
+  transform: translate3d(calc(var(--par-x, 0px) * 1.55), calc(var(--par-y, 0px) * 1.35), 0);
+}
+.dictation-orbits {
+  transform: translate3d(calc(var(--par-x, 0px) * 0.85), calc(var(--par-y, 0px) * 0.75), 0);
 }
 .dictation-moon {
   position: absolute;
-  top: 4%;
-  right: -8%;
+  top: calc(4% + var(--par-y, 0px));
+  right: calc(-8% - var(--par-x, 0px));
+  z-index: 2;
   width: min(92vw, 920px);
   height: auto;
   display: block;
@@ -99,19 +116,53 @@ body.dictation-page {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(-1.4%, 1%, 0) scale(1.02); }
 }
+.dictation-ambient::before {
+  content: "";
+  position: absolute;
+  width: min(58vw, 680px);
+  height: min(58vw, 680px);
+  left: var(--pointer-x, 72%);
+  top: var(--pointer-y, 38%);
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(210, 228, 236, 0.3) 0%, rgba(150, 184, 206, 0.11) 36%, transparent 70%);
+  pointer-events: none;
+}
 .dictation-ambient::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 4;
   background:
     linear-gradient(180deg, rgba(7, 7, 8, 0.18), transparent 18%, transparent 72%, rgba(7, 7, 8, 0.55)),
     repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 5px);
   pointer-events: none;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .dictation-stars circle {
+    animation: dictation-star-twinkle 9s ease-in-out infinite alternate;
+  }
+  .dictation-stars circle:nth-child(3n) {
+    animation-duration: 11s;
+    animation-delay: -3s;
+  }
+  .dictation-stars circle:nth-child(3n+1) {
+    animation-duration: 7.5s;
+    animation-delay: -5.2s;
+  }
+  .dictation-stars circle:nth-child(4n) {
+    animation-duration: 13s;
+    animation-delay: -7s;
+  }
+}
+@keyframes dictation-star-twinkle {
+  from { fill-opacity: 1; }
+  to { fill-opacity: 0.3; }
+}
 @media (max-width: 700px) {
   .dictation-moon {
-    top: -6%;
-    right: -28%;
+    top: calc(-6% + var(--par-y, 0px));
+    right: calc(-28% - var(--par-x, 0px));
     width: 120vw;
   }
 }
@@ -168,7 +219,7 @@ body.dictation-page .card.setup-card {
 
 body.dictation-page .site-footer .footer-admin { color: rgba(245, 245, 247, 0.45); }
 
-body.dictation-page .btn:hover { background: #2997ff; }
+body.dictation-page .btn:hover { background: rgba(255, 255, 255, 0.14); }
 body.dictation-page .btn.ghost {
   background: rgba(255, 255, 255, 0.08);
   color: var(--ink);
@@ -189,13 +240,15 @@ body.dictation-page .btn.secondary {
 body.dictation-page .btn.secondary:hover { background: rgba(255, 255, 255, 0.14); }
 body.dictation-page .setup-card .btn-start,
 body.dictation-page .btn-start {
+  color: #fff;
   background: var(--accent);
-  box-shadow: none;
+  border: 1px solid rgba(220, 234, 242, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 body.dictation-page .setup-card .btn-start:hover,
 body.dictation-page .btn-start:hover {
-  background: #2997ff;
-  box-shadow: none;
+  background: var(--accent-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 body.dictation-page .btn {
   transition: background-color 150ms var(--ease-out), transform 420ms var(--ease-spring), box-shadow 200ms var(--ease-out);
@@ -638,7 +691,7 @@ body.dictation-page .setup-hero h1 {
 }
 .track-switch-btn[aria-selected="true"] { color: var(--muted-strong); }
 .track-switch-btn:focus-visible {
-  outline: 2px solid #0066cc;
+  outline: 2px solid var(--accent-deep);
   outline-offset: 2px;
 }
 
@@ -762,7 +815,7 @@ body.dictation-page .setup-hero h1 {
   height: 28px;
   flex: 0 0 28px;
   border-radius: 9px;
-  background: rgba(0, 102, 204, 0.1);
+  background: rgba(120, 158, 184, 0.16);
   color: var(--accent-deep);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
@@ -787,11 +840,11 @@ body.dictation-page .hf-type-block > .hint {
   width: 0;
   height: 0;
   border-radius: var(--radius-sm, 14px);
-  background: rgba(10, 132, 255, 0.22);
-  border: 1.5px solid rgba(122, 184, 255, 0.7);
+  background: var(--accent-glass);
+  border: 1px solid var(--accent-rim);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 0 0 1px rgba(10, 132, 255, 0.12);
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 0 0 1px rgba(170, 200, 220, 0.14);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   opacity: 0;
@@ -914,10 +967,16 @@ body.dictation-page .hf-type-block > .hint {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
+  padding: 1px;
   pointer-events: none;
   opacity: 0;
   transition: opacity 140ms var(--ease-out);
-  background: radial-gradient(160px circle at var(--glow-x) var(--glow-y), rgba(255, 255, 255, 0.4), transparent 70%);
+  background: radial-gradient(170px circle at var(--glow-x) var(--glow-y), rgba(236, 246, 252, 0.85), transparent 58%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
 }
 @media (hover: hover) and (pointer: fine) {
   .module-cell:hover {
@@ -929,15 +988,15 @@ body.dictation-page .hf-type-block > .hint {
       0 8px 18px rgba(0, 0, 0, 0.05);
     z-index: 2;
   }
-  .module-cell:hover::after { opacity: 0.28; }
+  .module-cell:hover::after { opacity: 1; }
   .module-cell.is-selected:hover {
     transform: none;
-    background: rgba(10, 132, 255, 0.28);
-    border-color: rgba(122, 184, 255, 0.65);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    z-index: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    z-index: 2;
   }
-  .module-cell.is-selected:hover::after { opacity: 0; }
+  .module-cell.is-selected:hover::after { opacity: 0.85; }
 }
 .module-cell:not(:disabled):active,
 .module-cell:has(input:active) {
@@ -1000,10 +1059,10 @@ body.dictation-page .hf-type-block > .hint {
   transition: stroke-dashoffset 0ms linear;
 }
 .module-cell.is-selected {
-  border-color: rgba(122, 184, 255, 0.65);
-  background: rgba(10, 132, 255, 0.26);
-  color: #e8f3ff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.03);
+  color: #eef3f6;
+  box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -1070,11 +1129,82 @@ body.dictation-page .mistakes-block {
   }
 }
 
-.btn-shimmer { position: relative; isolation: isolate; }
+.btn-shimmer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -20% -40%;
+  background: linear-gradient(105deg, transparent 28%, rgba(255, 255, 255, 0.32) 48%, transparent 68%);
+  transform: translateX(-80%) skewX(-16deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn-shimmer:hover::after {
+    animation: dictation-btn-sheen 760ms var(--ease-out) 1;
+  }
+}
+@keyframes dictation-btn-sheen {
+  0% { transform: translateX(-80%) skewX(-16deg); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translateX(80%) skewX(-16deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter-1,
+  .enter-2,
+  .enter-3,
+  .enter-4 {
+    animation: dictation-enter 720ms var(--ease-out) both;
+  }
+  .enter-1 { animation-delay: 0ms; }
+  .enter-2 { animation-delay: 80ms; }
+  .enter-3 { animation-delay: 150ms; }
+  .enter-4 { animation-delay: 230ms; }
+}
+@keyframes dictation-enter {
+  from {
+    opacity: 0.82;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .track-stage {
+    transition:
+      height 480ms var(--ease-spring),
+      transform 420ms var(--ease-spring),
+      border-color 200ms var(--ease-out),
+      box-shadow 200ms var(--ease-out);
+  }
+  .track-stage:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .dictation-topo-layer--a,
   .dictation-topo-layer--b,
+  .dictation-stars,
+  .dictation-orbits,
+  .dictation-stars circle,
+  .dictation-moon,
+  .dictation-ambient::before,
+  .enter-1,
+  .enter-2,
+  .enter-3,
+  .enter-4,
+  .btn-shimmer::after,
   .module-cell,
   .setup-panel,
   .track-stage::after,
@@ -1090,10 +1220,15 @@ body.dictation-page .mistakes-block {
     transition: none !important;
     animation: none !important;
   }
+  .dictation-stars,
+  .dictation-orbits { transform: none; }
+  .dictation-ambient::before { opacity: 0; }
   .track-stage:hover::after,
   .module-cell:hover::after,
-  .module-cell.is-sheen::before { opacity: 0; }
+  .module-cell.is-sheen::before,
+  .btn-shimmer:hover::after { opacity: 0; }
   .module-cell:hover,
+  .track-stage:hover,
   body.dictation-page .btn:hover {
     transform: none;
   }
@@ -1158,13 +1293,13 @@ body.dictation-page .mistakes-block {
 }
 .hf-option:hover {
   background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(10, 132, 255, 0.45);
+  border-color: rgba(150, 184, 206, 0.45);
 }
 .hf-option.active,
 .hf-option:has(input:checked) {
-  background: rgba(10, 132, 255, 0.22);
-  border-color: rgba(122, 184, 255, 0.55);
-  color: #e8f3ff;
+  background: var(--accent-glass);
+  border-color: var(--accent-rim);
+  color: #eef3f6;
 }
 .hf-option input { margin-top: 3px; }
 .hf-option.is-disabled,
@@ -1211,10 +1346,10 @@ body.dictation-page .mode-pills label {
   transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 420ms var(--ease-spring);
 }
 body.dictation-page .mode-pills label.active {
-  border: 1px solid rgba(10, 132, 255, 0.5);
-  background: rgba(10, 132, 255, 0.22);
-  color: #e8f3ff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--accent-rim);
+  background: var(--accent-glass);
+  color: #eef3f6;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 body.dictation-page .dictation-practice,
@@ -1267,7 +1402,7 @@ body.dictation-page label.field input:focus,
 body.dictation-page textarea.answer:focus,
 body.dictation-page input[type="text"]:focus {
   outline-color: var(--accent);
-  border-color: rgba(10, 132, 255, 0.55);
+  border-color: rgba(150, 184, 206, 0.65);
 }
 body.dictation-page .topbar .btn.secondary.sm {
   color: var(--ink);
@@ -1294,5 +1429,381 @@ body.dictation-page .module-selected,
 body.dictation-page .topbar .brand,
 body.dictation-page .topbar .tagline,
 body.dictation-page .topbar .muted {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Chinese gloss for the revealed answer, shown only after marking. */
+.dictation-feedback .answer-zh {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+
+/* Library planet and word-bank overview. Appended for the setup-page planet
+   and /dictation/library. Do not restyle existing setup, feedback, or
+   records-page notebook rules. Planet and library surfaces stay on
+   body.dictation-page so student_home.html is unaffected. */
+
+body.dictation-page .dictation-setup,
+body.dictation-page .start-actions,
+body.dictation-page .dictation-wrap {
+  overflow: visible;
+}
+
+body.dictation-page .start-actions {
+  position: relative;
+}
+
+body.dictation-page .library-planet {
+  --planet-size: 76px;
+  position: absolute;
+  right: calc(100% + 28px);
+  top: 50%;
+  transform: translateY(-52%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 118px;
+  text-decoration: none;
+  color: inherit;
+  z-index: 4;
+}
+
+body.dictation-page .library-planet-stage {
+  position: relative;
+  width: var(--planet-size);
+  height: var(--planet-size);
+  display: block;
+}
+
+body.dictation-page .library-planet-halo {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(150, 184, 206, 0.28) 0%, rgba(74, 118, 148, 0.1) 42%, transparent 70%);
+  pointer-events: none;
+}
+
+body.dictation-page .library-planet-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 118px;
+  height: 118px;
+  margin: -59px 0 0 -59px;
+  border-radius: 50%;
+  border: 1px solid rgba(220, 234, 242, 0.28);
+  box-shadow: 0 0 0 0.5px rgba(150, 184, 206, 0.12);
+  transform: rotateX(66deg) rotateZ(-18deg);
+  pointer-events: none;
+}
+
+body.dictation-page .library-planet-sat {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: rgba(236, 244, 248, 0.9);
+  box-shadow: 0 0 7px rgba(150, 184, 206, 0.7);
+}
+
+body.dictation-page .library-planet-sphere {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #3a4a54;
+  box-shadow:
+    inset 0 0 0 1px rgba(220, 234, 242, 0.2),
+    0 8px 18px rgba(0, 0, 0, 0.35),
+    0 0 16px rgba(150, 184, 206, 0.18);
+}
+
+body.dictation-page .library-planet-tex {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 32%, rgba(210, 224, 232, 0.42) 0 7%, transparent 8%),
+    radial-gradient(circle at 68% 44%, rgba(28, 34, 38, 0.5) 0 6%, transparent 7%),
+    radial-gradient(circle at 48% 72%, rgba(64, 76, 86, 0.45) 0 10%, transparent 11%),
+    radial-gradient(circle at 76% 26%, rgba(24, 30, 34, 0.38) 0 5%, transparent 6%),
+    radial-gradient(circle at 22% 66%, rgba(170, 190, 202, 0.28) 0 7%, transparent 8%),
+    radial-gradient(circle at 58% 18%, rgba(120, 138, 148, 0.35) 0 4%, transparent 5%),
+    conic-gradient(from 24deg, #6d8290, #3d4b54, #8aa0ae, #4a5964, #748897, #2f3a42, #6d8290);
+}
+
+body.dictation-page .library-planet-light {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.4), transparent 38%),
+    linear-gradient(128deg, rgba(255, 255, 255, 0.08) 0 34%, rgba(0, 0, 0, 0.38) 66%, rgba(0, 0, 0, 0.58) 100%);
+  pointer-events: none;
+}
+
+body.dictation-page .library-planet-caption {
+  display: block;
+  max-width: 8.4em;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: rgba(245, 245, 247, 0.72);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.dictation-page .library-planet-tex {
+    animation: library-planet-spin 42s linear infinite;
+  }
+  body.dictation-page .library-planet-orbit {
+    animation: library-orbit-spin 26s linear infinite;
+  }
+  body.dictation-page .library-planet-halo {
+    animation: library-planet-breathe 8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes library-planet-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes library-orbit-spin {
+  from { transform: rotateX(66deg) rotateZ(-18deg); }
+  to { transform: rotateX(66deg) rotateZ(342deg); }
+}
+@keyframes library-planet-breathe {
+  from { opacity: 0.72; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.dictation-page .library-planet:hover .library-planet-halo {
+    opacity: 1;
+    background: radial-gradient(circle, rgba(180, 208, 224, 0.36) 0%, rgba(74, 118, 148, 0.14) 44%, transparent 72%);
+  }
+  body.dictation-page .library-planet:hover .library-planet-caption {
+    color: rgba(245, 245, 247, 0.92);
+  }
+  body.dictation-page .library-planet:hover .library-planet-orbit {
+    border-color: rgba(220, 234, 242, 0.46);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.dictation-page .library-planet {
+    transition: transform 420ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+  body.dictation-page .library-planet:hover {
+    transform: translateY(-54%) scale(1.045);
+  }
+  body.dictation-page .library-planet:active {
+    transform: translateY(-52%) scale(0.98);
+    transition-duration: 90ms;
+  }
+}
+
+@media (max-width: 1179px) and (min-width: 761px) {
+  body.dictation-page .library-planet {
+    --planet-size: 58px;
+    right: calc(100% + 10px);
+    width: 92px;
+  }
+  body.dictation-page .library-planet-orbit {
+    width: 92px;
+    height: 92px;
+    margin: -46px 0 0 -46px;
+  }
+  body.dictation-page .library-planet-caption {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  body.dictation-page .library-planet {
+    --planet-size: 48px;
+    position: fixed;
+    left: 10px;
+    right: auto;
+    top: auto;
+    bottom: 96px;
+    width: 76px;
+    transform: none;
+    z-index: 8;
+  }
+  body.dictation-page .library-planet-orbit {
+    width: 74px;
+    height: 74px;
+    margin: -37px 0 0 -37px;
+  }
+  body.dictation-page .library-planet-caption {
+    font-size: 10px;
+    max-width: 7.6em;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  body.dictation-page .library-planet:hover,
+  body.dictation-page .library-planet:active {
+    transform: scale(1.04);
+  }
+  body.dictation-page .library-planet:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.dictation-page .library-planet,
+  body.dictation-page .library-planet-tex,
+  body.dictation-page .library-planet-orbit,
+  body.dictation-page .library-planet-halo,
+  body.dictation-page .library-planet-sphere {
+    animation: none !important;
+    transition: none !important;
+  }
+  body.dictation-page .library-planet:hover {
+    transform: translateY(-52%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  body.dictation-page .library-planet:hover {
+    transform: none;
+  }
+}
+
+/* Library page: same moon glass language, scoped so /me stays unchanged. */
+body.dictation-page .dictation-library {
+  max-width: 820px;
+}
+
+body.dictation-page .library-hero {
+  margin: 0 0 22px;
+}
+
+body.dictation-page .library-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+body.dictation-page .library-panel {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  margin-bottom: 22px;
+  padding: 22px 22px 18px;
+}
+
+body.dictation-page .library-panel .eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+body.dictation-page .library-panel h2 {
+  color: var(--ink);
+}
+
+body.dictation-page .library-panel .notebook-filter {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+body.dictation-page .library-panel .notebook-filter:hover,
+body.dictation-page .library-panel .notebook-filter.is-active {
+  color: var(--ink);
+  border-color: rgba(150, 184, 206, 0.55);
+  background: rgba(120, 158, 184, 0.2);
+}
+
+body.dictation-page .library-panel .notebook-table th,
+body.dictation-page .library-panel .notebook-table td {
+  border-bottom-color: var(--line);
+  color: var(--ink);
+}
+
+body.dictation-page .bank-section-title {
+  margin: 22px 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+body.dictation-page .bank-section-title:first-of-type {
+  margin-top: 8px;
+}
+
+body.dictation-page .bank-group {
+  margin: 0 0 16px;
+}
+
+body.dictation-page .bank-group-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-deep);
+}
+
+body.dictation-page .bank-count {
+  margin-left: 8px;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+body.dictation-page .bank-words {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.dictation-page .bank-word {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+body.dictation-page .bank-en {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+body.dictation-page .bank-zh {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+body.dictation-page .library-hero h1,
+body.dictation-page .library-hero .eyebrow,
+body.dictation-page .library-panel h2,
+body.dictation-page .bank-section-title {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 0, 0, 0.45);
 }

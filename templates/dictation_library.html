@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>错题本和词库总览 · 听写训练 · Rosette Exclusive Mock Exam</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='dictation.css') }}" />
+</head>
+<body class="dictation-page dictation-library-page">
+  <div class="dictation-ambient" aria-hidden="true">
+    <div class="dictation-space"></div>
+    <svg class="dictation-stars" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="120" cy="140" r="0.8" fill="#f5f5f7" opacity="0.55"/>
+      <circle cx="210" cy="80" r="0.5" fill="#f5f5f7" opacity="0.4"/>
+      <circle cx="80" cy="420" r="1.0" fill="#f5f5f7" opacity="0.5"/>
+      <circle cx="260" cy="510" r="0.4" fill="#f5f5f7" opacity="0.35"/>
+      <circle cx="40" cy="680" r="0.6" fill="#f5f5f7" opacity="0.45"/>
+      <circle cx="180" cy="780" r="0.9" fill="#f5f5f7" opacity="0.3"/>
+      <circle cx="480" cy="90" r="0.5" fill="#f5f5f7" opacity="0.48"/>
+      <circle cx="640" cy="160" r="0.7" fill="#f5f5f7" opacity="0.36"/>
+      <circle cx="900" cy="70" r="0.5" fill="#f5f5f7" opacity="0.52"/>
+      <circle cx="1080" cy="200" r="1.0" fill="#f5f5f7" opacity="0.28"/>
+      <circle cx="1160" cy="420" r="0.6" fill="#f5f5f7" opacity="0.4"/>
+      <circle cx="980" cy="620" r="0.8" fill="#f5f5f7" opacity="0.33"/>
+      <circle cx="720" cy="740" r="0.5" fill="#f5f5f7" opacity="0.44"/>
+    </svg>
+    <picture class="dictation-moon">
+      <source type="image/webp" srcset="{{ url_for('static', filename='images/moon-farside-lro-800.webp') }} 800w, {{ url_for('static', filename='images/moon-farside-lro.webp') }} 1200w" sizes="(max-width: 700px) 80vw, 920px">
+      <img src="{{ url_for('static', filename='images/moon-farside-lro.jpg') }}" width="1200" height="1200" alt="" decoding="async">
+    </picture>
+  </div>
+  <header class="topbar">
+    <div class="brand-block">
+      <a class="brand brand-link" href="/">Rosette Exclusive Mock Exam</a>
+      <div class="brand-sub">IELTS Academic Listening · Dictation practice</div>
+    </div>
+    <div class="meta">
+      {% if student_logged_in %}
+      <span class="student-chip">{{ student_name }}</span>
+      {% endif %}
+      <a class="btn secondary sm" href="/dictation">听写训练</a>
+      <a class="btn secondary sm" href="/me">我的记录</a>
+      {% if student_logged_in %}
+      <a class="btn secondary sm" href="{{ url_for('student_logout') }}">退出</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="wrap dictation-wrap dictation-library">
+    <header class="setup-hero library-hero enter-1">
+      <p class="eyebrow">Notebook &amp; word bank</p>
+      <h1>错题本和词库总览</h1>
+      <p class="muted lead">错题本沿用你在听写训练和听力填空里已有的记录。词库总览列出听写训练的全部词条，方便复习，不是某一轮练习的答案预告。</p>
+      <div class="library-hero-actions">
+        <a class="btn ghost sm" href="/dictation">返回听写训练</a>
+        <a class="btn ghost sm" href="#notebook">错题本</a>
+        <a class="btn ghost sm" href="#bank">词库总览</a>
+      </div>
+    </header>
+
+    <section id="notebook" class="card notebook-card library-panel" aria-label="听写与听力填空错题本">
+      <div class="notebook-head">
+        <div>
+          <p class="eyebrow">Mistake notebook</p>
+          <h2>错题本</h2>
+          <p class="muted notebook-lead">听写训练里键错的单词或词组，以及听力模考中填空、完成类题目答错或未作答的正确答案，会按词归并到这里。选择题不会进入错题本。同一词在听写里累计答对 2 次后标为已掌握，并退出默认练习队列。</p>
+        </div>
+        <div class="notebook-actions">
+          <a class="btn sm" href="/dictation?mode=mistakes">练习这些错题</a>
+        </div>
+      </div>
+      <div class="notebook-filters">
+        {% set qs_base = "?nb_sort=" ~ notebook.sort ~ "&nb_show=" %}
+        {% set qs_sort = "?nb_show=" ~ notebook.show ~ "&nb_sort=" %}
+        <a class="notebook-filter{% if notebook.sort == 'recent' %} is-active{% endif %}" href="{{ qs_sort }}recent#notebook">按最近</a>
+        <a class="notebook-filter{% if notebook.sort == 'count' %} is-active{% endif %}" href="{{ qs_sort }}count#notebook">按次数</a>
+        <a class="notebook-filter{% if notebook.show == 'all' %} is-active{% endif %}" href="{{ qs_base }}all#notebook">全部</a>
+        <a class="notebook-filter{% if notebook.show == 'open' %} is-active{% endif %}" href="{{ qs_base }}open#notebook">未掌握</a>
+        <a class="notebook-filter{% if notebook.show == 'mastered' %} is-active{% endif %}" href="{{ qs_base }}mastered#notebook">已掌握</a>
+      </div>
+      {% if notebook.entries %}
+      <div class="notebook-table-wrap">
+        <table class="notebook-table">
+          <thead>
+            <tr>
+              <th>正确拼写</th>
+              <th>最近一次错写</th>
+              <th>错误次数</th>
+              <th>来源</th>
+              <th>最近时间</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in notebook.entries %}
+            <tr class="notebook-row{% if row.mastered %} is-mastered{% endif %}">
+              <td class="spelling">{{ row.answer }}{% if row.mastered %}<span class="notebook-badge">已掌握</span>{% endif %}{% if row.module_label %}<span class="notebook-module">{{ row.module_label }}</span>{% endif %}</td>
+              <td class="wrong">{{ row.last_wrong }}</td>
+              <td>{{ row.wrong_count }}</td>
+              <td>{{ row.source_label }}</td>
+              <td>{{ row.last_at_label }} · Asia/Shanghai</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="muted notebook-empty">还没有听写或听力填空错题。听写练错的词，以及听力模考里填空题答错或空着的词，会自动出现在这里。</p>
+      {% endif %}
+    </section>
+
+    <section id="bank" class="card library-panel bank-overview" aria-label="听写训练词库总览">
+      <div class="notebook-head">
+        <div>
+          <p class="eyebrow">Word bank</p>
+          <h2>词库总览</h2>
+          <p class="muted notebook-lead">按 Part 与分数档列出模块词库词条，以及近期高频答案词的选择和填空词条。这里只列出英文词条{% if overview.has_zh %}，并附已有的中文意思{% endif %}，方便查阅。</p>
+        </div>
+      </div>
+
+      <h3 class="bank-section-title">按 Part 与分数档听写 <span class="bank-count">{{ overview.module_count }} 个词条</span></h3>
+      {% for group in overview.modules %}
+      <div class="bank-group">
+        <h4 class="bank-group-title">{{ group.label }} <span class="bank-count">{{ group.count }}</span></h4>
+        {% if group.words %}
+        <ul class="bank-words">
+          {% for word in group.words %}
+          <li class="bank-word">
+            <span class="bank-en">{{ word.en }}</span>
+            {% if word.zh %}<span class="bank-zh">{{ word.zh }}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">这一模块暂时没有词条。</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+
+      <h3 class="bank-section-title">近期高频答案词 · 选择 <span class="bank-count">{{ overview.hf_choice_count }} 个词条</span></h3>
+      <ul class="bank-words">
+        {% for word in overview.hf_choice %}
+        <li class="bank-word">
+          <span class="bank-en">{{ word.en }}</span>
+          {% if word.zh %}<span class="bank-zh">{{ word.zh }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+
+      <h3 class="bank-section-title">近期高频答案词 · 填空 <span class="bank-count">{{ overview.hf_gap_count }} 个词条</span></h3>
+      <ul class="bank-words">
+        {% for word in overview.hf_gap %}
+        <li class="bank-word">
+          <span class="bank-en">{{ word.en }}</span>
+          {% if word.zh %}<span class="bank-zh">{{ word.zh }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Rosette Exclusive Mock Exam</span>
+    <a href="/dictation" class="footer-admin">听写训练</a>
+    <span class="dictation-credit">背景：月球远面 · NASA / GSFC / Arizona State University（LRO WAC，PIA14021，公有领域）</span>
+  </footer>
+</body>
+</html>

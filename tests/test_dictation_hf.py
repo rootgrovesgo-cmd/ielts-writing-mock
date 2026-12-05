@@ -132,6 +132,11 @@ class HfBankTests(unittest.TestCase):
             self.assertEqual(row["kind"], "gap")
             self.assertIn("______", row["blank"])
             self.assertTrue(row["audio"].startswith("/api/dictation/audio/"))
+            self.assertNotIn("answer_zh", row)
+        self.assertNotIn("answer_zh", dumped)
+        self.assertNotIn("answer_zh", dumped_gap)
+        self.assertNotIn("中文意思", dumped)
+        self.assertNotIn("中文意思", dumped_gap)
 
     def test_type_filter_and_round_size(self):
         mixed = dictation.pick_round("hf-choice")
@@ -177,6 +182,8 @@ class HfBankTests(unittest.TestCase):
         self.assertEqual(graded["mapping_stem"], "refund")
         self.assertEqual(graded["mapping_spoken"], "give you your money back")
         self.assertEqual(graded["sentence"], item["spoken"])
+        self.assertEqual(graded["answer_zh"], "把钱退给你")
+        self.assertNotEqual(graded["answer_zh"], "退款")
         date = next(x for x in self.gaps if x["answer"] == "12 March")
         self.assertTrue(dictation.mark_attempt("12th March", date))
         self.assertTrue(dictation.mark_attempt("March 12", date))
@@ -184,6 +191,42 @@ class HfBankTests(unittest.TestCase):
         price = next(x for x in self.gaps if x["answer"] == "£45")
         self.assertTrue(dictation.mark_attempt("45 pounds", price))
         self.assertTrue(dictation.mark_attempt("forty-five pounds", price))
+
+    def test_check_item_returns_chinese_and_start_hides_it(self):
+        choice = next(x for x in self.choice if x["id"] == "c001")
+        graded_choice = dictation.check_item(choice, "keep your deposit")
+        self.assertFalse(graded_choice["correct"])
+        self.assertEqual(graded_choice["answer"], "give you your money back")
+        self.assertEqual(graded_choice["answer_zh"], "把钱退给你")
+
+        gap = next(x for x in self.gaps if x["id"] == "f001")
+        graded_gap = dictation.check_item(gap, "refund")
+        self.assertTrue(graded_gap["correct"])
+        self.assertEqual(graded_gap["answer"], "refund")
+        self.assertEqual(graded_gap["answer_zh"], "退款")
+
+        date = next(x for x in self.gaps if x["answer"] == "12 March")
+        graded_date = dictation.check_item(date, "12 April")
+        self.assertFalse(graded_date["correct"])
+        self.assertEqual(graded_date["answer_zh"], "3月12日")
+
+        public = dictation.public_round_items([choice, gap, date], limit=10)
+        dumped = json.dumps(public, ensure_ascii=False)
+        self.assertNotIn("answer_zh", dumped)
+        self.assertNotIn('"answer"', dumped)
+        self.assertNotIn('"correct"', dumped)
+        self.assertNotIn("把钱退给你", dumped)
+        self.assertNotIn("退款", dumped)
+        self.assertNotIn("3月12日", dumped)
+        self.assertNotIn("中文意思", dumped)
+
+        started_choice = dictation.pick_round("hf-choice")
+        started_gap = dictation.pick_round("hf-gap")
+        for payload in (started_choice, started_gap):
+            blob = json.dumps(payload, ensure_ascii=False)
+            self.assertNotIn("answer_zh", blob)
+            self.assertNotIn('"answer"', blob)
+            self.assertNotIn("中文意思", blob)
 
     def test_every_hf_audio_file_exists_and_is_mpeg(self):
         items = self.choice + self.gaps

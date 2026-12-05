@@ -159,8 +159,18 @@
       <div id="setupError" class="banner error hidden"></div>
 
       <div class="actions start-actions enter-4">
+        <a class="library-planet" href="{{ url_for('dictation_library') }}" aria-label="错题本和词库总览">
+          <span class="library-planet-stage" aria-hidden="true">
+            <span class="library-planet-halo"></span>
+            <span class="library-planet-orbit"><span class="library-planet-sat"></span></span>
+            <span class="library-planet-sphere">
+              <span class="library-planet-tex"></span>
+              <span class="library-planet-light"></span>
+            </span>
+          </span>
+          <span class="library-planet-caption">错题本 · 词库总览</span>
+        </a>
         <button type="button" id="btnStart" class="btn btn-start btn-shimmer">开始本轮</button>
-        <a class="btn ghost" href="/me">查看错题本</a>
       </div>
     </section>
 

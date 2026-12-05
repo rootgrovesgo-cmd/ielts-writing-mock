@@ -546,5 +546,144 @@ class DictationRouteTests(unittest.TestCase):
         self.assertIn(types[11], dictation.CHOICE_TYPES)
 
 
+class AnswerZhTests(unittest.TestCase):
+    def test_check_item_returns_chinese_and_start_hides_it(self):
+        item = dictation.get_item("d001")
+        self.assertIsNotNone(item)
+        wrong = dictation.check_item(item, "4 January")
+        self.assertFalse(wrong["correct"])
+        self.assertEqual(wrong["answer"], "3 January")
+        self.assertEqual(wrong["answer_zh"], "1月3日")
+        right = dictation.check_item(item, "3 January")
+        self.assertTrue(right["correct"])
+        self.assertEqual(right["answer_zh"], "1月3日")
+
+        public = dictation.public_round_items([item], limit=1)
+        self.assertEqual(len(public), 1)
+        dumped = json.dumps(public, ensure_ascii=False)
+        self.assertNotIn("answer_zh", dumped)
+        self.assertNotIn('"answer"', dumped)
+        self.assertNotIn("1月3日", dumped)
+        self.assertNotIn("3 January", dumped)
+        self.assertNotIn("中文意思", dumped)
+        self.assertEqual(set(public[0]), {"id", "audio"})
+
+        started = dictation.pick_round("p1-65")
+        started_dump = json.dumps(started, ensure_ascii=False)
+        self.assertNotIn("answer_zh", started_dump)
+        self.assertNotIn('"answer"', started_dump)
+        self.assertNotIn("中文意思", started_dump)
+        for row in started["items"]:
+            self.assertEqual(set(row), {"id", "audio"})
+
+    def test_every_current_bank_item_has_chinese_meaning(self):
+        zh = dictation.load_answer_zh()
+        missing = []
+        for item in dictation.all_items() + dictation.all_hf_items():
+            if not str(zh.get(item["id"]) or "").strip():
+                missing.append(item["id"])
+        self.assertFalse(missing, f"missing answer_zh: {missing}")
+
+
+class LibraryPlanetTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        appmod.DATA_DIR = base / "data"
+        appmod.SUBMISSIONS_DIR = appmod.DATA_DIR / "submissions"
+        appmod.INDEX_PATH = appmod.DATA_DIR / "index.json"
+        accessmod.bind(appmod.DATA_DIR)
+        dictation.bind(appmod.DATA_DIR)
+        appmod.ensure_storage()
+        appmod.app.config["TESTING"] = True
+        appmod.app.config["SECRET_KEY"] = "test-secret-library"
+        self.client = appmod.app.test_client()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _login(self, name="Library Student", code="LIBCODE1"):
+        accessmod.create_code(code=code)
+        return self.client.post(
+            "/api/session/start",
+            json={
+                "candidate_name": name,
+                "invite_code": code,
+                "module": "listening",
+                "mode": "full",
+            },
+        )
+
+    def test_setup_page_has_planet_not_capsule(self):
+        self._login()
+        page = self.client.get("/dictation")
+        self.assertEqual(page.status_code, 200)
+        html = page.get_data(as_text=True)
+        setup, _, rest = html.partition('id="practicePanel"')
+        self.assertIn("library-planet", setup)
+        self.assertIn("/dictation/library", setup)
+        self.assertIn("错题本和词库总览", setup)
+        self.assertNotIn("查看错题本", setup)
+        self.assertIn("开始本轮", setup)
+        self.assertIn("查看错题本", rest)
+        for word in DISTINCTIVE_BANK:
+            self.assertNotIn(word, html)
+
+    def test_library_requires_login_and_lists_bank_words(self):
+        guest = self.client.get("/dictation/library", follow_redirects=False)
+        self.assertEqual(guest.status_code, 302)
+        self.assertIn("/me", guest.headers.get("Location", ""))
+
+        rec = accessmod.create_code(code="LIBCODE1")
+        self.client.post(
+            "/api/session/start",
+            json={
+                "candidate_name": "Library Student",
+                "invite_code": "LIBCODE1",
+                "module": "listening",
+                "mode": "full",
+            },
+        )
+        start = self.client.post("/api/dictation/start", json={"mode": "p1-65"})
+        self.assertTrue(start.get_json()["ok"])
+        item_id = start.get_json()["items"][0]["id"]
+        self.client.post("/api/dictation/check", json={"id": item_id, "answer": "zzz"})
+        view = dictation.notebook_view(rec["id"])
+        self.assertGreaterEqual(view["open_count"], 1)
+        missed = view["entries"][0]["answer"]
+
+        page = self.client.get("/dictation/library")
+        self.assertEqual(page.status_code, 200)
+        html = page.get_data(as_text=True)
+        self.assertIn("错题本和词库总览", html)
+        self.assertIn("词库总览", html)
+        self.assertIn("按 Part 与分数档听写", html)
+        self.assertIn("近期高频答案词 · 选择", html)
+        self.assertIn("近期高频答案词 · 填空", html)
+        self.assertIn("Harriet Bloom", html)
+        self.assertIn("Part 1 · 6.5", html)
+        self.assertIn(missed, html)
+        self.assertIn("/dictation?mode=mistakes", html)
+        # Practice start must still hide answers.
+        payload = self.client.post("/api/dictation/start", json={"mode": "p1-80"}).get_json()
+        dumped = json.dumps(payload, ensure_ascii=False)
+        self.assertNotIn('"answer"', dumped)
+        for word in DISTINCTIVE_BANK:
+            self.assertNotIn(word, dumped)
+
+    def test_bank_overview_lists_unique_headwords(self):
+        overview = dictation.bank_overview()
+        self.assertEqual(len(overview["modules"]), 12)
+        self.assertGreaterEqual(overview["module_count"], 180)
+        self.assertGreaterEqual(overview["hf_choice_count"], 40)
+        self.assertGreaterEqual(overview["hf_gap_count"], 40)
+        module_words = [word["en"] for group in overview["modules"] for word in group["words"]]
+        self.assertIn("Harriet Bloom", module_words)
+        self.assertEqual(len(module_words), len({w.casefold() for w in module_words}))
+        self.assertTrue(all("en" in word for word in overview["hf_choice"]))
+        self.assertNotIn("the third of January", module_words)
+
+
+
 if __name__ == "__main__":
     unittest.main()

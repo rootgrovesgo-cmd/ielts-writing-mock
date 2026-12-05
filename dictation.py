@@ -18,6 +18,7 @@ BANK_PATH = BASE_DIR / "prompts" / "dictation_bank.json"
 AUDIO_DIR = BASE_DIR / "static" / "audio" / "dictation"
 HF_BANK_PATH = BASE_DIR / "prompts" / "dictation_hf_bank.json"
 HF_AUDIO_DIR = BASE_DIR / "static" / "audio" / "dictation_hf"
+ANSWER_ZH_PATH = BASE_DIR / "prompts" / "dictation_answer_zh.json"
 
 TZ_SHANGHAI = timezone(timedelta(hours=8))
 
@@ -108,6 +109,7 @@ SET_LABELS = {
 _DATA_DIR: Path | None = None
 _BANK_CACHE: dict | None = None
 _HF_BANK_CACHE: dict | None = None
+_ANSWER_ZH_CACHE: dict[str, str] | None = None
 
 _ID_RE = re.compile(r"^d\d{3,4}$", re.IGNORECASE)
 _HF_ID_RE = re.compile(r"^[cf]\d{3}$", re.IGNORECASE)
@@ -162,6 +164,46 @@ def load_hf_bank(path: Path | None = None) -> dict:
     if path is None:
         _HF_BANK_CACHE = data
     return data
+
+
+def load_answer_zh(path: Path | None = None) -> dict[str, str]:
+    """Map item ids to a short Chinese gloss for the displayed correct answer."""
+    global _ANSWER_ZH_CACHE
+    target = path or ANSWER_ZH_PATH
+    if path is None and _ANSWER_ZH_CACHE is not None:
+        return _ANSWER_ZH_CACHE
+    mapping: dict[str, str] = {}
+    if target.is_file():
+        with target.open(encoding="utf-8") as f:
+            raw = json.load(f)
+        if isinstance(raw, dict):
+            for key, value in raw.items():
+                item_id = str(key or "").strip()
+                text_zh = str(value or "").strip()
+                if item_id and text_zh:
+                    mapping[item_id] = text_zh
+    if path is None:
+        _ANSWER_ZH_CACHE = mapping
+    return mapping
+
+
+def answer_zh_for(item: dict | str | None) -> str:
+    if isinstance(item, str):
+        item_id = item.strip()
+    elif isinstance(item, dict):
+        item_id = str(item.get("id") or "").strip()
+    else:
+        item_id = ""
+    if not item_id:
+        return ""
+    return load_answer_zh().get(item_id, "")
+
+
+def _attach_answer_zh(payload: dict, item: dict) -> dict:
+    text_zh = answer_zh_for(item)
+    if text_zh:
+        payload["answer_zh"] = text_zh
+    return payload
 
 
 def transform_types_public() -> list[dict]:
@@ -775,37 +817,46 @@ def check_item(item: dict, student: str | None) -> dict:
         correct = mark_hf_choice(student, item)
         type_id = str(item.get("type") or "")
         raw = " ".join((student or "").split())
-        return {
-            "correct": bool(correct),
-            "answer": item.get("correct") or "",
-            "your_answer": raw or "未作答",
-            "stem": item.get("stem") or "",
-            "type": type_id,
-            "type_label": TRANSFORM_LABELS.get(type_id, type_id),
-            "mapping_stem": item.get("stem") or "",
-            "mapping_spoken": item.get("correct") or "",
-            "sentence": item.get("spoken") or "",
-            "kind": "choice",
-            "writes_notebook": False,
-        }
+        return _attach_answer_zh(
+            {
+                "correct": bool(correct),
+                "answer": item.get("correct") or "",
+                "your_answer": raw or "未作答",
+                "stem": item.get("stem") or "",
+                "type": type_id,
+                "type_label": TRANSFORM_LABELS.get(type_id, type_id),
+                "mapping_stem": item.get("stem") or "",
+                "mapping_spoken": item.get("correct") or "",
+                "sentence": item.get("spoken") or "",
+                "kind": "choice",
+                "writes_notebook": False,
+            },
+            item,
+        )
     if is_hf_item(item) and ((item.get("kind") or "") == "gap" or item.get("blank")):
         correct = mark_attempt(student, item)
-        return {
+        return _attach_answer_zh(
+            {
+                "correct": bool(correct),
+                "answer": item.get("answer") or "",
+                "your_answer": your,
+                "sentence": item.get("sentence") or item.get("spoken") or "",
+                "kind": "gap",
+                "writes_notebook": False,
+            },
+            item,
+        )
+    correct = mark_attempt(student, item)
+    return _attach_answer_zh(
+        {
             "correct": bool(correct),
             "answer": item.get("answer") or "",
             "your_answer": your,
-            "sentence": item.get("sentence") or item.get("spoken") or "",
-            "kind": "gap",
-            "writes_notebook": False,
-        }
-    correct = mark_attempt(student, item)
-    return {
-        "correct": bool(correct),
-        "answer": item.get("answer") or "",
-        "your_answer": your,
-        "kind": "word",
-        "writes_notebook": True,
-    }
+            "kind": "word",
+            "writes_notebook": True,
+        },
+        item,
+    )
 
 
 def notebook_view(
@@ -913,3 +964,86 @@ def _format_when(timestamp: str) -> str:
     else:
         ts = ts.astimezone(TZ_SHANGHAI)
     return ts.strftime("%Y-%m-%d %H:%M")
+
+
+
+def _item_part(item: dict) -> int | None:
+    try:
+        part = int(item.get("part"))
+    except (TypeError, ValueError):
+        return None
+    return part if part in PARTS else None
+
+
+def _overview_zh(item: dict, english: str) -> str:
+    """Use the existing item-id gloss file when present; do not require it."""
+    text_zh = answer_zh_for(item)
+    if text_zh:
+        return text_zh
+    mapping = load_answer_zh()
+    if not mapping or not english:
+        return ""
+    if english in mapping:
+        return mapping[english]
+    lowered = english.casefold()
+    for key, value in mapping.items():
+        if str(key).strip().casefold() == lowered:
+            return value
+    return ""
+
+
+def _overview_words(items: list[dict], en_keys: tuple[str, ...]) -> list[dict]:
+    seen: set[str] = set()
+    words: list[dict] = []
+    for item in items:
+        english = ""
+        for key in en_keys:
+            english = str(item.get(key) or "").strip()
+            if english:
+                break
+        if not english:
+            continue
+        token = english.casefold()
+        if token in seen:
+            continue
+        seen.add(token)
+        words.append({"en": english, "zh": _overview_zh(item, english)})
+    return words
+
+
+def bank_overview() -> dict:
+    """Student-facing headword list for the dictation banks. Not a practice-round payload."""
+    modules = []
+    bank_items = all_items()
+    for part in PARTS:
+        for band in BANDS:
+            group = [
+                item
+                for item in bank_items
+                if _item_part(item) == part and str(item.get("band") or "") == band
+            ]
+            words = _overview_words(group, ("answer",))
+            modules.append(
+                {
+                    "part": part,
+                    "band": band,
+                    "label": module_label(part, band),
+                    "hint": PART_HINTS.get(part, ""),
+                    "words": words,
+                    "count": len(words),
+                }
+            )
+    choice_words = _overview_words(hf_choice_items(), ("bank_word",))
+    gap_words = _overview_words(hf_gap_items(), ("bank_word", "answer"))
+    has_zh = any(word["zh"] for group in modules for word in group["words"]) or any(
+        word["zh"] for word in choice_words + gap_words
+    )
+    return {
+        "modules": modules,
+        "module_count": sum(group["count"] for group in modules),
+        "hf_choice": choice_words,
+        "hf_choice_count": len(choice_words),
+        "hf_gap": gap_words,
+        "hf_gap_count": len(gap_words),
+        "has_zh": has_zh,
+    }

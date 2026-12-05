@@ -312,6 +312,8 @@ def safe_student_next(raw: str | None) -> str:
         return url_for("student_home")
     if nxt == "/dictation" or nxt.startswith("/dictation?"):
         return nxt
+    if nxt == "/dictation/library" or nxt.startswith("/dictation/library?"):
+        return nxt
     if nxt.startswith("/me"):
         return nxt
     return url_for("student_home")
@@ -526,6 +528,22 @@ def dictation_practice():
         default_hf_form=default_hf_form,
         default_hf_type=hf_type,
         student_name=ident.get("candidate_name") or "",
+    )
+
+
+@app.route("/dictation/library")
+def dictation_library():
+    """Mistake notebook plus a learning overview of the dictation banks."""
+    ident = current_student()
+    if not ident:
+        return redirect(url_for("student_home", next="/dictation/library"))
+    attempts = sp.list_own_attempts(load_index(), ident, load_record=load_submission)
+    notebook = student_notebook_context(ident, attempts)
+    return render_template(
+        "dictation_library.html",
+        student_name=ident.get("candidate_name") or "",
+        notebook=notebook,
+        overview=dictation.bank_overview(),
     )
 
 

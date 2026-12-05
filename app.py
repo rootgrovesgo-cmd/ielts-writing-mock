@@ -266,18 +266,32 @@ def inject_student_nav():
     return {"student_logged_in": False, "student_name": ""}
 
 
+def static_asset_version(*filenames: str) -> str:
+    """Cache-bust static files with their latest mtime."""
+    latest = 1
+    for name in filenames:
+        path = BASE_DIR / "static" / name
+        try:
+            latest = max(latest, int(path.stat().st_mtime))
+        except OSError:
+            pass
+    return str(latest)
+
+
 def reading_asset_version() -> str:
     """Cache-bust reading.js so a stale review-mode script cannot open 继续作答."""
-    path = BASE_DIR / "static" / "reading.js"
-    try:
-        return str(int(path.stat().st_mtime))
-    except OSError:
-        return "1"
+    return static_asset_version("reading.js")
 
 
 @app.context_processor
-def inject_reading_asset_version():
-    return {"reading_js_v": reading_asset_version()}
+def inject_asset_versions():
+    return {
+        "reading_js_v": static_asset_version("reading.js"),
+        "reading_css_v": static_asset_version("reading.css"),
+        "dictation_css_v": static_asset_version("dictation.css"),
+        "dictation_js_v": static_asset_version("dictation.js"),
+        "style_css_v": static_asset_version("style.css"),
+    }
 
 
 def current_student() -> dict | None:

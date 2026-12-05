@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>错题本和词库总览 · 听写训练 · Rosette Exclusive Mock Exam</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='dictation.css') }}" />
+  {% include "_dictation_assets.html" %}
 </head>
 <body class="dictation-page dictation-library-page">
   <div class="dictation-ambient" aria-hidden="true">

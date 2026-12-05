@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>听写训练 · Rosette Exclusive Mock Exam</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='dictation.css') }}" />
+  {% include "_dictation_assets.html" %}
 </head>
 <body class="dictation-page">
   <div class="dictation-ambient" aria-hidden="true">
@@ -158,19 +157,38 @@
 
       <div id="setupError" class="banner error hidden"></div>
 
-      <div class="actions start-actions enter-4">
-        <a class="library-planet" href="{{ url_for('dictation_library') }}" aria-label="错题本和词库总览">
-          <span class="library-planet-stage" aria-hidden="true">
-            <span class="library-planet-halo"></span>
-            <span class="library-planet-orbit"><span class="library-planet-sat"></span></span>
-            <span class="library-planet-sphere">
-              <span class="library-planet-tex"></span>
-              <span class="library-planet-light"></span>
+      <div class="start-row">
+        <div class="library-planets">
+          <a class="library-planet is-jupiter" href="{{ url_for('dictation_library') }}#notebook" aria-label="错题本">
+            <span class="library-planet-stage" aria-hidden="true">
+              <span class="library-planet-halo"></span>
+              <span class="library-planet-orbit"><span class="library-planet-sat"></span></span>
+              <span class="library-planet-sphere">
+                <span class="library-planet-tex"><span class="library-planet-spot"></span></span>
+                <span class="library-planet-light"></span>
+              </span>
             </span>
-          </span>
-          <span class="library-planet-caption">错题本 · 词库总览</span>
-        </a>
-        <button type="button" id="btnStart" class="btn btn-start btn-shimmer">开始本轮</button>
+            <span class="library-planet-caption">错题本</span>
+          </a>
+          <a class="library-planet is-mars" href="{{ url_for('dictation_library') }}#bank" aria-label="词库">
+            <span class="library-planet-stage" aria-hidden="true">
+              <span class="library-planet-halo"></span>
+              <span class="library-planet-orbit">
+                <span class="library-planet-sat"></span>
+                <span class="library-planet-sat is-far"></span>
+              </span>
+              <span class="library-planet-sphere">
+                <span class="library-planet-tex"></span>
+                <span class="library-planet-cap"></span>
+                <span class="library-planet-light"></span>
+              </span>
+            </span>
+            <span class="library-planet-caption">词库</span>
+          </a>
+        </div>
+        <div class="actions start-actions enter-4">
+          <button type="button" id="btnStart" class="btn btn-start btn-shimmer">开始本轮</button>
+        </div>
       </div>
     </section>
 
@@ -242,6 +260,6 @@
       hfTypes: {{ hf_types | tojson }}
     };
   </script>
-  <script src="{{ url_for('static', filename='dictation.js') }}"></script>
+  <script src="{{ url_for('static', filename='dictation.js', v=dictation_js_v) }}"></script>
 </body>
 </html>

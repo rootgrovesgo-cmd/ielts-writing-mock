@@ -1,0 +1,40 @@
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=style_css_v) }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='dictation.css', v=dictation_css_v) }}" />
+  <style>
+    /* Pin the moon layer even if an old dictation.css is still cached. */
+    .dictation-ambient {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 0 !important;
+      pointer-events: none !important;
+      overflow: hidden !important;
+      width: auto !important;
+      height: auto !important;
+      max-width: none !important;
+    }
+    .dictation-space,
+    .dictation-stars,
+    .dictation-orbits {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+    }
+    .dictation-moon {
+      position: absolute !important;
+      z-index: 2 !important;
+    }
+    .dictation-moon img {
+      width: 100% !important;
+      height: auto !important;
+      max-width: 100% !important;
+      display: block !important;
+    }
+    body.dictation-page .topbar,
+    body.dictation-page .wrap,
+    body.dictation-page .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+  </style>

@@ -1022,13 +1022,13 @@ body.reading-page.reading-theme-c .pal-btn.answered.flagged::after { color: #e8f
 
 body.reading-page.reading-theme-c .passage-body mark.hl,
 body.reading-page.reading-theme-c .question-scroll mark.hl {
-  background: #c8ebd8;
+  background: #ffe566;
   color: inherit;
 }
 body.reading-page.reading-theme-c .passage-body mark.hl.has-note,
 body.reading-page.reading-theme-c .question-scroll mark.hl.has-note {
-  background: #b5e0c9;
-  box-shadow: inset 0 -2px 0 #5aae8a;
+  background: #ffd27a;
+  box-shadow: inset 0 -2px 0 #c4923a;
 }
 
 body.reading-page.reading-theme-c .review-screen,

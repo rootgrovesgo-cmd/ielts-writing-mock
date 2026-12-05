@@ -918,6 +918,22 @@
         if (!ambientRaf) ambientRaf = window.requestAnimationFrame(tickAmbient);
       }, { passive: true });
     }
+
+    document.querySelectorAll(".library-planet").forEach(function (planet) {
+      var stage = planet.querySelector(".library-planet-stage");
+      if (!stage) return;
+      planet.addEventListener("pointermove", function (event) {
+        var rect = stage.getBoundingClientRect();
+        var x = ((event.clientX - rect.left) / Math.max(rect.width, 1)) - 0.5;
+        var y = ((event.clientY - rect.top) / Math.max(rect.height, 1)) - 0.5;
+        planet.style.setProperty("--tilt-x", (y * -18).toFixed(2) + "deg");
+        planet.style.setProperty("--tilt-y", (x * 24).toFixed(2) + "deg");
+      });
+      planet.addEventListener("pointerleave", function () {
+        planet.style.setProperty("--tilt-x", "0deg");
+        planet.style.setProperty("--tilt-y", "0deg");
+      });
+    });
   }
 
   window.setTimeout(function () {

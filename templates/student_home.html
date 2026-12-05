@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{% if admin_preview %}学生记录主页 · {{ student_name }}{% else %}我的记录{% endif %} · Rosette Exclusive Mock Exam</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='dictation.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=style_css_v) }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='dictation.css', v=dictation_css_v) }}" />
 </head>
 <body>
   {% if admin_preview %}

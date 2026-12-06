@@ -218,5 +218,124 @@ class SpeakingRouteTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/speaking/bank").status_code, 403)
 
 
+
+class SpeakingHintAndScenarioTests(unittest.TestCase):
+    def setUp(self):
+        with BANK_PATH.open(encoding="utf-8") as fh:
+            self.bank = json.load(fh)
+        self.scenes_path = ROOT / "prompts" / "speaking_scenarios.json"
+        with self.scenes_path.open(encoding="utf-8") as fh:
+            self.scenes = json.load(fh)
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        appmod.DATA_DIR = base / "data"
+        appmod.SUBMISSIONS_DIR = appmod.DATA_DIR / "submissions"
+        appmod.INDEX_PATH = appmod.DATA_DIR / "index.json"
+        accessmod.bind(appmod.DATA_DIR)
+        appmod.ensure_storage()
+        appmod.app.config["TESTING"] = True
+        appmod.app.config["SECRET_KEY"] = "test-secret-speaking-chat"
+        self.client = appmod.app.test_client()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _start(self, mode="scenario"):
+        accessmod.create_code(code="CLASS01")
+        return self.client.post(
+            "/api/session/start",
+            json={
+                "candidate_name": "Ada Student",
+                "invite_code": "CLASS01",
+                "module": "speaking",
+                "mode": mode,
+            },
+        )
+
+    def test_bank_topics_include_slang_and_expressions(self):
+        for topic in self.bank["part1"]:
+            slang = topic.get("slang") or []
+            exprs = topic.get("expressions") or []
+            self.assertGreaterEqual(len(slang), 2, topic.get("id"))
+            self.assertGreaterEqual(len(exprs), 2, topic.get("id"))
+            self.assertTrue(all(isinstance(x, str) and x.strip() for x in slang + exprs))
+        for card in self.bank["part2"]:
+            slang = card.get("slang") or []
+            exprs = card.get("expressions") or []
+            self.assertGreaterEqual(len(slang), 2, card.get("id"))
+            self.assertGreaterEqual(len(exprs), 2, card.get("id"))
+
+    def test_scenario_packs_cover_three_types(self):
+        types = {t.get("id") for t in self.scenes.get("types") or []}
+        self.assertEqual(types, {"daily", "research", "dialogue"})
+        scenes = self.scenes.get("scenes") or []
+        self.assertGreaterEqual(len(scenes), 9)
+        by_type = {}
+        for scene in scenes:
+            by_type.setdefault(scene.get("type"), []).append(scene)
+            self.assertTrue(scene.get("id"))
+            self.assertTrue(scene.get("opener"))
+            self.assertTrue(scene.get("partner_name"))
+            self.assertGreaterEqual(len(scene.get("followups") or []), 2)
+            self.assertGreaterEqual(len(scene.get("slang") or []), 2)
+            self.assertGreaterEqual(len(scene.get("expressions") or []), 2)
+        for key in ("daily", "research", "dialogue"):
+            self.assertGreaterEqual(len(by_type.get(key) or []), 3, key)
+        daily = by_type["daily"]
+        self.assertTrue(any("mug" in (s.get("objects") or []) for s in daily) or any("charger" in (s.get("objects") or []) for s in daily))
+
+    def test_scenarios_and_chat_require_session(self):
+        self.assertEqual(self.client.get("/api/speaking/scenarios").status_code, 403)
+        self.assertEqual(self.client.post("/api/speaking/chat/start", json={"scene_id": "daily-cafe"}).status_code, 403)
+        started = self._start()
+        self.assertEqual(started.status_code, 200)
+        scenes = self.client.get("/api/speaking/scenarios")
+        self.assertEqual(scenes.status_code, 200)
+        body = scenes.get_json()
+        self.assertTrue(body["ok"])
+        self.assertGreaterEqual(len(body.get("scenes") or []), 9)
+        start = self.client.post("/api/speaking/chat/start", json={"scene_id": "daily-cafe"})
+        self.assertEqual(start.status_code, 200)
+        data = start.get_json()
+        self.assertTrue(data["ok"])
+        self.assertEqual((data.get("scene") or {}).get("partner_role"), "barista")
+        self.assertTrue(data.get("reply"))
+        history = data.get("history") or []
+        chat = self.client.post(
+            "/api/speaking/chat",
+            json={
+                "scene_id": "daily-cafe",
+                "message": "Could I get a large oat latte in a mug, please?",
+                "history": history,
+            },
+        )
+        self.assertEqual(chat.status_code, 200)
+        reply = chat.get_json()
+        self.assertTrue(reply["ok"])
+        self.assertIn("mug", (reply.get("reply") or "").lower() + " " + " ".join(t.get("text","").lower() for t in reply.get("history") or []))
+        self.assertGreaterEqual(len(reply.get("history") or []), 3)
+        # partner should echo or follow up on student wording
+        joined = " ".join(t.get("text", "") for t in reply.get("history") or [] if t.get("role") == "partner")
+        self.assertTrue(joined.strip())
+
+    def test_chat_rejects_empty_and_unknown_scene(self):
+        self._start()
+        empty = self.client.post("/api/speaking/chat", json={"scene_id": "daily-cafe", "message": "  ", "history": []})
+        self.assertEqual(empty.status_code, 400)
+        missing = self.client.post("/api/speaking/chat/start", json={"scene_id": "no-such-scene"})
+        self.assertEqual(missing.status_code, 404)
+
+    def test_speaking_page_includes_scenario_entry_and_hints_ui(self):
+        html = self.client.get("/speaking").get_data(as_text=True)
+        self.assertIn("口语情景对话", html)
+        self.assertIn("日常生活情景", html)
+        self.assertIn("科研情景", html)
+        self.assertIn("对谈情景", html)
+        self.assertIn("hintPanel", html)
+        self.assertIn("chatLog", html)
+        self.assertNotIn("speaking-moon", html)
+        self.assertNotIn("nebula", html.lower())
+
+
 if __name__ == "__main__":
     unittest.main()

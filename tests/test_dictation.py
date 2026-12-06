@@ -609,7 +609,7 @@ class AnswerZhTests(unittest.TestCase):
         self.assertIn("on Monday", monday["col"])
 
 
-class LibraryPlanetTests(unittest.TestCase):
+class LibraryRailTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
@@ -638,19 +638,23 @@ class LibraryPlanetTests(unittest.TestCase):
             },
         )
 
-    def test_setup_page_has_planet_not_capsule(self):
+    def test_setup_page_has_library_rail_not_nebula(self):
         self._login()
         page = self.client.get("/dictation")
         self.assertEqual(page.status_code, 200)
         html = page.get_data(as_text=True)
         setup, _, rest = html.partition('id="practicePanel"')
-        self.assertIn("library-planets", setup)
-        self.assertIn("is-jupiter", setup)
-        self.assertIn("is-mars", setup)
-        self.assertIn("library-planet-caption", setup)
+        self.assertIn("library-rail", setup)
+        self.assertIn("library-rail-link", setup)
+        self.assertIn("library-rail-title", setup)
         self.assertIn("/dictation/library#notebook", setup)
         self.assertIn("/dictation/library#bank", setup)
-        self.assertIn("转动错题本星轨", setup)
+        self.assertNotIn("library-planets", setup)
+        self.assertNotIn("library-planet", setup)
+        self.assertNotIn("is-jupiter", setup)
+        self.assertNotIn("is-mars", setup)
+        self.assertNotIn("转动错题本星轨", setup)
+        self.assertNotIn("library-orbit-field", setup)
         self.assertIn("错题本", setup)
         self.assertIn("词库", setup)
         self.assertNotIn("错题本 · 词库总览", setup)
@@ -663,9 +667,13 @@ class LibraryPlanetTests(unittest.TestCase):
         js = Path(__file__).resolve().parents[1] / "static" / "dictation.js"
         css_text = css.read_text(encoding="utf-8")
         js_text = js.read_text(encoding="utf-8")
-        self.assertIn("library-planet-lucky", css_text)
-        self.assertIn("is-spinning", css_text)
-        self.assertIn('classList.toggle("is-spinning")', js_text)
+        self.assertIn("library-rail", css_text)
+        self.assertNotIn("nebula-carina.webp", css_text)
+        self.assertNotIn("nebula-orion.webp", css_text)
+        self.assertNotIn("library-planet", css_text)
+        self.assertNotIn("library-orbit-field", css_text)
+        self.assertNotIn("is-spinning", js_text)
+        self.assertIn("moon-farside-lro", html)
         self.assertIn("position: fixed !important", html)
         self.assertIn(".dictation-ambient", html)
         for word in DISTINCTIVE_BANK:

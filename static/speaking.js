@@ -8,7 +8,9 @@
   const el = {
     setupPanel: document.getElementById("setupPanel"),
     pickPanel: document.getElementById("pickPanel"),
+    scenarioPickPanel: document.getElementById("scenarioPickPanel"),
     practicePanel: document.getElementById("practicePanel"),
+    scenarioPanel: document.getElementById("scenarioPanel"),
     donePanel: document.getElementById("donePanel"),
     candidateName: document.getElementById("candidateName"),
     inviteCode: document.getElementById("inviteCode"),
@@ -27,6 +29,7 @@
     stageLabel: document.getElementById("stageLabel"),
     stageHint: document.getElementById("stageHint"),
     questionBox: document.getElementById("questionBox"),
+    hintPanel: document.getElementById("hintPanel"),
     btnQuit: document.getElementById("btnQuit"),
     btnSkipPart: document.getElementById("btnSkipPart"),
     btnNext: document.getElementById("btnNext"),
@@ -38,24 +41,77 @@
     tab1: document.getElementById("tab1"),
     tab2: document.getElementById("tab2"),
     tab3: document.getElementById("tab3"),
+    bankModeBlock: document.getElementById("bankModeBlock"),
+    aboutBlock: document.getElementById("aboutBlock"),
+    scenarioIntro: document.getElementById("scenarioIntro"),
+    setupLead: document.getElementById("setupLead"),
+    setupFootnote: document.getElementById("setupFootnote"),
+    topEyebrow: document.getElementById("topEyebrow"),
+    topTitle: document.getElementById("topTitle"),
+    railBank: document.getElementById("railBank"),
+    railScenario: document.getElementById("railScenario"),
+    scenarioSceneGrid: document.getElementById("scenarioSceneGrid"),
+    btnScenarioBack: document.getElementById("btnScenarioBack"),
+    btnScenarioStart: document.getElementById("btnScenarioStart"),
+    scenarioStageLabel: document.getElementById("scenarioStageLabel"),
+    scenarioSetting: document.getElementById("scenarioSetting"),
+    chatLog: document.getElementById("chatLog"),
+    chatForm: document.getElementById("chatForm"),
+    chatInput: document.getElementById("chatInput"),
+    btnChatSend: document.getElementById("btnChatSend"),
+    scenarioHintPanel: document.getElementById("scenarioHintPanel"),
+    scenarioObjectCard: document.getElementById("scenarioObjectCard"),
+    scenarioObjectPanel: document.getElementById("scenarioObjectPanel"),
+    btnScenarioQuit: document.getElementById("btnScenarioQuit"),
+    btnScenarioRestart: document.getElementById("btnScenarioRestart"),
   };
 
   let bank = null;
+  let scenarios = null;
+  let selectedSceneId = "";
+  let chatHistory = [];
+  let chatScene = null;
   let tickId = null;
   let remaining = 0;
   let timerKind = "";
   const rec = { stream: null, recorder: null, chunks: [], blob: null, recording: false };
 
-  function show(node) { node.classList.remove("hidden"); }
-  function hide(node) { node.classList.add("hidden"); }
+  function show(node) { if (node) node.classList.remove("hidden"); }
+  function hide(node) { if (node) node.classList.add("hidden"); }
 
   function selectedValue(name) {
     const input = document.querySelector(`input[name="${name}"]:checked`);
     return input ? input.value : "";
   }
 
-  function wirePills(groupId, name) {
+  function setTrack(track) {
+    document.querySelectorAll('input[name="track"]').forEach((input) => {
+      input.checked = input.value === track;
+    });
+    if (el.railBank) el.railBank.classList.toggle("is-active", track === "bank");
+    if (el.railScenario) el.railScenario.classList.toggle("is-active", track === "scenario");
+    const isScenario = track === "scenario";
+    if (el.bankModeBlock) el.bankModeBlock.classList.toggle("hidden", isScenario);
+    if (el.aboutBlock) el.aboutBlock.classList.toggle("hidden", isScenario);
+    if (el.scenarioIntro) el.scenarioIntro.classList.toggle("hidden", !isScenario);
+    if (el.topEyebrow) el.topEyebrow.textContent = isScenario ? "Scenario dialogue" : "Speaking practice";
+    if (el.topTitle) el.topTitle.textContent = isScenario ? "口语情景对话" : "口语题库练习";
+    if (el.setupLead) {
+      el.setupLead.textContent = isScenario
+        ? "填写姓名和邀请码后，选择日常生活、科研或对谈情景，与练习伙伴用英文自由聊天。这是练习，不是计分考试。"
+        : "填写姓名和邀请码后开始练习。可进行完整 Part 1–3，也可只练 Part 1 或 Part 3。这是练习，不是计分考试，结束后不会给出分数或答案。";
+    }
+    if (el.setupFootnote) {
+      el.setupFootnote.textContent = isScenario
+        ? "对话伙伴会用英文回应并追问；侧栏提供场景俚语、表达与常见物品词。无需付费接口即可本地预览。"
+        : "计时参照正式口语考试：Part 1 约 4–5 分钟，Part 2 准备 1 分钟、陈述 2 分钟，Part 3 约 4–5 分钟。单项练习只计时该部分。题目来自 2026 年 9–12 月公开回忆题库，并非官方材料。";
+    }
+    if (el.btnStart) el.btnStart.textContent = isScenario ? "进入情景选择" : "开始练习";
+  }
+
+  function wirePills(groupId) {
     const group = document.getElementById(groupId);
+    if (!group) return;
     group.addEventListener("change", () => {
       group.querySelectorAll("label").forEach((label) => {
         const input = label.querySelector("input");
@@ -124,20 +180,33 @@
     return copy;
   }
 
+  function tipFields(topicOrCard) {
+    return {
+      slang: (topicOrCard && topicOrCard.slang) || [],
+      expressions: (topicOrCard && topicOrCard.expressions) || [],
+    };
+  }
+
   function takeQuestions(topic, count) {
+    const tips = tipFields(topic);
     const qs = (topic.questions || []).slice(0, count);
     return qs.map((text) => ({
       topic: topic.topic,
       topic_zh: topic.topic_zh,
       text,
+      slang: tips.slang,
+      expressions: tips.expressions,
     }));
   }
 
   function allQuestions(topic) {
+    const tips = tipFields(topic);
     return (topic.questions || []).map((text) => ({
       topic: topic.topic,
       topic_zh: topic.topic_zh,
       text,
+      slang: tips.slang,
+      expressions: tips.expressions,
     }));
   }
 
@@ -158,10 +227,13 @@
     if (intro.id === "p1-study") {
       introQs = introQs.filter((q) => q !== "Do you work or are you a student?");
     }
+    const introTips = tipFields(intro);
     questions.push(...introQs.slice(0, PART1_PER_SET).map((text) => ({
       topic: intro.topic,
       topic_zh: intro.topic_zh,
       text,
+      slang: introTips.slang,
+      expressions: introTips.expressions,
     })));
     extras.forEach((set) => questions.push(...takeQuestions(set, PART1_PER_SET)));
     return { sets: [intro, ...extras], questions };
@@ -249,6 +321,23 @@
 
   let session = null;
 
+  function renderHintLists(slang, expressions) {
+    const slangItems = (slang || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+    const exprItems = (expressions || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+    if (!slangItems && !exprItems) {
+      return `<p class="muted">暂无本话题提示。</p>`;
+    }
+    return `
+      ${slangItems ? `<p class="hint-kicker">Slang / natural</p><ul class="hint-list">${slangItems}</ul>` : ""}
+      ${exprItems ? `<p class="hint-kicker">Useful expressions</p><ul class="hint-list">${exprItems}</ul>` : ""}
+    `;
+  }
+
+  function updateBankHints(slang, expressions) {
+    if (!el.hintPanel) return;
+    el.hintPanel.innerHTML = renderHintLists(slang, expressions);
+  }
+
   function setTabs(part) {
     const show1 = !isPart3Only();
     const show2 = !isPart1Only() && !isPart3Only();
@@ -282,6 +371,7 @@
       <p class="question-text">${escapeHtml(q.text)}</p>
       <p class="progress-meta">Question ${session.p1Index + 1} of ${total}</p>
     `;
+    updateBankHints(q.slang, q.expressions);
     const last = session.p1Index === total - 1;
     if (isPart1Only()) {
       el.btnNext.textContent = last ? "Finish practice" : "Next";
@@ -316,6 +406,7 @@
     el.stageLabel.textContent = "Part 2 · Long turn";
     el.stageHint.textContent = "You have 1 minute to prepare. You may write notes. The card stays visible when you speak.";
     el.questionBox.innerHTML = cueCardHtml(card, true);
+    updateBankHints(card.slang, card.expressions);
     el.btnNext.textContent = "开始陈述";
     show(el.btnSkipPart);
     el.btnSkipPart.textContent = "跳过准备，直接陈述";
@@ -334,6 +425,7 @@
     const notes = document.getElementById("prepNotes");
     const kept = notes ? notes.value : "";
     el.questionBox.innerHTML = cueCardHtml(card, true, kept, true);
+    updateBankHints(card.slang, card.expressions);
     el.btnNext.textContent = "Enter Part 3";
     show(el.btnSkipPart);
     el.btnSkipPart.textContent = "进入 Part 3";
@@ -347,6 +439,7 @@
   function renderPart3() {
     const questions = session.part3;
     const q = questions[session.p3Index];
+    const card = session.card || {};
     setTabs(3);
     session.phase = "part3";
     el.modeLabel.textContent = "Part 3";
@@ -358,6 +451,7 @@
       <p class="question-text">${escapeHtml(q)}</p>
       <p class="progress-meta">Question ${session.p3Index + 1} of ${questions.length}</p>
     `;
+    updateBankHints(card.slang, card.expressions);
     el.btnNext.textContent = session.p3Index === questions.length - 1 ? "Finish practice" : "Next";
     show(el.btnSkipPart);
     el.btnSkipPart.textContent = "结束练习";
@@ -407,6 +501,7 @@
     stopTimer();
     hide(el.timerWrap);
     hide(el.practicePanel);
+    hide(el.scenarioPanel);
     if (el.doneBanner) {
       if (isPart1Only()) {
         el.doneBanner.textContent = "You have finished this Part 1 practice session. No score is given for speaking practice.";
@@ -526,7 +621,7 @@
     fillPart2Select(false);
   }
 
-  async function startSession() {
+  async function startSession(modeOverride) {
     const name = (el.candidateName.value || "").trim();
     const code = (el.inviteCode.value || "").trim();
     if (!name) {
@@ -540,6 +635,7 @@
       return null;
     }
     hideSetupError();
+    const mode = modeOverride || selectedValue("mode") || "full";
     const res = await fetch("/api/session/start", {
       method: "POST",
       credentials: "same-origin",
@@ -548,7 +644,7 @@
         candidate_name: name,
         invite_code: code,
         module: "speaking",
-        mode: selectedValue("mode") || "full",
+        mode,
       }),
     });
     const data = await res.json().catch(() => ({}));
@@ -575,9 +671,161 @@
     return true;
   }
 
+  async function loadScenarios() {
+    const res = await fetch("/api/speaking/scenarios", { credentials: "same-origin" });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      showSetupError((data && data.error) || "情景加载失败，请重试。");
+      return false;
+    }
+    scenarios = data;
+    return true;
+  }
+
+  function renderScenarioGrid() {
+    if (!scenarios || !el.scenarioSceneGrid) return;
+    const type = selectedValue("scenarioType") || "daily";
+    const scenes = (scenarios.scenes || []).filter((s) => s.type === type);
+    selectedSceneId = "";
+    if (el.btnScenarioStart) el.btnScenarioStart.disabled = true;
+    el.scenarioSceneGrid.innerHTML = scenes.map((s) => `
+      <button type="button" class="scenario-scene-card" data-scene-id="${escapeHtml(s.id)}">
+        <h3>${escapeHtml(s.title)}</h3>
+        <p class="scene-zh">${escapeHtml(s.title_zh || "")}</p>
+        <p class="scene-meta">${escapeHtml(s.partner_name || "")} · ${escapeHtml(s.partner_role || "")}</p>
+      </button>
+    `).join("") || `<p class="muted">该类型暂无情景。</p>`;
+  }
+
+  function selectSceneCard(sceneId) {
+    selectedSceneId = sceneId;
+    if (el.btnScenarioStart) el.btnScenarioStart.disabled = !sceneId;
+    if (!el.scenarioSceneGrid) return;
+    el.scenarioSceneGrid.querySelectorAll(".scenario-scene-card").forEach((card) => {
+      card.classList.toggle("is-selected", card.getAttribute("data-scene-id") === sceneId);
+    });
+  }
+
+  function renderChatLog() {
+    if (!el.chatLog) return;
+    const name = (chatScene && chatScene.partner_name) || "Partner";
+    el.chatLog.innerHTML = (chatHistory || []).map((turn) => {
+      const who = turn.role === "partner" ? name : "You";
+      const klass = turn.role === "partner" ? "partner" : "student";
+      return `<div class="chat-bubble ${klass}"><span class="chat-who">${escapeHtml(who)}</span>${escapeHtml(turn.text)}</div>`;
+    }).join("");
+    el.chatLog.scrollTop = el.chatLog.scrollHeight;
+  }
+
+  function renderScenarioHints(scene) {
+    if (el.scenarioHintPanel) {
+      el.scenarioHintPanel.innerHTML = renderHintLists(scene.slang, scene.expressions);
+    }
+    const objects = scene.objects || [];
+    if (el.scenarioObjectCard) {
+      el.scenarioObjectCard.classList.toggle("hidden", !objects.length);
+    }
+    if (el.scenarioObjectPanel) {
+      el.scenarioObjectPanel.innerHTML = objects.length
+        ? `<div class="object-chips">${objects.map((o) => `<span>${escapeHtml(o)}</span>`).join("")}</div>`
+        : "";
+    }
+  }
+
+  async function openScenarioChat() {
+    if (!selectedSceneId) return;
+    el.btnScenarioStart.disabled = true;
+    try {
+      const res = await fetch("/api/speaking/chat/start", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scene_id: selectedSceneId }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        showSetupError(data.error || "无法开始对话");
+        show(el.scenarioPickPanel);
+        return;
+      }
+      chatScene = data.scene;
+      chatHistory = data.history || [];
+      hide(el.setupPanel);
+      hide(el.scenarioPickPanel);
+      hide(el.donePanel);
+      hide(el.practicePanel);
+      show(el.scenarioPanel);
+      el.modeLabel.textContent = "Scenario";
+      el.scenarioStageLabel.textContent = `${chatScene.title_zh || ""} · ${chatScene.title || ""}`.replace(/^ · | · $/g, "");
+      el.scenarioSetting.textContent = chatScene.setting || "";
+      renderScenarioHints(chatScene);
+      renderChatLog();
+      if (el.chatInput) {
+        el.chatInput.value = "";
+        el.chatInput.focus();
+      }
+    } catch (err) {
+      console.error(err);
+      showSetupError("无法开始对话，请重试。");
+    } finally {
+      el.btnScenarioStart.disabled = !selectedSceneId;
+    }
+  }
+
+  async function sendChat(event) {
+    if (event) event.preventDefault();
+    if (!chatScene) return;
+    const message = (el.chatInput.value || "").trim();
+    if (!message) return;
+    el.btnChatSend.disabled = true;
+    try {
+      const res = await fetch("/api/speaking/chat", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          scene_id: chatScene.id,
+          message,
+          history: chatHistory,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        showBanner(data.error || "发送失败，请重试。", "error");
+        return;
+      }
+      chatHistory = data.history || [];
+      chatScene = data.scene || chatScene;
+      renderChatLog();
+      el.chatInput.value = "";
+      el.chatInput.focus();
+    } catch (err) {
+      console.error(err);
+      showBanner("发送失败，请检查网络。", "error");
+    } finally {
+      el.btnChatSend.disabled = false;
+    }
+  }
+
   async function startPractice() {
     el.btnStart.disabled = true;
+    const track = selectedValue("track") || "bank";
     try {
+      if (track === "scenario") {
+        const started = await startSession("scenario");
+        if (!started) return;
+        const loaded = await loadScenarios();
+        if (!loaded) return;
+        hide(el.setupPanel);
+        hide(el.donePanel);
+        hide(el.practicePanel);
+        hide(el.scenarioPanel);
+        show(el.scenarioPickPanel);
+        el.modeLabel.textContent = "Choose a scene";
+        renderScenarioGrid();
+        return;
+      }
+
       const started = await startSession();
       if (!started) return;
       const loaded = await loadBank();
@@ -592,6 +840,8 @@
     hide(el.setupPanel);
     hide(el.donePanel);
     hide(el.practicePanel);
+    hide(el.scenarioPanel);
+    hide(el.scenarioPickPanel);
     const mode = selectedValue("mode") || "full";
     if (mode === "topic" || mode === "part1" || mode === "part3") {
       configurePickPanel(mode);
@@ -626,6 +876,8 @@
     hide(el.setupPanel);
     hide(el.pickPanel);
     hide(el.donePanel);
+    hide(el.scenarioPanel);
+    hide(el.scenarioPickPanel);
     show(el.practicePanel);
     if (isPart3Only()) {
       session.phase = "part3";
@@ -648,11 +900,16 @@
     stopTimer();
     stopRecording(true);
     session = null;
+    chatHistory = [];
+    chatScene = null;
+    selectedSceneId = "";
     remaining = 0;
     timerKind = "";
     hide(el.timerWrap);
     hide(el.practicePanel);
     hide(el.pickPanel);
+    hide(el.scenarioPickPanel);
+    hide(el.scenarioPanel);
     hide(el.donePanel);
     hideBanner();
     show(el.setupPanel);
@@ -668,6 +925,7 @@
     if (el.doneBanner) {
       el.doneBanner.textContent = "You have finished this Part 1–3 practice session. No score is given for speaking practice.";
     }
+    setTrack(selectedValue("track") || "bank");
   }
 
   async function startRecording() {
@@ -724,8 +982,43 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  wirePills("statusPills", "status");
-  wirePills("modePills", "mode");
+  function finishScenario() {
+    stopTimer();
+    hide(el.timerWrap);
+    hide(el.scenarioPanel);
+    if (el.doneBanner) {
+      el.doneBanner.textContent = "You have finished this scenario dialogue practice. No score is given for speaking practice.";
+    }
+    show(el.donePanel);
+    el.modeLabel.textContent = "Finished";
+  }
+
+  wirePills("statusPills");
+  wirePills("modePills");
+  wirePills("scenarioTypePills");
+
+  if (el.railBank) {
+    el.railBank.addEventListener("click", () => {
+      setTrack("bank");
+      resetToSetup();
+    });
+  }
+  if (el.railScenario) {
+    el.railScenario.addEventListener("click", () => {
+      setTrack("scenario");
+      resetToSetup();
+    });
+  }
+
+  document.getElementById("scenarioTypePills")?.addEventListener("change", () => {
+    renderScenarioGrid();
+  });
+  el.scenarioSceneGrid?.addEventListener("click", (ev) => {
+    const card = ev.target.closest(".scenario-scene-card");
+    if (!card) return;
+    selectSceneCard(card.getAttribute("data-scene-id"));
+  });
+
   el.btnStart.addEventListener("click", startPractice);
   el.btnBegin.addEventListener("click", beginSession);
   el.btnNext.addEventListener("click", onNext);
@@ -737,4 +1030,20 @@
     else startRecording();
   });
   el.btnDownloadRec.addEventListener("click", downloadRecording);
+  el.btnScenarioBack?.addEventListener("click", () => {
+    hide(el.scenarioPickPanel);
+    show(el.setupPanel);
+    el.modeLabel.textContent = "Ready";
+  });
+  el.btnScenarioStart?.addEventListener("click", openScenarioChat);
+  el.chatForm?.addEventListener("submit", sendChat);
+  el.btnScenarioQuit?.addEventListener("click", finishScenario);
+  el.btnScenarioRestart?.addEventListener("click", () => {
+    hide(el.scenarioPanel);
+    show(el.scenarioPickPanel);
+    el.modeLabel.textContent = "Choose a scene";
+    renderScenarioGrid();
+  });
+
+  setTrack("bank");
 })();

@@ -37,6 +37,7 @@ import report_pdf
 import reading_review as rr
 import student_portal as sp
 import dictation
+import speaking_chat
 import pikachu
 import sprout
 import top_average
@@ -291,6 +292,8 @@ def inject_asset_versions():
         "dictation_css_v": static_asset_version("dictation.css"),
         "dictation_js_v": static_asset_version("dictation.js"),
         "style_css_v": static_asset_version("style.css"),
+        "speaking_css_v": static_asset_version("speaking.css"),
+        "speaking_js_v": static_asset_version("speaking.js"),
     }
 
 
@@ -1016,6 +1019,52 @@ def api_speaking_bank():
             "part2": bank.get("part2") or [],
         }
     )
+
+
+@app.route("/api/speaking/scenarios")
+def api_speaking_scenarios():
+    """Scenario packs for interactive speaking chat (preview-safe)."""
+    err = student_session_error()
+    if err:
+        return err
+    data = speaking_chat.load_scenarios()
+    return jsonify(
+        {
+            "ok": True,
+            "types": data.get("types") or [],
+            "scenes": speaking_chat.list_scene_summaries(data),
+        }
+    )
+
+
+@app.route("/api/speaking/chat/start", methods=["POST"])
+def api_speaking_chat_start():
+    err = student_session_error()
+    if err:
+        return err
+    payload = request.get_json(silent=True) or {}
+    scene_id = (payload.get("scene_id") or "").strip()
+    result = speaking_chat.start_conversation(scene_id)
+    status = 200 if result.get("ok") else 404
+    return jsonify(result), status
+
+
+@app.route("/api/speaking/chat", methods=["POST"])
+def api_speaking_chat():
+    err = student_session_error()
+    if err:
+        return err
+    payload = request.get_json(silent=True) or {}
+    scene_id = (payload.get("scene_id") or "").strip()
+    message = payload.get("message") or ""
+    history = payload.get("history") or []
+    if not isinstance(history, list):
+        history = []
+    result = speaking_chat.continue_conversation(scene_id, history, message)
+    status = 200 if result.get("ok") else 400
+    if result.get("error") == "未找到该情景":
+        status = 404
+    return jsonify(result), status
 
 
 @app.route("/api/submit", methods=["POST"])

@@ -1,0 +1,300 @@
+"""Interactive speaking scenario partner (no paid API required).
+
+Optional: set SPEAKING_CHAT_API_KEY (+ optional SPEAKING_CHAT_API_URL) for an
+external chat completion hook. Preview works fully offline without it.
+"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import re
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+BASE_DIR = Path(__file__).resolve().parent
+SCENARIOS_PATH = BASE_DIR / "prompts" / "speaking_scenarios.json"
+
+_SCENARIO_CACHE: dict | None = None
+
+
+def load_scenarios(path: Path | None = None) -> dict:
+    global _SCENARIO_CACHE
+    use = path or SCENARIOS_PATH
+    if path is None and _SCENARIO_CACHE is not None:
+        return _SCENARIO_CACHE
+    with use.open(encoding="utf-8") as fh:
+        data = json.load(fh)
+    if path is None:
+        _SCENARIO_CACHE = data
+    return data
+
+
+def list_scene_summaries(data: dict | None = None) -> list[dict]:
+    data = data or load_scenarios()
+    types = {t["id"]: t for t in data.get("types") or []}
+    out = []
+    for scene in data.get("scenes") or []:
+        t = types.get(scene.get("type") or "", {})
+        out.append(
+            {
+                "id": scene.get("id"),
+                "type": scene.get("type"),
+                "type_label": t.get("label") or scene.get("type"),
+                "type_label_en": t.get("label_en") or "",
+                "title": scene.get("title"),
+                "title_zh": scene.get("title_zh"),
+                "partner_name": scene.get("partner_name"),
+                "partner_role": scene.get("partner_role"),
+                "setting": scene.get("setting"),
+                "blurb": t.get("blurb") or "",
+                "objects": list(scene.get("objects") or []),
+                "slang": list(scene.get("slang") or []),
+                "expressions": list(scene.get("expressions") or []),
+            }
+        )
+    return out
+
+
+def get_scene(scene_id: str, data: dict | None = None) -> dict | None:
+    data = data or load_scenarios()
+    for scene in data.get("scenes") or []:
+        if scene.get("id") == scene_id:
+            return scene
+    return None
+
+
+def public_scene(scene: dict) -> dict:
+    return {
+        "id": scene.get("id"),
+        "type": scene.get("type"),
+        "title": scene.get("title"),
+        "title_zh": scene.get("title_zh"),
+        "partner_name": scene.get("partner_name"),
+        "partner_role": scene.get("partner_role"),
+        "setting": scene.get("setting"),
+        "opener": scene.get("opener"),
+        "objects": list(scene.get("objects") or []),
+        "slang": list(scene.get("slang") or []),
+        "expressions": list(scene.get("expressions") or []),
+        "prompts": list(scene.get("prompts") or []),
+    }
+
+
+_WORD_RE = re.compile(r"[a-zA-Z][a-zA-Z'-]+")
+
+
+def _tokens(text: str) -> list[str]:
+    return [m.group(0).lower() for m in _WORD_RE.finditer(text or "")]
+
+
+def _clip_phrase(text: str, limit: int = 72) -> str:
+    text = re.sub(r"\s+", " ", (text or "").strip())
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1].rsplit(" ", 1)[0]
+    return (cut or text[: limit - 1]).rstrip(",.;:") + "…"
+
+
+def _student_snippet(message: str) -> str:
+    cleaned = re.sub(r"\s+", " ", (message or "").strip())
+    # Prefer a short clause the partner can echo.
+    for sep in (". ", "? ", "! ", "; ", ", "):
+        if sep in cleaned:
+            cleaned = cleaned.split(sep, 1)[0]
+            break
+    return _clip_phrase(cleaned, 64)
+
+
+def _mentioned_objects(message: str, objects: list[str]) -> list[str]:
+    low = (message or "").lower()
+    found = []
+    for obj in objects:
+        if obj.lower() in low:
+            found.append(obj)
+    return found
+
+
+def _missing_objects(message: str, objects: list[str]) -> list[str]:
+    mentioned = set(_mentioned_objects(message, objects))
+    return [o for o in objects if o not in mentioned]
+
+
+def _is_question(message: str) -> bool:
+    m = (message or "").strip().lower()
+    if "?" in m:
+        return True
+    return m.startswith(
+        ("what", "why", "how", "when", "where", "who", "which", "can ", "could ", "would ", "do ", "does ", "is ", "are ")
+    )
+
+
+def _agree_soft(message: str) -> bool:
+    low = (message or "").lower()
+    return any(
+        p in low
+        for p in (
+            "i think",
+            "i feel",
+            "i prefer",
+            "in my opinion",
+            "i agree",
+            "i'd say",
+            "i would say",
+            "maybe",
+            "probably",
+        )
+    )
+
+
+def _rule_reply(scene: dict, history: list[dict], message: str) -> str:
+    role = scene.get("partner_name") or "Partner"
+    objects = list(scene.get("objects") or [])
+    followups = list(scene.get("followups") or [])
+    expressions = list(scene.get("expressions") or [])
+    slang = list(scene.get("slang") or [])
+    scene_type = scene.get("type") or "daily"
+    turn = sum(1 for h in history if h.get("role") == "student")
+    snippet = _student_snippet(message)
+    mentioned = _mentioned_objects(message, objects)
+    missing = _missing_objects(message, objects)
+    fu = followups[turn % len(followups)] if followups else "What else comes to mind?"
+
+    bits: list[str] = []
+
+    if snippet and len(snippet.split()) >= 2:
+        if scene_type == "dialogue":
+            bits.append(f"Interesting — when you say “{_clip_phrase(snippet, 48)}”, I hear a clear stance.")
+        elif scene_type == "research":
+            bits.append(f"Got it — especially the part about “{_clip_phrase(snippet, 48)}”.")
+        else:
+            bits.append(f"Okay, noted — “{_clip_phrase(snippet, 48)}”.")
+    else:
+        if scene_type == "daily":
+            bits.append("Sure — tell me a bit more so I can help.")
+        elif scene_type == "research":
+            bits.append("Thanks. Let’s make that more concrete.")
+        else:
+            bits.append("Fair enough — unpack that a little.")
+
+    if scene_type == "daily" and objects:
+        if mentioned:
+            obj = mentioned[0]
+            bits.append(f"Nice that you mentioned the {obj}.")
+            if missing:
+                hint_obj = missing[0]
+                bits.append(f"While we’re at it, do you also need a {hint_obj}?")
+            else:
+                bits.append(fu)
+        else:
+            hint_obj = missing[0] if missing else objects[0]
+            bits.append(f"By the way, people often forget the {hint_obj} in this situation.")
+            bits.append(fu)
+    elif scene_type == "research":
+        if _is_question(message):
+            bits.append("Good question. In practice I’d start with the simplest check, then refine.")
+        bits.append(fu)
+        if expressions and turn % 2 == 1:
+            bits.append(f"You might also say: “{expressions[turn % len(expressions)]}”.")
+    else:  # dialogue
+        if _agree_soft(message):
+            bits.append("I can see that side.")
+        else:
+            bits.append("I’ll push a little so you can practise defending the idea.")
+        bits.append(fu)
+        if slang and turn % 3 == 2:
+            bits.append(f"A natural phrase here: “{slang[turn % len(slang)]}”.")
+
+    # Keep partner concise.
+    reply = " ".join(bits)
+    reply = re.sub(r"\s+", " ", reply).strip()
+    if len(reply) > 420:
+        reply = reply[:417].rsplit(" ", 1)[0] + "…"
+    return reply
+
+
+def _optional_api_reply(scene: dict, history: list[dict], message: str) -> str | None:
+    key = (os.environ.get("SPEAKING_CHAT_API_KEY") or "").strip()
+    if not key:
+        return None
+    url = (os.environ.get("SPEAKING_CHAT_API_URL") or "https://api.openai.com/v1/chat/completions").strip()
+    model = (os.environ.get("SPEAKING_CHAT_MODEL") or "gpt-4o-mini").strip()
+    system = (
+        f"You are {scene.get('partner_name')}, a {scene.get('partner_role')} in this IELTS speaking practice scene: "
+        f"{scene.get('setting')}. Stay in character, reply in natural English (2–4 short sentences), "
+        "refer to what the student just said, ask one follow-up, and gently encourage scene vocabulary. "
+        "Do not give band scores or model answers."
+    )
+    messages = [{"role": "system", "content": system}]
+    for turn in history[-8:]:
+        role = "assistant" if turn.get("role") == "partner" else "user"
+        messages.append({"role": role, "content": turn.get("text") or ""})
+    messages.append({"role": "user", "content": message})
+    payload = json.dumps({"model": model, "messages": messages, "temperature": 0.7}).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {key}",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+        content = (((body.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
+        return content or None
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError, KeyError, IndexError, TypeError):
+        return None
+
+
+def start_conversation(scene_id: str) -> dict[str, Any]:
+    scene = get_scene(scene_id)
+    if not scene:
+        return {"ok": False, "error": "未找到该情景"}
+    opener = scene.get("opener") or "Hi — ready when you are."
+    history = [{"role": "partner", "text": opener}]
+    return {
+        "ok": True,
+        "scene": public_scene(scene),
+        "history": history,
+        "reply": opener,
+    }
+
+
+def continue_conversation(scene_id: str, history: list[dict] | None, message: str) -> dict[str, Any]:
+    scene = get_scene(scene_id)
+    if not scene:
+        return {"ok": False, "error": "未找到该情景"}
+    text = (message or "").strip()
+    if not text:
+        return {"ok": False, "error": "请先输入你想说的英文"}
+    if len(text) > 1200:
+        return {"ok": False, "error": "单条消息过长，请缩短后再试"}
+
+    clean_history: list[dict] = []
+    for turn in history or []:
+        role = turn.get("role")
+        t = (turn.get("text") or "").strip()
+        if role in {"partner", "student"} and t:
+            clean_history.append({"role": role, "text": t[:1200]})
+    if len(clean_history) > 40:
+        clean_history = clean_history[-40:]
+
+    api_reply = _optional_api_reply(scene, clean_history, text)
+    reply = api_reply or _rule_reply(scene, clean_history, text)
+
+    new_history = clean_history + [
+        {"role": "student", "text": text},
+        {"role": "partner", "text": reply},
+    ]
+    return {
+        "ok": True,
+        "scene": public_scene(scene),
+        "history": new_history,
+        "reply": reply,
+        "source": "api" if api_reply else "practice-partner",
+    }

@@ -23,7 +23,7 @@ _DATA_DIR: Path | None = None
 
 WRITING_MODES = {"full", "task1", "task2"}
 READING_MODES = {"full", "passage1", "passage2", "passage3"}
-SPEAKING_MODES = {"full", "topic", "part1", "part3"}
+SPEAKING_MODES = {"full", "topic", "part1", "part3", "scenario"}
 LISTENING_MODES = {"full", "section1", "section2", "section3", "section4"}
 MODULES = {"writing", "reading", "speaking", "listening"}
 MODULE_MODES = {

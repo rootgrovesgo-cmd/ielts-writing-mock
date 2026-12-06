@@ -41,6 +41,17 @@
         "Do you prefer to study in the mornings or in the afternoons?",
         "Is your subject interesting to you?",
         "Is there any kind of technology you can use in study?"
+      ],
+      "slang": [
+        "hit the books",
+        "pull an all-nighter",
+        "be snowed under with coursework"
+      ],
+      "expressions": [
+        "major in…",
+        "keep up with the workload",
+        "sit an exam",
+        "fall behind on assignments"
       ]
     },
     {
@@ -64,6 +75,17 @@
         "Is there any kind of technology you use at work?",
         "Can you manage your time well when you work?",
         "Who helps you most at work?"
+      ],
+      "slang": [
+        "clock in / clock out",
+        "be snowed under at work",
+        "a nine-to-five job"
+      ],
+      "expressions": [
+        "work overtime",
+        "meet a deadline",
+        "get along with colleagues",
+        "work–life balance"
       ]
     },
     {
@@ -85,6 +107,17 @@
         "Is there anything you dislike about it?",
         "What do you like most about your hometown?",
         "Where in your country do you live?"
+      ],
+      "slang": [
+        "a one-horse town",
+        "out in the sticks",
+        "a buzzing neighbourhood"
+      ],
+      "expressions": [
+        "close-knit community",
+        "local landmarks",
+        "grow up in…",
+        "move away from home"
       ]
     },
     {
@@ -112,6 +145,17 @@
         "What's the difference between where you are living now and where you lived in the past?",
         "What can you see when you look out the window of your room?",
         "Would you be willing to live in the countryside in the future?"
+      ],
+      "slang": [
+        "crash at a friend’s place",
+        "a poky flat",
+        "pay through the nose for rent"
+      ],
+      "expressions": [
+        "shared flat / housemates",
+        "utility bills",
+        "furnished apartment",
+        "sign a lease"
       ]
     },
     {
@@ -133,6 +177,17 @@
         "How has your area changed in recent years?",
         "Do you know any famous people in your area?",
         "Where do you like to go in your area?"
+      ],
+      "slang": [
+        "around the corner",
+        "in walking distance",
+        "a bit out of the way"
+      ],
+      "expressions": [
+        "residential area",
+        "well connected by public transport",
+        "local amenities",
+        "quiet / lively street"
       ]
     },
     {
@@ -158,6 +213,17 @@
         "Do you often see your neighbors?",
         "What's the weather like where you live?",
         "Would you recommend your city to others?"
+      ],
+      "slang": [
+        "concrete jungle",
+        "city slicker",
+        "rush-hour chaos"
+      ],
+      "expressions": [
+        "urban sprawl",
+        "public transport network",
+        "cultural scene",
+        "cost of living"
       ]
     },
     {
@@ -179,6 +245,17 @@
         "What do you usually do during a long journey?",
         "Do you prefer travelling alone or with other people?",
         "What is the longest journey you have ever taken?"
+      ],
+      "slang": [
+        "jet-lagged",
+        "travel light",
+        "off the beaten track"
+      ],
+      "expressions": [
+        "book a flight",
+        "itinerary",
+        "sightseeing",
+        "a stopover"
       ]
     },
     {
@@ -200,6 +277,17 @@
         "Is waste sorting common in your country?",
         "How do you recycle things like paper and plastic?",
         "What do you do when you see rubbish on the street?"
+      ],
+      "slang": [
+        "bin it",
+        "a tip (messy place)",
+        "cut down on waste"
+      ],
+      "expressions": [
+        "sort recycling",
+        "food scraps / compost",
+        "single-use plastic",
+        "landfill"
       ]
     },
     {
@@ -220,6 +308,17 @@
         "Do you often get tired?",
         "When would you feel tired?",
         "When you feel tired, do you still go out with your friends?"
+      ],
+      "slang": [
+        "run on empty",
+        "zonked out",
+        "crash out"
+      ],
+      "expressions": [
+        "feel drained",
+        "catch up on sleep",
+        "burn the candle at both ends",
+        "recharge"
       ]
     },
     {
@@ -241,6 +340,17 @@
         "How much do you usually spend on shoes?",
         "Do you prefer fashionable shoes or comfortable shoes?",
         "What is your favourite type of shoes?"
+      ],
+      "slang": [
+        "kick off your shoes",
+        "comfy trainers",
+        "dress shoes"
+      ],
+      "expressions": [
+        "slip on / lace up",
+        "worn out soles",
+        "a pair of boots",
+        "comfortable footwear"
       ]
     },
     {
@@ -262,6 +372,17 @@
         "On what occasions should we be polite?",
         "Do you think being polite is very important?",
         "How did you learn to be polite as a child?"
+      ],
+      "slang": [
+        "mind your manners",
+        "say please and thank you",
+        "not take offence"
+      ],
+      "expressions": [
+        "common courtesy",
+        "hold the door",
+        "a polite request",
+        "cultural norms"
       ]
     },
     {
@@ -285,6 +406,17 @@
         "How often do you eat fruit and vegetables?",
         "Do you like eating vegetables?",
         "Do people often grow vegetables by themselves?"
+      ],
+      "slang": [
+        "an apple a day",
+        "fresh produce",
+        "stock up on veggies"
+      ],
+      "expressions": [
+        "seasonal fruit",
+        "a balanced diet",
+        "pick your own",
+        "ripe / overripe"
       ]
     },
     {
@@ -305,6 +437,17 @@
         "What kind of advertising do you like?",
         "Do you see a lot of advertising on trains or other transport?",
         "Is there an advertisement that made an impression on you when you were a child?"
+      ],
+      "slang": [
+        "adverts everywhere",
+        "catchy jingle",
+        "hard sell"
+      ],
+      "expressions": [
+        "brand awareness",
+        "target audience",
+        "product placement",
+        "persuasive message"
       ]
     },
     {
@@ -326,6 +469,17 @@
         "Do you still write physical letters?",
         "What did you like to do with paper as a child?",
         "Have you made any crafts with paper?"
+      ],
+      "slang": [
+        "paper trail",
+        "go paperless",
+        "jot something down"
+      ],
+      "expressions": [
+        "print out",
+        "scrap paper",
+        "recycle paper",
+        "a notebook"
       ]
     },
     {
@@ -346,6 +500,17 @@
         "What was your favourite subject at secondary school?",
         "Were there any subjects that you found difficult at secondary school?",
         "Do you remember your first day at secondary school?"
+      ],
+      "slang": [
+        "school run",
+        "skip class",
+        "teacher’s pet"
+      ],
+      "expressions": [
+        "timetable",
+        "extracurricular activities",
+        "sit GCSEs / exams",
+        "school uniform"
       ]
     },
     {
@@ -365,6 +530,17 @@
         "Do you often forget people's names?",
         "How do you feel when people can't remember your name?",
         "How do you remember people's names?"
+      ],
+      "slang": [
+        "draw a blank on someone’s name",
+        "put a name to a face",
+        "a nickname"
+      ],
+      "expressions": [
+        "remember names",
+        "introduce yourself",
+        "call someone by…",
+        "mix someone up"
       ]
     },
     {
@@ -385,6 +561,17 @@
         "What would you do if you had more opportunities?",
         "How can you get more opportunities?",
         "Do you have many opportunities in life?"
+      ],
+      "slang": [
+        "a golden opportunity",
+        "jump at the chance",
+        "miss the boat"
+      ],
+      "expressions": [
+        "seize an opportunity",
+        "open doors",
+        "career prospects",
+        "once-in-a-lifetime"
       ]
     },
     {
@@ -405,6 +592,17 @@
         "Where do you usually keep things you need?",
         "Would you keep old things for a long time? Why?",
         "Are there any things you have kept from your childhood?"
+      ],
+      "slang": [
+        "a collector’s item",
+        "a stash of…",
+        "be hooked on collecting"
+      ],
+      "expressions": [
+        "build a collection",
+        "rare finds",
+        "display cabinet",
+        "trade with others"
       ]
     },
     {
@@ -425,6 +623,17 @@
         "When was the last time you went to a street market?",
         "Do you prefer to go shopping in the shopping mall or on the street market?",
         "What do people usually buy on the street market?"
+      ],
+      "slang": [
+        "haggle over the price",
+        "a bargain",
+        "pick up odds and ends"
+      ],
+      "expressions": [
+        "stallholders",
+        "fresh produce",
+        "souvenirs",
+        "bustling market"
       ]
     },
     {
@@ -445,6 +654,17 @@
         "When was the first time you used a computer or tablet?",
         "What would your life be like without computers or tablets?",
         "In what conditions would it be difficult for you to use a computer or tablet?"
+      ],
+      "slang": [
+        "tech-savvy",
+        "crash / freeze",
+        "a glitchy laptop"
+      ],
+      "expressions": [
+        "boot up",
+        "cloud storage",
+        "touchscreen tablet",
+        "run software"
       ]
     },
     {
@@ -466,6 +686,17 @@
         "Have you ever lost things?",
         "Do you report to the police when finding something lost by others? Why?",
         "What will you do if you find something lost by others?"
+      ],
+      "slang": [
+        "misplace something",
+        "turn up eventually",
+        "lost-and-found desk"
+      ],
+      "expressions": [
+        "leave behind",
+        "report a loss",
+        "retrieve an item",
+        "keep track of belongings"
       ]
     },
     {
@@ -488,6 +719,17 @@
         "What kinds of music do you listen to?",
         "Is it easy to learn music?",
         "Do you learn music lessons at school?"
+      ],
+      "slang": [
+        "have a song stuck in your head",
+        "blast music",
+        "a catchy tune"
+      ],
+      "expressions": [
+        "live gig / concert",
+        "streaming playlist",
+        "background music",
+        "play an instrument"
       ]
     },
     {
@@ -510,6 +752,17 @@
         "Are you still in touch with your primary school teachers?",
         "In what way has your favourite teacher helped you?",
         "Do you like your primary school teachers more than your high school teachers?"
+      ],
+      "slang": [
+        "a tough marker",
+        "go the extra mile for students",
+        "keep the class in line"
+      ],
+      "expressions": [
+        "give feedback",
+        "inspire students",
+        "subject knowledge",
+        "classroom management"
       ]
     },
     {
@@ -531,6 +784,17 @@
         "Do you think you spend too much time on social media?",
         "Do your friends use social media?",
         "What do people often do on social media?"
+      ],
+      "slang": [
+        "scroll endlessly",
+        "go viral",
+        "post a story"
+      ],
+      "expressions": [
+        "online presence",
+        "privacy settings",
+        "follow / unfollow",
+        "digital detox"
       ]
     },
     {
@@ -554,6 +818,17 @@
         "Are you a tidy person now?",
         "What do you think of those who don't care about tidiness?",
         "What do you think of those who are overly concerned about tidiness?"
+      ],
+      "slang": [
+        "a mess / a tip",
+        "declutter",
+        "put things away"
+      ],
+      "expressions": [
+        "keep things organised",
+        "a tidy desk",
+        "spring-clean",
+        "clear the clutter"
       ]
     },
     {
@@ -576,6 +851,17 @@
         "Do you prefer getting information from websites or books?",
         "Would you like to have your own website?",
         "What have you learned from websites that help with your life or studies?"
+      ],
+      "slang": [
+        "bookmark a page",
+        "a user-friendly site",
+        "clickbait"
+      ],
+      "expressions": [
+        "browse / navigate",
+        "load slowly",
+        "reliable source",
+        "search engine"
       ]
     },
     {
@@ -596,6 +882,17 @@
         "Have you ever got a watch as a gift?",
         "Why do some people wear expensive watches?",
         "Do you think it is important to wear a watch? Why?"
+      ],
+      "slang": [
+        "keep an eye on the time",
+        "a smartwatch",
+        "run late"
+      ],
+      "expressions": [
+        "tell the time",
+        "set an alarm",
+        "wristwatch",
+        "punctual"
       ]
     },
     {
@@ -617,6 +914,17 @@
         "Do you compare prices when you shop? Why?",
         "Is it difficult for you to make choices when you shop?",
         "Do you think expensive products are always better than cheaper ones?"
+      ],
+      "slang": [
+        "retail therapy",
+        "window-shop",
+        "splash out on…"
+      ],
+      "expressions": [
+        "compare prices",
+        "try something on",
+        "checkout",
+        "a refund / exchange"
       ]
     },
     {
@@ -638,6 +946,17 @@
         "What do you usually do when there is a traffic jam?",
         "Do you think car colours are important?",
         "Will you buy an expensive car in the future?"
+      ],
+      "slang": [
+        "hit the road",
+        "stuck in traffic",
+        "fill up the tank"
+      ],
+      "expressions": [
+        "commute by car",
+        "parking space",
+        "fuel-efficient",
+        "road safety"
       ]
     },
     {
@@ -662,6 +981,17 @@
         "How are the parks today different from those you visited as a kid?",
         "What do you like to do when visiting a park?",
         "Would you like to play in a public garden or park?"
+      ],
+      "slang": [
+        "stretch your legs",
+        "a green space",
+        "picnic in the park"
+      ],
+      "expressions": [
+        "public garden",
+        "walking path",
+        "open air",
+        "escape the city"
       ]
     },
     {
@@ -683,6 +1013,17 @@
         "What kinds of interesting things have you done with science?",
         "Do you like watching science TV programs?",
         "Do people in your country often visit science museums?"
+      ],
+      "slang": [
+        "a science geek",
+        "trial and error",
+        "figure out how it works"
+      ],
+      "expressions": [
+        "run an experiment",
+        "scientific method",
+        "lab work",
+        "breakthrough"
       ]
     },
     {
@@ -702,6 +1043,17 @@
         "Have you ever bought mirrors?",
         "Do you usually take a mirror with you?",
         "Would you use mirrors to decorate your room?"
+      ],
+      "slang": [
+        "check yourself in the mirror",
+        "a full-length mirror",
+        "catch a glimpse"
+      ],
+      "expressions": [
+        "reflection",
+        "rear-view mirror",
+        "mirror image",
+        "look presentable"
       ]
     },
     {
@@ -723,6 +1075,17 @@
         "Do you want to know more about outer space?",
         "Do you want to go into outer space in the future?",
         "Do you like science-fiction movies set in space?"
+      ],
+      "slang": [
+        "stargaze",
+        "out of this world",
+        "a shooting star"
+      ],
+      "expressions": [
+        "outer space",
+        "astronomy",
+        "constellation",
+        "space exploration"
       ]
     },
     {
@@ -747,6 +1110,17 @@
         "Did you like singing when you were a child?",
         "Do you enjoy singing in the car?",
         "Did you learn to sing when you were at school?"
+      ],
+      "slang": [
+        "belt out a song",
+        "tone-deaf",
+        "karaoke night"
+      ],
+      "expressions": [
+        "sing along",
+        "in tune / off-key",
+        "choir",
+        "a catchy chorus"
       ]
     },
     {
@@ -767,6 +1141,17 @@
         "Do you spend a lot of time choosing clothes?",
         "Do you wear different styles of clothes on weekdays and weekends?",
         "What colour clothes do you like?"
+      ],
+      "slang": [
+        "dress up / dress down",
+        "throw on a hoodie",
+        "a wardrobe staple"
+      ],
+      "expressions": [
+        "casual wear",
+        "formal attire",
+        "try on clothes",
+        "fashion sense"
       ]
     },
     {
@@ -786,6 +1171,17 @@
         "Do you like to watch comedies?",
         "Have you ever watched a live show?",
         "Are comedy shows popular in your country?"
+      ],
+      "slang": [
+        "crack a joke",
+        "have a laugh",
+        "a dry sense of humour"
+      ],
+      "expressions": [
+        "stand-up comedy",
+        "punchline",
+        "inside joke",
+        "lighten the mood"
       ]
     },
     {
@@ -809,6 +1205,17 @@
         "Do you think headphones are useful?",
         "Are headphones popular in your country?",
         "In what situations should people not wear headphones?"
+      ],
+      "slang": [
+        "tune out the noise",
+        "wireless earbuds",
+        "blast music"
+      ],
+      "expressions": [
+        "noise-cancelling",
+        "over-ear / in-ear",
+        "charge the case",
+        "share audio"
       ]
     },
     {
@@ -830,6 +1237,17 @@
         "Have you ever changed your routine?",
         "Do you spend your mornings differently on weekdays and weekends?",
         "What part of your day do you like best?"
+      ],
+      "slang": [
+        "hit snooze",
+        "morning person / night owl",
+        "grab a coffee on the go"
+      ],
+      "expressions": [
+        "morning routine",
+        "wake up early",
+        "rush out the door",
+        "breakfast"
       ]
     },
     {
@@ -850,6 +1268,17 @@
         "What sort of things do you find most boring now?",
         "What do you do to stop yourself feeling bored?",
         "Do you think childhood is boring or adulthood is boring?"
+      ],
+      "slang": [
+        "bored stiff",
+        "kill time",
+        "nothing to do"
+      ],
+      "expressions": [
+        "feel restless",
+        "look for something to do",
+        "pass the time",
+        "monotonous"
       ]
     },
     {
@@ -868,6 +1297,17 @@
         "Do you prefer to spend time with one friend or a group?",
         "How important are friends to you?",
         "Would you invite friends to your home?"
+      ],
+      "slang": [
+        "hang out",
+        "catch up with friends",
+        "a close-knit group"
+      ],
+      "expressions": [
+        "make friends",
+        "stay in touch",
+        "mutual friends",
+        "rely on each other"
       ]
     },
     {
@@ -886,6 +1326,17 @@
         "Do you think sending emails will be more or less popular in the future?",
         "Did you receive any handwritten letters when you were a child?",
         "Which do you prefer, writing a letter or sending a message?"
+      ],
+      "slang": [
+        "inbox zero",
+        "ping someone an email",
+        "cc / bcc"
+      ],
+      "expressions": [
+        "reply promptly",
+        "attach a file",
+        "formal email",
+        "spam folder"
       ]
     },
     {
@@ -905,6 +1356,17 @@
         "How do you feel when others are late?",
         "How do you remind yourself to be on time?",
         "Why are some people consistently late?"
+      ],
+      "slang": [
+        "be bang on time",
+        "running late",
+        "make it just in time"
+      ],
+      "expressions": [
+        "arrive on time",
+        "allow extra time",
+        "keep someone waiting",
+        "a tight schedule"
       ]
     },
     {
@@ -925,6 +1387,17 @@
         "Are there any differences between what you do in the evening now and what you did in the past?",
         "Do you spend your evenings doing the same things on both weekends and weekdays? Why?",
         "What do you hate doing in the evening?"
+      ],
+      "slang": [
+        "wind down",
+        "a quiet night in",
+        "go out for dinner"
+      ],
+      "expressions": [
+        "evening routine",
+        "after work / class",
+        "relax at home",
+        "night-time"
       ]
     },
     {
@@ -942,6 +1415,17 @@
         "Do you think we should preserve old buildings in cities?",
         "Do you prefer living in an old building or a modern house?",
         "Are there any old buildings you want to see in the future? Why?"
+      ],
+      "slang": [
+        "full of character",
+        "a bit rundown",
+        "a landmark"
+      ],
+      "expressions": [
+        "historic architecture",
+        "preserve heritage",
+        "renovation",
+        "facade"
       ]
     },
     {
@@ -959,6 +1443,17 @@
         "Is growing vegetables popular in your country?",
         "Do you think it is easy to grow vegetables?",
         "Should schools teach students how to grow vegetables?"
+      ],
+      "slang": [
+        "green fingers",
+        "grow your own",
+        "a veggie patch"
+      ],
+      "expressions": [
+        "plant seeds",
+        "water regularly",
+        "harvest",
+        "homegrown produce"
       ]
     }
   ],
@@ -989,6 +1484,17 @@
         "In which sectors are companies more likely to succeed in your country?",
         "Is it easy to start up a company?",
         "Other than making money, what is more important for a company?"
+      ],
+      "slang": [
+        "against the odds",
+        "pull it off",
+        "no walk in the park"
+      ],
+      "expressions": [
+        "overcome obstacles",
+        "perseverance",
+        "a breakthrough moment",
+        "feel a sense of achievement"
       ]
     },
     {
@@ -1017,6 +1523,17 @@
         "Should teachers know what children are doing all the time?",
         "What would make a student happy at school?",
         "Do you think doing a job that you like is more important than other things?"
+      ],
+      "slang": [
+        "upbeat",
+        "a glass-half-full person",
+        "light up a room"
+      ],
+      "expressions": [
+        "positive outlook",
+        "spread cheer",
+        "content with life",
+        "infectious laugh"
       ]
     },
     {
@@ -1044,6 +1561,17 @@
         "Are organized people more likely to be successful at work or in their studies?",
         "Do you think children should learn to be organized from a young age?",
         "Why is it important for people to be organized?"
+      ],
+      "slang": [
+        "have everything sorted",
+        "a neat freak",
+        "keep on top of things"
+      ],
+      "expressions": [
+        "well organised",
+        "plan ahead",
+        "to-do list",
+        "methodical"
       ]
     },
     {
@@ -1069,6 +1597,17 @@
         "Do you think it is okay to take photos everywhere?",
         "Why do tourists like taking photos while they are travelling?",
         "Some people do not mind others walking into their shots when they are taking photos. What do you think?"
+      ],
+      "slang": [
+        "snap a photo",
+        "a shutterbug",
+        "capture the moment"
+      ],
+      "expressions": [
+        "take pictures",
+        "photo album",
+        "composition",
+        "share on social media"
       ]
     },
     {
@@ -1097,6 +1636,17 @@
         "What can young and old people learn from each other?",
         "What sports are popular among older people?",
         "What kinds of things do the elderly remember for a long time?"
+      ],
+      "slang": [
+        "look up to someone",
+        "a role model",
+        "wise beyond their years"
+      ],
+      "expressions": [
+        "admirable qualities",
+        "life experience",
+        "set an example",
+        "earn respect"
       ]
     },
     {
@@ -1124,6 +1674,17 @@
         "Do children these days still like doing arts and crafts?",
         "Why do some children enjoy making things by hand?",
         "Do you think art classes are important for children?"
+      ],
+      "slang": [
+        "DIY",
+        "crafty",
+        "made from scratch"
+      ],
+      "expressions": [
+        "handcrafted",
+        "woodwork / knitting",
+        "attention to detail",
+        "a handmade gift"
       ]
     },
     {
@@ -1152,6 +1713,17 @@
         "At what age do you think people should begin to learn history?",
         "Do you think children should begin learning history from an early age?",
         "Do you like learning history?"
+      ],
+      "slang": [
+        "a history buff",
+        "dig into the past",
+        "bring history to life"
+      ],
+      "expressions": [
+        "historical events",
+        "primary sources",
+        "heritage",
+        "learn from the past"
       ]
     },
     {
@@ -1178,6 +1750,17 @@
         "How can parents and teachers teach children new skills?",
         "Where can children learn new skills?",
         "Why should children learn new skills?"
+      ],
+      "slang": [
+        "show someone the ropes",
+        "pick up a skill",
+        "learn the hard way"
+      ],
+      "expressions": [
+        "step-by-step guidance",
+        "practice makes progress",
+        "patient teacher",
+        "hands-on learning"
       ]
     },
     {
@@ -1204,6 +1787,17 @@
         "Do you think good teachers are always popular among students?",
         "Is it important for a teacher to be popular?",
         "Why are some students popular in school?"
+      ],
+      "slang": [
+        "well-liked",
+        "the life of the party",
+        "have a huge following"
+      ],
+      "expressions": [
+        "charismatic",
+        "easy to get along with",
+        "social circle",
+        "reputation"
       ]
     },
     {
@@ -1230,6 +1824,17 @@
         "Is it easy to identify children's talents?",
         "What is the most popular sport in your country?",
         "Why are there so few top athletes?"
+      ],
+      "slang": [
+        "in peak form",
+        "give it their all",
+        "a game-changer"
+      ],
+      "expressions": [
+        "competitive spirit",
+        "train hard",
+        "win a medal",
+        "sportsmanship"
       ]
     },
     {
@@ -1257,6 +1862,17 @@
         "What kinds of noises are there in our life?",
         "Should children not be allowed to make noise under any circumstances?",
         "Do you think it is good for children to make noise?"
+      ],
+      "slang": [
+        "deafening",
+        "a racket",
+        "can’t hear yourself think"
+      ],
+      "expressions": [
+        "background noise",
+        "crowded venue",
+        "noise pollution",
+        "raise your voice"
       ]
     },
     {
@@ -1283,6 +1899,17 @@
         "Do you think that going to the park is the only way to get close to nature?",
         "What can people gain from going to natural places?",
         "Do you think it is a good idea to let animals stay in local parks for people to see?"
+      ],
+      "slang": [
+        "get back to nature",
+        "breathtaking views",
+        "off the beaten track"
+      ],
+      "expressions": [
+        "scenic landscape",
+        "fresh air",
+        "hiking trail",
+        "wildlife"
       ]
     },
     {
@@ -1310,6 +1937,17 @@
         "Why do people go to crowded places?",
         "Do you think there are some people who enjoy crowded places?",
         "Do you think it is a good trend to have more big cities?"
+      ],
+      "slang": [
+        "packed / jammed",
+        "shoulder to shoulder",
+        "a sea of people"
+      ],
+      "expressions": [
+        "peak hours",
+        "limited space",
+        "queue up",
+        "feel overwhelmed"
       ]
     },
     {
@@ -1336,6 +1974,17 @@
         "Do people in your country like travelling abroad?",
         "What are the benefits of travelling abroad?",
         "What problems does it cause for transportation when everyone commutes at the same time?"
+      ],
+      "slang": [
+        "a quick hop",
+        "not my cup of tea",
+        "grin and bear it"
+      ],
+      "expressions": [
+        "daily commute",
+        "unavoidable journey",
+        "time-consuming",
+        "prefer another route"
       ]
     },
     {
@@ -1363,6 +2012,17 @@
         "Should modern buildings replace traditional buildings?",
         "Is it important to protect historic buildings? Why?",
         "Why do some people prefer to live in the countryside?"
+      ],
+      "slang": [
+        "hang out there",
+        "a go-to place",
+        "have a soft spot for…"
+      ],
+      "expressions": [
+        "architectural style",
+        "public space",
+        "spend time browsing",
+        "quiet atmosphere"
       ]
     },
     {
@@ -1387,6 +2047,17 @@
         "Are movies more likely to help people become more creative than books?",
         "What are the differences between watching movies at home and in a cinema?",
         "What kinds of movies are the most popular in your country?"
+      ],
+      "slang": [
+        "a total flop",
+        "not my thing",
+        "couldn’t get into it"
+      ],
+      "expressions": [
+        "predictable plot",
+        "weak acting",
+        "overhyped",
+        "walk out early"
       ]
     },
     {
@@ -1413,6 +2084,17 @@
         "Do you think it is important to read a book before watching its film adaptation?",
         "Why are films based on books sometimes disappointing?",
         "Can films based on novels encourage people to read more?"
+      ],
+      "slang": [
+        "a page-turner",
+        "couldn’t put it down",
+        "hooked from the start"
+      ],
+      "expressions": [
+        "gripping storyline",
+        "vivid characters",
+        "twist ending",
+        "recommend it"
       ]
     },
     {
@@ -1439,6 +2121,17 @@
         "What little decisions do people make every day?",
         "Do you think it is a good idea to make a small decision every day?",
         "How can we tell the difference between an important and an easy decision?"
+      ],
+      "slang": [
+        "weigh up the options",
+        "go with your gut",
+        "a tough call"
+      ],
+      "expressions": [
+        "pros and cons",
+        "long-term impact",
+        "seek advice",
+        "commit to a choice"
       ]
     },
     {
@@ -1466,6 +2159,17 @@
         "What kinds of people are usually interviewed?",
         "What kinds of things do famous people often say in an interview?",
         "What can we do to get a job interview?"
+      ],
+      "slang": [
+        "a candid interview",
+        "spill the tea",
+        "hard-hitting questions"
+      ],
+      "expressions": [
+        "guest speaker",
+        "ask insightful questions",
+        "body language",
+        "media interview"
       ]
     },
     {
@@ -1493,6 +2197,17 @@
         "Do you think it is easier to teach teenagers how to manage money when they are around 16 or 17 years old?",
         "Should parents teach their children to spend money freely or to save money?",
         "Should schools teach children how to manage money from a young age?"
+      ],
+      "slang": [
+        "put money aside",
+        "tighten your belt",
+        "a rainy-day fund"
+      ],
+      "expressions": [
+        "set a budget",
+        "cut unnecessary spending",
+        "save up for…",
+        "financial discipline"
       ]
     },
     {
@@ -1519,6 +2234,17 @@
         "What are the differences between the way adults learn and the way children learn?",
         "What are the differences between learning in a group and learning by yourself?",
         "What skills should children learn before they go to school?"
+      ],
+      "slang": [
+        "pick it up as a kid",
+        "rusty now",
+        "muscle memory"
+      ],
+      "expressions": [
+        "learn from an early age",
+        "practise regularly",
+        "childhood hobby",
+        "basic technique"
       ]
     },
     {
@@ -1545,6 +2271,17 @@
         "What are the differences between online shopping and in-store shopping?",
         "What are the advantages and disadvantages of shopping online?",
         "Can consumption drive economic growth?"
+      ],
+      "slang": [
+        "go above and beyond",
+        "first-class service",
+        "treat you like a VIP"
+      ],
+      "expressions": [
+        "attentive staff",
+        "prompt response",
+        "customer experience",
+        "leave a tip"
       ]
     },
     {
@@ -1572,6 +2309,17 @@
         "Is it important to communicate with your family?",
         "Do older people prefer spending time with family or with friends?",
         "Why do people need friends?"
+      ],
+      "slang": [
+        "a lovely night out",
+        "wind down",
+        "good vibes"
+      ],
+      "expressions": [
+        "catch up with friends",
+        "pleasant atmosphere",
+        "memorable evening",
+        "relax and chat"
       ]
     },
     {
@@ -1601,6 +2349,17 @@
         "Why do some people refuse to abide by rules?",
         "Do you think stress is important in people's lives?",
         "Is it good to have a daily routine?"
+      ],
+      "slang": [
+        "a complete waste of time",
+        "drag on",
+        "not worth it"
+      ],
+      "expressions": [
+        "unproductive",
+        "feel frustrated",
+        "better ways to spend time",
+        "learn from it"
       ]
     },
     {
@@ -1630,6 +2389,17 @@
         "Are there any differences between how young people and older people celebrate events with parties?",
         "Do you think it's a waste of money for governments to celebrate national events?",
         "What festivals are the most important for people in your country?"
+      ],
+      "slang": [
+        "throw a party",
+        "dress to the nines",
+        "a night to remember"
+      ],
+      "expressions": [
+        "celebrate a milestone",
+        "guests and hosts",
+        "party decorations",
+        "toast"
       ]
     },
     {
@@ -1656,6 +2426,17 @@
         "Is it enough for children to learn about helping others only from their parents?",
         "Is it important for parents to teach their children to help others?",
         "When do people usually ask others for help?"
+      ],
+      "slang": [
+        "lend a hand",
+        "sort it out",
+        "be there for someone"
+      ],
+      "expressions": [
+        "offer practical help",
+        "talk through a problem",
+        "show empathy",
+        "find a solution"
       ]
     },
     {
@@ -1680,6 +2461,17 @@
       "part3": [
         "Why do you think some people choose not to travel abroad?",
         "Do you think a gap period in life is important?"
+      ],
+      "slang": [
+        "my go-to spot",
+        "chill out",
+        "escape the hustle"
+      ],
+      "expressions": [
+        "unwind",
+        "spend free time",
+        "comfortable atmosphere",
+        "regular haunt"
       ]
     },
     {
@@ -1706,6 +2498,17 @@
         "What qualities make true friends?",
         "Is it important to have the same hobbies and interests when making friends?",
         "On what occasions do people like to make friends?"
+      ],
+      "slang": [
+        "a brief encounter",
+        "hit it off",
+        "leave a lasting impression"
+      ],
+      "expressions": [
+        "strike up a conversation",
+        "exchange contacts",
+        "chance meeting",
+        "memorable chat"
       ]
     },
     {
@@ -1731,6 +2534,17 @@
         "Do you think it's good to communicate when eating with your family?",
         "In your country, do people nowadays cook at home as frequently as people did in the past?",
         "What do you think of people using their mobile phones during a meal?"
+      ],
+      "slang": [
+        "home-baked",
+        "decadent dessert",
+        "icing on the cake"
+      ],
+      "expressions": [
+        "celebration cake",
+        "bake from scratch",
+        "decorate with…",
+        "share a slice"
       ]
     },
     {
@@ -1757,6 +2571,17 @@
         "Do people need others' help when organizing things?",
         "How would you feel when you were not well prepared for something?",
         "Do you prefer to prepare and organize an activity or just take part in an activity?"
+      ],
+      "slang": [
+        "pull an event together",
+        "run smoothly",
+        "last-minute scramble"
+      ],
+      "expressions": [
+        "plan logistics",
+        "coordinate volunteers",
+        "stick to the schedule",
+        "host successfully"
       ]
     },
     {
@@ -1783,6 +2608,17 @@
         "Do you think only old people have time for leisure?",
         "Why do people like to have days off?",
         "Going out to have holidays is tiring. Why do people still want to do it?"
+      ],
+      "slang": [
+        "on a budget",
+        "a bargain day out",
+        "won’t break the bank"
+      ],
+      "expressions": [
+        "affordable activities",
+        "free entry",
+        "pack a picnic",
+        "value for money"
       ]
     },
     {
@@ -1809,6 +2645,17 @@
         "What are good ways to manage traffic?",
         "Do you like to use public transport?",
         "Would you rather be in a car or a bus in a traffic jam?"
+      ],
+      "slang": [
+        "stuck in a jam",
+        "bumper to bumper",
+        "crawl along"
+      ],
+      "expressions": [
+        "heavy traffic",
+        "rush hour",
+        "delay",
+        "take a detour"
       ]
     },
     {
@@ -1837,6 +2684,17 @@
         "Why do some people like to grow plants?",
         "Why do some people prefer to grow their own fruits and vegetables instead of buying them from the market?",
         "Do you think students should learn to grow plants?"
+      ],
+      "slang": [
+        "green fingers",
+        "a pot plant",
+        "keep it alive"
+      ],
+      "expressions": [
+        "water and sunlight",
+        "indoor plants",
+        "gardening tips",
+        "watch it grow"
       ]
     },
     {
@@ -1865,6 +2723,17 @@
         "Do you think online communication through social media will replace face-to-face communication?",
         "What's the difference between having younger friends and older friends?",
         "Has technology changed people's friendships? How?"
+      ],
+      "slang": [
+        "grow up together",
+        "thick as thieves",
+        "drift apart"
+      ],
+      "expressions": [
+        "shared memories",
+        "stay in touch",
+        "childhood games",
+        "long-standing friendship"
       ]
     },
     {
@@ -1893,6 +2762,17 @@
         "Do you think governments should put a large amount of money into medical research?",
         "Why is some doctors' pay high and others' low?",
         "Do you think doctors should be paid more?"
+      ],
+      "slang": [
+        "on the front line",
+        "life-saving work",
+        "burnout risk"
+      ],
+      "expressions": [
+        "healthcare profession",
+        "patient care",
+        "long shifts",
+        "medical training"
       ]
     },
     {
@@ -1922,6 +2802,17 @@
         "What makes a business successful?",
         "What makes a business fail?",
         "Is it easy to set up a new business in your country?"
+      ],
+      "slang": [
+        "take off",
+        "a booming business",
+        "turn a profit"
+      ],
+      "expressions": [
+        "entrepreneur",
+        "customer base",
+        "scale up",
+        "competitive market"
       ]
     },
     {
@@ -1948,6 +2839,17 @@
         "Why is it easier for children to learn new things than for adults?",
         "How do people learn new things?",
         "What is the most important thing for learning a language well?"
+      ],
+      "slang": [
+        "pick up languages easily",
+        "fluent",
+        "a bit rusty"
+      ],
+      "expressions": [
+        "bilingual / multilingual",
+        "practice speaking",
+        "language exchange",
+        "accent"
       ]
     },
     {
@@ -1976,6 +2878,17 @@
         "What are the advantages of living in tall buildings?",
         "Why do some people like to remodel and decorate their homes themselves?",
         "What kind of interior design style do most people like?"
+      ],
+      "slang": [
+        "a skyscraper",
+        "dizzying height",
+        "a bird’s-eye view"
+      ],
+      "expressions": [
+        "high-rise",
+        "observation deck",
+        "urban skyline",
+        "modern architecture"
       ]
     },
     {
@@ -2004,6 +2917,17 @@
         "Why are some teachers' classes boring? Are there any solutions?",
         "Why do some young people feel bored when talking with old people?",
         "Do most people think news about celebrities is boring?"
+      ],
+      "slang": [
+        "dead quiet",
+        "nothing going on",
+        "a dull spot"
+      ],
+      "expressions": [
+        "lack of activities",
+        "monotonous",
+        "prefer somewhere livelier",
+        "pass through quickly"
       ]
     },
     {
@@ -2031,6 +2955,17 @@
         "Is it important to plan a holiday ahead?",
         "Why do many countries try to attract people to visit?",
         "How do people decide when to travel?"
+      ],
+      "slang": [
+        "highly recommend",
+        "worth a visit",
+        "a hidden gem"
+      ],
+      "expressions": [
+        "must-see",
+        "local favourite",
+        "give directions",
+        "best time to go"
       ]
     },
     {
@@ -2058,6 +2993,17 @@
         "What's the difference between homes in cities and those in the countryside?",
         "What kind of gifts do people usually bring when they visit others?",
         "How often do you visit your relatives or friends?"
+      ],
+      "slang": [
+        "drop by",
+        "make yourself at home",
+        "a warm welcome"
+      ],
+      "expressions": [
+        "host guests",
+        "show someone around",
+        "hospitality",
+        "feel at ease"
       ]
     },
     {
@@ -2085,6 +3031,17 @@
         "What skills can people learn from watching videos?",
         "Are there any differences between the videos that young people and old people like to watch?",
         "What makes a video go viral online?"
+      ],
+      "slang": [
+        "binge-watch",
+        "a viral clip",
+        "scroll past"
+      ],
+      "expressions": [
+        "engaging content",
+        "short-form video",
+        "share with friends",
+        "educational / entertaining"
       ]
     },
     {
@@ -2113,6 +3070,17 @@
         "Do you think children can learn about the law outside of school?",
         "What are the benefits for people to obey rules?",
         "How can parents teach children to obey rules?"
+      ],
+      "slang": [
+        "crack down on…",
+        "a game-changing rule",
+        "get used to it"
+      ],
+      "expressions": [
+        "new regulation",
+        "public compliance",
+        "intended impact",
+        "enforce a law"
       ]
     },
     {
@@ -2141,6 +3109,17 @@
         "Why do some people spend a lot going to other countries to watch sports events?",
         "What sports games are popular in your country?",
         "What are the main differences between watching a sports event live in a stadium and watching it on TV?"
+      ],
+      "slang": [
+        "a packed stadium",
+        "cheer on the team",
+        "nail-biting finish"
+      ],
+      "expressions": [
+        "live atmosphere",
+        "sports fans",
+        "match day",
+        "roaring crowd"
       ]
     },
     {
@@ -2169,6 +3148,17 @@
         "What kinds of food are popular in your country?",
         "Do people in your country like eating foreign food?",
         "How have people's eating habits changed compared to the past?"
+      ],
+      "slang": [
+        "comfort food",
+        "a treat",
+        "mouth-watering"
+      ],
+      "expressions": [
+        "local specialty",
+        "home-cooked meal",
+        "recipe",
+        "share a dish"
       ]
     },
     {
@@ -2197,6 +3187,17 @@
         "Why are some advertisements boring?",
         "Is advertising important for a company? Why?",
         "Which is more effective, online advertising or offline advertising?"
+      ],
+      "slang": [
+        "star power",
+        "endorsement deal",
+        "sell you something"
+      ],
+      "expressions": [
+        "celebrity endorsement",
+        "brand ambassador",
+        "persuade consumers",
+        "marketing campaign"
       ]
     },
     {
@@ -2225,6 +3226,17 @@
         "Do many people keep pets in your country?",
         "What are the advantages of keeping a pet?",
         "Why do people always tell children stories with animals?"
+      ],
+      "slang": [
+        "an animal lover",
+        "a heartwarming tale",
+        "man’s best friend"
+      ],
+      "expressions": [
+        "wildlife",
+        "pet ownership",
+        "animal behaviour",
+        "rescue story"
       ]
     },
     {
@@ -2252,6 +3264,17 @@
         "How can parents and teachers help children understand and follow rules?",
         "What are the rules people should obey at work?",
         "What is the purpose of punishment?"
+      ],
+      "slang": [
+        "go green",
+        "crack down on pollution",
+        "eco-friendly"
+      ],
+      "expressions": [
+        "environmental protection",
+        "reduce emissions",
+        "sustainable policy",
+        "public awareness"
       ]
     },
     {
@@ -2280,6 +3303,17 @@
         "Why do some people like to stay up late?",
         "Is it good to arrive early in any situation?",
         "What kind of people like getting up early?"
+      ],
+      "slang": [
+        "up at the crack of dawn",
+        "drag yourself out of bed",
+        "an early start"
+      ],
+      "expressions": [
+        "set an alarm",
+        "morning routine",
+        "feel more productive",
+        "catch the sunrise"
       ]
     },
     {
@@ -2307,6 +3341,17 @@
         "How does technology help people make plans?",
         "What kind of plans do people often make?",
         "Do you think people like the process of making plans more, or the moment of carrying them out?"
+      ],
+      "slang": [
+        "a last-minute change",
+        "Plan B",
+        "go with the flow"
+      ],
+      "expressions": [
+        "adjust plans",
+        "unexpected circumstances",
+        "reschedule",
+        "stay flexible"
       ]
     },
     {
@@ -2335,6 +3380,17 @@
         "What group tasks are there in schools?",
         "What advantages are there for students experiencing teamwork at school?",
         "How can you tell if a person is a good leader?"
+      ],
+      "slang": [
+        "team up",
+        "pull your weight",
+        "bounce ideas off each other"
+      ],
+      "expressions": [
+        "group project",
+        "divide tasks",
+        "collaborate",
+        "resolve disagreements"
       ]
     },
     {
@@ -2362,6 +3418,17 @@
         "How do you show your respect in your messages?",
         "Why do some people feel angry when others don't reply to their message?",
         "Are you more polite when sending a message to a stranger than to a friend?"
+      ],
+      "slang": [
+        "left on read",
+        "radio silence",
+        "chase someone up"
+      ],
+      "expressions": [
+        "await a response",
+        "follow up",
+        "feel ignored",
+        "check your inbox"
       ]
     },
     {
@@ -2393,6 +3460,17 @@
         "Do young people or the elderly care more about local news?",
         "Why do some people want to be very involved in their community?",
         "Do you think local communities were stronger in the past than they are today?"
+      ],
+      "slang": [
+        "make the headlines",
+        "word on the street",
+        "a hot topic locally"
+      ],
+      "expressions": [
+        "local newspaper",
+        "community impact",
+        "breaking news",
+        "stay informed"
       ]
     },
     {
@@ -2422,6 +3500,17 @@
         "Should parents support their children in pursuing their ambitions?",
         "What kinds of ambitions do people have?",
         "Is there any difference between children's ambitions and those of grown-ups?"
+      ],
+      "slang": [
+        "keep your eyes on the prize",
+        "a marathon not a sprint",
+        "stick with it"
+      ],
+      "expressions": [
+        "set milestones",
+        "long-term plan",
+        "stay motivated",
+        "measure progress"
       ]
     },
     {
@@ -2448,6 +3537,17 @@
         "Whose opinions are more important to children, their parents' or teachers'?",
         "Do children communicate more with teachers or with parents?",
         "Who do young people like to share opinions with?"
+      ],
+      "slang": [
+        "come around",
+        "see things differently",
+        "a change of heart"
+      ],
+      "expressions": [
+        "reconsider",
+        "new evidence",
+        "open-minded",
+        "shift your view"
       ]
     },
     {
@@ -2476,6 +3576,17 @@
         "How can AI help in our lives?",
         "Do you think students are overly reliant on AI?",
         "What can teachers do to stop students from relying too much on AI?"
+      ],
+      "slang": [
+        "a tech hiccup",
+        "reboot it",
+        "glitchy"
+      ],
+      "expressions": [
+        "troubleshooting",
+        "software update",
+        "customer support",
+        "workaround"
       ]
     }
   ]

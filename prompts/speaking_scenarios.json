@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "types": [
+    {
+      "id": "daily",
+      "label": "日常生活情景",
+      "label_en": "Everyday life",
+      "blurb": "Café, shop, commute — practise common object words and everyday chat."
+    },
+    {
+      "id": "research",
+      "label": "科研情景",
+      "label_en": "Research & academic",
+      "blurb": "Supervisor meetings, lab talk, conference Q&A."
+    },
+    {
+      "id": "dialogue",
+      "label": "对谈情景",
+      "label_en": "Discussion",
+      "blurb": "Two-way opinion exchange on familiar debate topics."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "daily-cafe",
+      "type": "daily",
+      "title": "Ordering at a café",
+      "title_zh": "咖啡馆点单",
+      "partner_role": "barista",
+      "partner_name": "Alex",
+      "setting": "A busy neighbourhood café. You are at the counter.",
+      "opener": "Hi there — what can I get started for you today?",
+      "objects": [
+        "mug",
+        "lid",
+        "napkin",
+        "receipt",
+        "loyalty card",
+        "oat milk",
+        "straw"
+      ],
+      "slang": [
+        "for here or to go?",
+        "the usual",
+        "grab a table"
+      ],
+      "expressions": [
+        "Could I get a…",
+        "make it a large",
+        "extra hot",
+        "keep the change"
+      ],
+      "followups": [
+        "Would you like that in a mug or a takeaway cup?",
+        "Any milk preference — oat, soy, or regular?",
+        "Do you need a lid and a napkin?",
+        "Shall I put the receipt in the bag?"
+      ],
+      "prompts": [
+        "Try naming the mug, lid, napkin, or receipt in your reply.",
+        "Ask about sizes or milk options."
+      ]
+    },
+    {
+      "id": "daily-lost",
+      "type": "daily",
+      "title": "Lost charger at a coworking space",
+      "title_zh": "共享办公丢了充电器",
+      "partner_role": "front-desk staff",
+      "partner_name": "Sam",
+      "setting": "Coworking lobby. You think you left a charger and an umbrella.",
+      "opener": "Hey — looking for something? We keep a lost-and-found box under the desk.",
+      "objects": [
+        "charger",
+        "USB-C cable",
+        "power bank",
+        "umbrella",
+        "laptop sleeve",
+        "key fob"
+      ],
+      "slang": [
+        "left it behind",
+        "turn up",
+        "check the lost-and-found"
+      ],
+      "expressions": [
+        "I think I left my…",
+        "It was a black USB-C charger",
+        "Has anyone handed in…?",
+        "Could you check again?"
+      ],
+      "followups": [
+        "Was it a USB-C charger or Lightning?",
+        "Any chance you left an umbrella as well?",
+        "Do you remember which desk you sat at?",
+        "I can text you if the power bank turns up."
+      ],
+      "prompts": [
+        "Describe the charger, cable, umbrella, or power bank.",
+        "Ask the staff to check again."
+      ]
+    },
+    {
+      "id": "daily-supermarket",
+      "type": "daily",
+      "title": "Quick supermarket run",
+      "title_zh": "超市短采购",
+      "partner_role": "store assistant",
+      "partner_name": "Jordan",
+      "setting": "A small supermarket aisle. You need everyday items.",
+      "opener": "Need a hand finding anything? Aisle markers are a bit confusing today.",
+      "objects": [
+        "shopping basket",
+        "receipt",
+        "reusable bag",
+        "bottle of water",
+        "toothpaste",
+        "phone charger pack"
+      ],
+      "slang": [
+        "stock up",
+        "at the till",
+        "bag it up"
+      ],
+      "expressions": [
+        "Where can I find…?",
+        "Is this on offer?",
+        "Do you take contactless?",
+        "Could I have a receipt, please?"
+      ],
+      "followups": [
+        "Are you looking for a reusable bag as well?",
+        "Toothpaste is next to the checkout — want me to show you?",
+        "We have a phone charger pack by the till if you need one.",
+        "Would you like the receipt printed or emailed?"
+      ],
+      "prompts": [
+        "Use words like basket, receipt, reusable bag, toothpaste.",
+        "Ask where something is or how to pay."
+      ]
+    },
+    {
+      "id": "daily-rain",
+      "type": "daily",
+      "title": "Caught in the rain",
+      "title_zh": "突然下雨",
+      "partner_role": "classmate",
+      "partner_name": "Mia",
+      "setting": "Outside campus. It starts raining hard; you both need shelter.",
+      "opener": "Whoa — that came out of nowhere. Did you bring an umbrella?",
+      "objects": [
+        "umbrella",
+        "raincoat",
+        "tote bag",
+        "phone case",
+        "tissue",
+        "bus pass"
+      ],
+      "slang": [
+        "drenched",
+        "dash for cover",
+        "the skies opened"
+      ],
+      "expressions": [
+        "share an umbrella",
+        "wait under the shelter",
+        "my bag is getting soaked",
+        "catch the next bus"
+      ],
+      "followups": [
+        "I’ve got a spare tissue if your phone case is wet.",
+        "Want to share my umbrella to the bus stop?",
+        "Is your tote bag waterproof at all?",
+        "Should we grab a coffee until it eases off?"
+      ],
+      "prompts": [
+        "Talk about umbrella, raincoat, bag, bus pass.",
+        "Suggest waiting, sharing, or catching a bus."
+      ]
+    },
+    {
+      "id": "research-supervisor",
+      "type": "research",
+      "title": "Weekly supervisor meeting",
+      "title_zh": "导师周会",
+      "partner_role": "research supervisor",
+      "partner_name": "Dr. Chen",
+      "setting": "Office hour. You report progress and blockers on a project.",
+      "opener": "Thanks for coming. Walk me through what you got done this week — and where you’re stuck.",
+      "objects": [
+        "lab notebook",
+        "slide deck",
+        "dataset",
+        "draft figure",
+        "USB drive"
+      ],
+      "slang": [
+        "in the weeds",
+        "a blocker",
+        "move the needle"
+      ],
+      "expressions": [
+        "preliminary results",
+        "next milestone",
+        "control group",
+        "revise the methods section"
+      ],
+      "followups": [
+        "Which part of the method still feels shaky?",
+        "Can you show me the draft figure on your laptop?",
+        "What would unblock you before next week?",
+        "Have you logged everything in the lab notebook?"
+      ],
+      "prompts": [
+        "Report progress, a blocker, and a next step.",
+        "Mention dataset, figure, or methods briefly."
+      ]
+    },
+    {
+      "id": "research-lab",
+      "type": "research",
+      "title": "Lab bench handoff",
+      "title_zh": "实验室交接",
+      "partner_role": "lab mate",
+      "partner_name": "Priya",
+      "setting": "Shared lab. You need to run a protocol and borrow equipment.",
+      "opener": "I’m finishing a run on the centrifuge — need the bench after me, or shall we swap slots?",
+      "objects": [
+        "pipette",
+        "sample tube",
+        "centrifuge",
+        "lab coat",
+        "timer",
+        "reagent bottle"
+      ],
+      "slang": [
+        "queue for the machine",
+        "run the protocol",
+        "don’t mess up the calibration"
+      ],
+      "expressions": [
+        "book the equipment",
+        "follow the SOP",
+        "label the tubes",
+        "dispose of waste properly"
+      ],
+      "followups": [
+        "Have you labelled the sample tubes already?",
+        "The pipette on the left is calibrated — want that one?",
+        "How long does your protocol need on the centrifuge?",
+        "Remind me to restock the reagent bottle later."
+      ],
+      "prompts": [
+        "Negotiate bench time and name lab tools.",
+        "Ask about SOP, labels, or calibration."
+      ]
+    },
+    {
+      "id": "research-conference",
+      "type": "research",
+      "title": "Conference poster Q&A",
+      "title_zh": "会议海报问答",
+      "partner_role": "visiting researcher",
+      "partner_name": "Dr. Okonkwo",
+      "setting": "Poster session. A researcher stops to ask about your work.",
+      "opener": "Interesting poster. Could you give me the one-minute version of your research question?",
+      "objects": [
+        "poster board",
+        "handout",
+        "QR code",
+        "laser pointer",
+        "badge"
+      ],
+      "slang": [
+        "elevator pitch",
+        "deep dive",
+        "take-home message"
+      ],
+      "expressions": [
+        "research question",
+        "key finding",
+        "limitation",
+        "future work"
+      ],
+      "followups": [
+        "What’s the main limitation you’d flag?",
+        "How does this compare with earlier studies?",
+        "Do you have a handout or QR code for the preprint?",
+        "What would you try next if you had more time?"
+      ],
+      "prompts": [
+        "State your question, finding, and one limitation.",
+        "Offer a handout or invite a follow-up email."
+      ]
+    },
+    {
+      "id": "research-methods",
+      "type": "research",
+      "title": "Explaining a method",
+      "title_zh": "解释研究方法",
+      "partner_role": "curious peer",
+      "partner_name": "Leo",
+      "setting": "Study room. A peer asks you to explain your method in plain English.",
+      "opener": "I read your abstract, but the method section lost me. Can you walk me through it simply?",
+      "objects": [
+        "flowchart",
+        "tablet",
+        "highlighter",
+        "printed paper",
+        "stylus"
+      ],
+      "slang": [
+        "in plain English",
+        "the gist",
+        "without the jargon"
+      ],
+      "expressions": [
+        "step by step",
+        "sample size",
+        "independent variable",
+        "validate the results"
+      ],
+      "followups": [
+        "Why did you choose that sample size?",
+        "What’s the independent variable here?",
+        "Could you sketch the flowchart on your tablet?",
+        "How do you validate that the results aren’t just noise?"
+      ],
+      "prompts": [
+        "Explain steps without heavy jargon.",
+        "Clarify sample size or variables if asked."
+      ]
+    },
+    {
+      "id": "dialogue-remote-work",
+      "type": "dialogue",
+      "title": "Remote work debate",
+      "title_zh": "远程办公对谈",
+      "partner_role": "discussion partner",
+      "partner_name": "Chris",
+      "setting": "Casual debate practice. Topic: Should more jobs stay remote?",
+      "opener": "I’m on the fence about remote work. Do you think it’s better for most people long term?",
+      "objects": [],
+      "slang": [
+        "on the fence",
+        "hybrid setup",
+        "zoom fatigue"
+      ],
+      "expressions": [
+        "work–life balance",
+        "productivity",
+        "commute time",
+        "team collaboration"
+      ],
+      "followups": [
+        "What about junior staff who need mentoring?",
+        "Does hybrid solve the worst of both worlds?",
+        "How would you measure productivity fairly?",
+        "Any personal experience that shaped your view?"
+      ],
+      "prompts": [
+        "Give a clear stance with one reason and one example.",
+        "Respond to a counterpoint without shutting down."
+      ]
+    },
+    {
+      "id": "dialogue-ai-study",
+      "type": "dialogue",
+      "title": "AI tools in studying",
+      "title_zh": "学习中使用 AI",
+      "partner_role": "discussion partner",
+      "partner_name": "Nora",
+      "setting": "Campus café debate. Topic: Using AI tools for coursework.",
+      "opener": "Some classmates use AI for drafts; others say it’s cheating. Where do you draw the line?",
+      "objects": [],
+      "slang": [
+        "draw the line",
+        "a double-edged sword",
+        "shortcut culture"
+      ],
+      "expressions": [
+        "academic integrity",
+        "critical thinking",
+        "cite sources",
+        "use as a study aid"
+      ],
+      "followups": [
+        "Is brainstorming with AI different from copying text?",
+        "How should universities set clear rules?",
+        "Does AI help or hurt critical thinking?",
+        "Would you disclose AI use in an assignment?"
+      ],
+      "prompts": [
+        "State a nuanced opinion — not only yes or no.",
+        "Mention integrity, learning, or fairness."
+      ]
+    },
+    {
+      "id": "dialogue-city-life",
+      "type": "dialogue",
+      "title": "City vs smaller town",
+      "title_zh": "大城市与小城镇",
+      "partner_role": "discussion partner",
+      "partner_name": "Owen",
+      "setting": "Evening walk discussion. Topic: Better to live in a big city or a smaller town?",
+      "opener": "If money weren’t an issue, would you pick a big city or a quieter town — and why?",
+      "objects": [],
+      "slang": [
+        "hustle and bustle",
+        "peace and quiet",
+        "best of both worlds"
+      ],
+      "expressions": [
+        "career opportunities",
+        "cost of living",
+        "sense of community",
+        "pace of life"
+      ],
+      "followups": [
+        "What would you miss most about city life?",
+        "Is community stronger in smaller towns, or is that a myth?",
+        "How does cost of living change your answer?",
+        "Could a suburban middle ground work for you?"
+      ],
+      "prompts": [
+        "Compare two sides before choosing.",
+        "Use pace of life, opportunity, or community."
+      ]
+    },
+    {
+      "id": "dialogue-public-speaking",
+      "type": "dialogue",
+      "title": "Fear of public speaking",
+      "title_zh": "公开演讲恐惧",
+      "partner_role": "discussion partner",
+      "partner_name": "Elena",
+      "setting": "Practice lounge. Topic: How to get better at speaking in public.",
+      "opener": "I still freeze before presentations. What actually helps you — practice, scripts, or something else?",
+      "objects": [],
+      "slang": [
+        "freeze up",
+        "fake it till you make it",
+        "butterflies"
+      ],
+      "expressions": [
+        "rehearse aloud",
+        "structure your talk",
+        "eye contact",
+        "manage nerves"
+      ],
+      "followups": [
+        "Do scripts help, or do they make you sound stiff?",
+        "How do you handle a blank mind mid-sentence?",
+        "Is smaller group practice enough?",
+        "Would you volunteer for more talks on purpose?"
+      ],
+      "prompts": [
+        "Share a tip that worked for you.",
+        "Ask your partner a follow-up question too."
+      ]
+    }
+  ]
+}

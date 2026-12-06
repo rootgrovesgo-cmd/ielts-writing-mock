@@ -113,7 +113,7 @@
         <div>
           <p class="eyebrow">Word bank</p>
           <h2>词库总览</h2>
-          <p class="muted notebook-lead">按 Part 与分数档列出模块词库词条，以及近期高频答案词的选择和填空词条。这里只列出英文词条{% if overview.has_zh %}，并附已有的中文意思{% endif %}，方便查阅。</p>
+          <p class="muted notebook-lead">按 Part 与分数档列出模块词库词条，以及近期高频答案词的选择和填空词条。这里只列出英文词条{% if overview.has_zh %}，并附已有的中文意思{% endif %}{% if overview.has_col %}和常见考法、词组搭配{% endif %}，方便查阅。</p>
         </div>
       </div>
 
@@ -127,6 +127,7 @@
           <li class="bank-word">
             <span class="bank-en">{{ word.en }}</span>
             {% if word.zh %}<span class="bank-zh">{{ word.zh }}</span>{% endif %}
+            {% if word.col %}<span class="bank-col">{{ word.col }}</span>{% endif %}
           </li>
           {% endfor %}
         </ul>
@@ -142,6 +143,7 @@
         <li class="bank-word">
           <span class="bank-en">{{ word.en }}</span>
           {% if word.zh %}<span class="bank-zh">{{ word.zh }}</span>{% endif %}
+            {% if word.col %}<span class="bank-col">{{ word.col }}</span>{% endif %}
         </li>
         {% endfor %}
       </ul>
@@ -152,6 +154,7 @@
         <li class="bank-word">
           <span class="bank-en">{{ word.en }}</span>
           {% if word.zh %}<span class="bank-zh">{{ word.zh }}</span>{% endif %}
+            {% if word.col %}<span class="bank-col">{{ word.col }}</span>{% endif %}
         </li>
         {% endfor %}
       </ul>

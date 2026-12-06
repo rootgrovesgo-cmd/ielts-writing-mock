@@ -56,6 +56,8 @@ body.dictation-page {
   background-color: var(--bg);
   background-image: none;
   overflow-x: visible;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 .dictation-ambient {
   --par-x: 0px;
@@ -98,11 +100,12 @@ body.dictation-page {
   top: calc(4% + var(--par-y, 0px));
   right: calc(-8% - var(--par-x, 0px));
   z-index: 2;
-  width: min(92vw, 920px);
+  width: min(76vw, 760px);
   height: auto;
   display: block;
   line-height: 0;
-  filter: brightness(0.92) contrast(1.06);
+  opacity: 0.58;
+  filter: brightness(0.86) contrast(0.98) saturate(0.82);
 }
 .dictation-moon img {
   width: 100%;
@@ -125,7 +128,7 @@ body.dictation-page {
   top: var(--pointer-y, 38%);
   z-index: 3;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(210, 228, 236, 0.3) 0%, rgba(150, 184, 206, 0.11) 36%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(232, 204, 148, 0.05) 34%, transparent 70%);
   pointer-events: none;
 }
 .dictation-ambient::after {
@@ -133,9 +136,7 @@ body.dictation-page {
   position: absolute;
   inset: 0;
   z-index: 4;
-  background:
-    linear-gradient(180deg, rgba(7, 7, 8, 0.18), transparent 18%, transparent 72%, rgba(7, 7, 8, 0.55)),
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 5px);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent 20%, transparent 78%, rgba(0, 0, 0, 0.5));
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -174,11 +175,11 @@ body.dictation-page .site-footer {
   z-index: 1;
 }
 body.dictation-page .topbar {
-  background: var(--header);
+  background: rgba(0, 0, 0, 0.32);
   color: var(--ink);
-  border-bottom: 1px solid var(--line);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: saturate(160%) blur(20px);
+  backdrop-filter: saturate(160%) blur(20px);
   box-shadow: none;
 }
 body.dictation-page .topbar .brand-link,
@@ -240,15 +241,15 @@ body.dictation-page .btn.secondary {
 body.dictation-page .btn.secondary:hover { background: rgba(255, 255, 255, 0.14); }
 body.dictation-page .setup-card .btn-start,
 body.dictation-page .btn-start {
-  color: #fff;
-  background: var(--accent);
-  border: 1px solid rgba(220, 234, 242, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  color: #1d1d1f;
+  background: #f5f5f7;
+  border: 1px solid transparent;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
 }
 body.dictation-page .setup-card .btn-start:hover,
 body.dictation-page .btn-start:hover {
-  background: var(--accent-hover);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 body.dictation-page .btn {
   transition: background-color 150ms var(--ease-out), transform 420ms var(--ease-spring), box-shadow 200ms var(--ease-out);
@@ -536,7 +537,7 @@ body.dictation-page .dictation-setup {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-body.dictation-page .setup-hero { margin: 0 0 22px; }
+body.dictation-page .setup-hero { margin: 0 0 28px; }
 body.dictation-page .dictation-setup > .setup-hero .eyebrow,
 body.dictation-page .setup-hero .eyebrow {
   margin: 0 0 8px;
@@ -549,9 +550,9 @@ body.dictation-page .setup-hero .eyebrow {
 body.dictation-page .dictation-setup > .setup-hero h1,
 body.dictation-page .setup-hero h1 {
   margin: 0 0 14px;
-  font-size: 40px;
+  font-size: 44px;
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   line-height: 1.1;
   color: var(--ink);
   text-wrap: balance;
@@ -1415,17 +1416,24 @@ body.dictation-page .module-selected,
 body.dictation-page .topbar .brand,
 body.dictation-page .topbar .tagline,
 body.dictation-page .topbar .muted {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 0, 0, 0.45);
+  text-shadow: none;
 }
 
 /* Chinese gloss for the revealed answer, shown only after marking. */
-.dictation-feedback .answer-zh {
+.dictation-feedback .answer-zh,
+.dictation-feedback .answer-col {
   display: block;
   margin-top: 6px;
   color: var(--ink);
   font-size: 15px;
   line-height: 1.5;
   font-weight: 500;
+}
+
+.dictation-feedback .answer-col {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 
@@ -1443,9 +1451,8 @@ body.dictation-page .dictation-wrap {
 
 body.dictation-page .start-row {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  gap: 28px;
   position: relative;
   margin-top: 22px;
 }
@@ -1455,120 +1462,155 @@ body.dictation-page .start-actions {
   margin-top: 0;
 }
 
-body.dictation-page .library-planets {
+body.dictation-page:has(#setupPanel.hidden) .library-planets,
+body.dictation-page:has(#setupPanel.hidden) .library-planet-captions {
+  display: none;
+}
+
+/* Half-revealed purple lucky globes, many gold hairline orbits.
+   Apple-like: quiet materials, no neon. */
+body.dictation-page .start-row {
   display: flex;
-  align-items: flex-end;
-  gap: 18px;
-  z-index: 4;
-  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-top: 28px;
+}
+
+body.dictation-page .start-actions {
+  position: relative;
+  margin-top: 0;
+}
+
+body.dictation-page:has(#setupPanel.hidden) .library-planets,
+body.dictation-page:has(#setupPanel.hidden) .library-planet-captions {
+  display: none;
+}
+
+body.dictation-page .library-planets {
+  --jup-size: min(28vw, 260px);
+  --mars-size: min(22vw, 204px);
+  --jup-top: 14vh;
+  --mars-top: calc(14vh + min(28vw, 260px) + 40px);
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 50vw;
+  z-index: 5;
+  pointer-events: none;
+  overflow: visible;
+}
+
+body.dictation-page .library-planets::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(50, 28, 90, 0.16) 0%, transparent 58%),
+    radial-gradient(ellipse 28vw 50vh at 0% 36%, rgba(124, 78, 186, 0.12), transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.dictation-page .library-orbit-field {
+  position: absolute;
+  left: -50vw;
+  width: 100vw;
+  height: 30vw;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.dictation-page .library-orbit-field.is-jupiter {
+  top: calc(var(--jup-top) + var(--jup-size) * 0.5);
+  transform: translateY(-50%) rotate(-12deg);
+}
+
+body.dictation-page .library-orbit-field.is-mars {
+  top: calc(var(--mars-top) + var(--mars-size) * 0.5);
+  width: 86vw;
+  left: -43vw;
+  height: 26vw;
+  transform: translateY(-50%) rotate(14deg);
+}
+
+body.dictation-page .library-orbit-spin {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
 }
 
 body.dictation-page .library-planet {
-  --planet-size: 124px;
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 148px;
-  text-decoration: none;
-  color: inherit;
+  position: absolute;
+  left: 0;
+  width: 0;
+  height: var(--planet-size);
+  pointer-events: none;
+  z-index: 2;
 }
 
 body.dictation-page .library-planet.is-jupiter {
-  --planet-size: 124px;
-  width: 148px;
-  margin-bottom: 18px;
+  --planet-size: var(--jup-size);
+  top: var(--jup-top);
 }
 
 body.dictation-page .library-planet.is-mars {
-  --planet-size: 98px;
-  width: 120px;
-  margin-bottom: 0;
+  --planet-size: var(--mars-size);
+  top: var(--mars-top);
 }
 
 body.dictation-page .library-planet-stage {
-  position: relative;
+  position: absolute;
+  left: 0;
+  top: 0;
   width: var(--planet-size);
   height: var(--planet-size);
-  display: block;
-  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  overflow: visible;
+  transform: translateX(-50%) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transform-style: preserve-3d;
+  perspective: 1100px;
+  z-index: 3;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.dictation-page .library-planet-halo {
   position: absolute;
-  inset: -18px;
+  inset: -24%;
   border-radius: 50%;
+  background: radial-gradient(circle, rgba(180, 150, 230, 0.28) 0%, rgba(90, 50, 150, 0.1) 44%, transparent 70%);
+  filter: blur(12px);
   pointer-events: none;
-}
-
-body.dictation-page .library-planet.is-jupiter .library-planet-halo {
-  background: radial-gradient(circle, rgba(232, 201, 140, 0.3) 0%, rgba(180, 130, 60, 0.1) 42%, transparent 70%);
-}
-
-body.dictation-page .library-planet.is-mars .library-planet-halo {
-  background: radial-gradient(circle, rgba(224, 120, 72, 0.32) 0%, rgba(160, 50, 20, 0.1) 44%, transparent 70%);
+  z-index: 0;
 }
 
 body.dictation-page .library-planet-orbit {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: calc(var(--planet-size) * 1.52);
-  height: calc(var(--planet-size) * 1.52);
-  margin: calc(var(--planet-size) * -0.76) 0 0 calc(var(--planet-size) * -0.76);
   border-radius: 50%;
   pointer-events: none;
+  z-index: 1;
+  --tilt-x: 70deg;
+  --tilt-z: 8deg;
+  transform: rotateX(var(--tilt-x)) rotateZ(var(--tilt-z));
+  box-sizing: border-box;
+  background: none;
 }
 
-body.dictation-page .library-planet.is-jupiter .library-planet-orbit {
-  border: 1.5px solid rgba(236, 214, 160, 0.32);
-  box-shadow: 0 0 0 0.5px rgba(210, 180, 110, 0.16);
-  transform: rotateX(68deg) rotateZ(-16deg);
-}
-
-body.dictation-page .library-planet.is-mars .library-planet-orbit {
-  border: 1px solid rgba(255, 200, 160, 0.16);
+body.dictation-page .library-planet-orbit.is-core {
+  width: calc(var(--planet-size) * 1.55);
+  height: calc(var(--planet-size) * 0.5);
+  margin-left: calc(var(--planet-size) * -0.775);
+  margin-top: calc(var(--planet-size) * -0.25);
+  border: 1px solid rgba(232, 204, 148, 0.4);
   box-shadow: none;
-  transform: rotateX(62deg) rotateZ(22deg);
-}
-
-body.dictation-page .library-planet-sat {
-  position: absolute;
-  top: -3px;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  margin-left: -3.5px;
-  border-radius: 50%;
-  background: rgba(236, 244, 248, 0.9);
-  box-shadow: 0 0 7px rgba(150, 184, 206, 0.7);
-}
-
-body.dictation-page .library-planet.is-jupiter .library-planet-sat {
-  background: rgba(244, 228, 190, 0.95);
-  box-shadow: 0 0 8px rgba(232, 200, 130, 0.7);
-}
-
-body.dictation-page .library-planet.is-mars .library-planet-sat {
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
-  background: rgba(230, 190, 160, 0.95);
-  box-shadow: 0 0 6px rgba(200, 120, 80, 0.55);
-}
-
-body.dictation-page .library-planet-sat.is-far {
-  top: auto;
-  bottom: 4px;
-  left: 18%;
-  width: 3.5px;
-  height: 3.5px;
-  margin-left: 0;
-  opacity: 0.85;
 }
 
 body.dictation-page .library-planet-sphere {
@@ -1576,188 +1618,187 @@ body.dictation-page .library-planet-sphere {
   inset: 0;
   border-radius: 50%;
   overflow: hidden;
-}
-
-body.dictation-page .library-planet.is-jupiter .library-planet-sphere {
-  background: #c9a36a;
+  z-index: 2;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 232, 190, 0.28),
-    0 10px 22px rgba(0, 0, 0, 0.4),
-    0 0 22px rgba(232, 186, 110, 0.22);
-}
-
-body.dictation-page .library-planet.is-mars .library-planet-sphere {
-  background: #9a2f16;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 200, 160, 0.22),
-    0 8px 18px rgba(0, 0, 0, 0.38),
-    0 0 18px rgba(200, 80, 40, 0.22);
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    6px 0 24px rgba(70, 36, 120, 0.28);
 }
 
 body.dictation-page .library-planet-tex {
   position: absolute;
-  inset: -22%;
+  inset: 0;
   border-radius: 50%;
-}
-
-body.dictation-page .library-planet.is-jupiter .library-planet-tex {
-  background: repeating-linear-gradient(
-    184deg,
-    #f0d7a8 0 8px,
-    #d7b27a 8px 14px,
-    #c4965c 14px 19px,
-    #e4c48c 19px 26px,
-    #b8884c 26px 30px,
-    #e8d0a0 30px 36px
-  );
+  background:
+    radial-gradient(circle at 50% 48%, rgba(186, 160, 230, 0.35), transparent 42%),
+    linear-gradient(155deg, #d2c2f2 0%, #8b6ad4 36%, #5a35b0 68%, #2a1458 100%);
 }
 
 body.dictation-page .library-planet.is-mars .library-planet-tex {
   background:
-    radial-gradient(circle at 32% 30%, rgba(232, 160, 110, 0.55) 0 8%, transparent 9%),
-    radial-gradient(circle at 68% 48%, rgba(90, 28, 16, 0.55) 0 10%, transparent 11%),
-    radial-gradient(circle at 50% 72%, rgba(140, 52, 28, 0.5) 0 12%, transparent 13%),
-    radial-gradient(circle at 22% 60%, rgba(70, 22, 12, 0.45) 0 7%, transparent 8%),
-    radial-gradient(circle at 76% 28%, rgba(200, 110, 70, 0.4) 0 6%, transparent 7%),
-    radial-gradient(circle at 44% 22%, rgba(160, 60, 30, 0.35) 0 9%, transparent 10%),
-    linear-gradient(160deg, #d4683a, #9a2f16 45%, #6e1f10);
-}
-
-body.dictation-page .library-planet-spot {
-  position: absolute;
-  width: 22%;
-  height: 14%;
-  left: 58%;
-  top: 54%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 40%, #e8895c, #b24a32 70%);
-  box-shadow: 0 0 6px rgba(160, 60, 30, 0.35);
-  pointer-events: none;
-}
-
-body.dictation-page .library-planet-cap {
-  position: absolute;
-  left: 28%;
-  right: 28%;
-  top: -2%;
-  height: 18%;
-  border-radius: 50% 50% 46% 46%;
-  background: radial-gradient(circle at 50% 40%, rgba(250, 244, 236, 0.95), rgba(236, 220, 205, 0.2) 70%, transparent 80%);
-  pointer-events: none;
-  z-index: 1;
+    radial-gradient(circle at 50% 48%, rgba(220, 180, 235, 0.3), transparent 42%),
+    linear-gradient(155deg, #e0c8f2 0%, #9b6bd8 36%, #6b3cb8 68%, #32104e 100%);
 }
 
 body.dictation-page .library-planet-light {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.4), transparent 38%),
-    linear-gradient(128deg, rgba(255, 255, 255, 0.08) 0 34%, rgba(0, 0, 0, 0.38) 66%, rgba(0, 0, 0, 0.58) 100%);
   pointer-events: none;
-  z-index: 2;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.88) 0 5%, rgba(255, 250, 255, 0.28) 14%, transparent 32%),
+    linear-gradient(90deg, rgba(8, 4, 20, 0.42) 0%, transparent 46%, rgba(232, 204, 148, 0.16) 100%);
+}
+
+body.dictation-page .library-planet-lucky {
+  position: absolute;
+  left: 58%;
+  top: 30%;
+  width: 13px;
+  height: 13px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, #fff 0%, #f3e6c0 100%);
+  clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
+  opacity: 0.88;
+  filter: drop-shadow(0 0 5px rgba(255, 236, 200, 0.55));
+}
+
+body.dictation-page .library-planet.is-mars .library-planet-lucky {
+  left: 60%;
+  top: 28%;
+  width: 11px;
+  height: 11px;
+}
+
+body.dictation-page .library-planet-captions {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 7;
+  pointer-events: none;
+  --jup-size: min(28vw, 260px);
+  --mars-size: min(22vw, 204px);
+  --jup-top: 14vh;
+  --mars-top: calc(14vh + min(28vw, 260px) + 40px);
 }
 
 body.dictation-page .library-planet-caption {
-  display: block;
-  max-width: 8.4em;
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.35;
-  letter-spacing: 0.04em;
-  color: rgba(245, 245, 247, 0.78);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  position: absolute;
+  pointer-events: auto;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(245, 245, 247, 0.86);
+  text-decoration: none;
+  text-shadow: none;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+body.dictation-page .library-planet-caption.is-jupiter {
+  top: calc(var(--jup-top) + var(--jup-size) * 0.5);
+  left: calc(var(--jup-size) * 0.5 + 14px);
+}
+
+body.dictation-page .library-planet-caption.is-mars {
+  top: calc(var(--mars-top) + var(--mars-size) * 0.5);
+  left: calc(var(--mars-size) * 0.5 + 14px);
+}
+
+body.dictation-page .library-planet-caption:hover,
+body.dictation-page .library-planet-caption:focus-visible {
+  color: #fff;
+}
+
+body.dictation-page .dictation-wrap,
+body.dictation-page .topbar {
+  position: relative;
+  z-index: 4;
+}
+
+body.dictation-page .dictation-wrap {
+  pointer-events: none;
+}
+
+body.dictation-page .dictation-wrap .card,
+body.dictation-page .dictation-wrap .start-row,
+body.dictation-page .dictation-wrap .btn,
+body.dictation-page .dictation-wrap a,
+body.dictation-page .dictation-wrap button,
+body.dictation-page .dictation-wrap input,
+body.dictation-page .dictation-wrap select,
+body.dictation-page .dictation-wrap textarea {
+  pointer-events: auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  body.dictation-page .library-planet-tex {
-    animation: library-planet-spin 42s linear infinite;
-  }
-  body.dictation-page .library-planet.is-jupiter .library-planet-orbit {
-    animation: library-jupiter-orbit 28s linear infinite;
-  }
-  body.dictation-page .library-planet.is-mars .library-planet-orbit {
-    animation: library-mars-orbit 18s linear infinite;
-  }
   body.dictation-page .library-planet-halo {
-    animation: library-planet-breathe 8s ease-in-out infinite alternate;
+    animation: library-planet-breathe 10s ease-in-out infinite alternate;
   }
-  body.dictation-page .library-planet-stage {
-    transition: transform 160ms linear;
+  body.dictation-page .library-planet-orbit.is-core {
+    animation: library-orbit-spin 22s linear infinite reverse;
   }
+  body.dictation-page .library-orbit-spin.is-wide { animation: library-orbit-spin-flat 48s linear infinite; }
+  body.dictation-page .library-orbit-spin.is-wide2 { animation: library-orbit-spin-flat 40s linear infinite reverse; }
+  body.dictation-page .library-orbit-spin.is-mid { animation: library-orbit-spin-flat 34s linear infinite; }
+  body.dictation-page .library-orbit-spin.is-mid2 { animation: library-orbit-spin-flat 28s linear infinite reverse; }
+  body.dictation-page .library-orbit-spin.is-inner { animation: library-orbit-spin-flat 24s linear infinite; }
+  body.dictation-page .library-orbit-spin.is-core { animation: library-orbit-spin-flat 20s linear infinite reverse; }
+  body.dictation-page .library-planets:has(.is-spinning) .library-orbit-spin.is-wide { animation-duration: 14s; }
+  body.dictation-page .library-planets:has(.is-spinning) .library-orbit-spin.is-wide2 { animation-duration: 12s; }
+  body.dictation-page .library-planets:has(.is-spinning) .library-orbit-spin.is-mid { animation-duration: 10s; }
+  body.dictation-page .library-planets:has(.is-spinning) .library-orbit-spin.is-mid2 { animation-duration: 9s; }
+  body.dictation-page .library-planets:has(.is-spinning) .library-orbit-spin.is-inner { animation-duration: 8s; }
+  body.dictation-page .library-planets:has(.is-spinning) .library-orbit-spin.is-core { animation-duration: 7s; }
+  body.dictation-page .library-planet.is-spinning .library-planet-orbit.is-core { animation-duration: 6s; }
 }
 
 @keyframes library-planet-spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
-@keyframes library-jupiter-orbit {
-  from { transform: rotateX(68deg) rotateZ(-16deg); }
-  to { transform: rotateX(68deg) rotateZ(344deg); }
-}
-@keyframes library-mars-orbit {
-  from { transform: rotateX(62deg) rotateZ(22deg); }
-  to { transform: rotateX(62deg) rotateZ(382deg); }
-}
+
 @keyframes library-planet-breathe {
-  from { opacity: 0.72; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1.04); }
+  from { opacity: 0.7; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1.05); }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  body.dictation-page .library-planet:hover .library-planet-halo {
-    opacity: 1;
-  }
-  body.dictation-page .library-planet.is-jupiter:hover .library-planet-halo {
-    background: radial-gradient(circle, rgba(244, 220, 160, 0.42) 0%, rgba(180, 130, 60, 0.16) 44%, transparent 72%);
-  }
-  body.dictation-page .library-planet.is-mars:hover .library-planet-halo {
-    background: radial-gradient(circle, rgba(255, 150, 90, 0.42) 0%, rgba(160, 50, 20, 0.16) 44%, transparent 72%);
-  }
-  body.dictation-page .library-planet:hover .library-planet-caption {
-    color: rgba(245, 245, 247, 0.96);
-  }
-  body.dictation-page .library-planet.is-jupiter:hover .library-planet-orbit {
-    border-color: rgba(244, 220, 170, 0.5);
-  }
-  body.dictation-page .library-planet.is-mars:hover .library-planet-orbit {
-    border-color: rgba(255, 200, 160, 0.32);
-  }
+@keyframes library-orbit-spin {
+  from { transform: rotateX(var(--tilt-x)) rotateZ(var(--tilt-z)) rotate(0deg); }
+  to { transform: rotateX(var(--tilt-x)) rotateZ(var(--tilt-z)) rotate(360deg); }
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body.dictation-page .library-planet:hover .library-planet-tex {
-    animation-duration: 3.2s;
-  }
-  body.dictation-page .library-planet:hover .library-planet-orbit {
-    animation-duration: 4.8s;
+@keyframes library-orbit-spin-flat {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (min-width: 1180px) {
+  body.dictation-page .dictation-wrap {
+    margin-left: calc(min(28vw, 260px) * 0.5 + 92px);
   }
 }
 
 @media (max-width: 1179px) and (min-width: 761px) {
-  body.dictation-page .start-row {
-    gap: 18px;
+  body.dictation-page .library-planets,
+  body.dictation-page .library-planet-captions {
+    --jup-size: min(26vw, 220px);
+    --mars-size: min(21vw, 176px);
+    --jup-top: 12vh;
+    --mars-top: calc(12vh + min(26vw, 220px) + 32px);
   }
-  body.dictation-page .library-planets {
-    gap: 12px;
-  }
-  body.dictation-page .library-planet.is-jupiter {
-    --planet-size: 100px;
-    width: 120px;
-    margin-bottom: 12px;
-  }
-  body.dictation-page .library-planet.is-mars {
-    --planet-size: 80px;
-    width: 100px;
+  body.dictation-page .dictation-wrap {
+    margin-left: calc(min(26vw, 220px) * 0.5 + 80px);
   }
   body.dictation-page .library-planet-caption {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
 @media (max-width: 760px) {
-  body.dictation-page .dictation-setup {
-    padding-bottom: 132px;
+  body.dictation-page .card.setup-card.dictation-setup {
+    padding-left: calc(min(40vw, 148px) * 0.5 + 56px);
+    padding-bottom: 108px;
   }
   body.dictation-page .start-row {
     position: fixed;
@@ -1765,33 +1806,25 @@ body.dictation-page .library-planet-caption {
     right: 0;
     bottom: 0;
     z-index: 8;
-    gap: 12px;
     margin-top: 0;
     padding: 10px 8px 14px;
     border-radius: 18px 18px 0 0;
-    background: rgba(10, 10, 12, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(10, 10, 12, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-bottom: 0;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: none;
   }
-  body.dictation-page .library-planets {
-    position: static;
-    flex-direction: row;
-    align-items: flex-end;
-    gap: 8px;
-  }
-  body.dictation-page .library-planet.is-jupiter {
-    --planet-size: 72px;
-    width: 88px;
-    margin-bottom: 0;
-  }
-  body.dictation-page .library-planet.is-mars {
-    --planet-size: 58px;
-    width: 76px;
+  body.dictation-page .library-planets,
+  body.dictation-page .library-planet-captions {
+    --jup-size: min(40vw, 148px);
+    --mars-size: min(32vw, 118px);
+    --jup-top: 16vh;
+    --mars-top: calc(16vh + min(40vw, 148px) + 24px);
   }
   body.dictation-page .library-planet-caption {
-    font-size: 10px;
-    max-width: 7.6em;
+    font-size: 11px;
   }
 }
 
@@ -1799,6 +1832,7 @@ body.dictation-page .library-planet-caption {
   body.dictation-page .library-planet,
   body.dictation-page .library-planet-tex,
   body.dictation-page .library-planet-orbit,
+  body.dictation-page .library-orbit-spin,
   body.dictation-page .library-planet-halo,
   body.dictation-page .library-planet-sphere,
   body.dictation-page .library-planet-stage {
@@ -1806,7 +1840,7 @@ body.dictation-page .library-planet-caption {
     transition: none !important;
   }
   body.dictation-page .library-planet-stage {
-    transform: none;
+    transform: translateX(-50%);
   }
 }
 
@@ -1929,9 +1963,16 @@ body.dictation-page .bank-zh {
   line-height: 1.3;
 }
 
+body.dictation-page .bank-col {
+  font-size: 11px;
+  color: rgba(236, 214, 160, 0.86);
+  line-height: 1.35;
+  max-width: 18em;
+}
+
 body.dictation-page .library-hero h1,
 body.dictation-page .library-hero .eyebrow,
 body.dictation-page .library-panel h2,
 body.dictation-page .bank-section-title {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 0, 0, 0.45);
+  text-shadow: none;
 }

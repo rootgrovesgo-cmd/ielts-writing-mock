@@ -44,6 +44,74 @@
     </div>
   </header>
 
+  <div class="library-planets">
+    <svg class="library-orbit-field is-jupiter" viewBox="-100 0 200 64" preserveAspectRatio="none" aria-hidden="true">
+      <g class="library-orbit-spin is-wide">
+        <ellipse cx="0" cy="32" rx="98" ry="30" fill="none" stroke="rgba(232,204,148,0.34)" stroke-width="0.32"/>
+      </g>
+      <g class="library-orbit-spin is-wide2">
+        <ellipse cx="0" cy="32" rx="90" ry="26" fill="none" stroke="rgba(212,180,120,0.26)" stroke-width="0.22"/>
+      </g>
+      <g class="library-orbit-spin is-mid">
+        <ellipse cx="0" cy="32" rx="80" ry="22" fill="none" stroke="rgba(240,214,160,0.32)" stroke-width="0.28" stroke-dasharray="1.6 2.4"/>
+      </g>
+      <g class="library-orbit-spin is-mid2">
+        <ellipse cx="0" cy="32" rx="70" ry="18" fill="none" stroke="rgba(232,204,148,0.22)" stroke-width="0.2"/>
+      </g>
+      <g class="library-orbit-spin is-inner">
+        <ellipse cx="0" cy="32" rx="58" ry="14.5" fill="none" stroke="rgba(245,222,170,0.4)" stroke-width="0.3"/>
+        <circle class="library-orbit-sat" cx="58" cy="32" r="0.7" fill="rgba(245,222,170,0.7)"/>
+      </g>
+      <g class="library-orbit-spin is-core">
+        <ellipse cx="0" cy="32" rx="46" ry="11" fill="none" stroke="rgba(212,180,120,0.28)" stroke-width="0.22"/>
+      </g>
+    </svg>
+    <svg class="library-orbit-field is-mars" viewBox="-100 0 200 64" preserveAspectRatio="none" aria-hidden="true">
+      <g class="library-orbit-spin is-wide">
+        <ellipse cx="0" cy="32" rx="92" ry="27" fill="none" stroke="rgba(232,204,148,0.3)" stroke-width="0.3"/>
+      </g>
+      <g class="library-orbit-spin is-wide2">
+        <ellipse cx="0" cy="32" rx="82" ry="23" fill="none" stroke="rgba(212,180,120,0.22)" stroke-width="0.2"/>
+      </g>
+      <g class="library-orbit-spin is-mid">
+        <ellipse cx="0" cy="32" rx="70" ry="18.5" fill="none" stroke="rgba(240,214,160,0.3)" stroke-width="0.26" stroke-dasharray="1.4 2.6"/>
+      </g>
+      <g class="library-orbit-spin is-inner">
+        <ellipse cx="0" cy="32" rx="56" ry="14" fill="none" stroke="rgba(245,222,170,0.36)" stroke-width="0.28"/>
+        <circle class="library-orbit-sat" cx="56" cy="32" r="0.6" fill="rgba(245,222,170,0.65)"/>
+      </g>
+      <g class="library-orbit-spin is-core">
+        <ellipse cx="0" cy="32" rx="42" ry="10" fill="none" stroke="rgba(212,180,120,0.24)" stroke-width="0.2"/>
+      </g>
+    </svg>
+    <div class="library-planet is-jupiter">
+      <button type="button" class="library-planet-stage" aria-pressed="false" aria-label="转动错题本星轨">
+        <span class="library-planet-halo"></span>
+        <span class="library-planet-orbit is-core"></span>
+        <span class="library-planet-sphere">
+          <span class="library-planet-tex"></span>
+          <span class="library-planet-light"></span>
+          <span class="library-planet-lucky" aria-hidden="true"></span>
+        </span>
+      </button>
+    </div>
+    <div class="library-planet is-mars">
+      <button type="button" class="library-planet-stage" aria-pressed="false" aria-label="转动词库星轨">
+        <span class="library-planet-halo"></span>
+        <span class="library-planet-orbit is-core"></span>
+        <span class="library-planet-sphere">
+          <span class="library-planet-tex"></span>
+          <span class="library-planet-light"></span>
+          <span class="library-planet-lucky" aria-hidden="true"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+  <nav class="library-planet-captions" aria-label="错题本与词库">
+    <a class="library-planet-caption is-jupiter" href="{{ url_for('dictation_library') }}#notebook">错题本</a>
+    <a class="library-planet-caption is-mars" href="{{ url_for('dictation_library') }}#bank">词库</a>
+  </nav>
+
   <main class="wrap dictation-wrap">
     <section id="setupPanel" class="card setup-card dictation-setup">
       <header class="setup-hero enter-1">
@@ -158,34 +226,6 @@
       <div id="setupError" class="banner error hidden"></div>
 
       <div class="start-row">
-        <div class="library-planets">
-          <a class="library-planet is-jupiter" href="{{ url_for('dictation_library') }}#notebook" aria-label="错题本">
-            <span class="library-planet-stage" aria-hidden="true">
-              <span class="library-planet-halo"></span>
-              <span class="library-planet-orbit"><span class="library-planet-sat"></span></span>
-              <span class="library-planet-sphere">
-                <span class="library-planet-tex"><span class="library-planet-spot"></span></span>
-                <span class="library-planet-light"></span>
-              </span>
-            </span>
-            <span class="library-planet-caption">错题本</span>
-          </a>
-          <a class="library-planet is-mars" href="{{ url_for('dictation_library') }}#bank" aria-label="词库">
-            <span class="library-planet-stage" aria-hidden="true">
-              <span class="library-planet-halo"></span>
-              <span class="library-planet-orbit">
-                <span class="library-planet-sat"></span>
-                <span class="library-planet-sat is-far"></span>
-              </span>
-              <span class="library-planet-sphere">
-                <span class="library-planet-tex"></span>
-                <span class="library-planet-cap"></span>
-                <span class="library-planet-light"></span>
-              </span>
-            </span>
-            <span class="library-planet-caption">词库</span>
-          </a>
-        </div>
         <div class="actions start-actions enter-4">
           <button type="button" id="btnStart" class="btn btn-start btn-shimmer">开始本轮</button>
         </div>

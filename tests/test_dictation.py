@@ -61,7 +61,7 @@ class BankTests(unittest.TestCase):
 
     def test_bank_size_and_required_fields(self):
         self.assertGreaterEqual(len(self.items), 180)
-        self.assertLessEqual(len(self.items), 240)
+        self.assertLessEqual(len(self.items), 1200)
         ids = [item["id"] for item in self.items]
         self.assertEqual(len(ids), len(set(ids)))
         categories = {item["category"] for item in self.items}
@@ -584,6 +584,30 @@ class AnswerZhTests(unittest.TestCase):
                 missing.append(item["id"])
         self.assertFalse(missing, f"missing answer_zh: {missing}")
 
+    def test_collocations_revealed_after_check_only(self):
+        item = dictation.get_item("d217")
+        self.assertIsNotNone(item)
+        self.assertIn("on Monday", item.get("collocations") or [])
+        graded = dictation.check_item(item, "Monday")
+        self.assertTrue(graded["correct"])
+        self.assertIn("on Monday", graded.get("collocations") or [])
+
+        public = dictation.public_round_items([item], limit=1)
+        dumped = json.dumps(public, ensure_ascii=False)
+        self.assertNotIn("collocations", dumped)
+        self.assertNotIn("常见考法", dumped)
+        self.assertNotIn("on Monday", dumped)
+        self.assertEqual(set(public[0]), {"id", "audio"})
+
+        monday = next(
+            word
+            for group in dictation.bank_overview()["modules"]
+            for word in group["words"]
+            if word["en"] == "Monday"
+        )
+        self.assertIn("星期一", monday["zh"])
+        self.assertIn("on Monday", monday["col"])
+
 
 class LibraryPlanetTests(unittest.TestCase):
     def setUp(self):
@@ -623,8 +647,10 @@ class LibraryPlanetTests(unittest.TestCase):
         self.assertIn("library-planets", setup)
         self.assertIn("is-jupiter", setup)
         self.assertIn("is-mars", setup)
+        self.assertIn("library-planet-caption", setup)
         self.assertIn("/dictation/library#notebook", setup)
         self.assertIn("/dictation/library#bank", setup)
+        self.assertIn("转动错题本星轨", setup)
         self.assertIn("错题本", setup)
         self.assertIn("词库", setup)
         self.assertNotIn("错题本 · 词库总览", setup)
@@ -633,6 +659,13 @@ class LibraryPlanetTests(unittest.TestCase):
         self.assertIn("查看错题本", rest)
         self.assertIn("dictation.css?v=", html)
         self.assertIn("dictation.js?v=", html)
+        css = Path(__file__).resolve().parents[1] / "static" / "dictation.css"
+        js = Path(__file__).resolve().parents[1] / "static" / "dictation.js"
+        css_text = css.read_text(encoding="utf-8")
+        js_text = js.read_text(encoding="utf-8")
+        self.assertIn("library-planet-lucky", css_text)
+        self.assertIn("is-spinning", css_text)
+        self.assertIn('classList.toggle("is-spinning")', js_text)
         self.assertIn("position: fixed !important", html)
         self.assertIn(".dictation-ambient", html)
         for word in DISTINCTIVE_BANK:

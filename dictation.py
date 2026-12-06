@@ -199,11 +199,21 @@ def answer_zh_for(item: dict | str | None) -> str:
     return load_answer_zh().get(item_id, "")
 
 
+def _attach_collocations(payload: dict, item: dict) -> dict:
+    cols = [str(c).strip() for c in (item.get("collocations") or []) if str(c).strip()]
+    if cols:
+        payload["collocations"] = cols
+    examples = [str(c).strip() for c in (item.get("examples") or []) if str(c).strip()]
+    if examples:
+        payload["examples"] = examples
+    return payload
+
+
 def _attach_answer_zh(payload: dict, item: dict) -> dict:
     text_zh = answer_zh_for(item)
     if text_zh:
         payload["answer_zh"] = text_zh
-    return payload
+    return _attach_collocations(payload, item)
 
 
 def transform_types_public() -> list[dict]:
@@ -1007,7 +1017,8 @@ def _overview_words(items: list[dict], en_keys: tuple[str, ...]) -> list[dict]:
         if token in seen:
             continue
         seen.add(token)
-        words.append({"en": english, "zh": _overview_zh(item, english)})
+        cols = [str(c).strip() for c in (item.get("collocations") or []) if str(c).strip()]
+        words.append({"en": english, "zh": _overview_zh(item, english), "col": " / ".join(cols)})
     return words
 
 
@@ -1038,6 +1049,7 @@ def bank_overview() -> dict:
     has_zh = any(word["zh"] for group in modules for word in group["words"]) or any(
         word["zh"] for word in choice_words + gap_words
     )
+    has_col = any(word.get("col") for group in modules for word in group["words"])
     return {
         "modules": modules,
         "module_count": sum(group["count"] for group in modules),
@@ -1046,4 +1058,5 @@ def bank_overview() -> dict:
         "hf_gap": gap_words,
         "hf_gap_count": len(gap_words),
         "has_zh": has_zh,
+        "has_col": has_col,
     }

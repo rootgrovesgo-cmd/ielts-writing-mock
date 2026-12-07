@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='speaking.css', v=speaking_css_v) }}" />
 </head>
 <body class="speaking-page">
+  <div class="dinggao-stage" id="dinggaoStage" aria-hidden="true"></div>
   <div class="speaking-app">
     <aside class="speaking-rail" aria-label="Speaking navigation">
       <a class="rail-brand" href="/">
@@ -222,6 +223,7 @@
     <a href="/admin" class="footer-admin">Teacher</a>
   </footer>
 
+  <script src="{{ url_for('static', filename='dinggao-stage.js', v=dinggao_stage_js_v) }}"></script>
   <script src="{{ url_for('static', filename='speaking.js', v=speaking_js_v) }}"></script>
 </body>
 </html>

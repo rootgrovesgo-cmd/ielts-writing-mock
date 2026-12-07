@@ -1045,5 +1045,14 @@
     renderScenarioGrid();
   });
 
+
+  // Dinggao WebGL stage (pointer-damped refraction field)
+  try {
+    const stageHost = document.getElementById("dinggaoStage");
+    if (stageHost && typeof window.mountDinggaoStage === "function") {
+      window.mountDinggaoStage(stageHost);
+    }
+  } catch (_) { /* keep practice usable if stage fails */ }
+
   setTrack("bank");
 })();

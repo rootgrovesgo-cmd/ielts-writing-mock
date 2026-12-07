@@ -335,6 +335,10 @@ class SpeakingHintAndScenarioTests(unittest.TestCase):
         self.assertIn("chatLog", html)
         self.assertNotIn("speaking-moon", html)
         self.assertNotIn("nebula", html.lower())
+        self.assertIn("dinggaoStage", html)
+        self.assertIn("dinggao-stage.js", html)
+        self.assertNotIn("jupiter", html.lower())
+        self.assertNotIn("nebula-orion", html.lower())
 
 
 if __name__ == "__main__":

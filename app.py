@@ -294,6 +294,7 @@ def inject_asset_versions():
         "style_css_v": static_asset_version("style.css"),
         "speaking_css_v": static_asset_version("speaking.css"),
         "speaking_js_v": static_asset_version("speaking.js"),
+        "dinggao_stage_js_v": static_asset_version("dinggao-stage.js"),
     }
 
 

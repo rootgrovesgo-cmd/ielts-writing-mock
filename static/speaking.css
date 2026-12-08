@@ -1,4 +1,5 @@
-/* Speaking — Dinggao motion/glass language (dark stage, ice-blue accent). */
+/* Speaking — Earth backdrop + liquid-glass refraction (ice→cobalt accent).
+   Earth image: NASA Apollo 17 Blue Marble (public domain) → static/images/earth-globe.webp */
 
 html:has(body.speaking-page) {
   background-color: #050608;
@@ -71,10 +72,14 @@ body.speaking-page .topbar { display: none; }
 .dinggao-stage-fallback {
   position: absolute;
   inset: 0;
-  background:
+  background-color: #050608;
+  background-image:
+    linear-gradient(180deg, rgba(5, 6, 8, 0.5), rgba(5, 6, 8, 0.72)),
     radial-gradient(ellipse 55% 45% at 72% 34%, rgba(126, 182, 232, 0.07), transparent 58%),
-    radial-gradient(ellipse 50% 40% at 18% 78%, rgba(58, 111, 191, 0.05), transparent 55%),
-    #050608;
+    url("/static/images/earth-globe.webp");
+  background-size: cover, cover, cover;
+  background-position: center, center, center 42%;
+  background-repeat: no-repeat;
 }
 
 .speaking-app,
@@ -99,7 +104,7 @@ body.speaking-page .topbar { display: none; }
   }
 }
 
-/* —— Glass panels (refraction from stage; no heavy backdrop-filter frost) —— */
+/* —— Liquid glass chrome (WebGL refracts Earth; CSS rim/fallback only) —— */
 .speaking-rail,
 .panel-card,
 .practice-shell,
@@ -109,13 +114,48 @@ body.speaking-page .topbar { display: none; }
 .scenario-scene-card,
 .cue-card,
 .chat-bubble {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-ambient), var(--shadow-cool);
+  background: rgba(12, 16, 24, 0.28);
+  border: 1px solid rgba(170, 210, 245, 0.18);
+  box-shadow:
+    var(--shadow-ambient),
+    var(--shadow-cool),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html.speaking-liquid-glass .speaking-rail,
+html.speaking-liquid-glass .panel-card,
+html.speaking-liquid-glass .practice-shell,
+html.speaking-liquid-glass .mode-chip,
+html.speaking-liquid-glass .timer-wrap,
+html.speaking-liquid-glass .side-card,
+html.speaking-liquid-glass .scenario-scene-card,
+html.speaking-liquid-glass .cue-card {
+  background: rgba(8, 12, 20, 0.06);
+  border-color: rgba(170, 210, 245, 0.26);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.22),
+    0 1px 0 rgba(170, 210, 245, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+}
+html.speaking-liquid-glass body.speaking-page .btn-start,
+html.speaking-liquid-glass body.speaking-page .btn.ok {
+  background: rgba(90, 143, 208, 0.18);
+}
+html.speaking-liquid-glass body.speaking-page .mode-pills label {
+  background: rgba(12, 16, 24, 0.1);
+}
+
+html.speaking-glass-fallback .speaking-rail,
+html.speaking-glass-fallback .panel-card,
+html.speaking-glass-fallback .practice-shell,
+html.speaking-glass-fallback .side-card {
+  background: rgba(14, 16, 22, 0.72);
 }
 
 .speaking-rail {
-  background: var(--rail);
+  background: rgba(10, 14, 20, 0.22);
   border-radius: 24px;
   padding: 20px 16px;
   display: flex;
@@ -124,11 +164,11 @@ body.speaking-page .topbar { display: none; }
   position: sticky;
   top: 16px;
   height: calc(100vh - 32px);
-  /* thin ice rim — scarce accent */
+  /* sticky rail: no transform animation (avoids containing-block traps) */
   box-shadow:
     var(--shadow-ambient),
     var(--shadow-cool),
-    inset 0 1px 0 rgba(170, 210, 245, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 @media (max-width: 900px) {
   .speaking-rail {
@@ -234,10 +274,11 @@ body.speaking-page .topbar { display: none; }
   border-top: 1px solid var(--line);
 }
 .rail-quiet {
-  color: var(--muted);
+  color: var(--muted-strong);
   text-decoration: none;
   font-size: 13px;
   padding: 4px 8px;
+  text-shadow: 0 0 14px rgba(5, 6, 8, 0.95), 0 1px 8px rgba(5, 6, 8, 0.85);
 }
 .rail-quiet:hover { color: var(--ink); }
 
@@ -287,7 +328,7 @@ body.speaking-page .topbar { display: none; }
   border-radius: 999px;
   font-size: 13px;
   color: var(--muted-strong);
-  background: rgba(14, 16, 20, 0.82);
+  background: rgba(12, 16, 24, 0.22);
   inset: auto;
 }
 .timer {
@@ -321,11 +362,11 @@ body.speaking-page .topbar { display: none; }
 .practice-shell {
   border-radius: var(--radius);
   padding: 28px 28px 24px;
-  background: rgba(14, 16, 20, 0.78);
+  background: rgba(10, 14, 22, 0.2);
   box-shadow:
     var(--shadow-ambient),
     var(--shadow-cool),
-    inset 0 1px 0 rgba(170, 210, 245, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 @media (max-width: 720px) {
   .panel-card,
@@ -400,11 +441,12 @@ body.speaking-page .mode-pills label {
   gap: 8px;
   padding: 9px 14px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(10, 12, 16, 0.88);
+  border: 1px solid rgba(170, 210, 245, 0.2);
+  background: rgba(12, 16, 24, 0.22);
   color: var(--muted-strong);
   cursor: pointer;
   font-size: 13px;
+  transform-origin: center center;
   transition:
     background 160ms var(--ease),
     border-color 160ms var(--ease),
@@ -417,10 +459,12 @@ body.speaking-page .mode-pills label:hover {
   transform: translateY(-1px);
 }
 body.speaking-page .mode-pills label.active {
-  background: rgba(126, 182, 232, 0.14);
-  border-color: rgba(126, 182, 232, 0.42);
+  background: rgba(126, 182, 232, 0.16);
+  border-color: rgba(126, 182, 232, 0.48);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(170, 210, 245, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(170, 210, 245, 0.12);
 }
 body.speaking-page .mode-pills input { accent-color: var(--accent-deep); }
 
@@ -455,19 +499,29 @@ body.speaking-page .btn.ghost:hover {
   background: rgba(255, 255, 255, 0.05);
   color: var(--ink);
 }
-/* Primary action — sole ice-blue focus */
+/* Primary action — tinted liquid glass (ice→cobalt), WebGL supplies refraction */
 body.speaking-page .btn-start,
 body.speaking-page .btn.ok {
-  background: linear-gradient(180deg, #8fc0ec 0%, #5a8fd0 55%, #3a6fbf 100%);
-  color: #061018;
-  border-color: rgba(170, 210, 245, 0.55);
+  background: rgba(90, 143, 208, 0.28);
+  color: #f2f7fc;
+  border-color: rgba(170, 210, 245, 0.45);
+  text-shadow: 0 1px 2px rgba(5, 6, 8, 0.55);
   box-shadow:
-    0 10px 28px rgba(58, 111, 191, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 10px 28px rgba(58, 111, 191, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  transform-origin: center center;
+  will-change: transform;
 }
 body.speaking-page .btn-start:hover,
 body.speaking-page .btn.ok:hover {
-  background: linear-gradient(180deg, #a6cef2 0%, #6a9cd8 55%, #4580c8 100%);
+  background: rgba(110, 160, 220, 0.34);
+}
+body.speaking-page .btn-start.is-glass-hot,
+body.speaking-page .btn.ok.is-glass-hot,
+body.speaking-page .mode-pills label.is-glass-hot,
+body.speaking-page .scenario-scene-card.is-glass-hot {
+  border-color: rgba(200, 230, 255, 0.55);
 }
 body.speaking-page .btn.sm { padding: 7px 12px; font-size: 13px; }
 body.speaking-page .btn-lg { padding: 11px 18px; }
@@ -503,14 +557,19 @@ body.speaking-page .banner.success {
 body.speaking-page .banner.info { margin-top: 0; margin-bottom: 12px; }
 
 .practice-shell { padding: 0; overflow: hidden; }
-.task-tabs {
+body.speaking-page .task-tabs {
   display: flex;
+  margin-bottom: 0;
+  border: none;
   border-bottom: 1px solid var(--line);
-  background: rgba(10, 12, 16, 0.88);
+  border-radius: 0;
+  overflow: hidden;
+  background: rgba(8, 12, 18, 0.32);
 }
-.task-tabs button {
+body.speaking-page .task-tabs button {
   flex: 1;
   border: none;
+  border-right: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
   padding: 14px 10px;
@@ -518,8 +577,11 @@ body.speaking-page .banner.info { margin-top: 0; margin-bottom: 12px; }
   font-size: 13px;
   font-weight: 600;
   cursor: default;
+  text-shadow: 0 0 12px rgba(5, 6, 8, 0.9);
 }
-.task-tabs button.active {
+body.speaking-page .task-tabs button:last-child { border-right: none; }
+body.speaking-page .task-tabs button.active {
+  background: rgba(126, 182, 232, 0.1);
   color: var(--ink);
   box-shadow: inset 0 -2px 0 var(--accent);
 }
@@ -547,7 +609,7 @@ body.speaking-page .banner.info { margin-top: 0; margin-bottom: 12px; }
 .speak-side,
 .scenario-side {
   padding: 16px;
-  background: rgba(10, 12, 16, 0.72);
+  background: rgba(8, 12, 18, 0.18);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -629,7 +691,7 @@ body.speaking-page .banner.info { margin-top: 0; margin-bottom: 12px; }
   gap: 12px;
   padding: 14px 16px;
   border-top: 1px solid var(--line);
-  background: rgba(10, 12, 16, 0.88);
+  background: rgba(8, 12, 18, 0.2);
 }
 .speak-nav { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .rec-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -643,11 +705,11 @@ body.speaking-page .banner.info { margin-top: 0; margin-bottom: 12px; }
 .side-card {
   padding: 14px;
   border-radius: 16px;
-  background: rgba(16, 18, 22, 0.88);
+  background: rgba(12, 16, 24, 0.2);
   font-size: 14px;
   box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.35),
-    0 1px 0 rgba(170, 210, 245, 0.06);
+    0 10px 28px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 .side-card-title {
   font-weight: 650;
@@ -693,10 +755,12 @@ body.speaking-page .banner.info { margin-top: 0; margin-bottom: 12px; }
   text-align: left;
   padding: 16px;
   border-radius: 18px;
-  background: rgba(10, 12, 16, 0.88);
+  background: rgba(12, 16, 24, 0.2);
   color: var(--ink);
   cursor: pointer;
   font: inherit;
+  transform-origin: center center;
+  border: 1px solid rgba(170, 210, 245, 0.16);
   transition:
     background 160ms var(--ease),
     border-color 160ms var(--ease),
@@ -874,3 +938,30 @@ body.speaking-page h2 {
     transition: none;
   }
 }
+
+
+/* Liquid-glass mobile: stacked rail, full-width primary */
+@media (max-width: 390px) {
+  body.speaking-page .start-actions .btn-start {
+    width: 100%;
+  }
+  body.speaking-page .actions.start-actions {
+    flex-direction: column;
+  }
+  body.speaking-page .actions.start-actions .btn {
+    width: 100%;
+  }
+}
+
+html.speaking-liquid-glass body.speaking-page .btn,
+html.speaking-liquid-glass body.speaking-page .mode-pills label,
+html.speaking-liquid-glass body.speaking-page .scenario-scene-card {
+  /* spring swell applied via JS transform; keep transition soft */
+  transition:
+    background 160ms var(--ease),
+    border-color 160ms var(--ease),
+    color 160ms var(--ease),
+    box-shadow 200ms var(--ease),
+    transform 280ms var(--ease-spring);
+}
+

@@ -337,8 +337,14 @@ class SpeakingHintAndScenarioTests(unittest.TestCase):
         self.assertNotIn("nebula", html.lower())
         self.assertIn("dinggaoStage", html)
         self.assertIn("dinggao-stage.js", html)
+        self.assertIn("earth-globe.webp", html)
+        self.assertIn("has-earth-backdrop", html)
+        self.assertIn("liquid-glass", html)
+        self.assertIn("data-earth", html)
         self.assertNotIn("jupiter", html.lower())
         self.assertNotIn("nebula-orion", html.lower())
+        self.assertNotIn("mars-globe", html.lower())
+        self.assertNotIn("moon-farside", html.lower())
 
 
 if __name__ == "__main__":

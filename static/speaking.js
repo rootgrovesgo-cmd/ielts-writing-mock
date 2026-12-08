@@ -689,7 +689,7 @@
     selectedSceneId = "";
     if (el.btnScenarioStart) el.btnScenarioStart.disabled = true;
     el.scenarioSceneGrid.innerHTML = scenes.map((s) => `
-      <button type="button" class="scenario-scene-card" data-scene-id="${escapeHtml(s.id)}">
+      <button type="button" class="scenario-scene-card liquid-glass" data-scene-id="${escapeHtml(s.id)}">
         <h3>${escapeHtml(s.title)}</h3>
         <p class="scene-zh">${escapeHtml(s.title_zh || "")}</p>
         <p class="scene-meta">${escapeHtml(s.partner_name || "")} · ${escapeHtml(s.partner_role || "")}</p>
@@ -1050,7 +1050,9 @@
   try {
     const stageHost = document.getElementById("dinggaoStage");
     if (stageHost && typeof window.mountDinggaoStage === "function") {
-      window.mountDinggaoStage(stageHost);
+      window.mountDinggaoStage(stageHost, {
+        earthUrl: stageHost.getAttribute("data-earth") || "/static/images/earth-globe.webp",
+      });
     }
   } catch (_) { /* keep practice usable if stage fails */ }
 

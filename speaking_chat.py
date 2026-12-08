@@ -32,6 +32,33 @@ def load_scenarios(path: Path | None = None) -> dict:
     return data
 
 
+def tip_en(item: Any) -> str:
+    """Extract English text from a tip string or {en, zh} object."""
+    if isinstance(item, dict):
+        return str(item.get("en") or item.get("text") or "").strip()
+    return str(item or "").strip()
+
+
+def tip_zh(item: Any) -> str:
+    if isinstance(item, dict):
+        return str(item.get("zh") or "").strip()
+    return ""
+
+
+def normalize_tips(items: list | None) -> list[dict]:
+    out = []
+    for item in items or []:
+        en = tip_en(item)
+        if not en:
+            continue
+        out.append({"en": en, "zh": tip_zh(item)})
+    return out
+
+
+def tip_en_list(items: list | None) -> list[str]:
+    return [t["en"] for t in normalize_tips(items)]
+
+
 def list_scene_summaries(data: dict | None = None) -> list[dict]:
     data = data or load_scenarios()
     types = {t["id"]: t for t in data.get("types") or []}
@@ -50,9 +77,9 @@ def list_scene_summaries(data: dict | None = None) -> list[dict]:
                 "partner_role": scene.get("partner_role"),
                 "setting": scene.get("setting"),
                 "blurb": t.get("blurb") or "",
-                "objects": list(scene.get("objects") or []),
-                "slang": list(scene.get("slang") or []),
-                "expressions": list(scene.get("expressions") or []),
+                "objects": normalize_tips(scene.get("objects")),
+                "slang": normalize_tips(scene.get("slang")),
+                "expressions": normalize_tips(scene.get("expressions")),
             }
         )
     return out
@@ -76,9 +103,9 @@ def public_scene(scene: dict) -> dict:
         "partner_role": scene.get("partner_role"),
         "setting": scene.get("setting"),
         "opener": scene.get("opener"),
-        "objects": list(scene.get("objects") or []),
-        "slang": list(scene.get("slang") or []),
-        "expressions": list(scene.get("expressions") or []),
+        "objects": normalize_tips(scene.get("objects")),
+        "slang": normalize_tips(scene.get("slang")),
+        "expressions": normalize_tips(scene.get("expressions")),
         "prompts": list(scene.get("prompts") or []),
     }
 
@@ -100,7 +127,6 @@ def _clip_phrase(text: str, limit: int = 72) -> str:
 
 def _student_snippet(message: str) -> str:
     cleaned = re.sub(r"\s+", " ", (message or "").strip())
-    # Prefer a short clause the partner can echo.
     for sep in (". ", "? ", "! ", "; ", ", "):
         if sep in cleaned:
             cleaned = cleaned.split(sep, 1)[0]
@@ -112,7 +138,7 @@ def _mentioned_objects(message: str, objects: list[str]) -> list[str]:
     low = (message or "").lower()
     found = []
     for obj in objects:
-        if obj.lower() in low:
+        if obj and obj.lower() in low:
             found.append(obj)
     return found
 
@@ -150,11 +176,10 @@ def _agree_soft(message: str) -> bool:
 
 
 def _rule_reply(scene: dict, history: list[dict], message: str) -> str:
-    role = scene.get("partner_name") or "Partner"
-    objects = list(scene.get("objects") or [])
+    objects = tip_en_list(scene.get("objects"))
     followups = list(scene.get("followups") or [])
-    expressions = list(scene.get("expressions") or [])
-    slang = list(scene.get("slang") or [])
+    expressions = tip_en_list(scene.get("expressions"))
+    slang = tip_en_list(scene.get("slang"))
     scene_type = scene.get("type") or "daily"
     turn = sum(1 for h in history if h.get("role") == "student")
     snippet = _student_snippet(message)
@@ -207,7 +232,6 @@ def _rule_reply(scene: dict, history: list[dict], message: str) -> str:
         if slang and turn % 3 == 2:
             bits.append(f"A natural phrase here: “{slang[turn % len(slang)]}”.")
 
-    # Keep partner concise.
     reply = " ".join(bits)
     reply = re.sub(r"\s+", " ", reply).strip()
     if len(reply) > 420:
@@ -223,7 +247,7 @@ def _optional_api_reply(scene: dict, history: list[dict], message: str) -> str |
     model = (os.environ.get("SPEAKING_CHAT_MODEL") or "gpt-4o-mini").strip()
     system = (
         f"You are {scene.get('partner_name')}, a {scene.get('partner_role')} in this IELTS speaking practice scene: "
-        f"{scene.get('setting')}. Stay in character, reply in natural English (2–4 short sentences), "
+        f"{scene.get('setting')}. Stay in character, reply in natural British English (2–4 short sentences), "
         "refer to what the student just said, ask one follow-up, and gently encourage scene vocabulary. "
         "Do not give band scores or model answers."
     )
@@ -271,7 +295,7 @@ def continue_conversation(scene_id: str, history: list[dict] | None, message: st
         return {"ok": False, "error": "未找到该情景"}
     text = (message or "").strip()
     if not text:
-        return {"ok": False, "error": "请先输入你想说的英文"}
+        return {"ok": False, "error": "请先用语音说一句英文"}
     if len(text) > 1200:
         return {"ok": False, "error": "单条消息过长，请缩短后再试"}
 

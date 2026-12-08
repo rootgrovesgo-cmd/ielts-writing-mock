@@ -9,36 +9,9 @@
   <!-- Earth backdrop: NASA Apollo 17 Blue Marble (public domain) -->
   <link rel="preload" as="image" href="{{ url_for('static', filename='images/earth-globe.webp') }}" />
 </head>
-<body class="speaking-page">
+<body class="speaking-page fathom-veil">
   <div class="dinggao-stage has-earth-backdrop" id="dinggaoStage" data-earth="{{ url_for('static', filename='images/earth-globe.webp') }}" aria-hidden="true"></div>
   <div class="speaking-app">
-    <aside class="speaking-rail liquid-glass" aria-label="Speaking navigation">
-      <a class="rail-brand" href="/">
-        <span class="rail-mark" aria-hidden="true"></span>
-        <span class="rail-brand-text">
-          <strong>Rosette</strong>
-          <span>Speaking</span>
-        </span>
-      </a>
-
-      <nav class="rail-nav">
-        <p class="rail-section">Practice</p>
-        <button type="button" class="rail-link is-active" data-track="bank" id="railBank">
-          <span>口语题库练习</span>
-          <span class="rail-meta">Part 1–3</span>
-        </button>
-        <button type="button" class="rail-link" data-track="scenario" id="railScenario">
-          <span>口语情景对话</span>
-          <span class="rail-meta">互动练习</span>
-        </button>
-      </nav>
-
-      <div class="rail-foot">
-        <a class="rail-quiet" href="/">返回首页</a>
-        <a class="rail-quiet" href="/admin">Teacher</a>
-      </div>
-    </aside>
-
     <div class="speaking-main">
       <header class="speaking-top">
         <div class="speaking-top-copy">
@@ -55,7 +28,7 @@
       </header>
 
       <div class="speaking-content">
-        <section id="setupPanel" class="panel-card liquid-glass">
+        <section id="setupPanel" class="panel-card liquid-glass veil-panel">
           <p class="muted lead" id="setupLead">填写姓名和邀请码后开始练习。可进行完整 Part 1–3，也可只练 Part 1 或 Part 3。这是练习，不是计分考试，结束后不会给出分数或答案。</p>
 
           <div class="setup-grid">
@@ -95,18 +68,18 @@
 
           <div id="scenarioIntro" class="setup-block hidden">
             <div class="section-label">情景对话</div>
-            <p class="muted">与练习伙伴用英文自由聊天。可选日常生活、科研、对谈三类情景；侧栏会给出场景相关俚语与表达。</p>
+            <p class="muted">与练习伙伴用英文自由聊天。按住中心语音球说话；场景俚语与表达点击后再展开。</p>
           </div>
 
           <div id="setupError" class="banner error hidden"></div>
 
           <div class="actions start-actions">
-            <button type="button" id="btnStart" class="btn btn-start liquid-glass">开始练习</button>
+            <button type="button" id="btnStart" class="btn btn-start liquid-glass capsule-cta">开始练习</button>
           </div>
           <p class="hint setup-footnote" id="setupFootnote">计时参照正式口语考试：Part 1 约 4–5 分钟，Part 2 准备 1 分钟、陈述 2 分钟，Part 3 约 4–5 分钟。单项练习只计时该部分。题目来自 2026 年 9–12 月公开回忆题库，并非官方材料。</p>
         </section>
 
-        <section id="pickPanel" class="panel-card liquid-glass hidden">
+        <section id="pickPanel" class="panel-card liquid-glass veil-panel hidden">
           <h2 id="pickTitle">选择 Part 2 话题</h2>
           <p class="muted lead" id="pickLead">选定话题后，会配上相应的 Part 3 讨论题，并从本季 Part 1 题库抽题。</p>
           <label class="field" id="topicField">
@@ -114,11 +87,11 @@
             <select id="topicSelect"></select>
           </label>
           <div class="actions start-actions">
-            <button type="button" id="btnBegin" class="btn btn-start liquid-glass">开始 Part 1</button>
+            <button type="button" id="btnBegin" class="btn btn-start liquid-glass capsule-cta">开始 Part 1</button>
           </div>
         </section>
 
-        <section id="scenarioPickPanel" class="panel-card liquid-glass hidden">
+        <section id="scenarioPickPanel" class="panel-card liquid-glass veil-panel hidden">
           <h2>选择情景</h2>
           <p class="muted lead">选择一类情景后进入自由聊天。伙伴会用英文回应，并追问你刚才说的内容。</p>
           <div class="mode-pills" id="scenarioTypePills">
@@ -129,11 +102,11 @@
           <div id="scenarioSceneGrid" class="scenario-scene-grid"></div>
           <div class="actions start-actions">
             <button type="button" id="btnScenarioBack" class="btn ghost">返回</button>
-            <button type="button" id="btnScenarioStart" class="btn btn-start liquid-glass" disabled>开始对话</button>
+            <button type="button" id="btnScenarioStart" class="btn btn-start liquid-glass capsule-cta" disabled>开始对话</button>
           </div>
         </section>
 
-        <section id="practicePanel" class="practice-shell liquid-glass hidden">
+        <section id="practicePanel" class="practice-shell liquid-glass veil-panel hidden">
           <div id="statusBanner" class="banner info hidden"></div>
           <div class="task-tabs" id="partTabs" role="tablist">
             <button type="button" data-part="1" class="active" id="tab1" disabled>Part 1 · Interview</button>
@@ -150,7 +123,7 @@
             <div class="speak-side">
               <div class="side-card liquid-glass" id="hintCard">
                 <div class="side-card-title">话题提示</div>
-                <p class="hint">俚语与常用表达，帮助你说得更自然——不是范文。</p>
+                <p class="hint">点击词条展开中英对照——不是范文。</p>
                 <div id="hintPanel" class="hint-panel">
                   <p class="muted">开始答题后显示本话题提示。</p>
                 </div>
@@ -171,29 +144,49 @@
             <button type="button" id="btnQuit" class="btn ghost">退出</button>
             <div class="speak-nav">
               <button type="button" id="btnSkipPart" class="btn ghost hidden">进入下一部分</button>
-              <button type="button" id="btnNext" class="btn ok btn-lg liquid-glass">Next</button>
+              <button type="button" id="btnNext" class="btn ok btn-lg liquid-glass capsule-cta">Next</button>
             </div>
           </div>
         </section>
 
-        <section id="scenarioPanel" class="practice-shell scenario-shell liquid-glass hidden">
-          <div class="scenario-stage">
+        <section id="scenarioPanel" class="practice-shell scenario-shell liquid-glass veil-panel hidden">
+          <div class="scenario-stage scenario-stage-fluid">
             <div class="scenario-main">
-              <div class="cd-part-label" id="scenarioStageLabel">Scenario</div>
-              <p class="cd-hint" id="scenarioSetting"></p>
+              <div class="scenario-head">
+                <div class="cd-part-label" id="scenarioStageLabel">Scenario</div>
+                <p class="cd-hint" id="scenarioSetting"></p>
+              </div>
               <div id="chatLog" class="chat-log" aria-live="polite"></div>
-              <form id="chatForm" class="chat-compose">
+
+              <div class="voice-stage" id="voiceStage">
+                <canvas id="voiceOrbCanvas" class="voice-orb-canvas" width="360" height="360" aria-hidden="true"></canvas>
+                <button type="button" id="btnHoldTalk" class="voice-orb-hit" aria-label="按住说话">
+                  <span class="voice-orb-core" id="voiceOrbCore"></span>
+                  <span class="voice-orb-label" id="voiceOrbLabel">按住说话</span>
+                </button>
+                <p class="voice-status" id="voiceStatus">松开后发送给练习伙伴 · 英式口语练习</p>
+                <p class="voice-fallback muted hidden" id="voiceFallback"></p>
+              </div>
+
+              <!-- hidden bridge for speech → chat API -->
+              <form id="chatForm" class="sr-only" aria-hidden="true">
                 <label class="sr-only" for="chatInput">Your reply in English</label>
-                <textarea id="chatInput" rows="2" maxlength="1200" placeholder="用英文回复练习伙伴…"></textarea>
-                <button type="submit" id="btnChatSend" class="btn btn-start liquid-glass">发送</button>
+                <textarea id="chatInput" rows="2" maxlength="1200"></textarea>
+                <button type="submit" id="btnChatSend">发送</button>
               </form>
             </div>
-            <aside class="scenario-side">
-              <div class="side-card liquid-glass">
+
+            <aside class="scenario-side scenario-side-float">
+              <div class="hint-dock" id="hintDock">
+                <button type="button" class="hint-dock-chip" data-sheet="expressions">场景表达</button>
+                <button type="button" class="hint-dock-chip" data-sheet="slang">俚语</button>
+                <button type="button" class="hint-dock-chip" data-sheet="objects" id="objectsDockChip">常见物品</button>
+              </div>
+              <div class="side-card liquid-glass hidden" id="scenarioHintCardLegacy" aria-hidden="true">
                 <div class="side-card-title">场景表达</div>
                 <div id="scenarioHintPanel" class="hint-panel"></div>
               </div>
-              <div class="side-card liquid-glass" id="scenarioObjectCard">
+              <div class="side-card liquid-glass hidden" id="scenarioObjectCard" aria-hidden="true">
                 <div class="side-card-title">常见物品</div>
                 <div id="scenarioObjectPanel" class="hint-panel"></div>
               </div>
@@ -205,19 +198,47 @@
           </div>
         </section>
 
-        <section id="donePanel" class="panel-card liquid-glass done-card hidden">
+        <section id="donePanel" class="panel-card liquid-glass veil-panel done-card hidden">
           <div class="done-icon" aria-hidden="true">✓</div>
           <h2>练习结束</h2>
           <div class="banner success" id="doneBanner">You have finished this Part 1–3 practice session. No score is given for speaking practice.</div>
           <p class="muted done-note">可以再练一套，或返回首页。</p>
           <div class="actions done-actions">
-            <button type="button" id="btnAgain" class="btn btn-start liquid-glass">再练一套</button>
+            <button type="button" id="btnAgain" class="btn btn-start liquid-glass capsule-cta">再练一套</button>
             <a class="btn ghost" href="/">返回首页</a>
           </div>
         </section>
       </div>
     </div>
+
+    <nav class="speaking-dock" aria-label="Speaking navigation">
+      <button type="button" class="dock-link is-active" data-track="bank" id="railBank">
+        <span class="dock-ico" aria-hidden="true"></span>
+        <span>口语题库</span>
+      </button>
+      <button type="button" class="dock-link" data-track="scenario" id="railScenario">
+        <span class="dock-ico dock-ico-chat" aria-hidden="true"></span>
+        <span>口语情景对话</span>
+      </button>
+      <a class="dock-link dock-quiet" href="/">首页</a>
+      <a class="dock-link dock-quiet" href="/admin">Teacher</a>
+    </nav>
   </div>
+
+  <div id="hintSheet" class="hint-sheet" aria-hidden="true">
+    <div class="hint-sheet-backdrop" id="hintSheetBackdrop"></div>
+    <div class="hint-sheet-panel liquid-glass" role="dialog" aria-modal="true" aria-labelledby="hintSheetTitle">
+      <div class="hint-sheet-grab" aria-hidden="true"></div>
+      <div class="hint-sheet-head">
+        <p class="hint-kicker" id="hintSheetKicker">Hints</p>
+        <h3 id="hintSheetTitle">场景表达</h3>
+        <button type="button" class="hint-sheet-close" id="hintSheetClose" aria-label="关闭">关闭</button>
+      </div>
+      <div id="hintSheetBody" class="hint-sheet-body"></div>
+    </div>
+  </div>
+
+  <div class="listening-aurora" id="listeningAurora" aria-hidden="true"></div>
 
   <footer class="site-footer speaking-footer">
     <span>Rosette Exclusive Mock Exam</span>

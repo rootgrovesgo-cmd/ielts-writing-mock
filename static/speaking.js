@@ -64,6 +64,19 @@
     scenarioObjectPanel: document.getElementById("scenarioObjectPanel"),
     btnScenarioQuit: document.getElementById("btnScenarioQuit"),
     btnScenarioRestart: document.getElementById("btnScenarioRestart"),
+    btnHoldTalk: document.getElementById("btnHoldTalk"),
+    voiceOrbLabel: document.getElementById("voiceOrbLabel"),
+    voiceStatus: document.getElementById("voiceStatus"),
+    voiceFallback: document.getElementById("voiceFallback"),
+    voiceOrbCanvas: document.getElementById("voiceOrbCanvas"),
+    listeningAurora: document.getElementById("listeningAurora"),
+    hintSheet: document.getElementById("hintSheet"),
+    hintSheetBackdrop: document.getElementById("hintSheetBackdrop"),
+    hintSheetClose: document.getElementById("hintSheetClose"),
+    hintSheetTitle: document.getElementById("hintSheetTitle"),
+    hintSheetKicker: document.getElementById("hintSheetKicker"),
+    hintSheetBody: document.getElementById("hintSheetBody"),
+    objectsDockChip: document.getElementById("objectsDockChip"),
   };
 
   let bank = null;
@@ -71,6 +84,18 @@
   let selectedSceneId = "";
   let chatHistory = [];
   let chatScene = null;
+  let scenarioTips = { expressions: [], slang: [], objects: [] };
+  let voice = {
+    recognition: null,
+    holding: false,
+    supported: false,
+    interim: "",
+    finalText: "",
+    sending: false,
+    raf: 0,
+    energy: 0,
+    phase: 0,
+  };
   let tickId = null;
   let remaining = 0;
   let timerKind = "";
@@ -321,21 +346,83 @@
 
   let session = null;
 
+  function asTip(item) {
+    if (item && typeof item === "object") {
+      return { en: String(item.en || item.text || "").trim(), zh: String(item.zh || "").trim() };
+    }
+    const en = String(item || "").trim();
+    return { en, zh: "" };
+  }
+
+  function tipButton(tip, idx) {
+    const t = asTip(tip);
+    if (!t.en) return "";
+    const zh = t.zh
+      ? `<span class="tip-zh">${escapeHtml(t.zh)}</span>`
+      : `<span class="tip-zh tip-peek">英式表达 · 点击展开释义</span>`;
+    return `<button type="button" class="tip-chip" data-tip-idx="${idx}" aria-expanded="false">
+      <span class="tip-en">${escapeHtml(t.en)}</span>${zh}
+    </button>`;
+  }
+
+  function renderRevealTips(items, emptyMsg) {
+    const list = (items || []).map(asTip).filter((t) => t.en);
+    if (!list.length) return `<p class="muted">${escapeHtml(emptyMsg || "暂无提示。")}</p>`;
+    return `<div class="hint-list">${list.map((t, i) => tipButton(t, i)).join("")}</div>`;
+  }
+
+  function bindTipReveals(root) {
+    if (!root) return;
+    root.querySelectorAll(".tip-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const open = btn.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
+  }
+
   function renderHintLists(slang, expressions) {
-    const slangItems = (slang || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("");
-    const exprItems = (expressions || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("");
-    if (!slangItems && !exprItems) {
+    const slangBlock = (slang || []).length
+      ? `<p class="hint-kicker">Slang / natural</p>${renderRevealTips(slang)}`
+      : "";
+    const exprBlock = (expressions || []).length
+      ? `<p class="hint-kicker">Useful expressions</p>${renderRevealTips(expressions)}`
+      : "";
+    if (!slangBlock && !exprBlock) {
       return `<p class="muted">暂无本话题提示。</p>`;
     }
-    return `
-      ${slangItems ? `<p class="hint-kicker">Slang / natural</p><ul class="hint-list">${slangItems}</ul>` : ""}
-      ${exprItems ? `<p class="hint-kicker">Useful expressions</p><ul class="hint-list">${exprItems}</ul>` : ""}
-    `;
+    return `${slangBlock}${exprBlock}`;
   }
 
   function updateBankHints(slang, expressions) {
     if (!el.hintPanel) return;
     el.hintPanel.innerHTML = renderHintLists(slang, expressions);
+    bindTipReveals(el.hintPanel);
+  }
+
+  function openHintSheet(kind) {
+    if (!el.hintSheet) return;
+    const titles = {
+      expressions: { kicker: "Scene language", title: "场景表达" },
+      slang: { kicker: "Natural British", title: "俚语" },
+      objects: { kicker: "Real-life props", title: "常见物品" },
+    };
+    const meta = titles[kind] || titles.expressions;
+    const items = scenarioTips[kind] || [];
+    if (el.hintSheetKicker) el.hintSheetKicker.textContent = meta.kicker;
+    if (el.hintSheetTitle) el.hintSheetTitle.textContent = meta.title;
+    if (el.hintSheetBody) {
+      el.hintSheetBody.innerHTML = renderRevealTips(items, "这个情景暂无此项。");
+      bindTipReveals(el.hintSheetBody);
+    }
+    el.hintSheet.classList.add("is-open", "is-half");
+    el.hintSheet.setAttribute("aria-hidden", "false");
+  }
+
+  function closeHintSheet() {
+    if (!el.hintSheet) return;
+    el.hintSheet.classList.remove("is-open", "is-half");
+    el.hintSheet.setAttribute("aria-hidden", "true");
   }
 
   function setTabs(part) {
@@ -718,17 +805,23 @@
   }
 
   function renderScenarioHints(scene) {
+    scenarioTips = {
+      expressions: scene.expressions || [],
+      slang: scene.slang || [],
+      objects: scene.objects || [],
+    };
+    if (el.objectsDockChip) {
+      el.objectsDockChip.classList.toggle("hidden", !(scenarioTips.objects || []).length);
+    }
+    // keep legacy panels filled but hidden (tests / fallback)
     if (el.scenarioHintPanel) {
       el.scenarioHintPanel.innerHTML = renderHintLists(scene.slang, scene.expressions);
+      bindTipReveals(el.scenarioHintPanel);
     }
-    const objects = scene.objects || [];
-    if (el.scenarioObjectCard) {
-      el.scenarioObjectCard.classList.toggle("hidden", !objects.length);
-    }
+    if (el.scenarioObjectCard) el.scenarioObjectCard.classList.add("hidden");
     if (el.scenarioObjectPanel) {
-      el.scenarioObjectPanel.innerHTML = objects.length
-        ? `<div class="object-chips">${objects.map((o) => `<span>${escapeHtml(o)}</span>`).join("")}</div>`
-        : "";
+      el.scenarioObjectPanel.innerHTML = renderRevealTips(scene.objects || []);
+      bindTipReveals(el.scenarioObjectPanel);
     }
   }
 
@@ -760,10 +853,10 @@
       el.scenarioSetting.textContent = chatScene.setting || "";
       renderScenarioHints(chatScene);
       renderChatLog();
-      if (el.chatInput) {
-        el.chatInput.value = "";
-        el.chatInput.focus();
-      }
+      if (el.chatInput) el.chatInput.value = "";
+      setupVoiceInput();
+      setVoiceStatus("按住中心光球说话 · 松开发送");
+      startVoiceOrb();
     } catch (err) {
       console.error(err);
       showSetupError("无法开始对话，请重试。");
@@ -772,12 +865,14 @@
     }
   }
 
-  async function sendChat(event) {
+  async function sendChat(event, overrideMessage) {
     if (event) event.preventDefault();
-    if (!chatScene) return;
-    const message = (el.chatInput.value || "").trim();
+    if (!chatScene || voice.sending) return;
+    const message = String(overrideMessage != null ? overrideMessage : (el.chatInput && el.chatInput.value) || "").trim();
     if (!message) return;
-    el.btnChatSend.disabled = true;
+    voice.sending = true;
+    if (el.btnChatSend) el.btnChatSend.disabled = true;
+    setVoiceStatus("练习伙伴正在回应…");
     try {
       const res = await fetch("/api/speaking/chat", {
         method: "POST",
@@ -792,19 +887,186 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
         showBanner(data.error || "发送失败，请重试。", "error");
+        setVoiceStatus("发送失败，按住再试一次");
         return;
       }
       chatHistory = data.history || [];
       chatScene = data.scene || chatScene;
       renderChatLog();
-      el.chatInput.value = "";
-      el.chatInput.focus();
+      if (el.chatInput) el.chatInput.value = "";
+      setVoiceStatus("按住中心光球说话 · 松开发送");
     } catch (err) {
       console.error(err);
       showBanner("发送失败，请检查网络。", "error");
+      setVoiceStatus("网络异常，请重试");
     } finally {
-      el.btnChatSend.disabled = false;
+      voice.sending = false;
+      if (el.btnChatSend) el.btnChatSend.disabled = false;
     }
+  }
+
+  function setVoiceStatus(text) {
+    if (el.voiceStatus) el.voiceStatus.textContent = text;
+  }
+
+  function setListeningChrome(on) {
+    if (el.btnHoldTalk) el.btnHoldTalk.classList.toggle("is-listening", !!on);
+    if (el.btnHoldTalk) el.btnHoldTalk.classList.toggle("is-holding", !!on);
+    if (el.listeningAurora) el.listeningAurora.classList.toggle("is-on", !!on);
+    voice.energy = on ? 0.85 : 0.18;
+  }
+
+  function setupVoiceInput() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      voice.supported = false;
+      if (el.voiceFallback) {
+        el.voiceFallback.textContent = "当前浏览器不支持语音识别（建议 Chrome / Edge）。可改用桌面 Chrome 按住说话。";
+        el.voiceFallback.classList.remove("hidden");
+      }
+      if (el.voiceOrbLabel) el.voiceOrbLabel.textContent = "不可用";
+      setVoiceStatus("语音识别不可用");
+      return;
+    }
+    voice.supported = true;
+    if (el.voiceFallback) el.voiceFallback.classList.add("hidden");
+    if (voice.recognition) {
+      try { voice.recognition.abort(); } catch (e) { /* ignore */ }
+    }
+    const recogs = new SR();
+    recogs.lang = "en-GB";
+    recogs.interimResults = true;
+    recogs.continuous = true;
+    recogs.onresult = (ev) => {
+      let interim = "";
+      let finalText = voice.finalText || "";
+      for (let i = ev.resultIndex; i < ev.results.length; i += 1) {
+        const piece = ev.results[i][0].transcript;
+        if (ev.results[i].isFinal) finalText = `${finalText} ${piece}`.trim();
+        else interim += piece;
+      }
+      voice.finalText = finalText;
+      voice.interim = interim;
+      const live = `${finalText} ${interim}`.trim();
+      if (live) setVoiceStatus(live);
+      voice.energy = Math.min(1, 0.45 + live.length * 0.02);
+    };
+    recogs.onerror = (ev) => {
+      if (ev.error === "not-allowed") {
+        setVoiceStatus("请允许麦克风权限后重试");
+        if (el.voiceFallback) {
+          el.voiceFallback.textContent = "浏览器拦截了麦克风。请在地址栏允许麦克风后刷新。";
+          el.voiceFallback.classList.remove("hidden");
+        }
+      }
+    };
+    recogs.onend = () => {
+      if (voice.holding) {
+        try { recogs.start(); } catch (e) { /* ignore */ }
+      }
+    };
+    voice.recognition = recogs;
+  }
+
+  function beginHoldTalk(ev) {
+    if (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+    if (!chatScene || voice.sending) return;
+    if (!voice.supported) {
+      setupVoiceInput();
+      if (!voice.supported) return;
+    }
+    voice.holding = true;
+    voice.finalText = "";
+    voice.interim = "";
+    setListeningChrome(true);
+    if (el.voiceOrbLabel) el.voiceOrbLabel.textContent = "松开发送";
+    setVoiceStatus("正在听你说…");
+    try {
+      voice.recognition.start();
+    } catch (e) {
+      /* already started */
+    }
+  }
+
+  async function endHoldTalk(ev) {
+    if (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+    if (!voice.holding) return;
+    voice.holding = false;
+    setListeningChrome(false);
+    if (el.voiceOrbLabel) el.voiceOrbLabel.textContent = "按住说话";
+    try {
+      voice.recognition && voice.recognition.stop();
+    } catch (e) { /* ignore */ }
+    const message = `${voice.finalText || ""} ${voice.interim || ""}`.trim();
+    voice.finalText = "";
+    voice.interim = "";
+    if (!message) {
+      setVoiceStatus("没听清，请按住再试一次");
+      return;
+    }
+    if (el.chatInput) el.chatInput.value = message;
+    await sendChat(null, message);
+  }
+
+  function startVoiceOrb() {
+    const canvas = el.voiceOrbCanvas;
+    if (!canvas || voice.raf) return;
+    const ctx = canvas.getContext("2d");
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const paint = (ts) => {
+      voice.phase = (ts || 0) * 0.001;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth || 360;
+      const h = canvas.clientHeight || 280;
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const cx = w * 0.5;
+      const cy = h * 0.46;
+      const energy = voice.energy || 0.2;
+      const breath = 0.5 + 0.5 * Math.sin(voice.phase * 2.2);
+      const R = 54 + energy * 18 + breath * 4;
+      // soft ice→cobalt bloom (no purple)
+      const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, R * 2.4);
+      g.addColorStop(0, `rgba(215,240,255,${0.22 + energy * 0.25})`);
+      g.addColorStop(0.45, `rgba(126,182,232,${0.14 + energy * 0.18})`);
+      g.addColorStop(1, "rgba(58,111,191,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 2.4, 0, Math.PI * 2);
+      ctx.fill();
+      const n = reduce ? 24 : 72;
+      for (let i = 0; i < n; i += 1) {
+        const a = (i / n) * Math.PI * 2 + voice.phase * (0.7 + (i % 5) * 0.03);
+        const wobble = Math.sin(voice.phase * 3 + i) * (4 + energy * 10);
+        const rr = R + wobble;
+        const x = cx + Math.cos(a) * rr;
+        const y = cy + Math.sin(a) * rr * 0.92;
+        const alpha = 0.25 + energy * 0.45;
+        ctx.fillStyle = i % 3 === 0
+          ? `rgba(215,240,255,${alpha})`
+          : `rgba(126,182,232,${alpha * 0.85})`;
+        ctx.beginPath();
+        ctx.arc(x, y, i % 4 === 0 ? 2.2 : 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      voice.raf = requestAnimationFrame(paint);
+    };
+    voice.raf = requestAnimationFrame(paint);
+  }
+
+  function stopVoiceOrb() {
+    if (voice.raf) cancelAnimationFrame(voice.raf);
+    voice.raf = 0;
   }
 
   async function startPractice() {
@@ -897,6 +1159,10 @@
   }
 
   function resetToSetup() {
+    voice.holding = false;
+    setListeningChrome(false);
+    stopVoiceOrb();
+    closeHintSheet();
     stopTimer();
     stopRecording(true);
     session = null;
@@ -983,6 +1249,11 @@
   }
 
   function finishScenario() {
+    voice.holding = false;
+    setListeningChrome(false);
+    stopVoiceOrb();
+    closeHintSheet();
+    try { voice.recognition && voice.recognition.abort(); } catch (e) { /* ignore */ }
     stopTimer();
     hide(el.timerWrap);
     hide(el.scenarioPanel);
@@ -1037,6 +1308,22 @@
   });
   el.btnScenarioStart?.addEventListener("click", openScenarioChat);
   el.chatForm?.addEventListener("submit", sendChat);
+  document.querySelectorAll(".hint-dock-chip").forEach((chip) => {
+    chip.addEventListener("click", () => openHintSheet(chip.getAttribute("data-sheet") || "expressions"));
+  });
+  el.hintSheetBackdrop?.addEventListener("click", closeHintSheet);
+  el.hintSheetClose?.addEventListener("click", closeHintSheet);
+  if (el.btnHoldTalk) {
+    const start = (ev) => beginHoldTalk(ev);
+    const end = (ev) => endHoldTalk(ev);
+    el.btnHoldTalk.addEventListener("pointerdown", start);
+    el.btnHoldTalk.addEventListener("pointerup", end);
+    el.btnHoldTalk.addEventListener("pointercancel", end);
+    el.btnHoldTalk.addEventListener("pointerleave", (ev) => {
+      if (voice.holding) endHoldTalk(ev);
+    });
+    el.btnHoldTalk.addEventListener("contextmenu", (ev) => ev.preventDefault());
+  }
   el.btnScenarioQuit?.addEventListener("click", finishScenario);
   el.btnScenarioRestart?.addEventListener("click", () => {
     hide(el.scenarioPanel);

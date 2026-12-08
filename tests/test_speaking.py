@@ -271,18 +271,30 @@ class SpeakingHintAndScenarioTests(unittest.TestCase):
         scenes = self.scenes.get("scenes") or []
         self.assertGreaterEqual(len(scenes), 9)
         by_type = {}
+        def tip_en(item):
+            if isinstance(item, dict):
+                return str(item.get("en") or "").strip()
+            return str(item or "").strip()
+
         for scene in scenes:
             by_type.setdefault(scene.get("type"), []).append(scene)
             self.assertTrue(scene.get("id"))
             self.assertTrue(scene.get("opener"))
             self.assertTrue(scene.get("partner_name"))
             self.assertGreaterEqual(len(scene.get("followups") or []), 2)
-            self.assertGreaterEqual(len(scene.get("slang") or []), 2)
-            self.assertGreaterEqual(len(scene.get("expressions") or []), 2)
+            slang = scene.get("slang") or []
+            exprs = scene.get("expressions") or []
+            self.assertGreaterEqual(len(slang), 2)
+            self.assertGreaterEqual(len(exprs), 2)
+            for tip in slang + exprs:
+                self.assertTrue(tip_en(tip))
+                if isinstance(tip, dict):
+                    self.assertTrue(str(tip.get("zh") or "").strip(), scene.get("id"))
         for key in ("daily", "research", "dialogue"):
             self.assertGreaterEqual(len(by_type.get(key) or []), 3, key)
         daily = by_type["daily"]
-        self.assertTrue(any("mug" in (s.get("objects") or []) for s in daily) or any("charger" in (s.get("objects") or []) for s in daily))
+        daily_objs = [tip_en(o) for s in daily for o in (s.get("objects") or [])]
+        self.assertTrue("mug" in daily_objs or "charger" in daily_objs)
 
     def test_scenarios_and_chat_require_session(self):
         self.assertEqual(self.client.get("/api/speaking/scenarios").status_code, 403)
@@ -333,6 +345,11 @@ class SpeakingHintAndScenarioTests(unittest.TestCase):
         self.assertIn("对谈情景", html)
         self.assertIn("hintPanel", html)
         self.assertIn("chatLog", html)
+        self.assertIn("btnHoldTalk", html)
+        self.assertIn("hintSheet", html)
+        self.assertIn("speaking-dock", html)
+        self.assertIn("fathom-veil", html)
+        self.assertNotIn("speaking-rail", html)
         self.assertNotIn("speaking-moon", html)
         self.assertNotIn("nebula", html.lower())
         self.assertIn("dinggaoStage", html)

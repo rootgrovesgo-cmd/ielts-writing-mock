@@ -176,6 +176,15 @@
                   <span class="voice-orb-label" id="voiceOrbLabel">按住说话</span>
                 </button>
                 <p class="voice-status" id="voiceStatus">松开后发送给练习伙伴 · 英式口语练习</p>
+                <div class="coach-bar" id="coachBar" aria-label="纠错档位">
+                  <div class="coach-modes" role="radiogroup" aria-label="纠错档位">
+                    <button type="button" class="coach-mode" data-coach="flow" role="radio" aria-checked="false">纯聊</button>
+                    <button type="button" class="coach-mode is-active" data-coach="medium" role="radio" aria-checked="true">中档纠错</button>
+                    <button type="button" class="coach-mode" data-coach="strict" role="radio" aria-checked="false">精修</button>
+                  </div>
+                  <button type="button" class="coach-nudge-btn" id="btnNudge">拉我一把</button>
+                </div>
+                <div class="coach-nudge hidden" id="coachNudge" aria-live="polite"></div>
                 <p class="voice-fallback muted hidden" id="voiceFallback"></p>
               </div>
 
@@ -214,6 +223,7 @@
           <div class="done-icon" aria-hidden="true">✓</div>
           <h2>练习结束</h2>
           <div class="banner success" id="doneBanner">You have finished this Part 1–3 practice session. No score is given for speaking practice.</div>
+          <div class="coach-review hidden" id="coachReview" aria-label="本场极简复盘"></div>
           <p class="muted done-note">可以再练一套，或返回首页。</p>
           <div class="actions done-actions">
             <button type="button" id="btnAgain" class="btn btn-start liquid-glass capsule-cta">再练一套</button>

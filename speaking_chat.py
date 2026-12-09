@@ -12,6 +12,8 @@ import re
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+import speaking_coach
 from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -390,7 +392,7 @@ def advance_flow(scene_id: str, history: list[dict] | None, step: int | None) ->
     }
 
 
-def continue_conversation(scene_id: str, history: list[dict] | None, message: str, step: int | None = None) -> dict[str, Any]:
+def continue_conversation(scene_id: str, history: list[dict] | None, message: str, step: int | None = None, coach_mode: str | None = None) -> dict[str, Any]:
     scene = get_scene(scene_id)
     if not scene:
         return {"ok": False, "error": "未找到该情景"}
@@ -416,9 +418,12 @@ def continue_conversation(scene_id: str, history: list[dict] | None, message: st
     if len(clean_history) > 40:
         clean_history = clean_history[-40:]
 
+    mode = speaking_coach.normalize_mode(coach_mode)
     flow = normalize_flow(scene.get("flow"))
     if flow and step is not None:
-        return _guided_reply(scene, flow, clean_history, text, step)
+        result = _guided_reply(scene, flow, clean_history, text, step)
+        result["coach"] = {"mode": mode, "upgrades": speaking_coach.find_upgrades(text, mode)}
+        return result
 
     api_reply = _optional_api_reply(scene, clean_history, text)
     reply = api_reply or _rule_reply(scene, clean_history, text)
@@ -433,4 +438,5 @@ def continue_conversation(scene_id: str, history: list[dict] | None, message: st
         "history": new_history,
         "reply": reply,
         "source": "api" if api_reply else "practice-partner",
+        "coach": {"mode": mode, "upgrades": speaking_coach.find_upgrades(text, mode)},
     }

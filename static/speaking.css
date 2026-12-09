@@ -1208,3 +1208,26 @@ body.speaking-page .tip-deck { padding-bottom: 28px; }
 @media (min-width: 721px) {
   .scenario-stage-fluid .scenario-main { padding-right: 112px; }
 }
+
+/* —— Coach loop (2026-12-09): correction gates, nudge, end review —— */
+.coach-bar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.coach-modes { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); }
+.coach-mode { appearance: none; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 12.5px; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.coach-mode.is-active { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.coach-nudge-btn { appearance: none; font: inherit; font-size: 12.5px; padding: 7px 14px; border-radius: 999px; cursor: pointer; color: #fff; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(215, 240, 255, 0.35); }
+.coach-nudge { margin: 10px auto 0; max-width: 420px; padding: 10px 14px; border-radius: 16px; text-align: left; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); font-size: 13px; }
+.coach-nudge-kicker, .coach-note-kicker { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.08em; color: var(--text-label); }
+.coach-nudge-line { margin: 3px 0; }
+.coach-kw { display: inline-block; margin: 0 4px 2px 0; padding: 2px 10px; border-radius: 999px; background: rgba(215, 240, 255, 0.16); border: 1px solid rgba(215, 240, 255, 0.3); }
+.coach-note { margin: -4px 0 12px auto; max-width: 78%; padding: 10px 14px; border-radius: 16px; font-size: 13px; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(215, 240, 255, 0.22); }
+.coach-note-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.coach-note-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.coach-orig { color: var(--text-secondary); text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, 0.4); }
+.coach-arrow { color: var(--text-label); }
+.coach-better { color: #fff; font-weight: 500; }
+.coach-why { flex-basis: 100%; font-size: 12px; color: var(--text-label); }
+.coach-note-shadow { margin: 6px 0 0; font-size: 11.5px; color: var(--text-label); }
+.coach-review { margin: 14px 0 4px; padding: 14px 16px; border-radius: 18px; text-align: left; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); }
+.coach-review-block { margin-top: 10px; }
+.coach-review-block h3 { margin: 0 0 4px; font-size: 14px; font-weight: 500; }
+.coach-review-block p { margin: 0; font-size: 13.5px; color: var(--text-secondary); }

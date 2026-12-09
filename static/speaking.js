@@ -927,11 +927,21 @@
     });
   }
 
+  // —— Coach loop: correction gates, nudge, end review ——
+  const coach = { mode: "medium", notes: {} };
+
+  function coachNoteHtml(note) {
+    if (!note || !note.upgrades || !note.upgrades.length) return "";
+    const label = note.mode === "strict" ? "精修 · Sentence by sentence" : "中档纠错 · Two points";
+    const rows = note.upgrades.map((u) => `<li><span class="coach-orig">${escapeHtml(u.original)}</span><span class="coach-arrow" aria-hidden="true">→</span><span class="coach-better">${escapeHtml(u.better)}</span>${u.why_zh ? `<span class="coach-why">${escapeHtml(u.why_zh)}</span>` : ""}</li>`).join("");
+    return `<aside class="coach-note liquid-glass"><p class="coach-note-kicker">${label}</p><ul class="coach-note-list">${rows}</ul><p class="coach-note-shadow">跟读一遍地道说法 · Say the better version once</p></aside>`;
+  }
+
   function renderChatLog() {
     if (!el.chatLog) return;
     const name = (chatScene && chatScene.partner_name) || "Partner";
     const flow = (chatScene && chatScene.flow) || [];
-    el.chatLog.innerHTML = (chatHistory || []).map((turn) => {
+    el.chatLog.innerHTML = (chatHistory || []).map((turn, idx) => {
       const who = turn.role === "partner" ? name : "You";
       const klass = turn.role === "partner" ? "partner" : "student";
       let tag = "";
@@ -946,7 +956,8 @@
         tag = `<span class="flow-tag">寒暄 · Small talk</span>`;
       }
       const zh = turn.zh ? `<span class="chat-zh">${escapeHtml(turn.zh)}</span>` : "";
-      return `<div class="chat-bubble ${klass}${turn.kind === "question" ? " is-question" : ""}">${tag}<span class="chat-who">${escapeHtml(who)}</span>${escapeHtml(turn.text)}${zh}</div>`;
+      const note = turn.role === "student" && coach.notes[idx] ? coachNoteHtml(coach.notes[idx]) : "";
+      return `<div class="chat-bubble ${klass}${turn.kind === "question" ? " is-question" : ""}">${tag}<span class="chat-who">${escapeHtml(who)}</span>${escapeHtml(turn.text)}${zh}</div>${note}`;
     }).join("");
     el.chatLog.scrollTop = el.chatLog.scrollHeight;
   }
@@ -990,6 +1001,8 @@
       }
       chatScene = data.scene;
       chatHistory = data.history || [];
+      coach.notes = {};
+      hideCoachNudge();
       hide(el.setupPanel);
       hide(el.scenarioPickPanel);
       hide(el.donePanel);
@@ -1034,6 +1047,7 @@
           message,
           history: chatHistory,
           step: guidedFlow().length ? guided.step : undefined,
+          coach_mode: coach.mode,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -1043,6 +1057,12 @@
         return;
       }
       chatHistory = data.history || [];
+      if (data.coach) {
+        for (let i = chatHistory.length - 1; i >= 0; i -= 1) {
+          if (chatHistory[i].role === "student") { coach.notes[i] = data.coach; break; }
+        }
+      }
+      hideCoachNudge();
       chatScene = data.scene || chatScene;
       if (guidedFlow().length) {
         guided.answered = true;
@@ -1062,6 +1082,70 @@
     }
   }
 
+
+  function hideCoachNudge() {
+    const box = document.getElementById("coachNudge");
+    if (box) { box.classList.add("hidden"); box.innerHTML = ""; }
+  }
+
+  async function askNudge() {
+    const box = document.getElementById("coachNudge");
+    if (!box || !chatScene) return;
+    try {
+      const res = await fetch("/api/speaking/nudge", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scene_id: chatScene.id, step: guidedFlow().length ? guided.step : undefined }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return;
+      const kws = (data.keywords || []).map((k) => `<span class="coach-kw">${escapeHtml(k)}</span>`).join("");
+      const prev = (data.previous || []).filter((p) => p.better).map((p) => `<li>${p.original ? `<span class="coach-orig">${escapeHtml(p.original)}</span><span class="coach-arrow" aria-hidden="true">→</span>` : ""}<span class="coach-better">${escapeHtml(p.better)}</span></li>`).join("");
+      box.innerHTML = `<p class="coach-nudge-kicker">拉我一把 · Just a nudge</p>
+        <p class="coach-nudge-line">关键词：${kws || "<span class='muted'>—</span>"}</p>
+        <p class="coach-nudge-line">开头可以这样：<span class="coach-better">${escapeHtml(data.opening || "")}</span></p>
+        ${prev ? `<p class="coach-nudge-line">上次卡住的表达，这次试着用上：</p><ul class="coach-note-list">${prev}</ul>` : ""}
+        <p class="coach-note-shadow">只给提示，句子由你自己接完。</p>`;
+      box.classList.remove("hidden");
+    } catch (e) { /* nudge is optional */ }
+  }
+
+  async function loadCoachReview() {
+    const box = document.getElementById("coachReview");
+    if (!box) return;
+    const hasStudent = (chatHistory || []).some((t) => t.role === "student");
+    if (!chatScene || !hasStudent) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+    try {
+      const res = await fetch("/api/speaking/review", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scene_id: chatScene.id, history: chatHistory, coach_mode: coach.mode }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return;
+      const ups = (data.upgrades || []).map((u) => `<li><span class="coach-orig">${escapeHtml(u.original)}</span><span class="coach-arrow" aria-hidden="true">→</span><span class="coach-better">${escapeHtml(u.better)}</span></li>`).join("");
+      box.innerHTML = `<p class="coach-note-kicker">本场极简复盘 · Quick review</p>
+        <div class="coach-review-block"><h3>今天最值得记住的升级</h3>${ups ? `<ul class="coach-note-list">${ups}</ul>` : `<p class="muted">这次没有抓到典型的中式表达。</p>`}</div>
+        <div class="coach-review-block"><h3>今天最明显的 1 个老毛病</h3><p>${escapeHtml(data.habit || "")}</p></div>
+        <div class="coach-review-block"><h3>明天的 60 秒热身题</h3><p>${escapeHtml(data.warmup || "")}</p></div>
+        ${data.saved_to_notebook ? `<p class="coach-note-shadow">已存进错题本的「口语表达」。</p>` : ""}`;
+      box.classList.remove("hidden");
+    } catch (e) { /* review is optional */ }
+  }
+
+  document.querySelectorAll(".coach-mode").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      coach.mode = btn.getAttribute("data-coach") || "medium";
+      document.querySelectorAll(".coach-mode").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-checked", on ? "true" : "false");
+      });
+    });
+  });
+  document.getElementById("btnNudge")?.addEventListener("click", askNudge);
 
   // —— Guided scenario flow: 6–8 questions, click to advance ——
   function guidedFlow() {
@@ -1505,6 +1589,7 @@
       el.doneBanner.textContent = "You have finished this scenario dialogue practice. No score is given for speaking practice.";
     }
     show(el.donePanel);
+    loadCoachReview();
     el.modeLabel.textContent = "Finished";
   }
 

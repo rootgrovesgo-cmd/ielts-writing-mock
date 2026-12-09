@@ -38,6 +38,7 @@ import reading_review as rr
 import student_portal as sp
 import dictation
 import speaking_chat
+import speaking_coach
 import pikachu
 import sprout
 import top_average
@@ -573,6 +574,7 @@ def dictation_library():
         "dictation_library.html",
         student_name=ident.get("candidate_name") or "",
         notebook=notebook,
+        speaking_notebook=speaking_coach.notebook_list(str(ident.get("invite_code_id") or "")),
         overview=dictation.bank_overview(),
     )
 
@@ -650,6 +652,7 @@ def student_home():
         gallery_theme=theme,
         top_average_html=growth_html,
         notebook=notebook,
+        speaking_notebook=speaking_coach.notebook_list(str(ident.get("invite_code_id") or "")),
     )
 
 
@@ -1077,7 +1080,9 @@ def api_speaking_chat():
     step = payload.get("step")
     if not isinstance(step, int):
         step = None
-    result = speaking_chat.continue_conversation(scene_id, history, message, step)
+    result = speaking_chat.continue_conversation(
+        scene_id, history, message, step, coach_mode=payload.get("coach_mode")
+    )
     status = 200 if result.get("ok") else 400
     if result.get("error") == "未找到该情景":
         status = 404
@@ -1101,6 +1106,62 @@ def api_speaking_chat_next():
     result = speaking_chat.advance_flow(scene_id, history, step)
     status = 200 if result.get("ok") else 404
     return jsonify(result), status
+
+
+def _speaking_code_id() -> str:
+    ident = current_student()
+    return str((ident or {}).get("invite_code_id") or "")
+
+
+@app.route("/api/speaking/nudge", methods=["POST"])
+def api_speaking_nudge():
+    """Stuck scaffolding: 1–2 keywords or a sentence opening, never a full answer."""
+    err = student_session_error()
+    if err:
+        return err
+    payload = request.get_json(silent=True) or {}
+    scene = speaking_chat.get_scene((payload.get("scene_id") or "").strip())
+    if not scene:
+        return jsonify({"ok": False, "error": "未找到该情景"}), 404
+    step = payload.get("step")
+    if not isinstance(step, int):
+        step = None
+    code_id = _speaking_code_id()
+    previous = speaking_coach.notebook_previous(code_id, 2)
+    nudge = speaking_coach.build_nudge(speaking_chat.public_scene(scene), step, previous)
+    if previous:
+        speaking_coach.notebook_mark_reused(code_id, [str(p.get("key")) for p in previous])
+    nudge["previous"] = [
+        {"original": p.get("original") or "", "better": p.get("better") or ""} for p in previous
+    ]
+    return jsonify(nudge)
+
+
+@app.route("/api/speaking/review", methods=["POST"])
+def api_speaking_review():
+    """End-of-session minimal review; saves upgrades into the student's 错题本."""
+    err = student_session_error()
+    if err:
+        return err
+    payload = request.get_json(silent=True) or {}
+    scene = speaking_chat.get_scene((payload.get("scene_id") or "").strip())
+    history = payload.get("history") or []
+    turns = [
+        str(t.get("text") or "")
+        for t in history
+        if isinstance(t, dict) and t.get("role") == "student"
+    ]
+    review = speaking_coach.session_review(
+        turns, payload.get("coach_mode"), speaking_chat.public_scene(scene) if scene else None
+    )
+    code_id = _speaking_code_id()
+    saved = speaking_coach.notebook_add(
+        code_id, review["upgrades"], str((scene or {}).get("title_zh") or (scene or {}).get("title") or "")
+    )
+    review["saved_to_notebook"] = bool(code_id)
+    review["new_notebook_items"] = saved
+    review["ok"] = True
+    return jsonify(review)
 
 
 @app.route("/api/submit", methods=["POST"])
@@ -1766,6 +1827,7 @@ def admin_student_records(cid: str):
         gallery_theme=theme,
         top_average_html=growth_html,
         notebook=notebook,
+        speaking_notebook=speaking_coach.notebook_list(str(ident.get("invite_code_id") or "")),
         admin_preview=True,
         preview_code_id=cid,
         preview_code=invite.get("code") or "",

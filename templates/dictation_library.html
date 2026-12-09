@@ -106,7 +106,32 @@
       {% else %}
       <p class="muted notebook-empty">还没有听写或听力填空错题。听写练错的词，以及听力模考里填空题答错或空着的词，会自动出现在这里。</p>
       {% endif %}
-    </section>
+    
+      <div class="speaking-notebook" id="speakingNotebook">
+        <h3 class="speaking-notebook-title">口语表达 <span>Speaking upgrades</span></h3>
+        <p class="muted notebook-lead">口语情景对话里被纠错的表达，以及复盘里「原话 → 地道说法」会记在这里。下次点「拉我一把」时，会优先把这些表达拿出来提示你。</p>
+        {% if speaking_notebook %}
+        <div class="notebook-table-wrap">
+          <table class="notebook-table">
+            <thead><tr><th>原话</th><th>更地道的说法</th><th>说明</th><th>场景</th><th>出现次数</th></tr></thead>
+            <tbody>
+              {% for row in speaking_notebook %}
+              <tr class="notebook-row">
+                <td class="wrong">{{ row.original or "—" }}</td>
+                <td class="spelling">{{ row.better }}</td>
+                <td>{{ row.why_zh }}</td>
+                <td>{{ row.scene }}</td>
+                <td>{{ row.count }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="muted notebook-empty">还没有口语表达记录。在口语情景对话里结束对话后，复盘中的升级表达会自动出现在这里。</p>
+        {% endif %}
+      </div>
+</section>
 
     <section id="bank" class="card library-panel bank-overview" aria-label="听写训练词库总览">
       <div class="notebook-head">

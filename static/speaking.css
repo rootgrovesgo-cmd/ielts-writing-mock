@@ -851,3 +851,360 @@ body.speaking-page h2 {
   .hint-sheet-panel,
   .listening-aurora { transition: none; animation: none; }
 }
+
+/* —— Poker-style topic hint cards (话题提示卡) · Fathom Veil sea-glass —— */
+body.speaking-page .speak-stage-solo { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+body.speaking-page .tip-deck {
+  border-top: 1px solid var(--hairline);
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+body.speaking-page .tip-deck-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+body.speaking-page .tip-deck-kicker {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-label);
+}
+body.speaking-page .tip-deck-title {
+  margin: 0;
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+body.speaking-page .tip-deck-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.tip-chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tip-chain::-webkit-scrollbar { display: none; }
+.tip-chain-step { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.tip-chain-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--chip-outline);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+  transition: background 240ms var(--ease), transform 320ms var(--ease-spring), border-color 240ms var(--ease);
+}
+.tip-chain-btn:hover { transform: translateY(-1px); }
+.tip-chain-no {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ice);
+  font-variant-numeric: tabular-nums;
+}
+.tip-chain-copy { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
+.tip-chain-copy b { font-weight: 500; font-size: 13px; color: var(--text); }
+.tip-chain-copy em { font-style: normal; font-size: 11px; color: var(--text-label); }
+.tip-chain-count {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(126, 182, 232, 0.18);
+  color: var(--ice);
+}
+.tip-chain-step.is-active .tip-chain-btn {
+  background: rgba(126, 182, 232, 0.22);
+  border-color: rgba(215, 240, 255, 0.55);
+}
+.tip-chain-step.is-active .tip-chain-no { background: var(--capsule); color: var(--on-capsule); }
+.tip-chain-arrow { color: rgba(215, 240, 255, 0.55); font-size: 14px; }
+
+.tip-rail-wrap { position: relative; }
+.tip-rail-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 14px;
+  width: 56px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(214, 236, 252, 0), rgba(214, 236, 252, 0.16));
+}
+body.speaking-page .tip-rail {
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 6px 4px 16px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(215, 240, 255, 0.35) transparent;
+  outline: none;
+}
+.poker-deck {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+  width: max-content;
+}
+.poker-card {
+  --card-w: 232px;
+  position: relative;
+  flex: 0 0 var(--card-w);
+  width: var(--card-w);
+  height: 330px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 1400px;
+  cursor: pointer;
+  scroll-snap-align: start;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.poker-card:nth-child(3n + 1) { transform: rotate(-0.6deg); }
+.poker-card:nth-child(3n + 2) { transform: rotate(0.5deg); }
+.poker-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 720ms var(--ease-spring);
+}
+.poker-card:hover .poker-inner { translate: 0 -4px; }
+.poker-card.is-flipped .poker-inner { transform: rotateY(180deg); }
+.poker-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    0 18px 40px -24px rgba(6, 22, 52, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+.poker-front {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(126, 182, 232, 0.28), transparent 60%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+}
+.poker-front::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(215, 240, 255, 0.22);
+  pointer-events: none;
+}
+.poker-back {
+  transform: rotateY(180deg);
+  gap: 7px;
+  overflow-y: auto;
+  /* back = same frosted sea-glass as the front, only a touch more ice-blue (2026-12-09: 蓝色再浅一点) */
+  background:
+    radial-gradient(110% 70% at 100% 0%, rgba(168, 212, 244, 0.26), transparent 62%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.20), rgba(190, 222, 246, 0.09));
+  scrollbar-width: thin;
+}
+.poker-corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: var(--ice);
+  font-size: 12px;
+}
+.poker-corner b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.poker-corner i { font-style: normal; font-size: 11px; opacity: 0.8; }
+.poker-corner-tl { top: 14px; left: 14px; }
+.poker-corner-br { bottom: 14px; right: 14px; transform: rotate(180deg); }
+.poker-stage-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(215, 240, 255, 0.28);
+  color: var(--ice);
+}
+.poker-stage-pill em { font-style: normal; font-size: 10px; color: var(--text-label); }
+.poker-phrase {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: 0 6px;
+  overflow-wrap: anywhere;
+}
+.poker-phrase-zh { font-size: 14px; color: var(--text-secondary); }
+.poker-tap {
+  position: absolute;
+  bottom: 16px;
+  left: 0; right: 0;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-label);
+}
+.poker-back-head { display: flex; justify-content: space-between; align-items: center; }
+.poker-count { font-size: 11px; color: var(--text-label); font-variant-numeric: tabular-nums; }
+.poker-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+.poker-label {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: rgba(215, 240, 255, 0.78);
+}
+.poker-label em { font-style: normal; opacity: 0.7; margin-left: 4px; letter-spacing: 0.04em; }
+.poker-val { display: flex; flex-direction: column; gap: 1px; font-size: 13px; line-height: 1.35; }
+.poker-val b { font-weight: 500; font-size: 15px; }
+.poker-en { color: #ffffff; }
+.poker-zh { color: var(--text-secondary); font-size: 12px; }
+.poker-explain .poker-en { font-size: 12px; color: rgba(255, 255, 255, 0.88); }
+.rec-inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rec-inline .rec-status { margin: 0; font-size: 12px; }
+
+@media (max-width: 720px) {
+  body.speaking-page .tip-deck { padding: 14px 12px 18px; }
+  .poker-card { --card-w: 196px; height: 312px; }
+  .poker-phrase { font-size: 19px; }
+  body.speaking-page .tip-deck-note { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poker-inner { transition: none; }
+}
+
+/* —— Guided scenario flow progress —— */
+.scenario-flow { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.scenario-flow-top { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.scenario-flow-count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ice);
+  font-variant-numeric: tabular-nums;
+}
+.scenario-flow-map { font-size: 12px; color: var(--text-secondary); }
+.scenario-flow-dots { display: flex; gap: 6px; }
+.flow-dot {
+  height: 4px;
+  flex: 1 1 0;
+  max-width: 48px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background 300ms var(--ease), transform 300ms var(--ease-spring);
+}
+.flow-dot.is-done { background: rgba(215, 240, 255, 0.55); }
+.flow-dot.is-current { background: var(--capsule); transform: scaleY(1.6); }
+.scenario-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.topic-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  border: 1px solid var(--chip-outline);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+}
+.topic-chip em { font-style: normal; opacity: 0.7; font-size: 10.5px; }
+.topic-chip.is-active { background: rgba(126, 182, 232, 0.24); color: #fff; border-color: rgba(215, 240, 255, 0.5); }
+.flow-tag {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: rgba(215, 240, 255, 0.8);
+  margin-bottom: 3px;
+}
+.chat-zh { display: block; margin-top: 4px; font-size: 12.5px; color: var(--text-secondary); }
+.chat-bubble.is-question { border-color: rgba(215, 240, 255, 0.38); }
+.scenario-next:disabled { opacity: 0.45; cursor: not-allowed; }
+.scenario-next.is-ready { box-shadow: 0 0 0 4px rgba(215, 240, 255, 0.18), 0 10px 30px -14px rgba(215, 240, 255, 0.6); }
+
+/* poker back: compact so all five sections fit without scrolling */
+.poker-card { --card-w: 292px; height: 470px; }
+.poker-face { padding: 14px 15px 12px; }
+.poker-back { gap: 5px; overflow-y: auto; }
+.poker-back-stage { font-size: 11.5px; color: var(--ice); letter-spacing: 0.02em; }
+.poker-back-stage em { font-style: normal; color: var(--text-label); margin-left: 3px; }
+.poker-back-phrase { display: flex; flex-direction: column; line-height: 1.2; }
+.poker-back-phrase b { font-weight: 500; font-size: 19px; letter-spacing: -0.01em; }
+.poker-back-phrase .poker-zh { font-size: 12.5px; }
+.poker-back .poker-row { padding-top: 5px; gap: 1px; }
+.poker-back .poker-val { font-size: 12.5px; line-height: 1.32; }
+.poker-idiom { font-weight: 500; }
+.tip-chain { flex-wrap: wrap; row-gap: 6px; }
+@media (max-width: 720px) {
+  .poker-card { --card-w: 262px; height: 450px; }
+}
+
+/* keep the deck clear of the fixed bottom dock */
+body.speaking-page .practice-shell { padding-bottom: 84px; }
+body.speaking-page .scenario-shell { padding-bottom: 84px; }
+body.speaking-page .tip-deck { padding-bottom: 28px; }
+@media (max-width: 720px) {
+  body.speaking-page .practice-shell,
+  body.speaking-page .scenario-shell { padding-bottom: 130px; }
+  .tip-chain { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; }
+  .tip-chain-step { flex: 0 0 auto; }
+}
+
+/* —— Mobile fixes (2026-12-09): keep bottom dock a single horizontal pill ——
+   A fixed box with left:50% only gets the right half of the viewport as its
+   available width, so on phones the dock labels wrapped one character per line
+   and the pill grew to ~150px tall, covering the tip cards. */
+.speaking-dock { width: max-content; }
+.speaking-dock .dock-link,
+.speaking-dock .dock-link > span { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 720px) {
+  .speaking-dock {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    gap: 2px;
+    padding: 6px;
+  }
+  .speaking-dock .dock-link { padding: 9px 11px; gap: 6px; font-size: 12px; }
+}
+
+/* —— Scenario: keep the right-edge hint chips (场景表达 / 俚语 / 常见物品)
+   in their own gutter so they no longer sit over topic chips, bubbles or the
+   chat scrollbar on desktop. —— */
+@media (min-width: 721px) {
+  .scenario-stage-fluid .scenario-main { padding-right: 112px; }
+}

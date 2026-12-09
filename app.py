@@ -207,6 +207,18 @@ def load_speaking_bank() -> dict:
         return json.load(f)
 
 
+SPEAKING_TIP_CARDS_PATH = BASE_DIR / "prompts" / "speaking_tip_cards.json"
+
+
+def load_speaking_tip_cards() -> dict:
+    """Poker-style topic hint cards (≥15 per topic) with a logic chain."""
+    try:
+        with SPEAKING_TIP_CARDS_PATH.open(encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
 def load_index() -> dict:
     ensure_storage()
     with INDEX_PATH.open(encoding="utf-8") as f:
@@ -1018,6 +1030,7 @@ def api_speaking_bank():
             "disclaimer_zh": bank.get("disclaimer_zh"),
             "part1": bank.get("part1") or [],
             "part2": bank.get("part2") or [],
+            "tip_cards": load_speaking_tip_cards(),
         }
     )
 
@@ -1061,10 +1074,32 @@ def api_speaking_chat():
     history = payload.get("history") or []
     if not isinstance(history, list):
         history = []
-    result = speaking_chat.continue_conversation(scene_id, history, message)
+    step = payload.get("step")
+    if not isinstance(step, int):
+        step = None
+    result = speaking_chat.continue_conversation(scene_id, history, message, step)
     status = 200 if result.get("ok") else 400
     if result.get("error") == "未找到该情景":
         status = 404
+    return jsonify(result), status
+
+
+@app.route("/api/speaking/chat/next", methods=["POST"])
+def api_speaking_chat_next():
+    """Guided scenario flow: click to advance to the next partner question."""
+    err = student_session_error()
+    if err:
+        return err
+    payload = request.get_json(silent=True) or {}
+    scene_id = (payload.get("scene_id") or "").strip()
+    history = payload.get("history") or []
+    if not isinstance(history, list):
+        history = []
+    step = payload.get("step")
+    if not isinstance(step, int):
+        step = None
+    result = speaking_chat.advance_flow(scene_id, history, step)
+    status = 200 if result.get("ok") else 404
     return jsonify(result), status
 
 

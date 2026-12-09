@@ -114,34 +114,37 @@
             <button type="button" data-part="3" id="tab3" disabled>Part 3 · Discussion</button>
           </div>
 
-          <article class="speak-stage">
+          <article class="speak-stage speak-stage-solo">
             <div class="speak-main">
               <div class="cd-part-label" id="stageLabel">Part 1</div>
               <p class="cd-hint" id="stageHint"></p>
               <div id="questionBox"></div>
             </div>
-            <div class="speak-side">
-              <div class="side-card liquid-glass" id="hintCard">
-                <div class="side-card-title">话题提示</div>
-                <p class="hint">点击词条展开中英对照——不是范文。</p>
-                <div id="hintPanel" class="hint-panel">
-                  <p class="muted">开始答题后显示本话题提示。</p>
-                </div>
+          </article>
+
+          <section class="tip-deck" id="tipDeck" aria-labelledby="tipDeckTitle">
+            <div class="tip-deck-head">
+              <div class="tip-deck-titles">
+                <p class="tip-deck-kicker">Topic hint cards · 话题提示卡</p>
+                <h2 class="tip-deck-title" id="tipDeckTitle">话题提示</h2>
               </div>
-              <div class="side-card rec-card liquid-glass">
-                <div class="side-card-title">Optional recording</div>
-                <p class="hint">可在浏览器里录音，仅保存在本机，不会上传。</p>
-                <div class="rec-actions">
-                  <button type="button" id="btnRecord" class="btn ghost sm">开始录音</button>
-                  <button type="button" id="btnDownloadRec" class="btn ghost sm hidden">下载录音</button>
-                </div>
-                <p id="recStatus" class="hint rec-status"></p>
+              <p class="tip-deck-note">按提示逻辑链从左到右排列 · 点击卡片翻面查看释义、表达与地道说法</p>
+            </div>
+            <ol class="tip-chain" id="tipChain" aria-label="提示逻辑链"></ol>
+            <div class="tip-rail-wrap">
+              <div class="tip-rail" id="hintPanel" tabindex="0" aria-label="话题提示扑克牌">
+                <p class="muted">开始答题后显示本话题提示。</p>
               </div>
             </div>
-          </article>
+          </section>
 
           <div class="cd-footer-bar">
             <button type="button" id="btnQuit" class="btn ghost">退出</button>
+            <div class="rec-inline" id="recInline" title="可在浏览器里录音，仅保存在本机，不会上传。">
+              <button type="button" id="btnRecord" class="btn ghost sm">录音</button>
+              <button type="button" id="btnDownloadRec" class="btn ghost sm hidden">下载录音</button>
+              <span id="recStatus" class="hint rec-status"></span>
+            </div>
             <div class="speak-nav">
               <button type="button" id="btnSkipPart" class="btn ghost hidden">进入下一部分</button>
               <button type="button" id="btnNext" class="btn ok btn-lg liquid-glass capsule-cta">Next</button>
@@ -155,6 +158,14 @@
               <div class="scenario-head">
                 <div class="cd-part-label" id="scenarioStageLabel">Scenario</div>
                 <p class="cd-hint" id="scenarioSetting"></p>
+                <div class="scenario-flow" id="scenarioFlow" hidden>
+                  <div class="scenario-flow-top">
+                    <span class="scenario-flow-count" id="scenarioFlowCount"></span>
+                    <span class="scenario-flow-map" id="scenarioFlowMap"></span>
+                  </div>
+                  <div class="scenario-flow-dots" id="scenarioFlowDots" aria-hidden="true"></div>
+                  <div class="scenario-topics" id="scenarioTopics"></div>
+                </div>
               </div>
               <div id="chatLog" class="chat-log" aria-live="polite"></div>
 
@@ -195,6 +206,7 @@
           <div class="cd-footer-bar">
             <button type="button" id="btnScenarioQuit" class="btn ghost">结束对话</button>
             <button type="button" id="btnScenarioRestart" class="btn ghost">换一场景</button>
+            <button type="button" id="btnScenarioNext" class="btn ok btn-lg liquid-glass capsule-cta scenario-next hidden">下一题 <span aria-hidden="true">→</span></button>
           </div>
         </section>
 

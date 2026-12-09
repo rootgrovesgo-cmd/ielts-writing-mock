@@ -1,853 +1,2052 @@
 {
-  "version": 2,
-  "types": [
+ "version": 2,
+ "types": [
+  {
+   "id": "daily",
+   "label": "日常生活情景",
+   "label_en": "Everyday life",
+   "blurb": "Café, shops, commuting — practise natural British small talk and everyday objects."
+  },
+  {
+   "id": "research",
+   "label": "科研情景",
+   "label_en": "Research & academic",
+   "blurb": "Supervisor meetings, lab talk, conference Q&A — precise but conversational."
+  },
+  {
+   "id": "dialogue",
+   "label": "对谈情景",
+   "label_en": "Discussion",
+   "blurb": "Two-way opinion exchange on familiar debate topics — Band 7.5+ stance language."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "daily-cafe",
+   "type": "daily",
+   "title": "Ordering at a café",
+   "title_zh": "咖啡馆点单",
+   "partner_role": "barista",
+   "partner_name": "Alex",
+   "setting": "A busy neighbourhood café in London. You are at the counter.",
+   "opener": "Hi there! Lovely to see you — come on in out of the cold.",
+   "objects": [
     {
-      "id": "daily",
-      "label": "日常生活情景",
-      "label_en": "Everyday life",
-      "blurb": "Café, shops, commuting — practise natural British small talk and everyday objects."
+     "en": "mug",
+     "zh": "马克杯（堂食）"
     },
     {
-      "id": "research",
-      "label": "科研情景",
-      "label_en": "Research & academic",
-      "blurb": "Supervisor meetings, lab talk, conference Q&A — precise but conversational."
+     "en": "takeaway cup",
+     "zh": "外带纸杯"
     },
     {
-      "id": "dialogue",
-      "label": "对谈情景",
-      "label_en": "Discussion",
-      "blurb": "Two-way opinion exchange on familiar debate topics — Band 7.5+ stance language."
+     "en": "lid",
+     "zh": "杯盖"
+    },
+    {
+     "en": "napkin",
+     "zh": "餐巾纸"
+    },
+    {
+     "en": "receipt",
+     "zh": "收据"
+    },
+    {
+     "en": "loyalty card",
+     "zh": "会员积分卡"
+    },
+    {
+     "en": "oat milk",
+     "zh": "燕麦奶"
     }
-  ],
-  "scenes": [
+   ],
+   "slang": [
     {
-      "id": "daily-cafe",
-      "type": "daily",
-      "title": "Ordering at a café",
-      "title_zh": "咖啡馆点单",
-      "partner_role": "barista",
-      "partner_name": "Alex",
-      "setting": "A busy neighbourhood café in London. You are at the counter.",
-      "opener": "Hi there — what can I get started for you today?",
-      "objects": [
-        {
-          "en": "mug",
-          "zh": "马克杯（堂食）"
-        },
-        {
-          "en": "takeaway cup",
-          "zh": "外带纸杯"
-        },
-        {
-          "en": "lid",
-          "zh": "杯盖"
-        },
-        {
-          "en": "napkin",
-          "zh": "餐巾纸"
-        },
-        {
-          "en": "receipt",
-          "zh": "收据"
-        },
-        {
-          "en": "loyalty card",
-          "zh": "会员积分卡"
-        },
-        {
-          "en": "oat milk",
-          "zh": "燕麦奶"
-        }
-      ],
-      "slang": [
-        {
-          "en": "for here or to take away?",
-          "zh": "堂食还是外带？（英式更常说 take away，而非 to go）"
-        },
-        {
-          "en": "the usual",
-          "zh": "老样子／照旧点"
-        },
-        {
-          "en": "grab a table",
-          "zh": "先找个位子坐"
-        }
-      ],
-      "expressions": [
-        {
-          "en": "Could I get a flat white, please?",
-          "zh": "我想要一杯 flat white，谢谢。"
-        },
-        {
-          "en": "Make it a large, if that's alright.",
-          "zh": "可以的话做成大杯。"
-        },
-        {
-          "en": "Extra hot, and oat milk rather than dairy.",
-          "zh": "要加烫一点，用燕麦奶代替普通牛奶。"
-        },
-        {
-          "en": "I'll have it for here — in a mug, please.",
-          "zh": "我堂食，麻烦用马克杯。"
-        }
-      ],
-      "followups": [
-        "Would you like that in a mug or a takeaway cup?",
-        "Any milk preference — oat, soy, or regular?",
-        "Do you need a lid and a napkin?",
-        "Shall I put the receipt in the bag?"
-      ],
-      "prompts": [
-        "Name the mug, lid, napkin or receipt in your reply.",
-        "Ask about sizes or milk options in natural British English."
-      ]
+     "en": "for here or to take away?",
+     "zh": "堂食还是外带？（英式更常说 take away，而非 to go）"
     },
     {
-      "id": "daily-lost",
-      "type": "daily",
-      "title": "Lost charger at a coworking space",
-      "title_zh": "共享办公丢了充电器",
-      "partner_role": "front-desk staff",
-      "partner_name": "Sam",
-      "setting": "Coworking lobby. You think you left a charger and an umbrella.",
-      "opener": "Hey — looking for something? We keep a lost-and-found box under the desk.",
-      "objects": [
-        {
-          "en": "charger",
-          "zh": "充电器"
-        },
-        {
-          "en": "USB-C cable",
-          "zh": "USB-C 数据线"
-        },
-        {
-          "en": "power bank",
-          "zh": "充电宝"
-        },
-        {
-          "en": "umbrella",
-          "zh": "雨伞"
-        },
-        {
-          "en": "laptop sleeve",
-          "zh": "电脑内胆包"
-        },
-        {
-          "en": "key fob",
-          "zh": "门禁钥匙扣"
-        }
-      ],
-      "slang": [
-        {
-          "en": "left it behind",
-          "zh": "落下／忘在某处"
-        },
-        {
-          "en": "turn up",
-          "zh": "（失物）出现／被找到"
-        },
-        {
-          "en": "check the lost-and-found",
-          "zh": "查一下失物招领"
-        }
-      ],
-      "expressions": [
-        {
-          "en": "I think I left my charger behind near desk twelve.",
-          "zh": "我好像把充电器落在 12 号工位附近了。"
-        },
-        {
-          "en": "It was a black USB-C brick, fairly chunky.",
-          "zh": "是一块黑色的 USB-C 充电器，体积偏大。"
-        },
-        {
-          "en": "Has anyone handed in a compact umbrella?",
-          "zh": "有人交过来一把折叠伞吗？"
-        },
-        {
-          "en": "Could you have another look when you get a moment?",
-          "zh": "方便的话能再帮我看一眼吗？"
-        }
-      ],
-      "followups": [
-        "Was it a USB-C charger or Lightning?",
-        "Any chance you left an umbrella as well?",
-        "Do you remember which desk you sat at?",
-        "I can text you if the power bank turns up."
-      ],
-      "prompts": [
-        "Describe the charger, cable, umbrella or power bank clearly.",
-        "Ask the staff to check again, politely but firmly."
-      ]
+     "en": "the usual",
+     "zh": "老样子／照旧点"
     },
     {
-      "id": "daily-supermarket",
-      "type": "daily",
-      "title": "Quick supermarket run",
-      "title_zh": "超市短采购",
-      "partner_role": "store assistant",
-      "partner_name": "Jordan",
-      "setting": "A mid-sized supermarket aisle late afternoon.",
-      "opener": "Need a hand finding anything?",
-      "objects": [
-        {
-          "en": "shopping basket",
-          "zh": "手提购物篮"
-        },
-        {
-          "en": "trolley",
-          "zh": "购物车（英式）"
-        },
-        {
-          "en": "receipt",
-          "zh": "小票"
-        },
-        {
-          "en": "reusable bag",
-          "zh": "环保袋"
-        },
-        {
-          "en": "loyalty card",
-          "zh": "会员卡"
-        },
-        {
-          "en": "self-checkout",
-          "zh": "自助收银"
-        }
-      ],
-      "slang": [
-        {
-          "en": "stock up",
-          "zh": "囤一点／多买一些"
-        },
-        {
-          "en": "at the till",
-          "zh": "在收银台"
-        },
-        {
-          "en": "on offer",
-          "zh": "在打折／特价"
-        }
-      ],
-      "expressions": [
-        {
-          "en": "Where would I find oat milk, please?",
-          "zh": "请问燕麦奶在哪一架？"
-        },
-        {
-          "en": "Is this on offer this week?",
-          "zh": "这个本周有特价吗？"
-        },
-        {
-          "en": "Could I grab a reusable bag at the till?",
-          "zh": "收银台能拿一个环保袋吗？"
-        },
-        {
-          "en": "I'll pay by contactless, if that's fine.",
-          "zh": "我用非接触支付可以吗？"
-        }
-      ],
-      "followups": [
-        "Are you after the chilled aisle or the ambient shelves?",
-        "We've got a two-for-one on that brand.",
-        "Self-checkout is quieter if you're in a rush.",
-        "Do you need a basket, or will a bag do?"
-      ],
-      "prompts": [
-        "Ask where something is and mention the basket or trolley.",
-        "Talk about offers, the till, or a reusable bag."
-      ]
-    },
-    {
-      "id": "daily-rain",
-      "type": "daily",
-      "title": "Caught in the rain",
-      "title_zh": "突然下雨",
-      "partner_role": "passer-by",
-      "partner_name": "Casey",
-      "setting": "A bus stop shelter as a sudden downpour starts.",
-      "opener": "Blimey — that came out of nowhere. Mind if I stand under here as well?",
-      "objects": [
-        {
-          "en": "umbrella",
-          "zh": "雨伞"
-        },
-        {
-          "en": "raincoat",
-          "zh": "雨衣"
-        },
-        {
-          "en": "tote bag",
-          "zh": "帆布托特包"
-        },
-        {
-          "en": "hoodie",
-          "zh": "连帽衫"
-        },
-        {
-          "en": "trainers",
-          "zh": "运动鞋（英式）"
-        },
-        {
-          "en": "bus pass",
-          "zh": "公交卡"
-        }
-      ],
-      "slang": [
-        {
-          "en": "drenched",
-          "zh": "淋透了"
-        },
-        {
-          "en": "dash for cover",
-          "zh": "冲去躲雨"
-        },
-        {
-          "en": "it's chucking it down",
-          "zh": "雨下得特别大（英式口语）"
-        }
-      ],
-      "expressions": [
-        {
-          "en": "I left my umbrella at the office, worse luck.",
-          "zh": "倒霉，伞落在办公室了。"
-        },
-        {
-          "en": "Shall we share this shelter until it eases off?",
-          "zh": "雨小一点之前，我们先一起躲这儿？"
-        },
-        {
-          "en": "My trainers are already soaked through.",
-          "zh": "我这双运动鞋已经湿透了。"
-        },
-        {
-          "en": "I might as well wait for the next bus.",
-          "zh": "干脆等下一班车算了。"
-        }
-      ],
-      "followups": [
-        "Have you got far to walk after this?",
-        "Want me to text you if the rain eases on my side?",
-        "Is your tote bag waterproof at all?",
-        "Do you usually carry a compact umbrella?"
-      ],
-      "prompts": [
-        "Mention being drenched or dashing for cover.",
-        "Talk about an umbrella, raincoat or trainers."
-      ]
-    },
-    {
-      "id": "research-supervisor",
-      "type": "research",
-      "title": "Catch-up with your supervisor",
-      "title_zh": "和导师短会",
-      "partner_role": "PhD supervisor",
-      "partner_name": "Dr Patel",
-      "setting": "A short progress meeting in your supervisor's office.",
-      "opener": "Thanks for coming in — shall we start with where the analysis stands?",
-      "objects": [
-        {
-          "en": "lab notebook",
-          "zh": "实验记录本"
-        },
-        {
-          "en": "slide deck",
-          "zh": "汇报幻灯片"
-        },
-        {
-          "en": "dataset",
-          "zh": "数据集"
-        },
-        {
-          "en": "draft chapter",
-          "zh": "章节初稿"
-        },
-        {
-          "en": "calendar invite",
-          "zh": "日程邀请"
-        }
-      ],
-      "slang": [
-        {
-          "en": "in the weeds",
-          "zh": "陷在细节里／一时理不清"
-        },
-        {
-          "en": "a blocker",
-          "zh": "卡点／阻碍进度的问题"
-        },
-        {
-          "en": "move the needle",
-          "zh": "真正推动进展"
-        }
-      ],
-      "expressions": [
-        {
-          "en": "I've got some preliminary results, though they're still noisy.",
-          "zh": "我有一些初步结果，不过噪声还比较大。"
-        },
-        {
-          "en": "The next milestone is a clean figure for the methods section.",
-          "zh": "下一阶段目标是为方法部分做出一张干净的图。"
-        },
-        {
-          "en": "One blocker is access to the full dataset.",
-          "zh": "目前卡在无法拿到完整数据集。"
-        },
-        {
-          "en": "Would it help if I sent a one-page summary beforehand?",
-          "zh": "如果我会前先发一页摘要，会不会更高效？"
-        }
-      ],
-      "followups": [
-        "What's the riskiest assumption in the current draft?",
-        "Can you walk me through the figure you showed last time?",
-        "Do you need me to chase the data steward?",
-        "Let's pin a realistic date for the next milestone."
-      ],
-      "prompts": [
-        "Mention a blocker or milestone in plain academic English.",
-        "Refer to your lab notebook, deck or dataset."
-      ]
-    },
-    {
-      "id": "research-lab",
-      "type": "research",
-      "title": "Booking lab equipment",
-      "title_zh": "预约实验设备",
-      "partner_role": "lab technician",
-      "partner_name": "Morgan",
-      "setting": "Shared lab bench area; you need the centrifuge this afternoon.",
-      "opener": "Afternoon — which machine are you after, and for how long?",
-      "objects": [
-        {
-          "en": "pipette",
-          "zh": "移液器"
-        },
-        {
-          "en": "sample tube",
-          "zh": "样品管"
-        },
-        {
-          "en": "centrifuge",
-          "zh": "离心机"
-        },
-        {
-          "en": "ice box",
-          "zh": "冰盒"
-        },
-        {
-          "en": "gloves",
-          "zh": "手套"
-        },
-        {
-          "en": "lab coat",
-          "zh": "实验服"
-        }
-      ],
-      "slang": [
-        {
-          "en": "queue for the machine",
-          "zh": "排队等设备"
-        },
-        {
-          "en": "run the protocol",
-          "zh": "按规程跑实验"
-        },
-        {
-          "en": "wipe down",
-          "zh": "清洁台面／擦拭设备"
-        }
-      ],
-      "expressions": [
-        {
-          "en": "Could I book the centrifuge from three to four?",
-          "zh": "离心机三点到四点可以预约吗？"
-        },
-        {
-          "en": "I'll follow the SOP and wipe down afterwards.",
-          "zh": "我会按 SOP 操作，用完后擦干净。"
-        },
-        {
-          "en": "I've labelled every sample tube already.",
-          "zh": "每支样品管我都已经标好了。"
-        },
-        {
-          "en": "Is there a spare pipette tip box on that bench?",
-          "zh": "那张实验台还有备用枪头盒吗？"
-        }
-      ],
-      "followups": [
-        "Have you signed the induction sheet for that instrument?",
-        "How many sample tubes are you spinning?",
-        "Please leave the ice box restocked.",
-        "There's a queue after four — can you finish by then?"
-      ],
-      "prompts": [
-        "Book equipment and mention the protocol or SOP.",
-        "Name pipette, tubes or the centrifuge naturally."
-      ]
-    },
-    {
-      "id": "research-conference",
-      "type": "research",
-      "title": "Poster session chat",
-      "title_zh": "海报环节交流",
-      "partner_role": "conference attendee",
-      "partner_name": "Riley",
-      "setting": "A busy poster hall during coffee break.",
-      "opener": "Your poster caught my eye — what's the core research question in one line?",
-      "objects": [
-        {
-          "en": "poster board",
-          "zh": "海报板"
-        },
-        {
-          "en": "handout",
-          "zh": "会议讲义"
-        },
-        {
-          "en": "QR code",
-          "zh": "二维码"
-        },
-        {
-          "en": "badge",
-          "zh": "胸牌"
-        },
-        {
-          "en": "coffee cup",
-          "zh": "咖啡纸杯"
-        }
-      ],
-      "slang": [
-        {
-          "en": "elevator pitch",
-          "zh": "电梯演讲／一句话概括"
-        },
-        {
-          "en": "deep dive",
-          "zh": "深入探讨"
-        },
-        {
-          "en": "take-home message",
-          "zh": "最该带走的结论"
-        }
-      ],
-      "expressions": [
-        {
-          "en": "The key finding is a modest but consistent effect size.",
-          "zh": "核心发现是效应量不大但很稳定。"
-        },
-        {
-          "en": "Happy to do a deeper dive on the methods if useful.",
-          "zh": "如果需要，我可以再细讲方法部分。"
-        },
-        {
-          "en": "There's a QR code for the preprint on the handout.",
-          "zh": "讲义上有预印本的二维码。"
-        },
-        {
-          "en": "In short, we're testing whether the intervention shifts retention.",
-          "zh": "简言之，我们在检验干预是否提升留存。"
-        }
-      ],
-      "followups": [
-        "How does this sit against the previous literature?",
-        "What would you change if you reran the study?",
-        "May I take a photo of the figure?",
-        "Could you email me the handout later?"
-      ],
-      "prompts": [
-        "Give a crisp elevator pitch of your research question.",
-        "Mention the poster, handout or QR code."
-      ]
-    },
-    {
-      "id": "research-methods",
-      "type": "research",
-      "title": "Explaining methods simply",
-      "title_zh": "用通俗说法讲方法",
-      "partner_role": "curious classmate",
-      "partner_name": "Taylor",
-      "setting": "A quiet corner of the department common room.",
-      "opener": "I've read the abstract twice — can you explain the method in plain English?",
-      "objects": [
-        {
-          "en": "flowchart",
-          "zh": "流程图"
-        },
-        {
-          "en": "tablet",
-          "zh": "平板"
-        },
-        {
-          "en": "highlighter",
-          "zh": "荧光笔"
-        },
-        {
-          "en": "printout",
-          "zh": "打印稿"
-        },
-        {
-          "en": "sticky note",
-          "zh": "便利贴"
-        }
-      ],
-      "slang": [
-        {
-          "en": "in plain English",
-          "zh": "用大白话说"
-        },
-        {
-          "en": "the gist",
-          "zh": "大意／核心要点"
-        },
-        {
-          "en": "from scratch",
-          "zh": "从头开始"
-        }
-      ],
-      "expressions": [
-        {
-          "en": "In plain English, we compare two groups step by step.",
-          "zh": "说白了，我们就是按步骤对比两组。"
-        },
-        {
-          "en": "The gist is that sample size drives how confident we can be.",
-          "zh": "要点是：样本量决定我们有多有把握。"
-        },
-        {
-          "en": "I'll sketch a quick flowchart on this tablet.",
-          "zh": "我在平板上画个简单流程图。"
-        },
-        {
-          "en": "If we started from scratch, I'd simplify the sampling frame.",
-          "zh": "如果重来，我会把抽样框架简化。"
-        }
-      ],
-      "followups": [
-        "Which step still feels foggy?",
-        "Shall I highlight the decision points on the printout?",
-        "Does the flowchart help more than the paragraph?",
-        "Want a sticky note version of the gist?"
-      ],
-      "prompts": [
-        "Explain the method in plain English without jargon stacking.",
-        "Refer to a flowchart, printout or sample size."
-      ]
-    },
-    {
-      "id": "dialogue-remote-work",
-      "type": "dialogue",
-      "title": "Remote versus office work",
-      "title_zh": "远程办公还是回公司",
-      "partner_role": "discussion partner",
-      "partner_name": "Jamie",
-      "setting": "A relaxed café table debate between friends.",
-      "opener": "Be honest — are you still on the fence about going fully remote?",
-      "objects": [],
-      "slang": [
-        {
-          "en": "on the fence",
-          "zh": "犹豫不决／还没站队"
-        },
-        {
-          "en": "hybrid setup",
-          "zh": "混合办公安排"
-        },
-        {
-          "en": "burn out",
-          "zh": "燃尽／过度消耗"
-        }
-      ],
-      "expressions": [
-        {
-          "en": "I'd argue a hybrid setup protects work–life balance better.",
-          "zh": "我觉得混合办公更能守住工作与生活的边界。"
-        },
-        {
-          "en": "Productivity isn't just hours logged; it's deep focus time.",
-          "zh": "效率不只看工时，更看深度专注的时间。"
-        },
-        {
-          "en": "That said, junior colleagues may need the corridor conversations.",
-          "zh": "不过话说回来，新人可能更需要办公室里的随机交流。"
-        },
-        {
-          "en": "I'm not convinced five days in the office moves the needle.",
-          "zh": "我不觉得一周五天坐班真能显著提升产出。"
-        }
-      ],
-      "followups": [
-        "What would tip you off the fence either way?",
-        "How do you measure productivity without presenteeism?",
-        "Who loses out most in a fully remote team?",
-        "Would you accept a pay cut for full flexibility?"
-      ],
-      "prompts": [
-        "Take a clear stance, then concede one counter-point.",
-        "Use phrases like on the fence or hybrid setup naturally."
-      ]
-    },
-    {
-      "id": "dialogue-ai-study",
-      "type": "dialogue",
-      "title": "AI tools for studying",
-      "title_zh": "用 AI 辅助学习",
-      "partner_role": "discussion partner",
-      "partner_name": "Avery",
-      "setting": "University library café after a seminar.",
-      "opener": "Where do you draw the line with AI when you're revising?",
-      "objects": [],
-      "slang": [
-        {
-          "en": "draw the line",
-          "zh": "划清界限／设定底线"
-        },
-        {
-          "en": "a double-edged sword",
-          "zh": "双刃剑"
-        },
-        {
-          "en": "cut corners",
-          "zh": "走捷径／偷工减料"
-        }
-      ],
-      "expressions": [
-        {
-          "en": "Used well, it's a tutor; used lazily, it hollows out learning.",
-          "zh": "用得好是家教，用得懒就会掏空学习本身。"
-        },
-        {
-          "en": "Academic integrity still means the reasoning has to be yours.",
-          "zh": "学术诚信意味着推理过程仍须是你自己的。"
-        },
-        {
-          "en": "I'd use it to stress-test arguments, not to outsource them.",
-          "zh": "我会用它来压力测试论点，而不是外包论点。"
-        },
-        {
-          "en": "Critical thinking is precisely what we mustn't cut corners on.",
-          "zh": "批判性思维恰恰是最不该走捷径的部分。"
-        }
-      ],
-      "followups": [
-        "What counts as fair use in your department?",
-        "Have you ever caught yourself outsourcing the hard bit?",
-        "How would you redesign assessment in an AI-heavy year?",
-        "Is banning tools realistic, or is literacy the point?"
-      ],
-      "prompts": [
-        "Draw a clear line between help and outsourcing.",
-        "Mention academic integrity or critical thinking."
-      ]
-    },
-    {
-      "id": "dialogue-city-life",
-      "type": "dialogue",
-      "title": "City life versus quieter towns",
-      "title_zh": "大城市还是安静小镇",
-      "partner_role": "discussion partner",
-      "partner_name": "Quinn",
-      "setting": "A weekend walk along the river.",
-      "opener": "Could you actually give up the hustle and bustle for peace and quiet?",
-      "objects": [],
-      "slang": [
-        {
-          "en": "hustle and bustle",
-          "zh": "熙熙攘攘／热闹喧嚣"
-        },
-        {
-          "en": "peace and quiet",
-          "zh": "清静安稳"
-        },
-        {
-          "en": "grow on you",
-          "zh": "渐渐喜欢上"
-        }
-      ],
-      "expressions": [
-        {
-          "en": "Career opportunities still cluster in a handful of cities.",
-          "zh": "职业机会仍然集中在少数几个城市。"
-        },
-        {
-          "en": "The cost of living can quietly erase those gains, though.",
-          "zh": "不过生活成本可能在不知不觉中把收益吃掉。"
-        },
-        {
-          "en": "I'd miss the cultural density more than the nightlife.",
-          "zh": "我更想念的是文化密度，而不是夜生活。"
-        },
-        {
-          "en": "A quieter town might grow on me once the pace settles.",
-          "zh": "等节奏慢下来，安静的小镇或许会让我渐渐喜欢。"
-        }
-      ],
-      "followups": [
-        "What would you refuse to compromise on?",
-        "Is remoteness still a career risk in your field?",
-        "How much does air quality weigh against wages?",
-        "Would you move for a partner's job?"
-      ],
-      "prompts": [
-        "Contrast hustle and bustle with peace and quiet.",
-        "Weigh career opportunities against cost of living."
-      ]
-    },
-    {
-      "id": "dialogue-public-speaking",
-      "type": "dialogue",
-      "title": "Getting better at public speaking",
-      "title_zh": "练好公开演讲",
-      "partner_role": "discussion partner",
-      "partner_name": "Drew",
-      "setting": "After a student society talk.",
-      "opener": "You looked steady up there — do you still freeze up beforehand?",
-      "objects": [],
-      "slang": [
-        {
-          "en": "freeze up",
-          "zh": "紧张到脑子空白"
-        },
-        {
-          "en": "fake it till you make it",
-          "zh": "先装出自信，练着练着就真有了"
-        },
-        {
-          "en": "nail it",
-          "zh": "发挥出色／讲得很漂亮"
-        }
-      ],
-      "expressions": [
-        {
-          "en": "I rehearse aloud until the structure sits in my bones.",
-          "zh": "我会出声排练，直到结构像长在骨头里。"
-        },
-        {
-          "en": "Signposting helps the audience and calms me down.",
-          "zh": "清晰的路标既帮听众，也让我自己定心。"
-        },
-        {
-          "en": "I'd rather sound measured than rush to fill every silence.",
-          "zh": "我宁愿语气沉稳，也不用慌忙填满每一个停顿。"
-        },
-        {
-          "en": "A short pause often lands better than another filler phrase.",
-          "zh": "短暂停顿往往比又一句口头禅更有力量。"
-        }
-      ],
-      "followups": [
-        "What do you practise first — content or delivery?",
-        "Do notes help you, or do they become a crutch?",
-        "How do you recover when you lose your place?",
-        "Would you join a weekly speaking club?"
-      ],
-      "prompts": [
-        "Talk about freezing up and how you recover.",
-        "Mention rehearsing aloud or structuring the talk."
-      ]
+     "en": "grab a table",
+     "zh": "先找个位子坐"
     }
-  ]
+   ],
+   "expressions": [
+    {
+     "en": "Could I get a flat white, please?",
+     "zh": "我想要一杯 flat white，谢谢。"
+    },
+    {
+     "en": "Make it a large, if that's alright.",
+     "zh": "可以的话做成大杯。"
+    },
+    {
+     "en": "Extra hot, and oat milk rather than dairy.",
+     "zh": "要加烫一点，用燕麦奶代替普通牛奶。"
+    },
+    {
+     "en": "I'll have it for here — in a mug, please.",
+     "zh": "我堂食，麻烦用马克杯。"
+    }
+   ],
+   "followups": [
+    "Would you like that in a mug or a takeaway cup?",
+    "Any milk preference — oat, soy, or regular?",
+    "Do you need a lid and a napkin?",
+    "Shall I put the receipt in the bag?"
+   ],
+   "prompts": [
+    "Name the mug, lid, napkin or receipt in your reply.",
+    "Ask about sizes or milk options in natural British English."
+   ],
+   "flow": [
+    {
+     "line": "Morning! Busy start to the day, is it?",
+     "zh": "早上好！今天一早就挺忙吧？",
+     "part": 1,
+     "topic_zh": "早晨时光",
+     "topic_en": "Morning time",
+     "kind": "small talk",
+     "reply": "Ha, I know the feeling — a decent coffee makes all the difference.",
+     "reply_zh": "哈，我懂这种感觉——一杯像样的咖啡能让一切都不一样。"
+    },
+    {
+     "line": "What can I get started for you? Are you a coffee person or more of a tea person?",
+     "zh": "想要点什么？你是咖啡派还是茶派？",
+     "part": 1,
+     "topic_zh": "饮食",
+     "topic_en": "Food & drink",
+     "kind": "topic",
+     "reply": "Good choice. I'll get that going for you.",
+     "reply_zh": "好选择，我这就给你做。"
+    },
+    {
+     "line": "Do you usually grab a coffee on the way, or do you make it at home?",
+     "zh": "你通常路上买咖啡，还是在家自己做？",
+     "part": 1,
+     "topic_zh": "早晨时光",
+     "topic_en": "Morning time",
+     "kind": "topic",
+     "reply": "That's quite common, actually — it depends on how rushed the morning is.",
+     "reply_zh": "其实这挺常见的——要看早上有多赶。"
+    },
+    {
+     "line": "Is there a café you go back to again and again? What makes it special?",
+     "zh": "有没有一家你会一再光顾的咖啡馆？它特别在哪儿？",
+     "part": 2,
+     "topic_zh": "喜欢去的地方",
+     "topic_en": "A place you like",
+     "kind": "topic",
+     "reply": "Sounds lovely. It's often the atmosphere that keeps people coming back.",
+     "reply_zh": "听起来很棒。往往是氛围让人一再回头。"
+    },
+    {
+     "line": "Do you think people go to cafés more to socialise than for the coffee itself?",
+     "zh": "你觉得人们去咖啡馆更多是为了社交，而不是为了咖啡本身吗？",
+     "part": 3,
+     "topic_zh": "社交",
+     "topic_en": "Social life",
+     "kind": "topic",
+     "reply": "That's an interesting way of looking at it.",
+     "reply_zh": "这个看法挺有意思。"
+    },
+    {
+     "line": "How have cafés changed in your city over the last few years?",
+     "zh": "这几年你们城市的咖啡馆有什么变化？",
+     "part": 3,
+     "topic_zh": "城市变化",
+     "topic_en": "City change",
+     "kind": "topic",
+     "reply": "Yes, they've really become part of everyday life.",
+     "reply_zh": "是的，它们确实已经融入日常生活。"
+    },
+    {
+     "line": "Here you go — for here or to take away?",
+     "zh": "好了——堂食还是外带？",
+     "part": 1,
+     "topic_zh": "日常交流",
+     "topic_en": "Everyday small talk",
+     "kind": "topic",
+     "reply": "Right you are. Enjoy!",
+     "reply_zh": "好的，请慢用！"
+    }
+   ],
+   "topics": [
+    {
+     "part": 1,
+     "zh": "饮食与咖啡",
+     "en": "Food & drink"
+    },
+    {
+     "part": 1,
+     "zh": "早晨时光",
+     "en": "Morning time"
+    },
+    {
+     "part": 2,
+     "zh": "喜欢去的地方",
+     "en": "A place you like"
+    },
+    {
+     "part": 3,
+     "zh": "社交与外出",
+     "en": "Social life & eating out"
+    }
+   ],
+   "opener_zh": "你好！很高兴见到你——快进来暖和暖和。",
+   "closing": "Thanks for popping in — enjoy your drink!",
+   "closing_zh": "谢谢光临——请慢用！"
+  },
+  {
+   "id": "daily-lost",
+   "type": "daily",
+   "title": "Lost charger at a coworking space",
+   "title_zh": "共享办公丢了充电器",
+   "partner_role": "front-desk staff",
+   "partner_name": "Sam",
+   "setting": "Coworking lobby. You think you left a charger and an umbrella.",
+   "opener": "Hi there — everything alright? You look like you're searching for something.",
+   "objects": [
+    {
+     "en": "charger",
+     "zh": "充电器"
+    },
+    {
+     "en": "USB-C cable",
+     "zh": "USB-C 数据线"
+    },
+    {
+     "en": "power bank",
+     "zh": "充电宝"
+    },
+    {
+     "en": "umbrella",
+     "zh": "雨伞"
+    },
+    {
+     "en": "laptop sleeve",
+     "zh": "电脑内胆包"
+    },
+    {
+     "en": "key fob",
+     "zh": "门禁钥匙扣"
+    }
+   ],
+   "slang": [
+    {
+     "en": "left it behind",
+     "zh": "落下／忘在某处"
+    },
+    {
+     "en": "turn up",
+     "zh": "（失物）出现／被找到"
+    },
+    {
+     "en": "check the lost-and-found",
+     "zh": "查一下失物招领"
+    }
+   ],
+   "expressions": [
+    {
+     "en": "I think I left my charger behind near desk twelve.",
+     "zh": "我好像把充电器落在 12 号工位附近了。"
+    },
+    {
+     "en": "It was a black USB-C brick, fairly chunky.",
+     "zh": "是一块黑色的 USB-C 充电器，体积偏大。"
+    },
+    {
+     "en": "Has anyone handed in a compact umbrella?",
+     "zh": "有人交过来一把折叠伞吗？"
+    },
+    {
+     "en": "Could you have another look when you get a moment?",
+     "zh": "方便的话能再帮我看一眼吗？"
+    }
+   ],
+   "followups": [
+    "Was it a USB-C charger or Lightning?",
+    "Any chance you left an umbrella as well?",
+    "Do you remember which desk you sat at?",
+    "I can text you if the power bank turns up."
+   ],
+   "prompts": [
+    "Describe the charger, cable, umbrella or power bank clearly.",
+    "Ask the staff to check again, politely but firmly."
+   ],
+   "flow": [
+    {
+     "line": "Hi there — you look a bit flustered. Everything alright?",
+     "zh": "你好——你看起来有点慌。没事吧？",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "Oh no, let's see if we can sort it out.",
+     "reply_zh": "哦不，我们看看能不能解决。"
+    },
+    {
+     "line": "Have you lost something? Can you describe it for me?",
+     "zh": "你丢了什么吗？能描述一下吗？",
+     "part": 1,
+     "topic_zh": "丢失与找回",
+     "topic_en": "Lost and found",
+     "kind": "topic",
+     "reply": "Right, I'll have a look in the lost-property box.",
+     "reply_zh": "好，我去失物箱里找找。"
+    },
+    {
+     "line": "Where do you think you last had it?",
+     "zh": "你觉得最后一次看到它是在哪里？",
+     "part": 1,
+     "topic_zh": "丢失与找回",
+     "topic_en": "Lost and found",
+     "kind": "topic",
+     "reply": "That's a good place to start.",
+     "reply_zh": "从那里开始找挺好。"
+    },
+    {
+     "line": "Do you often misplace things, or are you quite organised?",
+     "zh": "你经常丢三落四，还是挺有条理的？",
+     "part": 1,
+     "topic_zh": "整洁与条理",
+     "topic_en": "Tidiness",
+     "kind": "topic",
+     "reply": "Ha, I think most of us are a bit of both.",
+     "reply_zh": "哈，我觉得大多数人都两者兼有。"
+    },
+    {
+     "line": "How do people usually keep track of their belongings these days?",
+     "zh": "现在人们通常怎么看好自己的随身物品？",
+     "part": 3,
+     "topic_zh": "科技",
+     "topic_en": "Technology",
+     "kind": "topic",
+     "reply": "Yes, tracking apps have made that much easier.",
+     "reply_zh": "是的，定位应用让这容易多了。"
+    },
+    {
+     "line": "If someone finds a lost item, what should they do with it?",
+     "zh": "如果有人捡到失物，应该怎么处理？",
+     "part": 3,
+     "topic_zh": "诚信",
+     "topic_en": "Honesty",
+     "kind": "topic",
+     "reply": "Handing it in is definitely the right thing to do.",
+     "reply_zh": "上交绝对是正确的做法。"
+    },
+    {
+     "line": "Have you ever lost something important and later found it? What happened?",
+     "zh": "你有没有丢过重要的东西后来又找到？发生了什么？",
+     "part": 2,
+     "topic_zh": "丢失又找回的物品",
+     "topic_en": "Something you lost and found",
+     "reply": "What a relief that must have been.",
+     "kind": "topic",
+     "reply_zh": "那一定让你松了一大口气。"
+    },
+    {
+     "line": "Good news — I think this might be yours. Is it?",
+     "zh": "好消息——我觉得这个可能是你的。是吗？",
+     "part": 1,
+     "topic_zh": "日常交流",
+     "topic_en": "Everyday small talk",
+     "kind": "topic",
+     "reply": "Brilliant! Glad we found it.",
+     "reply_zh": "太好了！很高兴找到了。"
+    }
+   ],
+   "topics": [
+    {
+     "part": 1,
+     "zh": "丢失与找回",
+     "en": "Lost and found"
+    },
+    {
+     "part": 1,
+     "zh": "科技设备",
+     "en": "Technology"
+    },
+    {
+     "part": 3,
+     "zh": "科技与生活",
+     "en": "Technology in life"
+    },
+    {
+     "part": 2,
+     "zh": "丢失又找回的物品",
+     "en": "Something you lost and found"
+    }
+   ],
+   "opener_zh": "你好——还好吗？你看起来在找什么东西。",
+   "closing": "Glad we sorted that out. Take care!",
+   "closing_zh": "很高兴解决了。保重！"
+  },
+  {
+   "id": "daily-supermarket",
+   "type": "daily",
+   "title": "Quick supermarket run",
+   "title_zh": "超市短采购",
+   "partner_role": "store assistant",
+   "partner_name": "Jordan",
+   "setting": "A mid-sized supermarket aisle late afternoon.",
+   "opener": "Hello! Welcome in — can I help you find anything?",
+   "objects": [
+    {
+     "en": "shopping basket",
+     "zh": "手提购物篮"
+    },
+    {
+     "en": "trolley",
+     "zh": "购物车（英式）"
+    },
+    {
+     "en": "receipt",
+     "zh": "小票"
+    },
+    {
+     "en": "reusable bag",
+     "zh": "环保袋"
+    },
+    {
+     "en": "loyalty card",
+     "zh": "会员卡"
+    },
+    {
+     "en": "self-checkout",
+     "zh": "自助收银"
+    }
+   ],
+   "slang": [
+    {
+     "en": "stock up",
+     "zh": "囤一点／多买一些"
+    },
+    {
+     "en": "at the till",
+     "zh": "在收银台"
+    },
+    {
+     "en": "on offer",
+     "zh": "在打折／特价"
+    }
+   ],
+   "expressions": [
+    {
+     "en": "Where would I find oat milk, please?",
+     "zh": "请问燕麦奶在哪一架？"
+    },
+    {
+     "en": "Is this on offer this week?",
+     "zh": "这个本周有特价吗？"
+    },
+    {
+     "en": "Could I grab a reusable bag at the till?",
+     "zh": "收银台能拿一个环保袋吗？"
+    },
+    {
+     "en": "I'll pay by contactless, if that's fine.",
+     "zh": "我用非接触支付可以吗？"
+    }
+   ],
+   "followups": [
+    "Are you after the chilled aisle or the ambient shelves?",
+    "We've got a two-for-one on that brand.",
+    "Self-checkout is quieter if you're in a rush.",
+    "Do you need a basket, or will a bag do?"
+   ],
+   "prompts": [
+    "Ask where something is and mention the basket or trolley.",
+    "Talk about offers, the till, or a reusable bag."
+   ],
+   "flow": [
+    {
+     "line": "Hi! Finding everything you need?",
+     "zh": "你好！都找到需要的东西了吗？",
+     "part": 1,
+     "topic_zh": "购物",
+     "topic_en": "Shopping",
+     "kind": "small talk",
+     "reply": "Great, glad to hear it.",
+     "reply_zh": "太好了，很高兴听你这么说。"
+    },
+    {
+     "line": "Are you doing a big weekly shop or just picking up a few bits?",
+     "zh": "你是在做每周大采购，还是只买几样？",
+     "part": 1,
+     "topic_zh": "购物",
+     "topic_en": "Shopping",
+     "kind": "topic",
+     "reply": "Makes sense — a little and often works for a lot of people.",
+     "reply_zh": "有道理——少量多次对很多人来说都行得通。"
+    },
+    {
+     "line": "Do you prefer shopping in person or ordering online?",
+     "zh": "你更喜欢亲自去买，还是网上订？",
+     "part": 1,
+     "topic_zh": "购物",
+     "topic_en": "Shopping",
+     "kind": "topic",
+     "reply": "Both have their perks, don't they?",
+     "reply_zh": "两者各有好处，不是吗？"
+    },
+    {
+     "line": "Do you make a shopping list, or do you just pick things up as you go?",
+     "zh": "你会列购物清单，还是边逛边拿？",
+     "part": 1,
+     "topic_zh": "购物习惯",
+     "topic_en": "Shopping habits",
+     "kind": "topic",
+     "reply": "A list definitely helps you avoid impulse buys.",
+     "reply_zh": "清单确实能帮你避免冲动购物。"
+    },
+    {
+     "line": "Do you think people are buying more fresh produce than they used to?",
+     "zh": "你觉得人们买的新鲜蔬果比以前多吗？",
+     "part": 3,
+     "topic_zh": "饮食",
+     "topic_en": "Food",
+     "kind": "topic",
+     "reply": "Yes, there's a lot more interest in healthy eating now.",
+     "reply_zh": "是的，现在人们对健康饮食的兴趣大多了。"
+    },
+    {
+     "line": "What do you think about shops charging for plastic bags?",
+     "zh": "你怎么看商店的塑料袋收费？",
+     "part": 3,
+     "topic_zh": "环保",
+     "topic_en": "Environment",
+     "kind": "topic",
+     "reply": "It's certainly changed people's habits.",
+     "reply_zh": "这确实改变了人们的习惯。"
+    },
+    {
+     "line": "Is there a shop you particularly like going to? Tell me about it.",
+     "zh": "有没有一家你特别喜欢去的商店？说说看。",
+     "part": 2,
+     "topic_zh": "喜欢的商店",
+     "topic_en": "A shop you like",
+     "reply": "Sounds like a lovely place to browse.",
+     "kind": "topic",
+     "reply_zh": "听起来是个适合闲逛的好地方。"
+    },
+    {
+     "line": "Would you like a bag, or have you brought your own?",
+     "zh": "需要袋子吗，还是你自己带了？",
+     "part": 1,
+     "topic_zh": "日常交流",
+     "topic_en": "Everyday small talk",
+     "kind": "topic",
+     "reply": "Perfect. Have a lovely day!",
+     "reply_zh": "好的，祝你今天愉快！"
+    }
+   ],
+   "topics": [
+    {
+     "part": 1,
+     "zh": "购物",
+     "en": "Shopping"
+    },
+    {
+     "part": 1,
+     "zh": "食物",
+     "en": "Food"
+    },
+    {
+     "part": 3,
+     "zh": "消费习惯",
+     "en": "Consumer habits"
+    },
+    {
+     "part": 2,
+     "zh": "喜欢的商店",
+     "en": "A shop you like"
+    }
+   ],
+   "opener_zh": "你好！欢迎光临——需要我帮你找什么吗？",
+   "closing": "Thanks for shopping with us — see you again soon!",
+   "closing_zh": "谢谢惠顾——期待再次见到你！"
+  },
+  {
+   "id": "daily-rain",
+   "type": "daily",
+   "title": "Caught in the rain",
+   "title_zh": "突然下雨",
+   "partner_role": "passer-by",
+   "partner_name": "Casey",
+   "setting": "A bus stop shelter as a sudden downpour starts.",
+   "opener": "Blimey — that came out of nowhere, didn't it? Mind if I shelter here too?",
+   "objects": [
+    {
+     "en": "umbrella",
+     "zh": "雨伞"
+    },
+    {
+     "en": "raincoat",
+     "zh": "雨衣"
+    },
+    {
+     "en": "tote bag",
+     "zh": "帆布托特包"
+    },
+    {
+     "en": "hoodie",
+     "zh": "连帽衫"
+    },
+    {
+     "en": "trainers",
+     "zh": "运动鞋（英式）"
+    },
+    {
+     "en": "bus pass",
+     "zh": "公交卡"
+    }
+   ],
+   "slang": [
+    {
+     "en": "drenched",
+     "zh": "淋透了"
+    },
+    {
+     "en": "dash for cover",
+     "zh": "冲去躲雨"
+    },
+    {
+     "en": "it's chucking it down",
+     "zh": "雨下得特别大（英式口语）"
+    }
+   ],
+   "expressions": [
+    {
+     "en": "I left my umbrella at the office, worse luck.",
+     "zh": "倒霉，伞落在办公室了。"
+    },
+    {
+     "en": "Shall we share this shelter until it eases off?",
+     "zh": "雨小一点之前，我们先一起躲这儿？"
+    },
+    {
+     "en": "My trainers are already soaked through.",
+     "zh": "我这双运动鞋已经湿透了。"
+    },
+    {
+     "en": "I might as well wait for the next bus.",
+     "zh": "干脆等下一班车算了。"
+    }
+   ],
+   "followups": [
+    "Have you got far to walk after this?",
+    "Want me to text you if the rain eases on my side?",
+    "Is your tote bag waterproof at all?",
+    "Do you usually carry a compact umbrella?"
+   ],
+   "prompts": [
+    "Mention being drenched or dashing for cover.",
+    "Talk about an umbrella, raincoat or trainers."
+   ],
+   "flow": [
+    {
+     "line": "Oh, it's really coming down, isn't it? Did you get caught without an umbrella?",
+     "zh": "哦，雨下得真大，是吧？你没带伞就被淋到了？",
+     "part": 1,
+     "topic_zh": "天气",
+     "topic_en": "Weather",
+     "kind": "small talk",
+     "reply": "Typical British weather — it changes in a heartbeat.",
+     "reply_zh": "典型的英国天气——说变就变。"
+    },
+    {
+     "line": "Does it rain a lot where you live?",
+     "zh": "你住的地方经常下雨吗？",
+     "part": 1,
+     "topic_zh": "天气",
+     "topic_en": "Weather",
+     "kind": "topic",
+     "reply": "I see — that must take some getting used to.",
+     "reply_zh": "原来如此——那一定需要一段时间适应。"
+    },
+    {
+     "line": "What do you usually do on a rainy day?",
+     "zh": "下雨天你通常做什么？",
+     "part": 1,
+     "topic_zh": "天气与休闲",
+     "topic_en": "Weather & leisure",
+     "kind": "topic",
+     "reply": "That sounds like a cosy way to spend it.",
+     "reply_zh": "听起来是很惬意的度过方式。"
+    },
+    {
+     "line": "Do you think the weather affects people's mood?",
+     "zh": "你觉得天气会影响人的心情吗？",
+     "part": 3,
+     "topic_zh": "情绪",
+     "topic_en": "Mood",
+     "kind": "topic",
+     "reply": "Definitely — grey skies can feel a bit gloomy.",
+     "reply_zh": "当然——灰蒙蒙的天会让人有点压抑。"
+    },
+    {
+     "line": "Has the weather in your hometown changed compared with when you were a child?",
+     "zh": "和你小时候相比，家乡的天气有变化吗？",
+     "part": 3,
+     "topic_zh": "气候变化",
+     "topic_en": "Climate change",
+     "kind": "topic",
+     "reply": "That's something a lot of people have noticed.",
+     "reply_zh": "很多人都注意到了这一点。"
+    },
+    {
+     "line": "Should cities do more to prepare for extreme weather?",
+     "zh": "城市应该为极端天气做更多准备吗？",
+     "part": 3,
+     "topic_zh": "城市与环境",
+     "topic_en": "Cities & environment",
+     "kind": "topic",
+     "reply": "I agree, planning ahead really matters.",
+     "reply_zh": "我同意，提前规划真的很重要。"
+    },
+    {
+     "line": "Can you tell me about a time you were caught in heavy rain?",
+     "zh": "能讲讲你有一次被大雨淋到的经历吗？",
+     "part": 2,
+     "topic_zh": "一次下雨的经历",
+     "topic_en": "A time it rained",
+     "reply": "Ha, we've all been there!",
+     "kind": "topic",
+     "reply_zh": "哈，我们都经历过！"
+    },
+    {
+     "line": "Looks like it's easing off — shall we make a dash for it?",
+     "zh": "看起来雨小了——我们冲过去吧？",
+     "part": 1,
+     "topic_zh": "日常交流",
+     "topic_en": "Everyday small talk",
+     "kind": "topic",
+     "reply": "Come on then, before it starts again!",
+     "reply_zh": "那快走吧，趁雨还没再下！"
+    }
+   ],
+   "topics": [
+    {
+     "part": 1,
+     "zh": "天气",
+     "en": "Weather"
+    },
+    {
+     "part": 1,
+     "zh": "住所与地区",
+     "en": "Home & area"
+    },
+    {
+     "part": 3,
+     "zh": "天气与情绪",
+     "en": "Weather & mood"
+    },
+    {
+     "part": 2,
+     "zh": "一次下雨的经历",
+     "en": "A time it rained"
+    }
+   ],
+   "closing": "It was lovely chatting with you — stay dry!",
+   "opener_zh": "天哪——这雨来得真突然，是吧？介意我也在这儿躲一下吗？",
+   "closing_zh": "很高兴和你聊天——别淋湿了！"
+  },
+  {
+   "id": "research-supervisor",
+   "type": "research",
+   "title": "Catch-up with your supervisor",
+   "title_zh": "和导师短会",
+   "partner_role": "PhD supervisor",
+   "partner_name": "Dr Patel",
+   "setting": "A short progress meeting in your supervisor's office.",
+   "opener": "Hi, come in. It's good to see you — grab a seat.",
+   "objects": [
+    {
+     "en": "lab notebook",
+     "zh": "实验记录本"
+    },
+    {
+     "en": "slide deck",
+     "zh": "汇报幻灯片"
+    },
+    {
+     "en": "dataset",
+     "zh": "数据集"
+    },
+    {
+     "en": "draft chapter",
+     "zh": "章节初稿"
+    },
+    {
+     "en": "calendar invite",
+     "zh": "日程邀请"
+    }
+   ],
+   "slang": [
+    {
+     "en": "in the weeds",
+     "zh": "陷在细节里／一时理不清"
+    },
+    {
+     "en": "a blocker",
+     "zh": "卡点／阻碍进度的问题"
+    },
+    {
+     "en": "move the needle",
+     "zh": "真正推动进展"
+    }
+   ],
+   "expressions": [
+    {
+     "en": "I've got some preliminary results, though they're still noisy.",
+     "zh": "我有一些初步结果，不过噪声还比较大。"
+    },
+    {
+     "en": "The next milestone is a clean figure for the methods section.",
+     "zh": "下一阶段目标是为方法部分做出一张干净的图。"
+    },
+    {
+     "en": "One blocker is access to the full dataset.",
+     "zh": "目前卡在无法拿到完整数据集。"
+    },
+    {
+     "en": "Would it help if I sent a one-page summary beforehand?",
+     "zh": "如果我会前先发一页摘要，会不会更高效？"
+    }
+   ],
+   "followups": [
+    "What's the riskiest assumption in the current draft?",
+    "Can you walk me through the figure you showed last time?",
+    "Do you need me to chase the data steward?",
+    "Let's pin a realistic date for the next milestone."
+   ],
+   "prompts": [
+    "Mention a blocker or milestone in plain academic English.",
+    "Refer to your lab notebook, deck or dataset."
+   ],
+   "flow": [
+    {
+     "line": "Hi, come in and grab a seat. How's your week been?",
+     "zh": "嗨，进来坐吧。这周过得怎么样？",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "Good to hear — let's catch up properly.",
+     "reply_zh": "很高兴听你这么说——我们好好聊聊进展。"
+    },
+    {
+     "line": "How is your project going so far?",
+     "zh": "你的项目目前进展如何？",
+     "part": 1,
+     "topic_zh": "学习",
+     "topic_en": "Study",
+     "kind": "topic",
+     "reply": "That sounds like solid progress.",
+     "reply_zh": "听起来进展不错。"
+    },
+    {
+     "line": "Have you run into any difficulties recently?",
+     "zh": "最近遇到什么困难了吗？",
+     "part": 2,
+     "topic_zh": "经历",
+     "topic_en": "Experience",
+     "kind": "topic",
+     "reply": "That's quite common at this stage — don't be too hard on yourself.",
+     "reply_zh": "这个阶段很常见——别对自己太苛刻。"
+    },
+    {
+     "line": "What do you find most interesting about your research?",
+     "zh": "你觉得你的研究最有意思的地方是什么？",
+     "part": 1,
+     "topic_zh": "学习",
+     "topic_en": "Study",
+     "kind": "topic",
+     "reply": "It's great that you're genuinely curious about it.",
+     "reply_zh": "你对它有真正的好奇心，这很好。"
+    },
+    {
+     "line": "How do you usually organise your time between reading and writing?",
+     "zh": "你通常怎么分配阅读和写作的时间？",
+     "part": 1,
+     "topic_zh": "学习习惯",
+     "topic_en": "Study habits",
+     "kind": "topic",
+     "reply": "Finding that balance is a real skill.",
+     "reply_zh": "找到这种平衡是一项真正的技能。"
+    },
+    {
+     "line": "What makes a good supervisor, in your opinion?",
+     "zh": "在你看来，什么样的导师算好导师？",
+     "part": 3,
+     "topic_zh": "教育",
+     "topic_en": "Education",
+     "kind": "topic",
+     "reply": "That's a thoughtful answer.",
+     "reply_zh": "这个回答很有想法。"
+    },
+    {
+     "line": "Where do you see your research heading over the next few months?",
+     "zh": "接下来几个月你的研究打算往哪个方向走？",
+     "part": 3,
+     "topic_zh": "目标",
+     "topic_en": "Goals",
+     "kind": "topic",
+     "reply": "Sounds like a sensible plan. Keep me posted.",
+     "reply_zh": "听起来是个合理的计划。随时告诉我进展。"
+    }
+   ],
+   "topics": [
+    {
+     "part": 1,
+     "zh": "学习",
+     "en": "Study"
+    },
+    {
+     "part": 2,
+     "zh": "钦佩的人",
+     "en": "Someone you admire"
+    },
+    {
+     "part": 3,
+     "zh": "教育与科研",
+     "en": "Education & research"
+    }
+   ],
+   "closing": "Thanks for coming in — let's pick this up next week.",
+   "opener_zh": "嗨，请进。很高兴见到你——坐吧。",
+   "closing_zh": "谢谢你过来——我们下周接着聊。"
+  },
+  {
+   "id": "research-lab",
+   "type": "research",
+   "title": "Booking lab equipment",
+   "title_zh": "预约实验设备",
+   "partner_role": "lab technician",
+   "partner_name": "Morgan",
+   "setting": "Shared lab bench area; you need the centrifuge this afternoon.",
+   "opener": "Afternoon! What can I do for you today?",
+   "objects": [
+    {
+     "en": "pipette",
+     "zh": "移液器"
+    },
+    {
+     "en": "sample tube",
+     "zh": "样品管"
+    },
+    {
+     "en": "centrifuge",
+     "zh": "离心机"
+    },
+    {
+     "en": "ice box",
+     "zh": "冰盒"
+    },
+    {
+     "en": "gloves",
+     "zh": "手套"
+    },
+    {
+     "en": "lab coat",
+     "zh": "实验服"
+    }
+   ],
+   "slang": [
+    {
+     "en": "queue for the machine",
+     "zh": "排队等设备"
+    },
+    {
+     "en": "run the protocol",
+     "zh": "按规程跑实验"
+    },
+    {
+     "en": "wipe down",
+     "zh": "清洁台面／擦拭设备"
+    }
+   ],
+   "expressions": [
+    {
+     "en": "Could I book the centrifuge from three to four?",
+     "zh": "离心机三点到四点可以预约吗？"
+    },
+    {
+     "en": "I'll follow the SOP and wipe down afterwards.",
+     "zh": "我会按 SOP 操作，用完后擦干净。"
+    },
+    {
+     "en": "I've labelled every sample tube already.",
+     "zh": "每支样品管我都已经标好了。"
+    },
+    {
+     "en": "Is there a spare pipette tip box on that bench?",
+     "zh": "那张实验台还有备用枪头盒吗？"
+    }
+   ],
+   "followups": [
+    "Have you signed the induction sheet for that instrument?",
+    "How many sample tubes are you spinning?",
+    "Please leave the ice box restocked.",
+    "There's a queue after four — can you finish by then?"
+   ],
+   "prompts": [
+    "Book equipment and mention the protocol or SOP.",
+    "Name pipette, tubes or the centrifuge naturally."
+   ],
+   "flow": [
+    {
+     "line": "Hi! Are you here to book some equipment?",
+     "zh": "你好！你是来预约设备的吗？",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "Sure, I can help with that.",
+     "reply_zh": "当然，我可以帮忙。"
+    },
+    {
+     "line": "Which piece of equipment do you need, and when?",
+     "zh": "你需要哪台设备，什么时候用？",
+     "part": 1,
+     "topic_zh": "科技",
+     "topic_en": "Technology",
+     "kind": "topic",
+     "reply": "Let me check the booking system.",
+     "reply_zh": "我查一下预约系统。"
+    },
+    {
+     "line": "Have you used it before?",
+     "zh": "你以前用过它吗？",
+     "part": 1,
+     "topic_zh": "科技",
+     "topic_en": "Technology",
+     "kind": "topic",
+     "reply": "No problem — I'll walk you through it.",
+     "reply_zh": "没问题——我带你过一遍。"
+    },
+    {
+     "line": "Why is it important to book equipment in advance?",
+     "zh": "为什么提前预约设备很重要？",
+     "part": 3,
+     "topic_zh": "科研合作",
+     "topic_en": "Research collaboration",
+     "kind": "topic",
+     "reply": "Exactly, it avoids clashes between groups.",
+     "reply_zh": "没错，这样可以避免各组时间冲突。"
+    },
+    {
+     "line": "Do you enjoy doing practical work in the lab?",
+     "zh": "你喜欢在实验室做实践工作吗？",
+     "part": 1,
+     "topic_zh": "科学",
+     "topic_en": "Science",
+     "kind": "topic",
+     "reply": "Hands-on work can be really rewarding.",
+     "reply_zh": "动手实践真的很有成就感。"
+    },
+    {
+     "line": "How has technology changed the way scientists work?",
+     "zh": "科技如何改变了科学家的工作方式？",
+     "part": 3,
+     "topic_zh": "科技与科研",
+     "topic_en": "Technology & research",
+     "kind": "topic",
+     "reply": "It's transformed things, hasn't it?",
+     "reply_zh": "它彻底改变了一切，不是吗？"
+    },
+    {
+     "line": "Have you worked on a project with other people in the lab? How did it go?",
+     "zh": "你在实验室和别人合作过项目吗？进展如何？",
+     "part": 2,
+     "topic_zh": "一次团队合作",
+     "topic_en": "Working in a team",
+     "reply": "Teamwork can be tricky but rewarding.",
+     "kind": "topic",
+     "reply_zh": "团队合作可能棘手，但很有回报。"
+    },
+    {
+     "line": "Shall I send you a confirmation email?",
+     "zh": "要我给你发确认邮件吗？",
+     "part": 1,
+     "topic_zh": "邮件",
+     "topic_en": "Emails",
+     "kind": "topic",
+     "reply": "Done — you'll have it shortly.",
+     "reply_zh": "好了——你很快就会收到。"
+    }
+   ],
+   "topics": [
+    {
+     "part": 1,
+     "zh": "科技",
+     "en": "Technology"
+    },
+    {
+     "part": 1,
+     "zh": "科学",
+     "en": "Science"
+    },
+    {
+     "part": 3,
+     "zh": "科研合作",
+     "en": "Research collaboration"
+    },
+    {
+     "part": 2,
+     "zh": "一次团队合作",
+     "en": "Working in a team"
+    }
+   ],
+   "opener_zh": "下午好！今天有什么可以帮你的？",
+   "closing": "All booked. Good luck with the experiment!",
+   "closing_zh": "预约好了。祝实验顺利！"
+  },
+  {
+   "id": "research-conference",
+   "type": "research",
+   "title": "Poster session chat",
+   "title_zh": "海报环节交流",
+   "partner_role": "conference attendee",
+   "partner_name": "Riley",
+   "setting": "A busy poster hall during coffee break.",
+   "opener": "Hi there — mind if I take a look at your poster?",
+   "objects": [
+    {
+     "en": "poster board",
+     "zh": "海报板"
+    },
+    {
+     "en": "handout",
+     "zh": "会议讲义"
+    },
+    {
+     "en": "QR code",
+     "zh": "二维码"
+    },
+    {
+     "en": "badge",
+     "zh": "胸牌"
+    },
+    {
+     "en": "coffee cup",
+     "zh": "咖啡纸杯"
+    }
+   ],
+   "slang": [
+    {
+     "en": "elevator pitch",
+     "zh": "电梯演讲／一句话概括"
+    },
+    {
+     "en": "deep dive",
+     "zh": "深入探讨"
+    },
+    {
+     "en": "take-home message",
+     "zh": "最该带走的结论"
+    }
+   ],
+   "expressions": [
+    {
+     "en": "The key finding is a modest but consistent effect size.",
+     "zh": "核心发现是效应量不大但很稳定。"
+    },
+    {
+     "en": "Happy to do a deeper dive on the methods if useful.",
+     "zh": "如果需要，我可以再细讲方法部分。"
+    },
+    {
+     "en": "There's a QR code for the preprint on the handout.",
+     "zh": "讲义上有预印本的二维码。"
+    },
+    {
+     "en": "In short, we're testing whether the intervention shifts retention.",
+     "zh": "简言之，我们在检验干预是否提升留存。"
+    }
+   ],
+   "followups": [
+    "How does this sit against the previous literature?",
+    "What would you change if you reran the study?",
+    "May I take a photo of the figure?",
+    "Could you email me the handout later?"
+   ],
+   "prompts": [
+    "Give a crisp elevator pitch of your research question.",
+    "Mention the poster, handout or QR code."
+   ],
+   "flow": [
+    {
+     "line": "Hi, is this your poster? It looks really interesting.",
+     "zh": "你好，这是你的海报吗？看起来很有意思。",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "I'd love to hear more about it.",
+     "reply_zh": "我很想多听听。"
+    },
+    {
+     "line": "Could you tell me briefly what your research is about?",
+     "zh": "能简单讲讲你的研究是关于什么的吗？",
+     "part": 2,
+     "topic_zh": "研究介绍",
+     "topic_en": "Research intro",
+     "kind": "topic",
+     "reply": "That's a clear summary, thanks.",
+     "reply_zh": "总结得很清楚，谢谢。"
+    },
+    {
+     "line": "What got you interested in this topic?",
+     "zh": "是什么让你对这个话题感兴趣的？",
+     "part": 1,
+     "topic_zh": "学习",
+     "topic_en": "Study",
+     "kind": "topic",
+     "reply": "That's a great reason to get into it.",
+     "reply_zh": "这是入坑的好理由。"
+    },
+    {
+     "line": "What was the most challenging part of your work?",
+     "zh": "你工作中最具挑战性的部分是什么？",
+     "part": 2,
+     "topic_zh": "经历",
+     "topic_en": "Experience",
+     "kind": "topic",
+     "reply": "Challenges like that often lead to the best insights.",
+     "reply_zh": "那样的挑战往往带来最好的洞见。"
+    },
+    {
+     "line": "How do you make complex ideas easy for others to understand?",
+     "zh": "你怎么把复杂的想法讲得让别人容易理解？",
+     "part": 3,
+     "topic_zh": "交流",
+     "topic_en": "Communication",
+     "kind": "topic",
+     "reply": "Yes, examples really help.",
+     "reply_zh": "是的，举例真的很有帮助。"
+    },
+    {
+     "line": "Do you think conferences are still important in the age of online meetings?",
+     "zh": "在线上会议时代，你觉得学术会议仍然重要吗？",
+     "part": 3,
+     "topic_zh": "学术交流",
+     "topic_en": "Academic communication",
+     "kind": "topic",
+     "reply": "Interesting point — there's something special about meeting face to face.",
+     "reply_zh": "有意思的观点——面对面交流确实有特别之处。"
+    },
+    {
+     "line": "Would you mind if we swapped contact details?",
+     "zh": "介意我们交换一下联系方式吗？",
+     "part": 1,
+     "topic_zh": "日常交流",
+     "topic_en": "Small talk",
+     "kind": "topic",
+     "reply": "Great, let's stay in touch.",
+     "reply_zh": "好的，保持联系。"
+    }
+   ],
+   "topics": [
+    {
+     "part": 1,
+     "zh": "学习",
+     "en": "Study"
+    },
+    {
+     "part": 2,
+     "zh": "有趣的研究",
+     "en": "Interesting research"
+    },
+    {
+     "part": 3,
+     "zh": "学术交流",
+     "en": "Academic communication"
+    }
+   ],
+   "opener_zh": "你好——介意我看看你的海报吗？",
+   "closing": "Lovely meeting you — enjoy the rest of the conference!",
+   "closing_zh": "很高兴认识你——祝会议接下来愉快！"
+  },
+  {
+   "id": "research-methods",
+   "type": "research",
+   "title": "Explaining methods simply",
+   "title_zh": "用通俗说法讲方法",
+   "partner_role": "curious classmate",
+   "partner_name": "Taylor",
+   "setting": "A quiet corner of the department common room.",
+   "opener": "Hey! Are you working on your project too?",
+   "objects": [
+    {
+     "en": "flowchart",
+     "zh": "流程图"
+    },
+    {
+     "en": "tablet",
+     "zh": "平板"
+    },
+    {
+     "en": "highlighter",
+     "zh": "荧光笔"
+    },
+    {
+     "en": "printout",
+     "zh": "打印稿"
+    },
+    {
+     "en": "sticky note",
+     "zh": "便利贴"
+    }
+   ],
+   "slang": [
+    {
+     "en": "in plain English",
+     "zh": "用大白话说"
+    },
+    {
+     "en": "the gist",
+     "zh": "大意／核心要点"
+    },
+    {
+     "en": "from scratch",
+     "zh": "从头开始"
+    }
+   ],
+   "expressions": [
+    {
+     "en": "In plain English, we compare two groups step by step.",
+     "zh": "说白了，我们就是按步骤对比两组。"
+    },
+    {
+     "en": "The gist is that sample size drives how confident we can be.",
+     "zh": "要点是：样本量决定我们有多有把握。"
+    },
+    {
+     "en": "I'll sketch a quick flowchart on this tablet.",
+     "zh": "我在平板上画个简单流程图。"
+    },
+    {
+     "en": "If we started from scratch, I'd simplify the sampling frame.",
+     "zh": "如果重来，我会把抽样框架简化。"
+    }
+   ],
+   "followups": [
+    "Which step still feels foggy?",
+    "Shall I highlight the decision points on the printout?",
+    "Does the flowchart help more than the paragraph?",
+    "Want a sticky note version of the gist?"
+   ],
+   "prompts": [
+    "Explain the method in plain English without jargon stacking.",
+    "Refer to a flowchart, printout or sample size."
+   ],
+   "flow": [
+    {
+     "line": "Hey! Have you got a minute? I'm a bit stuck.",
+     "zh": "嘿！你有空吗？我有点卡住了。",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "Thanks, I really appreciate it.",
+     "reply_zh": "谢谢，非常感谢。"
+    },
+    {
+     "line": "Can you explain your method in simple words?",
+     "zh": "你能用简单的话解释一下你的方法吗？",
+     "part": 1,
+     "topic_zh": "学习",
+     "topic_en": "Study",
+     "kind": "topic",
+     "reply": "Oh, that makes sense now.",
+     "reply_zh": "哦，现在明白了。"
+    },
+    {
+     "line": "Why did you choose that method rather than another one?",
+     "zh": "你为什么选这种方法而不是别的？",
+     "part": 3,
+     "topic_zh": "研究方法",
+     "topic_en": "Research methods",
+     "kind": "topic",
+     "reply": "Good reasoning.",
+     "reply_zh": "理由很充分。"
+    },
+    {
+     "line": "How do you know if your results are reliable?",
+     "zh": "你怎么知道你的结果可靠？",
+     "part": 3,
+     "topic_zh": "研究方法",
+     "topic_en": "Research methods",
+     "kind": "topic",
+     "reply": "That's a key question, isn't it?",
+     "reply_zh": "这是个关键问题，不是吗？"
+    },
+    {
+     "line": "Do you prefer working alone or with a group on projects?",
+     "zh": "做项目时你喜欢独自完成还是小组合作？",
+     "part": 1,
+     "topic_zh": "学习方式",
+     "topic_en": "Study style",
+     "kind": "topic",
+     "reply": "Both have advantages.",
+     "reply_zh": "两者都有优点。"
+    },
+    {
+     "line": "Should students learn research skills earlier, say at school?",
+     "zh": "学生是否应该更早学习研究方法，比如在中学？",
+     "part": 3,
+     "topic_zh": "教育",
+     "topic_en": "Education",
+     "kind": "topic",
+     "reply": "I think it would help a lot.",
+     "reply_zh": "我觉得那会很有帮助。"
+    },
+    {
+     "line": "Have you ever helped someone solve a problem with their work?",
+     "zh": "你有没有帮助别人解决过学习或工作上的问题？",
+     "part": 2,
+     "topic_zh": "帮助别人解决问题",
+     "topic_en": "Helping someone solve a problem",
+     "reply": "That's kind of you — and you learn a lot by explaining.",
+     "kind": "topic",
+     "reply_zh": "你真好——而且讲解的过程中自己也能学到很多。"
+    },
+    {
+     "line": "Thanks, that really helped. Fancy a coffee later?",
+     "zh": "谢谢，真的帮了大忙。晚点喝杯咖啡吗？",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "Sounds good to me!",
+     "reply_zh": "我觉得不错！"
+    }
+   ],
+   "topics": [
+    {
+     "part": 1,
+     "zh": "学习",
+     "en": "Study"
+    },
+    {
+     "part": 3,
+     "zh": "教育与研究方法",
+     "en": "Education & research methods"
+    },
+    {
+     "part": 2,
+     "zh": "帮助别人解决问题",
+     "en": "Helping someone solve a problem"
+    }
+   ],
+   "opener_zh": "嘿！你也在做项目吗？",
+   "closing": "Thanks for explaining — see you in the coffee queue!",
+   "closing_zh": "谢谢你的解释——咖啡队伍里见！"
+  },
+  {
+   "id": "dialogue-remote-work",
+   "type": "dialogue",
+   "title": "Remote versus office work",
+   "title_zh": "远程办公还是回公司",
+   "partner_role": "discussion partner",
+   "partner_name": "Jamie",
+   "setting": "A relaxed café table debate between friends.",
+   "opener": "Hi! Good to see you. How have you been?",
+   "objects": [],
+   "slang": [
+    {
+     "en": "on the fence",
+     "zh": "犹豫不决／还没站队"
+    },
+    {
+     "en": "hybrid setup",
+     "zh": "混合办公安排"
+    },
+    {
+     "en": "burn out",
+     "zh": "燃尽／过度消耗"
+    }
+   ],
+   "expressions": [
+    {
+     "en": "I'd argue a hybrid setup protects work–life balance better.",
+     "zh": "我觉得混合办公更能守住工作与生活的边界。"
+    },
+    {
+     "en": "Productivity isn't just hours logged; it's deep focus time.",
+     "zh": "效率不只看工时，更看深度专注的时间。"
+    },
+    {
+     "en": "That said, junior colleagues may need the corridor conversations.",
+     "zh": "不过话说回来，新人可能更需要办公室里的随机交流。"
+    },
+    {
+     "en": "I'm not convinced five days in the office moves the needle.",
+     "zh": "我不觉得一周五天坐班真能显著提升产出。"
+    }
+   ],
+   "followups": [
+    "What would tip you off the fence either way?",
+    "How do you measure productivity without presenteeism?",
+    "Who loses out most in a fully remote team?",
+    "Would you accept a pay cut for full flexibility?"
+   ],
+   "prompts": [
+    "Take a clear stance, then concede one counter-point.",
+    "Use phrases like on the fence or hybrid setup naturally."
+   ],
+   "flow": [
+    {
+     "line": "Hi! How's your day going? Are you working from home today?",
+     "zh": "嗨！今天过得怎么样？你今天在家办公吗？",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "Same here — it's a mixed blessing sometimes.",
+     "reply_zh": "我也是——有时喜忧参半。"
+    },
+    {
+     "line": "Do you prefer working from home or in an office?",
+     "zh": "你更喜欢在家工作还是在办公室？",
+     "part": 1,
+     "topic_zh": "工作",
+     "topic_en": "Work",
+     "kind": "topic",
+     "reply": "Fair enough, it depends on the person.",
+     "reply_zh": "有道理，因人而异。"
+    },
+    {
+     "line": "What are the advantages of remote work for you?",
+     "zh": "远程办公对你有什么好处？",
+     "part": 1,
+     "topic_zh": "工作",
+     "topic_en": "Work",
+     "kind": "topic",
+     "reply": "Saving commuting time is a big one.",
+     "reply_zh": "节省通勤时间是很大的好处。"
+    },
+    {
+     "line": "Are there any downsides, like feeling isolated?",
+     "zh": "有什么缺点吗，比如感到孤立？",
+     "part": 3,
+     "topic_zh": "工作与社交",
+     "topic_en": "Work & social life",
+     "kind": "topic",
+     "reply": "That's a common concern.",
+     "reply_zh": "这是普遍的担忧。"
+    },
+    {
+     "line": "How can companies keep remote teams connected?",
+     "zh": "公司如何让远程团队保持联系？",
+     "part": 3,
+     "topic_zh": "工作方式",
+     "topic_en": "Work patterns",
+     "kind": "topic",
+     "reply": "Regular check-ins can really help.",
+     "reply_zh": "定期沟通确实有帮助。"
+    },
+    {
+     "line": "Will offices disappear in the future, do you think?",
+     "zh": "你觉得未来办公室会消失吗？",
+     "part": 3,
+     "topic_zh": "未来",
+     "topic_en": "Future",
+     "kind": "topic",
+     "reply": "I suspect they'll change rather than disappear.",
+     "reply_zh": "我猜它们会改变，而不是消失。"
+    },
+    {
+     "line": "If you could design your ideal working day, what would it look like?",
+     "zh": "如果你能设计理想的工作日，会是什么样？",
+     "part": 2,
+     "topic_zh": "理想的工作",
+     "topic_en": "An ideal job",
+     "reply": "That sounds like a lovely balance.",
+     "kind": "topic",
+     "reply_zh": "听起来是很好的平衡。"
+    },
+    {
+     "line": "Shall we grab lunch together one day this week?",
+     "zh": "这周找一天一起吃午饭吧？",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "I'd like that.",
+     "reply_zh": "我很乐意。"
+    }
+   ],
+   "topics": [
+    {
+     "part": 1,
+     "zh": "工作",
+     "en": "Work"
+    },
+    {
+     "part": 3,
+     "zh": "工作方式与社会",
+     "en": "Work & society"
+    },
+    {
+     "part": 2,
+     "zh": "理想的工作",
+     "en": "An ideal job"
+    }
+   ],
+   "opener_zh": "嗨！很高兴见到你。最近怎么样？",
+   "closing": "Great chatting — let's grab that lunch soon.",
+   "closing_zh": "聊得很开心——改天一起吃午饭。"
+  },
+  {
+   "id": "dialogue-ai-study",
+   "type": "dialogue",
+   "title": "AI tools for studying",
+   "title_zh": "用 AI 辅助学习",
+   "partner_role": "discussion partner",
+   "partner_name": "Avery",
+   "setting": "University library café after a seminar.",
+   "opener": "Hi! Fancy a chat while we wait for the lecture to start?",
+   "objects": [],
+   "slang": [
+    {
+     "en": "draw the line",
+     "zh": "划清界限／设定底线"
+    },
+    {
+     "en": "a double-edged sword",
+     "zh": "双刃剑"
+    },
+    {
+     "en": "cut corners",
+     "zh": "走捷径／偷工减料"
+    }
+   ],
+   "expressions": [
+    {
+     "en": "Used well, it's a tutor; used lazily, it hollows out learning.",
+     "zh": "用得好是家教，用得懒就会掏空学习本身。"
+    },
+    {
+     "en": "Academic integrity still means the reasoning has to be yours.",
+     "zh": "学术诚信意味着推理过程仍须是你自己的。"
+    },
+    {
+     "en": "I'd use it to stress-test arguments, not to outsource them.",
+     "zh": "我会用它来压力测试论点，而不是外包论点。"
+    },
+    {
+     "en": "Critical thinking is precisely what we mustn't cut corners on.",
+     "zh": "批判性思维恰恰是最不该走捷径的部分。"
+    }
+   ],
+   "followups": [
+    "What counts as fair use in your department?",
+    "Have you ever caught yourself outsourcing the hard bit?",
+    "How would you redesign assessment in an AI-heavy year?",
+    "Is banning tools realistic, or is literacy the point?"
+   ],
+   "prompts": [
+    "Draw a clear line between help and outsourcing.",
+    "Mention academic integrity or critical thinking."
+   ],
+   "flow": [
+    {
+     "line": "Hi! Have you tried any AI tools for your studies lately?",
+     "zh": "嗨！你最近学习时用过什么 AI 工具吗？",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "Oh, interesting — I've been curious about that.",
+     "reply_zh": "哦，有意思——我一直对这个好奇。"
+    },
+    {
+     "line": "How do you use technology when you study?",
+     "zh": "你学习时怎么使用科技？",
+     "part": 1,
+     "topic_zh": "科技",
+     "topic_en": "Technology",
+     "kind": "topic",
+     "reply": "That's a handy way to use it.",
+     "reply_zh": "这是个很实用的用法。"
+    },
+    {
+     "line": "Do you think AI tools help students learn better?",
+     "zh": "你觉得 AI 工具能帮助学生学得更好吗？",
+     "part": 3,
+     "topic_zh": "科技与教育",
+     "topic_en": "Technology & education",
+     "kind": "topic",
+     "reply": "It depends how they're used, I suppose.",
+     "reply_zh": "我想这取决于怎么用。"
+    },
+    {
+     "line": "Are there any risks, like relying on them too much?",
+     "zh": "有什么风险吗，比如过度依赖？",
+     "part": 3,
+     "topic_zh": "科技与教育",
+     "topic_en": "Technology & education",
+     "kind": "topic",
+     "reply": "Yes, that's a fair concern.",
+     "reply_zh": "是的，这个担忧有道理。"
+    },
+    {
+     "line": "How should teachers respond to AI in the classroom?",
+     "zh": "老师应该如何应对课堂上的 AI？",
+     "part": 3,
+     "topic_zh": "教育",
+     "topic_en": "Education",
+     "kind": "topic",
+     "reply": "Adapting seems better than banning it.",
+     "reply_zh": "适应似乎比禁止更好。"
+    },
+    {
+     "line": "What skills will be most important for students in the future?",
+     "zh": "未来对学生来说哪些技能最重要？",
+     "part": 3,
+     "topic_zh": "未来教育",
+     "topic_en": "Future education",
+     "kind": "topic",
+     "reply": "Critical thinking is definitely up there.",
+     "reply_zh": "批判性思维绝对排在前列。"
+    },
+    {
+     "line": "Tell me about a useful app or website you use for studying.",
+     "zh": "说说你学习时用的一个有用的应用或网站。",
+     "part": 2,
+     "topic_zh": "学习工具",
+     "topic_en": "Study tools",
+     "reply": "I'll have to give that a try.",
+     "kind": "topic",
+     "reply_zh": "我得去试试。"
+    },
+    {
+     "line": "Want to try a new study app together this weekend?",
+     "zh": "周末一起试试新的学习应用吗？",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "Sure, why not!",
+     "reply_zh": "好啊，为什么不呢！"
+    }
+   ],
+   "topics": [
+    {
+     "part": 1,
+     "zh": "学习",
+     "en": "Study"
+    },
+    {
+     "part": 1,
+     "zh": "科技",
+     "en": "Technology"
+    },
+    {
+     "part": 3,
+     "zh": "科技与教育",
+     "en": "Technology & education"
+    }
+   ],
+   "opener_zh": "嗨！等讲座开始的时候聊会儿吗？",
+   "closing": "Good chat — let's compare notes after the weekend.",
+   "closing_zh": "聊得不错——周末后我们交流一下心得。"
+  },
+  {
+   "id": "dialogue-city-life",
+   "type": "dialogue",
+   "title": "City life versus quieter towns",
+   "title_zh": "大城市还是安静小镇",
+   "partner_role": "discussion partner",
+   "partner_name": "Quinn",
+   "setting": "A weekend walk along the river.",
+   "opener": "Hey! It's been ages. How are things?",
+   "objects": [],
+   "slang": [
+    {
+     "en": "hustle and bustle",
+     "zh": "熙熙攘攘／热闹喧嚣"
+    },
+    {
+     "en": "peace and quiet",
+     "zh": "清静安稳"
+    },
+    {
+     "en": "grow on you",
+     "zh": "渐渐喜欢上"
+    }
+   ],
+   "expressions": [
+    {
+     "en": "Career opportunities still cluster in a handful of cities.",
+     "zh": "职业机会仍然集中在少数几个城市。"
+    },
+    {
+     "en": "The cost of living can quietly erase those gains, though.",
+     "zh": "不过生活成本可能在不知不觉中把收益吃掉。"
+    },
+    {
+     "en": "I'd miss the cultural density more than the nightlife.",
+     "zh": "我更想念的是文化密度，而不是夜生活。"
+    },
+    {
+     "en": "A quieter town might grow on me once the pace settles.",
+     "zh": "等节奏慢下来，安静的小镇或许会让我渐渐喜欢。"
+    }
+   ],
+   "followups": [
+    "What would you refuse to compromise on?",
+    "Is remoteness still a career risk in your field?",
+    "How much does air quality weigh against wages?",
+    "Would you move for a partner's job?"
+   ],
+   "prompts": [
+    "Contrast hustle and bustle with peace and quiet.",
+    "Weigh career opportunities against cost of living."
+   ],
+   "flow": [
+    {
+     "line": "Hi! Long time no see. Are you still living in the city?",
+     "zh": "嗨！好久不见。你还住在城里吗？",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "Nice — I've been thinking about moving myself.",
+     "reply_zh": "不错——我自己也在考虑搬家。"
+    },
+    {
+     "line": "What do you like most about the city you live in?",
+     "zh": "你最喜欢你所在城市的哪一点？",
+     "part": 1,
+     "topic_zh": "城市",
+     "topic_en": "City",
+     "kind": "topic",
+     "reply": "There's always something going on, isn't there?",
+     "reply_zh": "总有事情发生，不是吗？"
+    },
+    {
+     "line": "Is there anything you dislike about it?",
+     "zh": "有什么你不喜欢的吗？",
+     "part": 1,
+     "topic_zh": "城市",
+     "topic_en": "City",
+     "kind": "topic",
+     "reply": "Yes, the noise and crowds can be tiring.",
+     "reply_zh": "是的，噪音和人群会让人疲惫。"
+    },
+    {
+     "line": "Would you ever consider living in a quieter town?",
+     "zh": "你会考虑住到安静些的小镇吗？",
+     "part": 2,
+     "topic_zh": "居住的地方",
+     "topic_en": "Where you live",
+     "kind": "topic",
+     "reply": "It's tempting, especially as people get older.",
+     "reply_zh": "挺诱人的，尤其是人年纪大了以后。"
+    },
+    {
+     "line": "Why do so many young people move to big cities?",
+     "zh": "为什么那么多年轻人搬到大城市？",
+     "part": 3,
+     "topic_zh": "城市化",
+     "topic_en": "Urbanisation",
+     "kind": "topic",
+     "reply": "Jobs and opportunities are the main pull.",
+     "reply_zh": "工作和机会是主要吸引力。"
+    },
+    {
+     "line": "How can cities become more liveable in the future?",
+     "zh": "未来城市如何变得更宜居？",
+     "part": 3,
+     "topic_zh": "城市化",
+     "topic_en": "Urbanisation",
+     "kind": "topic",
+     "reply": "More green spaces would make a real difference.",
+     "reply_zh": "更多绿地会带来真正的改变。"
+    },
+    {
+     "line": "We should meet up more often — are you free next weekend?",
+     "zh": "我们该多聚聚——下周末你有空吗？",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "Great, it's a plan!",
+     "reply_zh": "好，就这么定了！"
+    }
+   ],
+   "topics": [
+    {
+     "part": 1,
+     "zh": "城市与家乡",
+     "en": "City & hometown"
+    },
+    {
+     "part": 2,
+     "zh": "居住的地方",
+     "en": "Where you live"
+    },
+    {
+     "part": 3,
+     "zh": "城市化",
+     "en": "Urbanisation"
+    }
+   ],
+   "opener_zh": "嘿！好久不见。最近怎么样？",
+   "closing": "Lovely catching up — see you next weekend!",
+   "closing_zh": "很高兴叙旧——下周末见！"
+  },
+  {
+   "id": "dialogue-public-speaking",
+   "type": "dialogue",
+   "title": "Getting better at public speaking",
+   "title_zh": "练好公开演讲",
+   "partner_role": "discussion partner",
+   "partner_name": "Drew",
+   "setting": "After a student society talk.",
+   "opener": "Hi! Good to see you again.",
+   "objects": [],
+   "slang": [
+    {
+     "en": "freeze up",
+     "zh": "紧张到脑子空白"
+    },
+    {
+     "en": "fake it till you make it",
+     "zh": "先装出自信，练着练着就真有了"
+    },
+    {
+     "en": "nail it",
+     "zh": "发挥出色／讲得很漂亮"
+    }
+   ],
+   "expressions": [
+    {
+     "en": "I rehearse aloud until the structure sits in my bones.",
+     "zh": "我会出声排练，直到结构像长在骨头里。"
+    },
+    {
+     "en": "Signposting helps the audience and calms me down.",
+     "zh": "清晰的路标既帮听众，也让我自己定心。"
+    },
+    {
+     "en": "I'd rather sound measured than rush to fill every silence.",
+     "zh": "我宁愿语气沉稳，也不用慌忙填满每一个停顿。"
+    },
+    {
+     "en": "A short pause often lands better than another filler phrase.",
+     "zh": "短暂停顿往往比又一句口头禅更有力量。"
+    }
+   ],
+   "followups": [
+    "What do you practise first — content or delivery?",
+    "Do notes help you, or do they become a crutch?",
+    "How do you recover when you lose your place?",
+    "Would you join a weekly speaking club?"
+   ],
+   "prompts": [
+    "Talk about freezing up and how you recover.",
+    "Mention rehearsing aloud or structuring the talk."
+   ],
+   "flow": [
+    {
+     "line": "Hey! I heard you gave a presentation last week. How did it go?",
+     "zh": "嘿！听说你上周做了个展示。怎么样？",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "That's good to hear.",
+     "reply_zh": "很高兴听你这么说。"
+    },
+    {
+     "line": "Do you enjoy speaking in front of people?",
+     "zh": "你喜欢在众人面前讲话吗？",
+     "part": 1,
+     "topic_zh": "技能",
+     "topic_en": "Skills",
+     "kind": "topic",
+     "reply": "A lot of people feel nervous about it.",
+     "reply_zh": "很多人都对此感到紧张。"
+    },
+    {
+     "line": "Have you ever learned a skill that helped your confidence?",
+     "zh": "你有没有学过什么技能帮助你提升自信？",
+     "part": 2,
+     "topic_zh": "学会的技能",
+     "topic_en": "A skill you learned",
+     "kind": "topic",
+     "reply": "That sounds really useful.",
+     "reply_zh": "听起来真的很有用。"
+    },
+    {
+     "line": "What do you think makes a good speaker?",
+     "zh": "你觉得什么造就一个好的演讲者？",
+     "part": 3,
+     "topic_zh": "交流",
+     "topic_en": "Communication",
+     "kind": "topic",
+     "reply": "Clarity and confidence go a long way.",
+     "reply_zh": "清晰和自信作用很大。"
+    },
+    {
+     "line": "Should schools teach public speaking as a subject?",
+     "zh": "学校应该把公开演讲作为一门课来教吗？",
+     "part": 3,
+     "topic_zh": "教育",
+     "topic_en": "Education",
+     "kind": "topic",
+     "reply": "I think it would benefit students.",
+     "reply_zh": "我觉得这会让学生受益。"
+    },
+    {
+     "line": "How can someone overcome the fear of speaking in public?",
+     "zh": "怎样克服在公众面前讲话的恐惧？",
+     "part": 3,
+     "topic_zh": "交流",
+     "topic_en": "Communication",
+     "kind": "topic",
+     "reply": "Practice really is the key.",
+     "reply_zh": "练习真的是关键。"
+    },
+    {
+     "line": "Fancy practising a short talk together sometime?",
+     "zh": "找时间一起练个简短演讲怎么样？",
+     "part": 1,
+     "topic_zh": "寒暄",
+     "topic_en": "Small talk",
+     "kind": "small talk",
+     "reply": "Deal!",
+     "reply_zh": "一言为定！"
+    }
+   ],
+   "topics": [
+    {
+     "part": 1,
+     "zh": "学习与技能",
+     "en": "Study & skills"
+    },
+    {
+     "part": 2,
+     "zh": "学会的技能",
+     "en": "A skill you learned"
+    },
+    {
+     "part": 3,
+     "zh": "交流与教育",
+     "en": "Communication & education"
+    }
+   ],
+   "opener_zh": "嗨！很高兴又见到你。",
+   "closing": "You'll be brilliant — let's practise soon!",
+   "closing_zh": "你会很棒的——我们尽快一起练！"
+  }
+ ]
 }

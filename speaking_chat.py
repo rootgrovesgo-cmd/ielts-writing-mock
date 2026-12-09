@@ -107,7 +107,34 @@ def public_scene(scene: dict) -> dict:
         "slang": normalize_tips(scene.get("slang")),
         "expressions": normalize_tips(scene.get("expressions")),
         "prompts": list(scene.get("prompts") or []),
+        "topics": list(scene.get("topics") or []),
+        "flow": normalize_flow(scene.get("flow")),
     }
+
+
+def normalize_flow(steps: list | None) -> list[dict]:
+    """Guided small-talk flow: 6–8 partner questions, each tagged with an IELTS part."""
+    out = []
+    for i, step in enumerate(steps or []):
+        if not isinstance(step, dict):
+            continue
+        line = str(step.get("line") or "").strip()
+        if not line:
+            continue
+        out.append(
+            {
+                "line": line,
+                "zh": str(step.get("zh") or "").strip(),
+                "part": int(step.get("part") or 1),
+                "kind": str(step.get("kind") or ("small talk" if i == 0 else "topic")),
+                "reply": str(step.get("reply") or "").strip(),
+                "reply_zh": str(step.get("reply_zh") or "").strip(),
+                "topic_zh": str(step.get("topic_zh") or "").strip(),
+                "topic_en": str(step.get("topic_en") or "").strip(),
+                "hints": normalize_tips(step.get("hints")),
+            }
+        )
+    return out
 
 
 _WORD_RE = re.compile(r"[a-zA-Z][a-zA-Z'-]+")
@@ -281,15 +308,89 @@ def start_conversation(scene_id: str) -> dict[str, Any]:
         return {"ok": False, "error": "未找到该情景"}
     opener = scene.get("opener") or "Hi — ready when you are."
     history = [{"role": "partner", "text": opener}]
+    flow = normalize_flow(scene.get("flow"))
+    if flow:
+        if scene.get("opener_zh"):
+            history[0]["zh"] = scene["opener_zh"]
+        history.append({"role": "partner", "text": flow[0]["line"], "zh": flow[0]["zh"], "step": 0, "kind": "question"})
     return {
         "ok": True,
         "scene": public_scene(scene),
         "history": history,
         "reply": opener,
+        "step": 0,
     }
 
 
-def continue_conversation(scene_id: str, history: list[dict] | None, message: str) -> dict[str, Any]:
+def current_step(history: list[dict], flow_len: int) -> int:
+    steps = [t.get("step") for t in history if isinstance(t.get("step"), int)]
+    return max(steps) if steps else 0
+
+
+def _guided_reply(scene: dict, flow: list[dict], history: list[dict], text: str, step: int) -> dict[str, Any]:
+    """React to the student's answer to flow[step]; the next question comes on 'click next'."""
+    step = max(0, min(int(step), len(flow) - 1))
+    reaction = flow[step].get("reply") or ""
+    if not reaction:
+        reaction = "Lovely, thanks for sharing that."
+    partner_turn = {"role": "partner", "text": reaction, "step": step, "kind": "reaction"}
+    reply_zh = str(flow[step].get("reply_zh") or "").strip()
+    if reply_zh:
+        partner_turn["zh"] = reply_zh
+    new_history = history + [{"role": "student", "text": text, "step": step}, partner_turn]
+    return {
+        "ok": True,
+        "scene": public_scene(scene),
+        "history": new_history,
+        "reply": reaction,
+        "step": step,
+        "answered": True,
+        "last_step": step >= len(flow) - 1,
+        "source": "guided-flow",
+    }
+
+
+def advance_flow(scene_id: str, history: list[dict] | None, step: int | None) -> dict[str, Any]:
+    """Move to the next guided question (click to advance)."""
+    scene = get_scene(scene_id)
+    if not scene:
+        return {"ok": False, "error": "未找到该情景"}
+    flow = normalize_flow(scene.get("flow"))
+    if not flow:
+        return {"ok": False, "error": "该情景暂无引导问题"}
+    clean_history: list[dict] = []
+    for turn in history or []:
+        role = turn.get("role")
+        t = (turn.get("text") or "").strip()
+        if role in {"partner", "student"} and t:
+            item = {"role": role, "text": t[:1200]}
+            if isinstance(turn.get("step"), int):
+                item["step"] = turn["step"]
+                if turn.get("kind"):
+                    item["kind"] = turn["kind"]
+            clean_history.append(item)
+    cur = current_step(clean_history, len(flow)) if step is None else int(step)
+    nxt = cur + 1
+    if nxt >= len(flow):
+        closing = scene.get("closing") or "That's all from me — lovely chatting with you. Fancy another round some time?"
+        return {
+            "ok": True,
+            "scene": public_scene(scene),
+            "history": clean_history + [{"role": "partner", "text": closing, "zh": scene.get("closing_zh") or "", "step": len(flow) - 1, "kind": "closing"}],
+            "step": len(flow) - 1,
+            "done": True,
+        }
+    q = flow[nxt]
+    return {
+        "ok": True,
+        "scene": public_scene(scene),
+        "history": clean_history + [{"role": "partner", "text": q["line"], "zh": q["zh"], "step": nxt, "kind": "question"}],
+        "step": nxt,
+        "done": False,
+    }
+
+
+def continue_conversation(scene_id: str, history: list[dict] | None, message: str, step: int | None = None) -> dict[str, Any]:
     scene = get_scene(scene_id)
     if not scene:
         return {"ok": False, "error": "未找到该情景"}
@@ -304,9 +405,20 @@ def continue_conversation(scene_id: str, history: list[dict] | None, message: st
         role = turn.get("role")
         t = (turn.get("text") or "").strip()
         if role in {"partner", "student"} and t:
-            clean_history.append({"role": role, "text": t[:1200]})
+            item = {"role": role, "text": t[:1200]}
+            if isinstance(turn.get("step"), int):
+                item["step"] = turn["step"]
+            if turn.get("kind"):
+                item["kind"] = str(turn["kind"])[:20]
+            if turn.get("zh"):
+                item["zh"] = str(turn["zh"])[:400]
+            clean_history.append(item)
     if len(clean_history) > 40:
         clean_history = clean_history[-40:]
+
+    flow = normalize_flow(scene.get("flow"))
+    if flow and step is not None:
+        return _guided_reply(scene, flow, clean_history, text, step)
 
     api_reply = _optional_api_reply(scene, clean_history, text)
     reply = api_reply or _rule_reply(scene, clean_history, text)

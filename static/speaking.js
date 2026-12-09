@@ -85,6 +85,7 @@
   let chatHistory = [];
   let chatScene = null;
   let scenarioTips = { expressions: [], slang: [], objects: [] };
+  const guided = { step: 0, answered: false, done: false };
   let voice = {
     recognition: null,
     holding: false,
@@ -217,6 +218,7 @@
     const qs = (topic.questions || []).slice(0, count);
     return qs.map((text) => ({
       topic: topic.topic,
+      topic_id: topic.id,
       topic_zh: topic.topic_zh,
       text,
       slang: tips.slang,
@@ -228,6 +230,7 @@
     const tips = tipFields(topic);
     return (topic.questions || []).map((text) => ({
       topic: topic.topic,
+      topic_id: topic.id,
       topic_zh: topic.topic_zh,
       text,
       slang: tips.slang,
@@ -255,6 +258,7 @@
     const introTips = tipFields(intro);
     questions.push(...introQs.slice(0, PART1_PER_SET).map((text) => ({
       topic: intro.topic,
+      topic_id: intro.id,
       topic_zh: intro.topic_zh,
       text,
       slang: introTips.slang,
@@ -394,10 +398,140 @@
     return `${slangBlock}${exprBlock}`;
   }
 
-  function updateBankHints(slang, expressions) {
+  // —— Poker-style topic hint cards (话题提示卡) ——
+  const tipDeckState = { topicId: "", flipped: new Set(), activeStage: 0 };
+
+  function tipCardsFor(topicId) {
+    const data = bank && bank.tip_cards;
+    if (!data || !data.topics || !topicId) return null;
+    return data.topics[topicId] || null;
+  }
+
+  function tipChainFor(chainId) {
+    const data = bank && bank.tip_cards;
+    return (data && data.chains && data.chains[chainId]) || [];
+  }
+
+  function pokerCardHtml(c, i, total) {
+    const flipped = tipDeckState.flipped.has(i);
+    const suit = c.stage_no % 2 === 0 ? "◇" : "♠";
+    return `
+      <button type="button" class="poker-card${flipped ? " is-flipped" : ""}" data-card="${i}" data-stage="${c.stage_no}"
+        aria-pressed="${flipped ? "true" : "false"}"
+        aria-label="${escapeHtml(`${c.stage_no}. ${c.stage_zh} · ${c.phrase}`)}">
+        <span class="poker-inner">
+          <span class="poker-face poker-front">
+            <span class="poker-corner poker-corner-tl"><b>${String(i + 1).padStart(2, "0")}</b><i>${suit}</i></span>
+            <span class="poker-corner poker-corner-br" aria-hidden="true"><b>${String(i + 1).padStart(2, "0")}</b><i>${suit}</i></span>
+            <span class="poker-stage-pill">${c.stage_no} · ${escapeHtml(c.stage_zh)}<em>${escapeHtml(c.stage_en)}</em></span>
+            <span class="poker-phrase">${escapeHtml(c.phrase)}</span>
+            <span class="poker-phrase-zh">${escapeHtml(c.phrase_zh || "")}</span>
+            <span class="poker-tap">点击翻面 · Tap to flip</span>
+          </span>
+          <span class="poker-face poker-back">
+            <span class="poker-back-head">
+              <span class="poker-back-stage">${c.stage_no} · ${escapeHtml(c.stage_zh)} <em>${escapeHtml(c.stage_en)}</em></span>
+              <span class="poker-count">${i + 1}/${total}</span>
+            </span>
+            <span class="poker-back-phrase"><b>${escapeHtml(c.phrase)}</b><span class="poker-zh">${escapeHtml(c.phrase_zh || "")}</span></span>
+            <span class="poker-row"><span class="poker-label">英文释义 <em>Definition</em></span><span class="poker-val poker-en">${escapeHtml(c.def_en || "")}</span></span>
+            <span class="poker-row"><span class="poker-label">表达 <em>Expression</em></span><span class="poker-val"><span class="poker-en">${escapeHtml(c.expression || "")}</span><span class="poker-zh">${escapeHtml(c.expression_zh || "")}</span></span></span>
+            <span class="poker-row"><span class="poker-label">地道表达 <em>British idiom</em></span><span class="poker-val"><span class="poker-en poker-idiom">${escapeHtml(c.idiom || "")}</span><span class="poker-zh">${escapeHtml(c.idiom_zh || "")}</span></span></span>
+            <span class="poker-row poker-explain"><span class="poker-label">讲解 <em>How to use</em></span><span class="poker-val"><span class="poker-en">${escapeHtml(c.explain_en || "")}</span><span class="poker-zh">${escapeHtml(c.explain_zh || "")}</span></span></span>
+          </span>
+        </span>
+      </button>`;
+  }
+
+  function renderTipChain(chain, cards) {
+    const chainEl = document.getElementById("tipChain");
+    if (!chainEl) return;
+    const counts = {};
+    cards.forEach((c) => { counts[c.stage_no] = (counts[c.stage_no] || 0) + 1; });
+    chainEl.innerHTML = chain.map((st, idx) => {
+      const no = idx + 1;
+      return `<li class="tip-chain-step" data-stage="${no}">
+        <button type="button" class="tip-chain-btn" data-stage="${no}">
+          <span class="tip-chain-no">${no}</span>
+          <span class="tip-chain-copy"><b>${escapeHtml(st.zh)}</b><em>${escapeHtml(st.en)}</em></span>
+          <span class="tip-chain-count">${counts[no] || 0}</span>
+        </button>
+        ${idx < chain.length - 1 ? '<span class="tip-chain-arrow" aria-hidden="true">→</span>' : ""}
+      </li>`;
+    }).join("");
+    chainEl.querySelectorAll(".tip-chain-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stage = Number(btn.getAttribute("data-stage"));
+        const rail = el.hintPanel;
+        const target = rail && rail.querySelector(`.poker-card[data-stage="${stage}"]`);
+        if (target && rail) {
+          rail.scrollTo({ left: target.offsetLeft - rail.offsetLeft - 8, behavior: "smooth" });
+        }
+        chainEl.querySelectorAll(".tip-chain-step").forEach((li) => li.classList.toggle("is-active", Number(li.getAttribute("data-stage")) === stage));
+      });
+    });
+  }
+
+  function bindPokerCards(root) {
+    root.querySelectorAll(".poker-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const i = Number(card.getAttribute("data-card"));
+        const open = card.classList.toggle("is-flipped");
+        card.setAttribute("aria-pressed", open ? "true" : "false");
+        if (open) tipDeckState.flipped.add(i); else tipDeckState.flipped.delete(i);
+      });
+    });
+  }
+
+  function syncChainToScroll() {
+    const rail = el.hintPanel;
+    const chainEl = document.getElementById("tipChain");
+    if (!rail || !chainEl) return;
+    const cards = Array.from(rail.querySelectorAll(".poker-card"));
+    if (!cards.length) return;
+    const left = rail.scrollLeft + 12;
+    let current = cards[0];
+    for (const c of cards) {
+      if (c.offsetLeft - rail.offsetLeft <= left + c.offsetWidth / 2) current = c;
+    }
+    const stage = Number(current.getAttribute("data-stage"));
+    chainEl.querySelectorAll(".tip-chain-step").forEach((li) => li.classList.toggle("is-active", Number(li.getAttribute("data-stage")) === stage));
+  }
+
+  function renderPokerDeck(topicId, fallbackSlang, fallbackExpressions) {
+    const rail = el.hintPanel;
+    if (!rail) return;
+    const set = tipCardsFor(topicId);
+    const titleEl = document.getElementById("tipDeckTitle");
+    if (!set || !(set.cards || []).length) {
+      rail.innerHTML = renderHintLists(fallbackSlang, fallbackExpressions);
+      bindTipReveals(rail);
+      const chainEl = document.getElementById("tipChain");
+      if (chainEl) chainEl.innerHTML = "";
+      return;
+    }
+    if (tipDeckState.topicId !== topicId) {
+      tipDeckState.topicId = topicId;
+      tipDeckState.flipped = new Set();
+    }
+    if (titleEl) {
+      titleEl.textContent = `话题提示 · ${set.title_zh || ""}${set.title ? " · " + set.title : ""}`.replace(/ · $/, "");
+    }
+    const cards = set.cards;
+    rail.innerHTML = `<div class="poker-deck">${cards.map((c, i) => pokerCardHtml(c, i, cards.length)).join("")}</div>`;
+    bindPokerCards(rail);
+    renderTipChain(tipChainFor(set.chain), cards);
+    rail.scrollTo({ left: 0 });
+    syncChainToScroll();
+    if (!rail.dataset.chainSync) {
+      rail.dataset.chainSync = "1";
+      rail.addEventListener("scroll", () => window.requestAnimationFrame(syncChainToScroll), { passive: true });
+    }
+  }
+
+  function updateBankHints(slang, expressions, topicId) {
     if (!el.hintPanel) return;
-    el.hintPanel.innerHTML = renderHintLists(slang, expressions);
-    bindTipReveals(el.hintPanel);
+    renderPokerDeck(topicId, slang, expressions);
   }
 
   function openHintSheet(kind) {
@@ -458,7 +592,7 @@
       <p class="question-text">${escapeHtml(q.text)}</p>
       <p class="progress-meta">Question ${session.p1Index + 1} of ${total}</p>
     `;
-    updateBankHints(q.slang, q.expressions);
+    updateBankHints(q.slang, q.expressions, q.topic_id);
     const last = session.p1Index === total - 1;
     if (isPart1Only()) {
       el.btnNext.textContent = last ? "Finish practice" : "Next";
@@ -493,7 +627,7 @@
     el.stageLabel.textContent = "Part 2 · Long turn";
     el.stageHint.textContent = "You have 1 minute to prepare. You may write notes. The card stays visible when you speak.";
     el.questionBox.innerHTML = cueCardHtml(card, true);
-    updateBankHints(card.slang, card.expressions);
+    updateBankHints(card.slang, card.expressions, card.id);
     el.btnNext.textContent = "开始陈述";
     show(el.btnSkipPart);
     el.btnSkipPart.textContent = "跳过准备，直接陈述";
@@ -512,7 +646,7 @@
     const notes = document.getElementById("prepNotes");
     const kept = notes ? notes.value : "";
     el.questionBox.innerHTML = cueCardHtml(card, true, kept, true);
-    updateBankHints(card.slang, card.expressions);
+    updateBankHints(card.slang, card.expressions, card.id);
     el.btnNext.textContent = "Enter Part 3";
     show(el.btnSkipPart);
     el.btnSkipPart.textContent = "进入 Part 3";
@@ -538,7 +672,7 @@
       <p class="question-text">${escapeHtml(q)}</p>
       <p class="progress-meta">Question ${session.p3Index + 1} of ${questions.length}</p>
     `;
-    updateBankHints(card.slang, card.expressions);
+    updateBankHints(card.slang, card.expressions, card.id);
     el.btnNext.textContent = session.p3Index === questions.length - 1 ? "Finish practice" : "Next";
     show(el.btnSkipPart);
     el.btnSkipPart.textContent = "结束练习";
@@ -796,10 +930,23 @@
   function renderChatLog() {
     if (!el.chatLog) return;
     const name = (chatScene && chatScene.partner_name) || "Partner";
+    const flow = (chatScene && chatScene.flow) || [];
     el.chatLog.innerHTML = (chatHistory || []).map((turn) => {
       const who = turn.role === "partner" ? name : "You";
       const klass = turn.role === "partner" ? "partner" : "student";
-      return `<div class="chat-bubble ${klass}"><span class="chat-who">${escapeHtml(who)}</span>${escapeHtml(turn.text)}</div>`;
+      let tag = "";
+      if (flow.length && turn.role === "partner" && typeof turn.step === "number") {
+        const f = flow[turn.step] || {};
+        if (turn.kind === "question") {
+          tag = `<span class="flow-tag">Q${turn.step + 1}/${flow.length} · Part ${f.part || 1}${f.topic_zh ? " · " + escapeHtml(f.topic_zh) : ""}</span>`;
+        } else if (turn.kind === "closing") {
+          tag = `<span class="flow-tag">对话结束 · End</span>`;
+        }
+      } else if (flow.length && turn.role === "partner" && !turn.kind) {
+        tag = `<span class="flow-tag">寒暄 · Small talk</span>`;
+      }
+      const zh = turn.zh ? `<span class="chat-zh">${escapeHtml(turn.zh)}</span>` : "";
+      return `<div class="chat-bubble ${klass}${turn.kind === "question" ? " is-question" : ""}">${tag}<span class="chat-who">${escapeHtml(who)}</span>${escapeHtml(turn.text)}${zh}</div>`;
     }).join("");
     el.chatLog.scrollTop = el.chatLog.scrollHeight;
   }
@@ -852,7 +999,11 @@
       el.scenarioStageLabel.textContent = `${chatScene.title_zh || ""} · ${chatScene.title || ""}`.replace(/^ · | · $/g, "");
       el.scenarioSetting.textContent = chatScene.setting || "";
       renderScenarioHints(chatScene);
+      guided.step = 0;
+      guided.answered = false;
+      guided.done = false;
       renderChatLog();
+      renderGuidedProgress();
       if (el.chatInput) el.chatInput.value = "";
       setupVoiceInput();
       setVoiceStatus("按住中心光球说话 · 松开发送");
@@ -882,6 +1033,7 @@
           scene_id: chatScene.id,
           message,
           history: chatHistory,
+          step: guidedFlow().length ? guided.step : undefined,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -892,9 +1044,14 @@
       }
       chatHistory = data.history || [];
       chatScene = data.scene || chatScene;
+      if (guidedFlow().length) {
+        guided.answered = true;
+        if (typeof data.step === "number") guided.step = data.step;
+      }
       renderChatLog();
+      renderGuidedProgress();
       if (el.chatInput) el.chatInput.value = "";
-      setVoiceStatus("按住中心光球说话 · 松开发送");
+      setVoiceStatus(guidedFlow().length && !guided.done ? "点击「下一题」继续 · 或按住光球补充回答" : "按住中心光球说话 · 松开发送");
     } catch (err) {
       console.error(err);
       showBanner("发送失败，请检查网络。", "error");
@@ -902,6 +1059,93 @@
     } finally {
       voice.sending = false;
       if (el.btnChatSend) el.btnChatSend.disabled = false;
+    }
+  }
+
+
+  // —— Guided scenario flow: 6–8 questions, click to advance ——
+  function guidedFlow() {
+    return (chatScene && Array.isArray(chatScene.flow) && chatScene.flow) || [];
+  }
+
+  function renderGuidedProgress() {
+    const box = document.getElementById("scenarioFlow");
+    const nextBtn = document.getElementById("btnScenarioNext");
+    const flow = guidedFlow();
+    if (!box) return;
+    if (!flow.length) {
+      box.hidden = true;
+      if (nextBtn) nextBtn.classList.add("hidden");
+      return;
+    }
+    box.hidden = false;
+    const cur = Math.min(guided.step, flow.length - 1);
+    const f = flow[cur] || {};
+    const count = document.getElementById("scenarioFlowCount");
+    const map = document.getElementById("scenarioFlowMap");
+    const dots = document.getElementById("scenarioFlowDots");
+    const topics = document.getElementById("scenarioTopics");
+    if (count) count.textContent = guided.done ? `完成 · ${flow.length}/${flow.length}` : `第 ${cur + 1} / ${flow.length} 题`;
+    if (map) map.textContent = `Part ${f.part || 1} · ${f.topic_zh || ""}${f.topic_en ? " · " + f.topic_en : ""}`;
+    if (dots) {
+      dots.innerHTML = flow.map((_, i) => {
+        const cls = guided.done || i < cur ? "is-done" : i === cur ? "is-current" : "";
+        return `<span class="flow-dot ${cls}"></span>`;
+      }).join("");
+    }
+    if (topics) {
+      const list = (chatScene && chatScene.topics) || [];
+      topics.innerHTML = list.map((t) =>
+        `<span class="topic-chip${Number(t.part) === Number(f.part) && !guided.done ? " is-active" : ""}">P${t.part} · ${escapeHtml(t.zh || "")}<em>${escapeHtml(t.en || "")}</em></span>`
+      ).join("");
+    }
+    if (nextBtn) {
+      nextBtn.classList.remove("hidden");
+      if (guided.done) {
+        nextBtn.innerHTML = `再练一次 <span aria-hidden="true">↻</span>`;
+      } else if (cur >= flow.length - 1 && guided.answered) {
+        nextBtn.innerHTML = `结束对话 <span aria-hidden="true">✓</span>`;
+      } else {
+        nextBtn.innerHTML = `下一题 <span aria-hidden="true">→</span>`;
+      }
+      nextBtn.disabled = !guided.answered && !guided.done;
+      nextBtn.classList.toggle("is-ready", guided.answered && !guided.done);
+    }
+  }
+
+  async function advanceGuided() {
+    if (!chatScene) return;
+    const flow = guidedFlow();
+    if (!flow.length) return;
+    if (guided.done) {
+      openScenarioChat();
+      return;
+    }
+    const nextBtn = document.getElementById("btnScenarioNext");
+    if (nextBtn) nextBtn.disabled = true;
+    try {
+      const res = await fetch("/api/speaking/chat/next", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scene_id: chatScene.id, history: chatHistory, step: guided.step }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        showBanner(data.error || "无法进入下一题", "error");
+        return;
+      }
+      chatHistory = data.history || chatHistory;
+      chatScene = data.scene || chatScene;
+      if (typeof data.step === "number") guided.step = data.step;
+      guided.done = !!data.done;
+      guided.answered = false;
+      renderChatLog();
+      renderGuidedProgress();
+      setVoiceStatus(guided.done ? "本情景已完成 · 可以再练一次" : "按住中心光球回答 · 松开发送");
+    } catch (err) {
+      console.error(err);
+      showBanner("网络异常，请重试。", "error");
     }
   }
 
@@ -1313,6 +1557,7 @@
   });
   el.hintSheetBackdrop?.addEventListener("click", closeHintSheet);
   el.hintSheetClose?.addEventListener("click", closeHintSheet);
+  document.getElementById("btnScenarioNext")?.addEventListener("click", advanceGuided);
   if (el.btnHoldTalk) {
     const start = (ev) => beginHoldTalk(ev);
     const end = (ev) => endHoldTalk(ev);

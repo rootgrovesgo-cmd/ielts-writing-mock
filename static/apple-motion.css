@@ -1,0 +1,90 @@
+/* Apple-style interaction motion (preview, 2026-12-09).
+   Motion only: no colours, backgrounds or layout are changed here.
+   One control, one action. Springs from the reference:
+   press  ω=16 ζ=0.6 · hover-x ω=17 ζ=0.42 · hover-y ω=12 ζ=0.34. */
+
+:root {
+  --am-press: linear(0, 0.052 4.2%, 0.179 8.3%, 0.342 12.5%, 0.514 16.7%, 0.675 20.8%, 0.812 25%, 0.921 29.2%, 1.001 33.3%, 1.053 37.5%, 1.083 41.7%, 1.094 45.8%, 1.092 50%, 1.082 54.2%, 1.068 58.3%, 1.051 62.5%, 1.036 66.7%, 1.022 70.8%, 1.011 75%, 1.002 79.2%, 0.996 83.3%, 0.993 87.5%, 0.991 91.7%, 0.991 95.8%, 1);
+  --am-slide: linear(0, 0.095 4.2%, 0.319 8.3%, 0.592 12.5%, 0.848 16.7%, 1.048 20.8%, 1.175 25%, 1.229 29.2%, 1.225 33.3%, 1.183 37.5%, 1.121 41.7%, 1.059 45.8%, 1.006 50%, 0.969 54.2%, 0.95 58.3%, 0.946 62.5%, 0.953 66.7%, 0.966 70.8%, 0.981 75%, 0.994 79.2%, 1.004 83.3%, 1.01 87.5%, 1.013 91.7%, 1.012 95.8%, 1);
+  --am-press-dur: 420ms;
+  --am-slide-dur: 560ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Buttons: press down, spring back. */
+  .btn,
+  button.btn,
+  a.btn,
+  .coach-mode,
+  .coach-nudge-btn,
+  .hint-dock-chip,
+  .track-switch-btn,
+  .task-tabs button,
+  .section-tabs button,
+  .scenario-scene-card,
+  .poker-card {
+    transition-property: transform, scale, box-shadow, background-color, border-color, color;
+    transition-duration: var(--am-press-dur);
+    transition-timing-function: var(--am-press);
+  }
+  .btn:active,
+  button.btn:active,
+  a.btn:active,
+  .coach-mode:active,
+  .coach-nudge-btn:active,
+  .hint-dock-chip:active,
+  .track-switch-btn:active,
+  .task-tabs button:active,
+  .section-tabs button:active {
+    transform: none;
+    scale: 0.955;
+  }
+
+  /* Hover: two axes out of sync, a slight liquid wobble (pointer devices only). */
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover,
+    a.btn:hover,
+    .hint-dock-chip:hover,
+    .scenario-scene-card:hover {
+      animation: am-liquid-hover 900ms both;
+    }
+  }
+  @keyframes am-liquid-hover {
+    0% { scale: 1 1; }
+    22% { scale: 1.028 1.004; }
+    34% { scale: 1.02 1.03; }
+    52% { scale: 1.004 1.014; }
+    70% { scale: 1.012 1.002; }
+    100% { scale: 1.008 1.008; }
+  }
+
+  /* Segmented controls: the indicator slides across with a liquid stretch. */
+  .track-switch-indicator,
+  .track-switch-clip,
+  .track-switch-ink {
+    transition: transform var(--am-slide-dur) var(--am-slide) !important;
+  }
+  .coach-mode {
+    transition: background-color var(--am-slide-dur) var(--am-slide), color 200ms ease, scale var(--am-press-dur) var(--am-press);
+  }
+
+  /* Switches / checkboxes: flip over with the press spring. */
+  input[type="checkbox"] {
+    transition: background-color var(--am-press-dur) var(--am-press), border-color var(--am-press-dur) var(--am-press);
+  }
+  input[type="checkbox"]:active { scale: 0.92; transition: scale var(--am-press-dur) var(--am-press); }
+
+  /* Sliders: the thumb swells into a lens while held. */
+  input[type="range"]::-webkit-slider-thumb {
+    transition: transform var(--am-press-dur) var(--am-press), scale var(--am-press-dur) var(--am-press);
+  }
+  input[type="range"]:active::-webkit-slider-thumb { scale: 1.35; }
+  input[type="range"]::-moz-range-thumb {
+    transition: transform var(--am-press-dur) var(--am-press), scale var(--am-press-dur) var(--am-press);
+  }
+  input[type="range"]:active::-moz-range-thumb { scale: 1.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, a.btn, .coach-mode, .coach-nudge-btn, .hint-dock-chip { transition: none !important; animation: none !important; }
+}

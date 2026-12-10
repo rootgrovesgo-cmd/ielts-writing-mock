@@ -1,6 +1,6 @@
 {
   "set-a": {
-    "title": "Set A",
+    "title": "Set A · 生态解决文 · 城市解决文 · 考古议论文",
     "passages": {
       "1": {
         "title": "Saving the addax",
@@ -26,7 +26,7 @@
     }
   },
   "set-b": {
-    "title": "Set B",
+    "title": "Set B · 历史推进文 · 科学解决文 · 科学争论文",
     "passages": {
       "1": {
         "title": "The development of the Manchester Ship Canal",
@@ -52,7 +52,7 @@
     }
   },
   "set-c": {
-    "title": "Set C",
+    "title": "Set C · 环境研究文 · 历史考证文 · 多人议论文",
     "passages": {
       "1": {
         "title": "The cooling power of city trees",
@@ -78,7 +78,7 @@
     }
   },
   "set-d": {
-    "title": "Set D · P3 高阶专项练习",
+    "title": "Set D · P3 专项 · 多人议论文",
     "passages": {
       "1": {
         "title": "Who should own an orchestra’s sound?",
@@ -104,7 +104,7 @@
     }
   },
   "set-e": {
-    "title": "Set E · Academic Reading",
+    "title": "Set E · 人物推进文 · 案例说明文 · 生态综述文",
     "passages": {
       "1": {
         "title": "The industrial ceramics of Nadia Kellerman",
@@ -130,7 +130,7 @@
     }
   },
   "set-f": {
-    "title": "Set F · Academic Reading",
+    "title": "Set F · 科技说明文 · 技术史推进文 · 教育议论文",
     "passages": {
       "1": {
         "title": "Colour without pigment",
@@ -156,7 +156,7 @@
     }
   },
   "set-g": {
-    "title": "阅读题三",
+    "title": "Set G · 科学解决文 · 行为论证文 · 技术史论证文",
     "passages": {
       "1": {
         "title": "Harvesting Water from Fog",

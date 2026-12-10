@@ -113,7 +113,7 @@ class SetDPaperTests(unittest.TestCase):
 
     def test_paper_identity_and_shape(self):
         self.assertEqual(self.paper["id"], "set-d")
-        self.assertEqual(self.paper["title"], "Set D · P3 高阶专项练习")
+        self.assertEqual(self.paper["title"], "Set D · P3 专项 · 多人议论文")
         self.assertEqual(self.paper["subtitle"], "Academic Reading")
         self.assertIn("instructions", self.paper)
         self.assertEqual(self.paper["instructions"]["time"], "1 hour")
@@ -235,7 +235,7 @@ class SetDPaperTests(unittest.TestCase):
         html = (ROOT / "templates" / "reading.html").read_text(encoding="utf-8")
         js = (ROOT / "static" / "reading.js").read_text(encoding="utf-8")
         self.assertIn('value="set-d"', html)
-        self.assertIn("Set D · P3 高阶专项练习", html)
+        self.assertIn("Set D · P3 专项 · 多人议论文", html)
         self.assertIn('"set-d"', js)
         self.assertIn("full: [1, 42]", js)
         self.assertIn("passage1: [1, 14]", js)
@@ -468,7 +468,7 @@ class SetDRouteTests(unittest.TestCase):
         self.assertEqual(page.status_code, 200)
         html = page.get_data(as_text=True)
         self.assertIn('value="set-d"', html)
-        self.assertIn("Set D · P3 高阶专项练习", html)
+        self.assertIn("Set D · P3 专项 · 多人议论文", html)
         self.assertNotIn("reading-theme-c", html)
         lower = html.lower()
         for word in FORBIDDEN_OFFICIAL:

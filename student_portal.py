@@ -63,9 +63,22 @@ WRITING_SCORE_KEYS = (
 RESUMABLE_READING_SETS = frozenset({"set-c", "set-d"})
 
 
-def set_label(prompt_set_id: str | None) -> str:
-    """Human set name, e.g. set-a → Set A."""
+READING_SET_LABELS = {
+    "set-a": "Set A · 生态解决文 · 城市解决文 · 考古议论文",
+    "set-b": "Set B · 历史推进文 · 科学解决文 · 科学争论文",
+    "set-c": "Set C · 环境研究文 · 历史考证文 · 多人议论文",
+    "set-d": "Set D · P3 专项 · 多人议论文",
+    "set-e": "Set E · 人物推进文 · 案例说明文 · 生态综述文",
+    "set-f": "Set F · 科技说明文 · 技术史推进文 · 教育议论文",
+    "set-g": "Set G · 科学解决文 · 行为论证文 · 技术史论证文",
+}
+
+
+def set_label(prompt_set_id: str | None, module: str | None = None) -> str:
+    """Human set name. Reading uses the confirmed type-based display names."""
     token = (prompt_set_id or "").strip().lower()
+    if (module or "").strip().lower() == "reading" and token in READING_SET_LABELS:
+        return READING_SET_LABELS[token]
     if not token:
         return "Set"
     if token.startswith("set-"):
@@ -393,7 +406,7 @@ def teacher_writing_score_flash(result: dict) -> str:
 def attempt_caption(item: dict) -> str:
     """Set + score line shown under a lit Pikachu and on the attempt card."""
     module = module_of(item)
-    head = f"{module_label(module)} {set_label(item.get('prompt_set_id'))}"
+    head = f"{module_label(module)} {set_label(item.get('prompt_set_id'), module)}"
     mode = (item.get("mode") or "full").strip().lower()
     if mode and mode != "full":
         head = f"{head} · {mode_label(module, mode)}"
@@ -687,7 +700,7 @@ def summarize_attempt(item: dict, load_record=None) -> dict:
         "mode": item.get("mode") or "full",
         "mode_label": mode_label(module, item.get("mode")),
         "prompt_set_id": item.get("prompt_set_id") or "",
-        "set_label": set_label(item.get("prompt_set_id")),
+        "set_label": set_label(item.get("prompt_set_id"), module),
         "timestamp": item.get("timestamp") or "",
         "when": format_shanghai(item.get("timestamp")),
         "duration": duration_label(item.get("time_used_seconds")),

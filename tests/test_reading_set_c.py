@@ -93,7 +93,7 @@ class SetCPaperTests(unittest.TestCase):
 
     def test_paper_identity_and_shape(self):
         self.assertEqual(self.paper["id"], "set-c")
-        self.assertEqual(self.paper["title"], "Set C")
+        self.assertEqual(self.paper["title"], "Set C · 环境研究文 · 历史考证文 · 多人议论文")
         self.assertEqual(self.paper["subtitle"], "Academic Reading")
         self.assertIn("instructions", self.paper)
         self.assertEqual(len(self.paper["passages"]), 3)
@@ -458,7 +458,7 @@ class SetCRouteTests(unittest.TestCase):
         self.assertEqual(page.status_code, 200)
         html = page.get_data(as_text=True)
         self.assertIn('value="set-c"', html)
-        self.assertIn("Set C · Academic Reading", html)
+        self.assertIn("Set C · 环境研究文 · 历史考证文 · 多人议论文", html)
         self.assertNotIn("reading-theme-c", html)
         lower = html.lower()
         for word in FORBIDDEN_OFFICIAL:

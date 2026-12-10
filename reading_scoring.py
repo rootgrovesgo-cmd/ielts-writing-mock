@@ -315,6 +315,25 @@ def _mark_choose_two_pair(student_vals: list[str], official: list[str]) -> list[
     return oks
 
 
+
+def accepted_variants(keys: dict | None, question: int) -> list[str]:
+    """Extra answers that should also be marked correct for one question."""
+    data = keys or {}
+    questions = data.get("questions") or data
+    meta = questions.get(str(question)) or questions.get(question) or {}
+    if not isinstance(meta, dict):
+        return []
+    raw = meta.get("accepted_answers") or []
+    if isinstance(raw, str):
+        raw = [raw]
+    out = []
+    for item in raw:
+        text = str(item).strip()
+        if text and text not in out:
+            out.append(text)
+    return out
+
+
 def score_paper(
     answers: dict,
     mode: str = "full",
@@ -362,6 +381,11 @@ def score_paper(
             correct = pair_correct.get(q, correct)
         else:
             ok = answers_equal(student, correct, qtype)
+            if not ok:
+                for alt in accepted_variants(key_data, q):
+                    if answers_equal(student, alt, qtype):
+                        ok = True
+                        break
             if ok and limit is not None and word_count(student) > limit:
                 ok = False
         if ok:

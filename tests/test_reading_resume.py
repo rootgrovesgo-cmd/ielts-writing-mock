@@ -123,7 +123,7 @@ class ReadingResumeFlowTests(StudentPortalTestCase):
         self._create_code()
         self._login()
         self._start(module="reading")
-        for set_id, label in (("set-c", "Set C"), ("set-d", "Set D")):
+        for set_id, label in (("set-c", "Set C · 环境研究文 · 历史考证文 · 多人议论文"), ("set-d", "Set D · P3 专项 · 多人议论文")):
             res = self._submit_set(set_id, self._partial_answers(set_id, 4))
             self.assertEqual(res.status_code, 200, set_id)
             body = res.get_json()

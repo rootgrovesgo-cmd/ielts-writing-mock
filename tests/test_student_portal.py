@@ -1177,7 +1177,7 @@ class PikachuProgressTests(StudentPortalTestCase):
         reading = self._submit_reading()
         self.assertEqual(reading.status_code, 200)
         reading_payload = reading.get_json()
-        reading_caption = f"阅读 Set A · {reading_payload['score']}/{reading_payload['total']} · {rs.format_band(reading_payload['band_estimate'])}"
+        reading_caption = f"阅读 Set A · 生态解决文 · 城市解决文 · 考古议论文 · {reading_payload['score']}/{reading_payload['total']} · {rs.format_band(reading_payload['band_estimate'])}"
         home = self.client.get("/me").get_data(as_text=True)
         self.assertIn("已点亮 2 只皮卡丘，每做完一套点亮一只", home)
         figures = self._figures(home)
@@ -2096,7 +2096,7 @@ class RainieSproutGalleryTests(StudentPortalTestCase):
         reading = self._submit_reading(name="Grove Student")
         self.assertEqual(reading.status_code, 200)
         reading_payload = reading.get_json()
-        reading_caption = f"阅读 Set A · {reading_payload['score']}/{reading_payload['total']} · {rs.format_band(reading_payload['band_estimate'])}"
+        reading_caption = f"阅读 Set A · 生态解决文 · 城市解决文 · 考古议论文 · {reading_payload['score']}/{reading_payload['total']} · {rs.format_band(reading_payload['band_estimate'])}"
         home = self.client.get("/me").get_data(as_text=True)
         self.assertIn("已点亮 2 只妙蛙种子，每做完一套点亮一只", home)
         figures = self._sprout_figures(home)

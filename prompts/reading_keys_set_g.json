@@ -4,202 +4,366 @@
     "1": {
       "answer": "iii",
       "type": "matching_headings",
-      "explanation": "答案 iii。定位 Passage 段落 A。"
+      "explanation": "题干关键词：Paragraph A; An unexpected source of water and its limitations\n原文定位：定位 Passage 1 Paragraph A：dense banks of fog regularly move inland from the ocean, even where the ground receives remarkably little precipitation. ... fog collection can be undertaken with relatively simple equipment. Its principal limitation, however, is that production fluctuates with weather conditions that communities have little ability to control.\n关键词替换：题干 unexpected source of water ↔ 原文 fog ... even where the ground receives remarkably little precipitation；题干 its limitations ↔ 原文 principal limitation ... production fluctuates with weather conditions\n判定点：A 段先说明在少雨的沿海沙漠，雾是一种容易被忽略的大气水分来源，再指出集雾产量随天气波动、社区难以控制。段落主旨对应标题 iii。",
+      "stem_keywords": "Paragraph A; An unexpected source of water and its limitations",
+      "locate": "定位 Passage 1 Paragraph A：dense banks of fog regularly move inland from the ocean, even where the ground receives remarkably little precipitation. ... fog collection can be undertaken with relatively simple equipment. Its principal limitation, however, is that production fluctuates with weather conditions that communities have little ability to control.",
+      "paraphrase": "题干 unexpected source of water ↔ 原文 fog ... even where the ground receives remarkably little precipitation；题干 its limitations ↔ 原文 principal limitation ... production fluctuates with weather conditions",
+      "judgment": "A 段先说明在少雨的沿海沙漠，雾是一种容易被忽略的大气水分来源，再指出集雾产量随天气波动、社区难以控制。段落主旨对应标题 iii。"
     },
     "2": {
       "answer": "vi",
       "type": "matching_headings",
-      "explanation": "答案 vi。定位 Passage 段落 B。"
+      "explanation": "题干关键词：Paragraph B; A distinction between two apparently similar processes\n原文定位：定位 Passage 1 Paragraph B：Although fog and dew are frequently treated as interchangeable sources of atmospheric water, the processes by which they are obtained differ considerably. Dew forms when a surface becomes sufficiently cool for water vapour ... to condense upon it. Fog, by contrast, already consists of minute liquid droplets.\n关键词替换：题干 distinction ↔ 原文 differ considerably / by contrast；题干 two apparently similar processes ↔ 原文 fog and dew are frequently treated as interchangeable\n判定点：B 段专门区分雾和露：露需要水汽在表面凝结，雾本身已是悬浮液滴，收集方式不同。段落主旨对应标题 vi。",
+      "stem_keywords": "Paragraph B; A distinction between two apparently similar processes",
+      "locate": "定位 Passage 1 Paragraph B：Although fog and dew are frequently treated as interchangeable sources of atmospheric water, the processes by which they are obtained differ considerably. Dew forms when a surface becomes sufficiently cool for water vapour ... to condense upon it. Fog, by contrast, already consists of minute liquid droplets.",
+      "paraphrase": "题干 distinction ↔ 原文 differ considerably / by contrast；题干 two apparently similar processes ↔ 原文 fog and dew are frequently treated as interchangeable",
+      "judgment": "B 段专门区分雾和露：露需要水汽在表面凝结，雾本身已是悬浮液滴，收集方式不同。段落主旨对应标题 vi。"
     },
     "3": {
       "answer": "iv",
       "type": "matching_headings",
-      "explanation": "答案 iv。定位 Passage 段落 C。"
+      "explanation": "题干关键词：Paragraph C; The stages involved in collecting airborne moisture\n原文定位：定位 Passage 1 Paragraph C：some droplets strike the fibres and adhere to them. Repeated collisions cause these droplets to merge, eventually producing drops large enough to travel downwards under the influence of gravity. A gutter positioned beneath the mesh receives the accumulated water.\n关键词替换：题干 stages involved in collecting ↔ 原文 droplets strike ... adhere ... merge ... travel downwards ... gutter ... storage tank\n判定点：C 段按顺序写出液滴撞击纤维、附着、合并、在重力下下流、进入下方水槽这一收集过程。段落主旨对应标题 iv。",
+      "stem_keywords": "Paragraph C; The stages involved in collecting airborne moisture",
+      "locate": "定位 Passage 1 Paragraph C：some droplets strike the fibres and adhere to them. Repeated collisions cause these droplets to merge, eventually producing drops large enough to travel downwards under the influence of gravity. A gutter positioned beneath the mesh receives the accumulated water.",
+      "paraphrase": "题干 stages involved in collecting ↔ 原文 droplets strike ... adhere ... merge ... travel downwards ... gutter ... storage tank",
+      "judgment": "C 段按顺序写出液滴撞击纤维、附着、合并、在重力下下流、进入下方水槽这一收集过程。段落主旨对应标题 iv。"
     },
     "4": {
       "answer": "i",
       "type": "matching_headings",
-      "explanation": "答案 i。定位 Passage 段落 D。"
+      "explanation": "题干关键词：Paragraph D; Achieving a compromise between two competing requirements\n原文定位：定位 Passage 1 Paragraph D：A particularly dense mesh offers considerable resistance to moving air, encouraging part of the approaching airflow to pass around the structure rather than through it. ... Engineers must therefore strike a balance between providing sufficient opportunities for droplets to make contact with the fibres and maintaining enough permeability for fog to enter the collector.\n关键词替换：题干 compromise between two competing requirements ↔ 原文 strike a balance；两项要求是 sufficient opportunities for droplets to make contact 与 maintaining enough permeability\n判定点：D 段说明网过密会让气流绕开，工程师必须在增加接触机会和保持透气之间取得平衡。段落主旨对应标题 i。",
+      "stem_keywords": "Paragraph D; Achieving a compromise between two competing requirements",
+      "locate": "定位 Passage 1 Paragraph D：A particularly dense mesh offers considerable resistance to moving air, encouraging part of the approaching airflow to pass around the structure rather than through it. ... Engineers must therefore strike a balance between providing sufficient opportunities for droplets to make contact with the fibres and maintaining enough permeability for fog to enter the collector.",
+      "paraphrase": "题干 compromise between two competing requirements ↔ 原文 strike a balance；两项要求是 sufficient opportunities for droplets to make contact 与 maintaining enough permeability",
+      "judgment": "D 段说明网过密会让气流绕开，工程师必须在增加接触机会和保持透气之间取得平衡。段落主旨对应标题 i。"
     },
     "5": {
       "answer": "ii",
       "type": "matching_headings",
-      "explanation": "答案 ii。定位 Passage 段落 E。"
+      "explanation": "题干关键词：Paragraph E; The use of natural models to improve water transport\n原文定位：定位 Passage 1 Paragraph E：The challenge of transporting collected water has encouraged researchers to examine structures found in living organisms. Certain plant surfaces ... possess microscopic features that direct moisture towards particular locations. Such features can inspire artificial surfaces on which droplets move in a preferred direction.\n关键词替换：题干 natural models ↔ 原文 structures found in living organisms / plant surfaces；题干 improve water transport ↔ 原文 direct moisture / droplets move in a preferred direction\n判定点：E 段写研究者借鉴生物表面的微观结构，让收集到的水沿特定方向输送。段落主旨对应标题 ii。",
+      "stem_keywords": "Paragraph E; The use of natural models to improve water transport",
+      "locate": "定位 Passage 1 Paragraph E：The challenge of transporting collected water has encouraged researchers to examine structures found in living organisms. Certain plant surfaces ... possess microscopic features that direct moisture towards particular locations. Such features can inspire artificial surfaces on which droplets move in a preferred direction.",
+      "paraphrase": "题干 natural models ↔ 原文 structures found in living organisms / plant surfaces；题干 improve water transport ↔ 原文 direct moisture / droplets move in a preferred direction",
+      "judgment": "E 段写研究者借鉴生物表面的微观结构，让收集到的水沿特定方向输送。段落主旨对应标题 ii。"
     },
     "6": {
       "answer": "ix",
       "type": "matching_headings",
-      "explanation": "答案 ix。定位 Passage 段落 F。"
+      "explanation": "题干关键词：Paragraph F; A method of making performance comparisons more reliable\n原文定位：定位 Passage 1 Paragraph F：Comparisons between collection technologies are therefore of limited value unless local atmospheric conditions are taken into account. Researchers commonly install a reference collector of standard dimensions alongside an experimental device. By comparing their output over the same period, investigators can distinguish improvements attributable to the experimental design from variations arising merely from favourable weather.\n关键词替换：题干 making performance comparisons more reliable ↔ 原文 Comparisons ... of limited value unless local atmospheric conditions are taken into account；方法是 install a reference collector ... alongside an experimental device\n判定点：F 段提出在实验装置旁放置标准参照收集器，用同一时段的产量比较，把设计改进和天气差异分开。段落主旨对应标题 ix。",
+      "stem_keywords": "Paragraph F; A method of making performance comparisons more reliable",
+      "locate": "定位 Passage 1 Paragraph F：Comparisons between collection technologies are therefore of limited value unless local atmospheric conditions are taken into account. Researchers commonly install a reference collector of standard dimensions alongside an experimental device. By comparing their output over the same period, investigators can distinguish improvements attributable to the experimental design from variations arising merely from favourable weather.",
+      "paraphrase": "题干 making performance comparisons more reliable ↔ 原文 Comparisons ... of limited value unless local atmospheric conditions are taken into account；方法是 install a reference collector ... alongside an experimental device",
+      "judgment": "F 段提出在实验装置旁放置标准参照收集器，用同一时段的产量比较，把设计改进和天气差异分开。段落主旨对应标题 ix。"
     },
     "7": {
       "answer": "vii",
       "type": "matching_headings",
-      "explanation": "答案 vii。定位 Passage 段落 G。"
+      "explanation": "题干关键词：Paragraph G; The importance of factors beyond technical efficiency\n原文定位：定位 Passage 1 Paragraph G：A high collection rate does not, by itself, guarantee that a fog-harvesting project will continue operating successfully. ... the durability of a fog collection scheme depends as much on the development of local technical expertise and organisational responsibility as it does on advances in the physical design of its collectors.\n关键词替换：题干 factors beyond technical efficiency ↔ 原文 local technical expertise and organisational responsibility；题干 technical efficiency ↔ 原文 high collection rate / physical design\n判定点：G 段说明高收集率本身不能保证项目持续运行，维护、本地技术能力和组织责任同样重要。段落主旨对应标题 vii。",
+      "stem_keywords": "Paragraph G; The importance of factors beyond technical efficiency",
+      "locate": "定位 Passage 1 Paragraph G：A high collection rate does not, by itself, guarantee that a fog-harvesting project will continue operating successfully. ... the durability of a fog collection scheme depends as much on the development of local technical expertise and organisational responsibility as it does on advances in the physical design of its collectors.",
+      "paraphrase": "题干 factors beyond technical efficiency ↔ 原文 local technical expertise and organisational responsibility；题干 technical efficiency ↔ 原文 high collection rate / physical design",
+      "judgment": "G 段说明高收集率本身不能保证项目持续运行，维护、本地技术能力和组织责任同样重要。段落主旨对应标题 vii。"
     },
     "8": {
       "answer": "C",
       "type": "mcq",
-      "explanation": "答案 C。定位 Passage 段落 D。"
+      "explanation": "题干关键词：problem; excessively dense mesh\n原文定位：定位 Passage 1 Paragraph D：A particularly dense mesh offers considerable resistance to moving air, encouraging part of the approaching airflow to pass around the structure rather than through it. Consequently, a collector with a greater amount of material may intercept less moisture than a more open design.\n关键词替换：题干 excessively dense mesh ↔ 原文 particularly dense mesh；题干 a proportion of the incoming air avoids the collecting surface ↔ 原文 part of the approaching airflow to pass around the structure rather than through it\n判定点：D 段写明过密的网会阻碍气流，使一部分来流绕过收集面，因此答案为 C。",
+      "stem_keywords": "problem; excessively dense mesh",
+      "locate": "定位 Passage 1 Paragraph D：A particularly dense mesh offers considerable resistance to moving air, encouraging part of the approaching airflow to pass around the structure rather than through it. Consequently, a collector with a greater amount of material may intercept less moisture than a more open design.",
+      "paraphrase": "题干 excessively dense mesh ↔ 原文 particularly dense mesh；题干 a proportion of the incoming air avoids the collecting surface ↔ 原文 part of the approaching airflow to pass around the structure rather than through it",
+      "judgment": "D 段写明过密的网会阻碍气流，使一部分来流绕过收集面，因此答案为 C。"
     },
     "9": {
       "answer": "A",
       "type": "mcq",
-      "explanation": "答案 A。定位 Passage 段落 F。"
+      "explanation": "题干关键词：reference collector; testing a new device\n原文定位：定位 Passage 1 Paragraph F：Researchers commonly install a reference collector of standard dimensions alongside an experimental device. By comparing their output over the same period, investigators can distinguish improvements attributable to the experimental design from variations arising merely from favourable weather.\n关键词替换：题干 reference collector ↔ 原文 reference collector of standard dimensions；题干 due to the design rather than environmental conditions ↔ 原文 improvements attributable to the experimental design from variations arising merely from favourable weather\n判定点：F 段说明参照收集器的作用，是判断产量提高来自设计本身还是来自有利天气。答案为 A。",
+      "stem_keywords": "reference collector; testing a new device",
+      "locate": "定位 Passage 1 Paragraph F：Researchers commonly install a reference collector of standard dimensions alongside an experimental device. By comparing their output over the same period, investigators can distinguish improvements attributable to the experimental design from variations arising merely from favourable weather.",
+      "paraphrase": "题干 reference collector ↔ 原文 reference collector of standard dimensions；题干 due to the design rather than environmental conditions ↔ 原文 improvements attributable to the experimental design from variations arising merely from favourable weather",
+      "judgment": "F 段说明参照收集器的作用，是判断产量提高来自设计本身还是来自有利天气。答案为 A。"
     },
     "10": {
       "answer": "H",
       "type": "summary",
-      "explanation": "答案 H。定位 Passage 段落 B。"
+      "explanation": "题干关键词：does not primarily require water to undergo a change of\n原文定位：定位 Passage 1 Paragraph B：A fog collector therefore does not generally need to induce a change in the physical state of water. Instead, its function is to intercept droplets that have formed elsewhere.\n关键词替换：题干 change of [state] ↔ 原文 change in the physical state of water；题干 Unlike dew collection ↔ 原文 Dew forms when ... water vapour ... condense\n判定点：摘要对比露的收集需要物态变化，而集雾是拦截已形成的液滴。词库 H 为 state，故填 H。",
+      "stem_keywords": "does not primarily require water to undergo a change of",
+      "locate": "定位 Passage 1 Paragraph B：A fog collector therefore does not generally need to induce a change in the physical state of water. Instead, its function is to intercept droplets that have formed elsewhere.",
+      "paraphrase": "题干 change of [state] ↔ 原文 change in the physical state of water；题干 Unlike dew collection ↔ 原文 Dew forms when ... water vapour ... condense",
+      "judgment": "摘要对比露的收集需要物态变化，而集雾是拦截已形成的液滴。词库 H 为 state，故填 H。"
     },
     "11": {
       "answer": "D",
       "type": "summary",
-      "explanation": "答案 D。定位 Passage 段落 C。"
+      "explanation": "题干关键词：combine and eventually move downwards as a result of\n原文定位：定位 Passage 1 Paragraph C：Repeated collisions cause these droplets to merge, eventually producing drops large enough to travel downwards under the influence of gravity.\n关键词替换：题干 combine ↔ 原文 merge；题干 move downwards ↔ 原文 travel downwards；题干 as a result of ↔ 原文 under the influence of gravity\n判定点：C 段写液滴合并后因重力向下流。词库 D 为 gravity，故填 D。",
+      "stem_keywords": "combine and eventually move downwards as a result of",
+      "locate": "定位 Passage 1 Paragraph C：Repeated collisions cause these droplets to merge, eventually producing drops large enough to travel downwards under the influence of gravity.",
+      "paraphrase": "题干 combine ↔ 原文 merge；题干 move downwards ↔ 原文 travel downwards；题干 as a result of ↔ 原文 under the influence of gravity",
+      "judgment": "C 段写液滴合并后因重力向下流。词库 D 为 gravity，故填 D。"
     },
     "12": {
       "answer": "E",
       "type": "summary",
-      "explanation": "答案 E。定位 Passage 段落 E。"
+      "explanation": "题干关键词：Excessively strong attachment can prevent effective\n原文定位：定位 Passage 1 Paragraph E：a surface that holds water too securely may impede its subsequent removal. ... some encourage initial attachment, while others facilitate drainage.\n关键词替换：题干 Excessively strong attachment ↔ 原文 holds water too securely；题干 prevent effective drainage ↔ 原文 impede its subsequent removal / facilitate drainage\n判定点：E 段说明表面若把水抓得太牢，会妨碍随后的排出。词库 E 为 drainage，故填 E。",
+      "stem_keywords": "Excessively strong attachment can prevent effective",
+      "locate": "定位 Passage 1 Paragraph E：a surface that holds water too securely may impede its subsequent removal. ... some encourage initial attachment, while others facilitate drainage.",
+      "paraphrase": "题干 Excessively strong attachment ↔ 原文 holds water too securely；题干 prevent effective drainage ↔ 原文 impede its subsequent removal / facilitate drainage",
+      "judgment": "E 段说明表面若把水抓得太牢，会妨碍随后的排出。词库 E 为 drainage，故填 E。"
     },
     "13": {
       "answer": "B",
       "type": "summary",
-      "explanation": "答案 B。定位 Passage 段落 G。"
+      "explanation": "题干关键词：long-term operation also depends on the availability of local\n原文定位：定位 Passage 1 Paragraph G：the durability of a fog collection scheme depends as much on the development of local technical expertise and organisational responsibility as it does on advances in the physical design of its collectors.\n关键词替换：题干 long-term operation ↔ 原文 durability ... continue operating；题干 local expertise ↔ 原文 local technical expertise\n判定点：G 段把项目能否长期运行与本地技术专长联系起来。词库 B 为 expertise，故填 B。",
+      "stem_keywords": "long-term operation also depends on the availability of local",
+      "locate": "定位 Passage 1 Paragraph G：the durability of a fog collection scheme depends as much on the development of local technical expertise and organisational responsibility as it does on advances in the physical design of its collectors.",
+      "paraphrase": "题干 long-term operation ↔ 原文 durability ... continue operating；题干 local expertise ↔ 原文 local technical expertise",
+      "judgment": "G 段把项目能否长期运行与本地技术专长联系起来。词库 B 为 expertise，故填 B。"
     },
     "14": {
       "answer": "B",
       "type": "matching_features",
-      "explanation": "答案 B。定位 Passage 段落 D。"
+      "explanation": "题干关键词：prepared to leave routine enquiries unanswered for a period of time\n原文定位：定位 Passage 2 Paragraph D：Those who adopt a scheduled approach set aside specific periods during which they deal with routine requests collectively. ... scheduled workers are more willing to tolerate an accumulation of unanswered messages while concentrating on another activity.\n关键词替换：题干 leave routine enquiries unanswered ↔ 原文 tolerate an accumulation of unanswered messages；题干 for a period of time ↔ 原文 set aside specific periods\n判定点：D 段写计划式处理的人愿意让常规消息积一会儿，集中时段再处理。对应 B. Scheduled approach。",
+      "stem_keywords": "prepared to leave routine enquiries unanswered for a period of time",
+      "locate": "定位 Passage 2 Paragraph D：Those who adopt a scheduled approach set aside specific periods during which they deal with routine requests collectively. ... scheduled workers are more willing to tolerate an accumulation of unanswered messages while concentrating on another activity.",
+      "paraphrase": "题干 leave routine enquiries unanswered ↔ 原文 tolerate an accumulation of unanswered messages；题干 for a period of time ↔ 原文 set aside specific periods",
+      "judgment": "D 段写计划式处理的人愿意让常规消息积一会儿，集中时段再处理。对应 B. Scheduled approach。"
     },
     "15": {
       "answer": "A",
       "type": "matching_features",
-      "explanation": "答案 A。定位 Passage 段落 D。"
+      "explanation": "题干关键词：New requests receive attention regardless of their relative urgency\n原文定位：定位 Passage 2 Paragraph D：Those who adopt a reactive approach attend to new requests as they arrive, even if these are not particularly urgent.\n关键词替换：题干 as they arrive ↔ 原文 attend to new requests as they arrive；题干 regardless of their relative urgency ↔ 原文 even if these are not particularly urgent\n判定点：D 段写反应式处理的人一有新请求就回应，即使并不紧急。对应 A. Reactive approach。",
+      "stem_keywords": "New requests receive attention regardless of their relative urgency",
+      "locate": "定位 Passage 2 Paragraph D：Those who adopt a reactive approach attend to new requests as they arrive, even if these are not particularly urgent.",
+      "paraphrase": "题干 as they arrive ↔ 原文 attend to new requests as they arrive；题干 regardless of their relative urgency ↔ 原文 even if these are not particularly urgent",
+      "judgment": "D 段写反应式处理的人一有新请求就回应，即使并不紧急。对应 A. Reactive approach。"
     },
     "16": {
       "answer": "C",
       "type": "matching_features",
-      "explanation": "答案 C。定位 Passage 段落 D。"
+      "explanation": "题干关键词：An immediate reply is possible when the situation genuinely requires it\n原文定位：定位 Passage 2 Paragraph D：Both approaches are compatible with responding immediately to genuine emergencies. They differ primarily in the treatment of information that can reasonably wait.\n关键词替换：题干 immediate reply ↔ 原文 responding immediately；题干 when the situation genuinely requires it ↔ 原文 genuine emergencies；题干 both ↔ 原文 Both approaches\n判定点：D 段明确两种做法都允许对真正的紧急情况立即回复。对应 C. Both approaches。",
+      "stem_keywords": "An immediate reply is possible when the situation genuinely requires it",
+      "locate": "定位 Passage 2 Paragraph D：Both approaches are compatible with responding immediately to genuine emergencies. They differ primarily in the treatment of information that can reasonably wait.",
+      "paraphrase": "题干 immediate reply ↔ 原文 responding immediately；题干 when the situation genuinely requires it ↔ 原文 genuine emergencies；题干 both ↔ 原文 Both approaches",
+      "judgment": "D 段明确两种做法都允许对真正的紧急情况立即回复。对应 C. Both approaches。"
     },
     "17": {
       "answer": "A",
       "type": "matching_features",
-      "explanation": "答案 A。定位 Passage 段落 D。"
+      "explanation": "题干关键词：Dealing with outstanding messages can itself be regarded as an accomplishment\n原文定位：定位 Passage 2 Paragraph D：Reactive workers may feel that an empty inbox represents a completed task.\n关键词替换：题干 outstanding messages ↔ 原文 inbox；题干 regarded as an accomplishment ↔ 原文 an empty inbox represents a completed task\n判定点：D 段写反应式工作者会把清空收件箱本身看成完成了一项任务。对应 A. Reactive approach。",
+      "stem_keywords": "Dealing with outstanding messages can itself be regarded as an accomplishment",
+      "locate": "定位 Passage 2 Paragraph D：Reactive workers may feel that an empty inbox represents a completed task.",
+      "paraphrase": "题干 outstanding messages ↔ 原文 inbox；题干 regarded as an accomplishment ↔ 原文 an empty inbox represents a completed task",
+      "judgment": "D 段写反应式工作者会把清空收件箱本身看成完成了一项任务。对应 A. Reactive approach。"
     },
     "18": {
       "answer": "TRUE",
       "type": "tfng",
-      "explanation": "答案 TRUE。定位 Passage 段落 B。"
+      "explanation": "题干关键词：attention-residue account; interruption can affect the activity undertaken immediately afterwards\n原文定位：定位 Passage 2 Paragraph B：Part of a worker’s attention may remain directed towards an unfinished activity even while the worker is attending to a new one. This phenomenon, sometimes described as attention residue, implies that an interruption can impair the quality of work on both sides of a transition.\n关键词替换：题干 activity undertaken immediately afterwards ↔ 原文 attending to a new one / both sides of a transition；题干 attention-residue account ↔ 原文 attention residue\n判定点：B 段说明注意力残留会同时影响被打断的原任务和紧接着做的新任务。题干与原文一致，答案为 TRUE。",
+      "stem_keywords": "attention-residue account; interruption can affect the activity undertaken immediately afterwards",
+      "locate": "定位 Passage 2 Paragraph B：Part of a worker’s attention may remain directed towards an unfinished activity even while the worker is attending to a new one. This phenomenon, sometimes described as attention residue, implies that an interruption can impair the quality of work on both sides of a transition.",
+      "paraphrase": "题干 activity undertaken immediately afterwards ↔ 原文 attending to a new one / both sides of a transition；题干 attention-residue account ↔ 原文 attention residue",
+      "judgment": "B 段说明注意力残留会同时影响被打断的原任务和紧接着做的新任务。题干与原文一致，答案为 TRUE。"
     },
     "19": {
       "answer": "NOT GIVEN",
       "type": "tfng",
-      "explanation": "答案 NOT GIVEN。定位 Passage 段落 E。"
+      "explanation": "题干关键词：Managers are more likely to reward responsiveness in large organisations than in small ones\n原文定位：定位 Passage 2 Paragraph E：Employees may receive recognition for behaviour that is readily observable, such as answering messages promptly. ... the relative ease with which responsiveness can be observed may encourage managers to attach disproportionate importance to it.\n关键词替换：题干 reward responsiveness ↔ 原文 recognition ... answering messages promptly / attach disproportionate importance；题干 large organisations than in small ones：原文没有比较组织规模\n判定点：E 段讨论的是可见的及时回复更容易得到认可，没有提到大组织比小组织更可能奖励这种反应。原文未给出这一比较，答案为 NOT GIVEN。",
+      "stem_keywords": "Managers are more likely to reward responsiveness in large organisations than in small ones",
+      "locate": "定位 Passage 2 Paragraph E：Employees may receive recognition for behaviour that is readily observable, such as answering messages promptly. ... the relative ease with which responsiveness can be observed may encourage managers to attach disproportionate importance to it.",
+      "paraphrase": "题干 reward responsiveness ↔ 原文 recognition ... answering messages promptly / attach disproportionate importance；题干 large organisations than in small ones：原文没有比较组织规模",
+      "judgment": "E 段讨论的是可见的及时回复更容易得到认可，没有提到大组织比小组织更可能奖励这种反应。原文未给出这一比较，答案为 NOT GIVEN。"
     },
     "20": {
       "answer": "FALSE",
       "type": "tfng",
-      "explanation": "答案 FALSE。定位 Passage 段落 F。"
+      "explanation": "题干关键词：Removing electronic communication devices necessarily eliminates interruptions to a worker’s concentration\n原文定位：定位 Passage 2 Paragraph F：However, interruption is not exclusively an external event. A worker who expects an important message may repeatedly think about it in the absence of any notification. ... Establishing agreed response times could therefore achieve something that merely silencing devices cannot.\n关键词替换：题干 Removing electronic communication devices ↔ 原文 remove all communication devices / merely silencing devices；题干 necessarily eliminates interruptions ↔ 原文 interruption is not exclusively an external event\n判定点：F 段说明干扰不全来自外部设备，期待重要消息本身也会打断专注，所以拿走设备并不能必然消除对专注的干扰。题干与原文矛盾，答案为 FALSE。",
+      "stem_keywords": "Removing electronic communication devices necessarily eliminates interruptions to a worker’s concentration",
+      "locate": "定位 Passage 2 Paragraph F：However, interruption is not exclusively an external event. A worker who expects an important message may repeatedly think about it in the absence of any notification. ... Establishing agreed response times could therefore achieve something that merely silencing devices cannot.",
+      "paraphrase": "题干 Removing electronic communication devices ↔ 原文 remove all communication devices / merely silencing devices；题干 necessarily eliminates interruptions ↔ 原文 interruption is not exclusively an external event",
+      "judgment": "F 段说明干扰不全来自外部设备，期待重要消息本身也会打断专注，所以拿走设备并不能必然消除对专注的干扰。题干与原文矛盾，答案为 FALSE。"
     },
     "21": {
       "answer": "TRUE",
       "type": "tfng",
-      "explanation": "答案 TRUE。定位 Passage 段落 G。"
+      "explanation": "题干关键词：cognitive cost of returning to a routine activity may be smaller than ... a task involving related ideas\n原文定位：定位 Passage 2 Paragraph G：Interruptions during an activity requiring the maintenance of several interdependent ideas are particularly disruptive because reconstructing those relationships can be demanding. For routine tasks, however, the necessary information may remain readily accessible, and the cost of returning to the task may be relatively modest.\n关键词替换：题干 routine activity ↔ 原文 routine tasks；题干 task involving related ideas ↔ 原文 several interdependent ideas；题干 smaller ↔ 原文 relatively modest\n判定点：G 段对比：需要维持多个相互关联想法的活动被打断后更难恢复，常规任务回来的代价相对较小。题干与原文一致，答案为 TRUE。",
+      "stem_keywords": "cognitive cost of returning to a routine activity may be smaller than ... a task involving related ideas",
+      "locate": "定位 Passage 2 Paragraph G：Interruptions during an activity requiring the maintenance of several interdependent ideas are particularly disruptive because reconstructing those relationships can be demanding. For routine tasks, however, the necessary information may remain readily accessible, and the cost of returning to the task may be relatively modest.",
+      "paraphrase": "题干 routine activity ↔ 原文 routine tasks；题干 task involving related ideas ↔ 原文 several interdependent ideas；题干 smaller ↔ 原文 relatively modest",
+      "judgment": "G 段对比：需要维持多个相互关联想法的活动被打断后更难恢复，常规任务回来的代价相对较小。题干与原文一致，答案为 TRUE。"
     },
     "22": {
       "answer": "C",
       "type": "mcq",
-      "explanation": "答案 C。定位 Passage 段落 C。"
+      "explanation": "题干关键词：purpose of the hypothetical experiment; paragraph C\n原文定位：定位 Passage 2 Paragraph C：One group is allowed to finish editing before proceeding, while another is required to stop halfway through. ... If the latter group performs less well on the proposals, the result would be consistent with the attention-residue account. ... the relevant difference would be the circumstances under which they transferred their attention.\n关键词替换：题干 circumstances of a task transition ↔ 原文 circumstances under which they transferred their attention；题干 influence performance on a later task ↔ 原文 performs less well on the proposals\n判定点：C 段用这个假设实验说明：转换任务时的情境，可能影响随后那项任务的表现。答案为 C。",
+      "stem_keywords": "purpose of the hypothetical experiment; paragraph C",
+      "locate": "定位 Passage 2 Paragraph C：One group is allowed to finish editing before proceeding, while another is required to stop halfway through. ... If the latter group performs less well on the proposals, the result would be consistent with the attention-residue account. ... the relevant difference would be the circumstances under which they transferred their attention.",
+      "paraphrase": "题干 circumstances of a task transition ↔ 原文 circumstances under which they transferred their attention；题干 influence performance on a later task ↔ 原文 performs less well on the proposals",
+      "judgment": "C 段用这个假设实验说明：转换任务时的情境，可能影响随后那项任务的表现。答案为 C。"
     },
     "23": {
       "answer": "A",
       "type": "mcq",
-      "explanation": "答案 A。定位 Passage 段落 E。"
+      "explanation": "题干关键词：way productivity is assessed in some organisations\n原文定位：定位 Passage 2 Paragraph E：Employees may receive recognition for behaviour that is readily observable, such as answering messages promptly, whereas sustained concentration on a difficult problem may produce few visible signs of progress for several hours. ... may encourage managers to attach disproportionate importance to it.\n关键词替换：题干 Visible activity ↔ 原文 behaviour that is readily observable；题干 less immediately apparent achievements ↔ 原文 sustained concentration ... few visible signs of progress\n判定点：E 段指出容易被看见的及时回复可能被赋予过高权重，而长时间专注的成果不易显现。答案为 A。",
+      "stem_keywords": "way productivity is assessed in some organisations",
+      "locate": "定位 Passage 2 Paragraph E：Employees may receive recognition for behaviour that is readily observable, such as answering messages promptly, whereas sustained concentration on a difficult problem may produce few visible signs of progress for several hours. ... may encourage managers to attach disproportionate importance to it.",
+      "paraphrase": "题干 Visible activity ↔ 原文 behaviour that is readily observable；题干 less immediately apparent achievements ↔ 原文 sustained concentration ... few visible signs of progress",
+      "judgment": "E 段指出容易被看见的及时回复可能被赋予过高权重，而长时间专注的成果不易显现。答案为 A。"
     },
     "24": {
       "answer": "D",
       "type": "mcq",
-      "explanation": "答案 D。定位 Passage 段落 F。"
+      "explanation": "题干关键词：employee who expects an important message; paragraph F\n原文定位：定位 Passage 2 Paragraph F：A worker who expects an important message may repeatedly think about it in the absence of any notification. ... Thus, the effectiveness of uninterrupted working periods may depend on shared expectations as much as on the absence of electronic signals.\n关键词替换：题干 expects an important message ↔ 原文 expects an important message；题干 eliminating external alerts may not be sufficient ↔ 原文 in the absence of any notification / merely silencing devices cannot\n判定点：F 段举这个例子，是为了说明即使没有外部提醒，内心的期待仍会打断专注，所以只消除外部提示不够。答案为 D。",
+      "stem_keywords": "employee who expects an important message; paragraph F",
+      "locate": "定位 Passage 2 Paragraph F：A worker who expects an important message may repeatedly think about it in the absence of any notification. ... Thus, the effectiveness of uninterrupted working periods may depend on shared expectations as much as on the absence of electronic signals.",
+      "paraphrase": "题干 expects an important message ↔ 原文 expects an important message；题干 eliminating external alerts may not be sufficient ↔ 原文 in the absence of any notification / merely silencing devices cannot",
+      "judgment": "F 段举这个例子，是为了说明即使没有外部提醒，内心的期待仍会打断专注，所以只消除外部提示不够。答案为 D。"
     },
     "25": {
       "answer": "B",
       "type": "mcq",
-      "explanation": "答案 B。定位 Passage 段落 H。"
+      "explanation": "题干关键词：noting the next step of a task before leaving it\n原文定位：定位 Passage 2 Paragraph H：One modest technique is to record the next step of an unfinished task before moving on to something else. This external record can reduce the effort involved in reconstructing the task later.\n关键词替换：题干 noting the next step ↔ 原文 record the next step；题干 regain the context of the work later ↔ 原文 reconstructing the task later\n判定点：H 段说明离开前记下未完成任务的下一步，能减少日后重新进入这项工作的努力。答案为 B。",
+      "stem_keywords": "noting the next step of a task before leaving it",
+      "locate": "定位 Passage 2 Paragraph H：One modest technique is to record the next step of an unfinished task before moving on to something else. This external record can reduce the effort involved in reconstructing the task later.",
+      "paraphrase": "题干 noting the next step ↔ 原文 record the next step；题干 regain the context of the work later ↔ 原文 reconstructing the task later",
+      "judgment": "H 段说明离开前记下未完成任务的下一步，能减少日后重新进入这项工作的努力。答案为 B。"
     },
     "26": {
       "answer": "C",
       "type": "mcq",
-      "explanation": "答案 C。定位 Passage 段落 A–H。"
+      "explanation": "题干关键词：best summarises the writer’s position\n原文定位：定位 Passage 2 Paragraph H：Rather, they should distinguish periods in which uninterrupted attention is especially valuable from periods when accessibility is more important. ... consider not just how quickly individual employees respond to requests, but what happens to the collective quality of work when responsiveness becomes the overriding priority.\n关键词替换：题干 competing demands of concentration and accessibility ↔ 原文 uninterrupted attention ... especially valuable / accessibility is more important\n判定点：H 段的立场是区分需要专注的时段和需要保持可联系的时段，而不是用单一回复政策。答案为 C。",
+      "stem_keywords": "best summarises the writer’s position",
+      "locate": "定位 Passage 2 Paragraph H：Rather, they should distinguish periods in which uninterrupted attention is especially valuable from periods when accessibility is more important. ... consider not just how quickly individual employees respond to requests, but what happens to the collective quality of work when responsiveness becomes the overriding priority.",
+      "paraphrase": "题干 competing demands of concentration and accessibility ↔ 原文 uninterrupted attention ... especially valuable / accessibility is more important",
+      "judgment": "H 段的立场是区分需要专注的时段和需要保持可联系的时段，而不是用单一回复政策。答案为 C。"
     },
     "27": {
       "answer": "soot-coated surface",
       "type": "notes",
-      "explanation": "答案 soot-coated surface。定位 Passage 段落 A。"
+      "explanation": "题干关键词：phonautograph; stylus; visible records of sound\n原文定位：定位 Passage 3 Paragraph A：the phonautograph ... used a membrane connected to a stylus to inscribe the movements produced by sound onto a soot-coated surface.\n关键词替换：题干 moving a stylus across ↔ 原文 stylus to inscribe；题干 visible records ↔ 原文 traces could be examined\n判定点：A 段写明留声描记器把声音的运动刻在覆有煤烟的表面上。答案为 soot-coated surface。",
+      "stem_keywords": "phonautograph; stylus; visible records of sound",
+      "locate": "定位 Passage 3 Paragraph A：the phonautograph ... used a membrane connected to a stylus to inscribe the movements produced by sound onto a soot-coated surface.",
+      "paraphrase": "题干 moving a stylus across ↔ 原文 stylus to inscribe；题干 visible records ↔ 原文 traces could be examined",
+      "judgment": "A 段写明留声描记器把声音的运动刻在覆有煤烟的表面上。答案为 soot-coated surface。"
     },
     "28": {
       "answer": "audible vibrations",
       "type": "notes",
-      "explanation": "答案 audible vibrations。定位 Passage 段落 B。"
+      "explanation": "题干关键词：Edison’s machine; turn recorded impressions back into\n原文定位：定位 Passage 3 Paragraph B：Thomas Edison’s phonograph of 1877 employed a stylus to make impressions in a surface and used a related mechanical process to convert the impressions back into audible vibrations.\n关键词替换：题干 turn recorded impressions back into ↔ 原文 convert the impressions back into；答案 audible vibrations 即原文用词\n判定点：B 段说明爱迪生的机器能把刻下的痕迹再变成可听见的振动。答案为 audible vibrations。",
+      "stem_keywords": "Edison’s machine; turn recorded impressions back into",
+      "locate": "定位 Passage 3 Paragraph B：Thomas Edison’s phonograph of 1877 employed a stylus to make impressions in a surface and used a related mechanical process to convert the impressions back into audible vibrations.",
+      "paraphrase": "题干 turn recorded impressions back into ↔ 原文 convert the impressions back into；答案 audible vibrations 即原文用词",
+      "judgment": "B 段说明爱迪生的机器能把刻下的痕迹再变成可听见的振动。答案为 audible vibrations。"
     },
     "29": {
       "answer": "master",
       "type": "notes",
-      "explanation": "答案 master。定位 Passage 段落 C。"
+      "explanation": "题干关键词：Flat discs; copies could be made by pressing from a\n原文定位：定位 Passage 3 Paragraph C：The flat disc proved particularly well suited to replication by pressing from a master.\n关键词替换：题干 pressing from a ↔ 原文 pressing from a master；题干 copies ↔ 原文 replication\n判定点：C 段写平盘适合用母版压制来复制。答案为 master。",
+      "stem_keywords": "Flat discs; copies could be made by pressing from a",
+      "locate": "定位 Passage 3 Paragraph C：The flat disc proved particularly well suited to replication by pressing from a master.",
+      "paraphrase": "题干 pressing from a ↔ 原文 pressing from a master；题干 copies ↔ 原文 replication",
+      "judgment": "C 段写平盘适合用母版压制来复制。答案为 master。"
     },
     "30": {
       "answer": "position",
       "type": "notes",
-      "explanation": "答案 position。定位 Passage 段落 D。"
+      "explanation": "题干关键词：acoustic recording; performers sometimes changed their ... to achieve an acceptable balance\n原文定位：定位 Passage 3 Paragraph D：With acoustic recording, performers directed their sound towards a horn. ... singers or instrumentalists might have to alter their position in relation to the horn to produce a satisfactory balance.\n关键词替换：题干 changed their position ↔ 原文 alter their position；题干 acceptable balance ↔ 原文 satisfactory balance\n判定点：D 段写声学录音时，表演者有时要改变相对喇叭的位置来取得平衡。答案为 position。",
+      "stem_keywords": "acoustic recording; performers sometimes changed their ... to achieve an acceptable balance",
+      "locate": "定位 Passage 3 Paragraph D：With acoustic recording, performers directed their sound towards a horn. ... singers or instrumentalists might have to alter their position in relation to the horn to produce a satisfactory balance.",
+      "paraphrase": "题干 changed their position ↔ 原文 alter their position；题干 acceptable balance ↔ 原文 satisfactory balance",
+      "judgment": "D 段写声学录音时，表演者有时要改变相对喇叭的位置来取得平衡。答案为 position。"
     },
     "31": {
       "answer": "technicians",
       "type": "notes",
-      "explanation": "答案 technicians。定位 Passage 段落 D。 原卷注明 “the technicians” 也可以接受。"
+      "explanation": "题干关键词：Electrical recording; transferred some responsibility for balancing sound\n原文定位：定位 Passage 3 Paragraph D：Electrical systems, using microphones and amplification ... shifted some decisions about balance from the performers towards the technicians responsible for recording.\n关键词替换：题干 transferred some responsibility ↔ 原文 shifted some decisions；题干 balancing sound ↔ 原文 decisions about balance；题干 technicians ↔ 原文 the technicians responsible for recording\n判定点：D 段写电气录音把一部分平衡声音的决定从表演者转到负责录音的技术人员。答案为 technicians；原卷注明 the technicians 也可以接受。",
+      "stem_keywords": "Electrical recording; transferred some responsibility for balancing sound",
+      "locate": "定位 Passage 3 Paragraph D：Electrical systems, using microphones and amplification ... shifted some decisions about balance from the performers towards the technicians responsible for recording.",
+      "paraphrase": "题干 transferred some responsibility ↔ 原文 shifted some decisions；题干 balancing sound ↔ 原文 decisions about balance；题干 technicians ↔ 原文 the technicians responsible for recording",
+      "judgment": "D 段写电气录音把一部分平衡声音的决定从表演者转到负责录音的技术人员。答案为 technicians；原卷注明 the technicians 也可以接受。",
+      "accepted_answers": [
+        "technicians",
+        "the technicians"
+      ]
     },
     "32": {
       "answer": "uninterrupted event",
       "type": "notes",
-      "explanation": "答案 uninterrupted event。定位 Passage 段落 E。"
+      "explanation": "题干关键词：cut and join magnetic tape; need not represent an ... in the studio\n原文定位：定位 Passage 3 Paragraph E：tape could be cut and its sections joined together. This allowed material recorded at different times to be assembled into a single version of a performance. The resulting recording might therefore be highly convincing ... despite never having existed as an uninterrupted event in the studio.\n关键词替换：题干 cut and join ↔ 原文 cut and its sections joined；题干 need not represent an uninterrupted event ↔ 原文 never having existed as an uninterrupted event in the studio\n判定点：E 段说明磁带可剪接，成品听起来连贯，却未必是录音室里一次不间断发生的事件。答案为 uninterrupted event。",
+      "stem_keywords": "cut and join magnetic tape; need not represent an ... in the studio",
+      "locate": "定位 Passage 3 Paragraph E：tape could be cut and its sections joined together. This allowed material recorded at different times to be assembled into a single version of a performance. The resulting recording might therefore be highly convincing ... despite never having existed as an uninterrupted event in the studio.",
+      "paraphrase": "题干 cut and join ↔ 原文 cut and its sections joined；题干 need not represent an uninterrupted event ↔ 原文 never having existed as an uninterrupted event in the studio",
+      "judgment": "E 段说明磁带可剪接，成品听起来连贯，却未必是录音室里一次不间断发生的事件。答案为 uninterrupted event。"
     },
     "33": {
       "answer": "software",
       "type": "notes",
-      "explanation": "答案 software。定位 Passage 段落 F。"
+      "explanation": "题干关键词：continued accessibility of digital sound; disappearance of suitable equipment or\n原文定位：定位 Passage 3 Paragraph F：A recording may remain physically intact while the equipment or software required to interpret it becomes unavailable.\n关键词替换：题干 equipment or ↔ 原文 equipment or software；题干 no longer accessible ↔ 原文 becomes unavailable\n判定点：F 段指出载体还在，但解读它所需的设备或软件可能已经没有了。答案为 software。",
+      "stem_keywords": "continued accessibility of digital sound; disappearance of suitable equipment or",
+      "locate": "定位 Passage 3 Paragraph F：A recording may remain physically intact while the equipment or software required to interpret it becomes unavailable.",
+      "paraphrase": "题干 equipment or ↔ 原文 equipment or software；题干 no longer accessible ↔ 原文 becomes unavailable",
+      "judgment": "F 段指出载体还在，但解读它所需的设备或软件可能已经没有了。答案为 software。"
     },
     "34": {
       "answer": "measuring instrument",
       "type": "summary",
-      "explanation": "答案 measuring instrument。定位 Passage 段落 A。"
+      "explanation": "题干关键词：phonautograph; scientific ... than a device for listening\n原文定位：定位 Passage 3 Paragraph A：Although the resulting traces could be examined, the instrument was not intended to reproduce the sound that had created them. Its purpose was closer to that of a scientific measuring instrument than to that of a modern recording machine.\n关键词替换：题干 scientific ↔ 原文 scientific measuring instrument；题干 device for listening to recorded speech ↔ 原文 modern recording machine / reproduce the sound\n判定点：A 段把留声描记器的用途比作科学测量仪器，而不是用来回放的录音机。答案为 measuring instrument。",
+      "stem_keywords": "phonautograph; scientific ... than a device for listening",
+      "locate": "定位 Passage 3 Paragraph A：Although the resulting traces could be examined, the instrument was not intended to reproduce the sound that had created them. Its purpose was closer to that of a scientific measuring instrument than to that of a modern recording machine.",
+      "paraphrase": "题干 scientific ↔ 原文 scientific measuring instrument；题干 device for listening to recorded speech ↔ 原文 modern recording machine / reproduce the sound",
+      "judgment": "A 段把留声描记器的用途比作科学测量仪器，而不是用来回放的录音机。答案为 measuring instrument。"
     },
     "35": {
       "answer": "surfaces",
       "type": "summary",
-      "explanation": "答案 surfaces。定位 Passage 段落 B。"
+      "explanation": "题干关键词：playback became possible; liable to deteriorate if used repeatedly\n原文定位：定位 Passage 3 Paragraph B：Nevertheless, the earliest recordings were comparatively fragile, and the surfaces on which they were made could deteriorate through repeated use.\n关键词替换：题干 liable to deteriorate ↔ 原文 deteriorate；题干 used repeatedly ↔ 原文 repeated use；题干 surfaces ↔ 原文 the surfaces on which they were made\n判定点：B 段写早期录音较脆弱，承载录音的表面会因反复使用而损坏。答案为 surfaces。",
+      "stem_keywords": "playback became possible; liable to deteriorate if used repeatedly",
+      "locate": "定位 Passage 3 Paragraph B：Nevertheless, the earliest recordings were comparatively fragile, and the surfaces on which they were made could deteriorate through repeated use.",
+      "paraphrase": "题干 liable to deteriorate ↔ 原文 deteriorate；题干 used repeatedly ↔ 原文 repeated use；题干 surfaces ↔ 原文 the surfaces on which they were made",
+      "judgment": "B 段写早期录音较脆弱，承载录音的表面会因反复使用而损坏。答案为 surfaces。"
     },
     "36": {
       "answer": "literal account",
       "type": "summary",
-      "explanation": "答案 literal account。定位 Passage 段落 E。"
+      "explanation": "题干关键词：assembled from material captured on separate occasions; not be a ... of an individual event\n原文定位：定位 Passage 3 Paragraph E：This allowed material recorded at different times to be assembled into a single version of a performance. ... an audible result may reveal considerable information about musical practice without necessarily providing a literal account of what occurred on any single occasion.\n关键词替换：题干 assembled ↔ 原文 assembled；题干 literal account ↔ 原文 literal account；题干 individual event ↔ 原文 any single occasion\n判定点：E 段说明剪接后的录音不一定是某一次现场的如实记录。答案为 literal account。",
+      "stem_keywords": "assembled from material captured on separate occasions; not be a ... of an individual event",
+      "locate": "定位 Passage 3 Paragraph E：This allowed material recorded at different times to be assembled into a single version of a performance. ... an audible result may reveal considerable information about musical practice without necessarily providing a literal account of what occurred on any single occasion.",
+      "paraphrase": "题干 assembled ↔ 原文 assembled；题干 literal account ↔ 原文 literal account；题干 individual event ↔ 原文 any single occasion",
+      "judgment": "E 段说明剪接后的录音不一定是某一次现场的如实记录。答案为 literal account。"
     },
     "37": {
       "answer": "periodic migration",
       "type": "summary",
-      "explanation": "答案 periodic migration。定位 Passage 段落 F。"
+      "explanation": "题干关键词：Preserving digital recordings; archives; remains accessible\n原文定位：定位 Passage 3 Paragraph F：Archives must consequently undertake periodic migration, transferring recordings to systems that can be accessed with contemporary technology. ... their immediate objective is to ensure that the information remains usable.\n关键词替换：题干 archives ↔ 原文 Archives；题干 periodic migration ↔ 原文 periodic migration；题干 remains accessible ↔ 原文 remains usable / can be accessed\n判定点：F 段要求档案馆定期迁移，把录音转到当代仍能读取的系统。答案为 periodic migration。",
+      "stem_keywords": "Preserving digital recordings; archives; remains accessible",
+      "locate": "定位 Passage 3 Paragraph F：Archives must consequently undertake periodic migration, transferring recordings to systems that can be accessed with contemporary technology. ... their immediate objective is to ensure that the information remains usable.",
+      "paraphrase": "题干 archives ↔ 原文 Archives；题干 periodic migration ↔ 原文 periodic migration；题干 remains accessible ↔ 原文 remains usable / can be accessed",
+      "judgment": "F 段要求档案馆定期迁移，把录音转到当代仍能读取的系统。答案为 periodic migration。"
     },
     "38": {
       "answer": "background noise",
       "type": "summary",
-      "explanation": "答案 background noise。定位 Passage 段落 G。"
+      "explanation": "题干关键词：removing ... may benefit those interested in the content of a speech\n原文定位：定位 Passage 3 Paragraph G：For a listener interested primarily in a speaker’s words, removing background noise may make a recording considerably more useful. To a researcher examining the operation of an early recording machine, however, some of that noise may constitute valuable evidence.\n关键词替换：题干 removing background noise ↔ 原文 removing background noise；题干 content of a speech ↔ 原文 a speaker’s words\n判定点：G 段写去掉背景噪音有利于想听清说话内容的人，但可能损失研究早期录音机的证据。答案为 background noise。",
+      "stem_keywords": "removing ... may benefit those interested in the content of a speech",
+      "locate": "定位 Passage 3 Paragraph G：For a listener interested primarily in a speaker’s words, removing background noise may make a recording considerably more useful. To a researcher examining the operation of an early recording machine, however, some of that noise may constitute valuable evidence.",
+      "paraphrase": "题干 removing background noise ↔ 原文 removing background noise；题干 content of a speech ↔ 原文 a speaker’s words",
+      "judgment": "G 段写去掉背景噪音有利于想听清说话内容的人，但可能损失研究早期录音机的证据。答案为 background noise。"
     },
     "39": {
       "answer": "unaltered version",
       "type": "summary",
-      "explanation": "答案 unaltered version。定位 Passage 段落 G。"
+      "explanation": "题干关键词：keep an ... in addition to a restored copy\n原文定位：定位 Passage 3 Paragraph G：This has led some preservation specialists to recommend retaining an unaltered version alongside any restored copy, rather than allowing the latter to replace the former.\n关键词替换：题干 keep ... in addition to ↔ 原文 retaining ... alongside；题干 restored copy ↔ 原文 restored copy；题干 unaltered version ↔ 原文 unaltered version\n判定点：G 段建议在修复版之外保留未改动的版本。答案为 unaltered version。",
+      "stem_keywords": "keep an ... in addition to a restored copy",
+      "locate": "定位 Passage 3 Paragraph G：This has led some preservation specialists to recommend retaining an unaltered version alongside any restored copy, rather than allowing the latter to replace the former.",
+      "paraphrase": "题干 keep ... in addition to ↔ 原文 retaining ... alongside；题干 restored copy ↔ 原文 restored copy；题干 unaltered version ↔ 原文 unaltered version",
+      "judgment": "G 段建议在修复版之外保留未改动的版本。答案为 unaltered version。"
     },
     "40": {
       "answer": "fidelity",
       "type": "summary",
-      "explanation": "答案 fidelity。定位 Passage 段落 H。"
+      "explanation": "题干关键词：series of improvements in ... historians should consider how the technology itself has influenced\n原文定位：定位 Passage 3 Paragraph H：The history of sound recording is frequently narrated in terms of successive improvements in the fidelity with which an original performance can be reproduced. ... A more adequate historical account would therefore treat recordings not only as records of earlier events but also as products of particular technological and institutional circumstances.\n关键词替换：题干 improvements in fidelity ↔ 原文 successive improvements in the fidelity；题干 technology itself has influenced ↔ 原文 recording technologies have changed the meaning of the original\n判定点：H 段反对只把录音史看成保真度不断提升，而要看技术如何改变了留给后人的材料。答案为 fidelity。",
+      "stem_keywords": "series of improvements in ... historians should consider how the technology itself has influenced",
+      "locate": "定位 Passage 3 Paragraph H：The history of sound recording is frequently narrated in terms of successive improvements in the fidelity with which an original performance can be reproduced. ... A more adequate historical account would therefore treat recordings not only as records of earlier events but also as products of particular technological and institutional circumstances.",
+      "paraphrase": "题干 improvements in fidelity ↔ 原文 successive improvements in the fidelity；题干 technology itself has influenced ↔ 原文 recording technologies have changed the meaning of the original",
+      "judgment": "H 段反对只把录音史看成保真度不断提升，而要看技术如何改变了留给后人的材料。答案为 fidelity。"
     }
   }
 }

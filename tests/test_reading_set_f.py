@@ -126,7 +126,7 @@ class SetFPaperTests(unittest.TestCase):
 
     def test_paper_identity_and_shape(self):
         self.assertEqual(self.paper["id"], "set-f")
-        self.assertEqual(self.paper["title"], "Set F · Academic Reading")
+        self.assertEqual(self.paper["title"], "Set F · 科技说明文 · 技术史推进文 · 教育议论文")
         self.assertEqual(self.paper["subtitle"], "Academic Reading")
         self.assertIn("instructions", self.paper)
         self.assertEqual(self.paper["instructions"]["time"], "1 hour")
@@ -298,7 +298,7 @@ class SetFPaperTests(unittest.TestCase):
         page = (ROOT / "templates" / "reading.html").read_text(encoding="utf-8")
         js = (ROOT / "static" / "reading.js").read_text(encoding="utf-8")
         self.assertIn('value="set-f"', page)
-        self.assertIn("Set F · Academic Reading", page)
+        self.assertIn("Set F · 科技说明文 · 技术史推进文 · 教育议论文", page)
         self.assertIn('"set-f"', js)
         self.assertIn("full: [1, 40]", js)
         self.assertIn("passage1: [1, 13]", js)
@@ -471,7 +471,7 @@ class SetFRouteTests(unittest.TestCase):
         self.assertEqual(page.status_code, 200)
         html = page.get_data(as_text=True)
         self.assertIn('value="set-f"', html)
-        self.assertIn("Set F · Academic Reading", html)
+        self.assertIn("Set F · 科技说明文 · 技术史推进文 · 教育议论文", html)
         self.assertNotIn("reading-theme-c", html)
 
 

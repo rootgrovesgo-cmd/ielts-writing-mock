@@ -1,0 +1,491 @@
+{
+  "id": "set-g",
+  "title": "阅读题三",
+  "subtitle": "Academic Reading · Practice Test 01",
+  "instructions": {
+    "time": "1 hour",
+    "to_candidates": [
+      "Answer all the questions.",
+      "You may write on this question paper.",
+      "You must write your answers clearly.",
+      "In a real test you would transfer your answers to an answer sheet within the time allowed."
+    ],
+    "information": [
+      "There are 40 questions on this question paper.",
+      "Each question carries one mark."
+    ]
+  },
+  "passages": [
+    {
+      "id": 1,
+      "label": "READING PASSAGE 1",
+      "time_guidance": "You should spend about 17 minutes on Questions 1–13, which are based on Reading Passage 1 below.",
+      "title": "Harvesting Water from Fog",
+      "lettered": true,
+      "paragraphs": [
+        "In certain coastal deserts, the absence of substantial rainfall does not necessarily imply the absence of atmospheric moisture. Along parts of the western coast of South America, for instance, dense banks of fog regularly move inland from the ocean, even where the ground receives remarkably little precipitation. For centuries, vegetation in these regions has intercepted moisture carried by the wind, enabling some species to survive under conditions that would otherwise be unsuitable for plant growth. More recently, engineers have sought to exploit the same resource for human consumption. Unlike conventional water infrastructure, which may require considerable investment in reservoirs and pipelines, fog collection can be undertaken with relatively simple equipment. Its principal limitation, however, is that production fluctuates with weather conditions that communities have little ability to control.",
+        "Although fog and dew are frequently treated as interchangeable sources of atmospheric water, the processes by which they are obtained differ considerably. Dew forms when a surface becomes sufficiently cool for water vapour in the surrounding air to condense upon it. Fog, by contrast, already consists of minute liquid droplets suspended in the atmosphere. A fog collector therefore does not generally need to induce a change in the physical state of water. Instead, its function is to intercept droplets that have formed elsewhere. This distinction has practical consequences: while the effectiveness of a dew collector depends substantially on its capacity to lose heat, a fog collector relies more heavily on its exposure to moving air.",
+        "A conventional fog collector consists of a vertically suspended mesh supported by a frame. As moisture-laden air passes through the structure, some droplets strike the fibres and adhere to them. Repeated collisions cause these droplets to merge, eventually producing drops large enough to travel downwards under the influence of gravity. A gutter positioned beneath the mesh receives the accumulated water, which can then be directed towards a storage tank. The apparent simplicity of this sequence disguises a significant engineering difficulty. Water that remains attached to the fibres for too long may occupy spaces through which air would otherwise pass, whereas water that becomes detached prematurely can be carried away by the wind before reaching the gutter.",
+        "One might reasonably expect that increasing the density of a collector would improve its performance by presenting a greater number of surfaces against which droplets could collide. Beyond a certain point, however, additional fibres have the opposite effect. A particularly dense mesh offers considerable resistance to moving air, encouraging part of the approaching airflow to pass around the structure rather than through it. Consequently, a collector with a greater amount of material may intercept less moisture than a more open design. Engineers must therefore strike a balance between providing sufficient opportunities for droplets to make contact with the fibres and maintaining enough permeability for fog to enter the collector in the first place.",
+        "The challenge of transporting collected water has encouraged researchers to examine structures found in living organisms. Certain plant surfaces, for example, possess microscopic features that direct moisture towards particular locations. Such features can inspire artificial surfaces on which droplets move in a preferred direction rather than accumulating randomly. Researchers have also investigated combinations of materials that differ in their attraction to water. The objective is not simply to make every part of a collector exceptionally effective at attracting moisture. Indeed, a surface that holds water too securely may impede its subsequent removal. Instead, different regions of the same structure may be designed to perform complementary functions: some encourage initial attachment, while others facilitate drainage.",
+        "Assessing a collector's effectiveness is complicated by the fact that fog is rarely distributed uniformly across a landscape. A device installed on an exposed ridge may collect considerably more water than an identical device situated only a short distance away in a sheltered depression. Comparisons between collection technologies are therefore of limited value unless local atmospheric conditions are taken into account. Researchers commonly install a reference collector of standard dimensions alongside an experimental device. By comparing their output over the same period, investigators can distinguish improvements attributable to the experimental design from variations arising merely from favourable weather. Even this approach cannot entirely eliminate differences caused by the precise positioning of individual collectors.",
+        "A high collection rate does not, by itself, guarantee that a fog-harvesting project will continue operating successfully. Equipment exposed to persistent winds requires regular inspection, and damage to a relatively inexpensive component can interrupt the delivery of water to an entire settlement. In addition, the water obtained may require treatment if the incoming air contains pollutants. Experience with small-scale water projects suggests that arrangements for maintenance are best established before construction begins rather than introduced when difficulties arise. From this perspective, the durability of a fog collection scheme depends as much on the development of local technical expertise and organisational responsibility as it does on advances in the physical design of its collectors."
+      ]
+    },
+    {
+      "id": 2,
+      "label": "READING PASSAGE 2",
+      "time_guidance": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.",
+      "title": "The Hidden Cost of Interruptions",
+      "lettered": true,
+      "paragraphs": [
+        "The increasing availability of communication technologies has made it possible for employees to respond to requests from colleagues with unprecedented speed. Organisations frequently regard this responsiveness as evidence of effective collaboration. Indeed, there are circumstances in which an immediate response prevents minor difficulties from developing into serious problems. Yet the assumption that greater responsiveness necessarily improves collective performance rests on a rather narrow conception of what constitutes productive work. It takes account of the time required to answer a message but overlooks the less visible cognitive consequences of transferring attention from one activity to another.",
+        "Early investigations into workplace interruptions concentrated largely on what happened when individuals returned to the activity they had abandoned. Researchers measured the interval between the end of an interruption and the resumption of meaningful work, treating this interval as a recovery cost. More recent accounts suggest that the difficulty is not confined to this period. Part of a worker’s attention may remain directed towards an unfinished activity even while the worker is attending to a new one. This phenomenon, sometimes described as attention residue, implies that an interruption can impair the quality of work on both sides of a transition, rather than simply delaying the completion of the original task.",
+        "Consider an experimental arrangement in which participants first edit a report and subsequently evaluate a set of proposals. One group is allowed to finish editing before proceeding, while another is required to stop halfway through. Neither group is given an opportunity to revise its report after beginning the second activity. If the latter group performs less well on the proposals, the result would be consistent with the attention-residue account. It would be misleading, however, to interpret that difference as evidence that the interrupted participants possessed less analytical ability: the relevant difference would be the circumstances under which they transferred their attention, not their general competence.",
+        "A useful distinction can be made between two approaches to managing incoming work. Those who adopt a reactive approach attend to new requests as they arrive, even if these are not particularly urgent. Those who adopt a scheduled approach set aside specific periods during which they deal with routine requests collectively. Both approaches are compatible with responding immediately to genuine emergencies. They differ primarily in the treatment of information that can reasonably wait. Reactive workers may feel that an empty inbox represents a completed task; scheduled workers are more willing to tolerate an accumulation of unanswered messages while concentrating on another activity.",
+        "There is an additional complication when these approaches are adopted in organisations. Employees may receive recognition for behaviour that is readily observable, such as answering messages promptly, whereas sustained concentration on a difficult problem may produce few visible signs of progress for several hours. Consequently, someone who is repeatedly interrupted can appear more industrious than a colleague whose work requires extended periods of silence. This does not mean that prompt replies are of no value. Rather, the relative ease with which responsiveness can be observed may encourage managers to attach disproportionate importance to it.",
+        "An apparently attractive solution is to remove all communication devices from the workplace during designated periods. However, interruption is not exclusively an external event. A worker who expects an important message may repeatedly think about it in the absence of any notification. Conversely, a worker who has a clear arrangement with colleagues regarding when replies will be provided may experience less pressure to monitor incoming requests. Thus, the effectiveness of uninterrupted working periods may depend on shared expectations as much as on the absence of electronic signals. Establishing agreed response times could therefore achieve something that merely silencing devices cannot.",
+        "The demands of the job also matter. Interruptions during an activity requiring the maintenance of several interdependent ideas are particularly disruptive because reconstructing those relationships can be demanding. For routine tasks, however, the necessary information may remain readily accessible, and the cost of returning to the task may be relatively modest. Furthermore, an unexpected request can occasionally supply information that is directly relevant to the activity in progress. Treating all interruptions as equally harmful would obscure these differences and could discourage exchanges that actually contribute to the work.",
+        "The practical implication is not that organisations should maximise the length of every uninterrupted working session. Rather, they should distinguish periods in which uninterrupted attention is especially valuable from periods when accessibility is more important. One modest technique is to record the next step of an unfinished task before moving on to something else. This external record can reduce the effort involved in reconstructing the task later. In designing working arrangements, organisations would do well to consider not just how quickly individual employees respond to requests, but what happens to the collective quality of work when responsiveness becomes the overriding priority."
+      ]
+    },
+    {
+      "id": 3,
+      "label": "READING PASSAGE 3",
+      "time_guidance": "You should spend about 23 minutes on Questions 27–40, which are based on Reading Passage 3 below.",
+      "title": "Capturing the Human Voice",
+      "lettered": true,
+      "paragraphs": [
+        "The possibility of preserving the human voice was initially pursued not because it promised a new form of entertainment, but because sound presented an intriguing problem of representation. In the nineteenth century, a number of investigators sought to make vibrations visible, hoping that their traces might reveal characteristics of speech that ordinary listening could not reliably distinguish. A particularly significant device, the phonautograph, developed by Édouard-Léon Scott de Martinville, used a membrane connected to a stylus to inscribe the movements produced by sound onto a soot-coated surface. Although the resulting traces could be examined, the instrument was not intended to reproduce the sound that had created them. Its purpose was closer to that of a scientific measuring instrument than to that of a modern recording machine.",
+        "This distinction between inscription and reproduction is important in assessing subsequent technological developments. Thomas Edison’s phonograph of 1877 employed a stylus to make impressions in a surface and used a related mechanical process to convert the impressions back into audible vibrations. What distinguished this machine from its predecessors was therefore not simply that it registered sound, but that it enabled sound to be heard again. Nevertheless, the earliest recordings were comparatively fragile, and the surfaces on which they were made could deteriorate through repeated use. The idea that a voice might be preserved indefinitely was still some distance from being realised in practice.",
+        "Early recording technologies did not establish a single, universally accepted format. Cylinders and flat discs offered different possibilities, and their relative merits could not be judged on sound quality alone. In the emerging recording industry, manufacturers needed to produce many copies of a performance without requiring the artist to repeat it for each customer. The flat disc proved particularly well suited to replication by pressing from a master. This manufacturing advantage helped shape the commercial success of the format. It would nevertheless be a mistake to infer that the disc immediately displaced the cylinder: for a period, the two systems coexisted, and their uses were influenced by the equipment already available to purchasers.",
+        "The transition from acoustic to electrical recording in the twentieth century transformed the circumstances in which performances were captured. With acoustic recording, performers directed their sound towards a horn, and the energy of the sound itself operated the recording mechanism. The limitations of this arrangement affected artistic decisions: singers or instrumentalists might have to alter their position in relation to the horn to produce a satisfactory balance. Electrical systems, using microphones and amplification, made it possible to capture a wider range of sounds with less dependence on the performer’s physical proximity to the recording apparatus. This did not remove the need for judgement, but shifted some decisions about balance from the performers towards the technicians responsible for recording.",
+        "Magnetic tape introduced a different set of possibilities. Unlike a disc on which a performance had been recorded as a continuous physical trace, tape could be cut and its sections joined together. This allowed material recorded at different times to be assembled into a single version of a performance. The resulting recording might therefore be highly convincing to a listener despite never having existed as an uninterrupted event in the studio. Rather than merely preserving a performance, the recording process increasingly became a means of constructing one. The distinction is significant for historians who use recordings as evidence: an audible result may reveal considerable information about musical practice without necessarily providing a literal account of what occurred on any single occasion.",
+        "Digital recording is sometimes described as having eliminated the problems associated with preserving sound. Certainly, under appropriate conditions, digital copies can be made without the progressive degradation characteristic of many analogue copying processes. However, the continuing intelligibility of stored information depends on more than the survival of the medium on which it is held. A recording may remain physically intact while the equipment or software required to interpret it becomes unavailable. Archives must consequently undertake periodic migration, transferring recordings to systems that can be accessed with contemporary technology. Such interventions are not equivalent to restoring the sound itself; their immediate objective is to ensure that the information remains usable.",
+        "The restoration of historical recordings raises another issue. For a listener interested primarily in a speaker’s words, removing background noise may make a recording considerably more useful. To a researcher examining the operation of an early recording machine, however, some of that noise may constitute valuable evidence. A process that improves intelligibility can therefore diminish the recording’s value for a different kind of enquiry. This has led some preservation specialists to recommend retaining an unaltered version alongside any restored copy, rather than allowing the latter to replace the former. In this way, different users can work with versions suited to their particular purposes.",
+        "The history of sound recording is frequently narrated in terms of successive improvements in the fidelity with which an original performance can be reproduced. Such a narrative is not entirely mistaken, but it underestimates the extent to which recording technologies have changed the meaning of the original itself. From the limitations imposed on early performers to the assembly of performances on tape, the medium has helped determine what is available to later listeners. A more adequate historical account would therefore treat recordings not only as records of earlier events but also as products of particular technological and institutional circumstances. For the historian, understanding those circumstances can be as important as listening to the recording."
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "q1-7",
+      "passage": 1,
+      "from": 1,
+      "to": 7,
+      "type": "matching_headings",
+      "heading": "Questions 1–7",
+      "instructions": [
+        "Reading Passage 1 has seven paragraphs, A–G.",
+        "Choose the correct heading for each paragraph from the list of headings below.",
+        "Write the correct number, i–x, in boxes 1–7 on your answer sheet."
+      ],
+      "box_title": "List of Headings",
+      "options": {
+        "i": "Achieving a compromise between two competing requirements",
+        "ii": "The use of natural models to improve water transport",
+        "iii": "An unexpected source of water and its limitations",
+        "iv": "The stages involved in collecting airborne moisture",
+        "v": "Establishing the financial superiority of fog collectors",
+        "vi": "A distinction between two apparently similar processes",
+        "vii": "The importance of factors beyond technical efficiency",
+        "viii": "The difficulty of identifying the origins of atmospheric pollution",
+        "ix": "A method of making performance comparisons more reliable",
+        "x": "The geographical distribution of different types of fog"
+      },
+      "items": [
+        {
+          "q": 1,
+          "stem": "Paragraph A"
+        },
+        {
+          "q": 2,
+          "stem": "Paragraph B"
+        },
+        {
+          "q": 3,
+          "stem": "Paragraph C"
+        },
+        {
+          "q": 4,
+          "stem": "Paragraph D"
+        },
+        {
+          "q": 5,
+          "stem": "Paragraph E"
+        },
+        {
+          "q": 6,
+          "stem": "Paragraph F"
+        },
+        {
+          "q": 7,
+          "stem": "Paragraph G"
+        }
+      ]
+    },
+    {
+      "id": "q8-9",
+      "passage": 1,
+      "from": 8,
+      "to": 9,
+      "type": "mcq",
+      "heading": "Questions 8–9",
+      "instructions": [
+        "Choose the correct letter, A, B, C or D.",
+        "Write the correct letter in boxes 8–9 on your answer sheet."
+      ],
+      "items": [
+        {
+          "q": 8,
+          "stem": "What problem can arise when a collector is made from an excessively dense mesh?",
+          "options": {
+            "A": "The droplets passing through it become too small to be collected.",
+            "B": "The material loses its ability to retain moisture.",
+            "C": "A proportion of the incoming air avoids the collecting surface.",
+            "D": "The water evaporates before it can reach the storage system."
+          }
+        },
+        {
+          "q": 9,
+          "stem": "Why do researchers use a reference collector when testing a new device?",
+          "options": {
+            "A": "To establish whether improved output is due to the design rather than environmental conditions.",
+            "B": "To determine the most suitable geographical location for permanent installation.",
+            "C": "To investigate the effects of different collection materials on air temperature.",
+            "D": "To ensure that both collectors produce approximately the same amount of water."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10-13",
+      "passage": 1,
+      "from": 10,
+      "to": 13,
+      "type": "summary",
+      "heading": "Questions 10–13",
+      "instructions": [
+        "Complete the summary using the list of words, A–J, below.",
+        "Write the correct letter, A–J, in boxes 10–13 on your answer sheet."
+      ],
+      "box_title": "List of words",
+      "options": {
+        "A": "pressure",
+        "B": "expertise",
+        "C": "density",
+        "D": "gravity",
+        "E": "drainage",
+        "F": "humidity",
+        "G": "investment",
+        "H": "state",
+        "I": "temperature",
+        "J": "resistance"
+      },
+      "summary": {
+        "title": "The principles of fog collection",
+        "parts": [
+          "Unlike dew collection, fog harvesting does not primarily require water to undergo a change of ",
+          {
+            "q": 10
+          },
+          ". Once airborne droplets come into contact with the fibres of a collector, they combine and eventually move downwards as a result of ",
+          {
+            "q": 11
+          },
+          ".",
+          " However, efficient collection requires more than the ability to retain moisture. Excessively strong attachment can prevent effective ",
+          {
+            "q": 12
+          },
+          ", while an overly dense mesh may interfere with the movement of air.",
+          " In testing new collector designs, researchers must account for differences in local weather. For projects intended to serve communities, long-term operation also depends on the availability of local ",
+          {
+            "q": 13
+          },
+          "."
+        ]
+      }
+    },
+    {
+      "id": "q14-17",
+      "passage": 2,
+      "from": 14,
+      "to": 17,
+      "type": "matching_features",
+      "heading": "Questions 14–17",
+      "instructions": [
+        "Look at the following statements (Questions 14–17) and the list of approaches below.",
+        "Match each statement with the correct approach, A, B or C.",
+        "Write the correct letter, A, B or C, in boxes 14–17 on your answer sheet.",
+        "You may use any letter more than once."
+      ],
+      "box_title": "List of approaches",
+      "options": {
+        "A": "Reactive approach",
+        "B": "Scheduled approach",
+        "C": "Both approaches"
+      },
+      "items": [
+        {
+          "q": 14,
+          "stem": "Employees are prepared to leave routine enquiries unanswered for a period of time."
+        },
+        {
+          "q": 15,
+          "stem": "New requests receive attention regardless of their relative urgency."
+        },
+        {
+          "q": 16,
+          "stem": "An immediate reply is possible when the situation genuinely requires it."
+        },
+        {
+          "q": 17,
+          "stem": "Dealing with outstanding messages can itself be regarded as an accomplishment."
+        }
+      ]
+    },
+    {
+      "id": "q18-21",
+      "passage": 2,
+      "from": 18,
+      "to": 21,
+      "type": "tfng",
+      "heading": "Questions 18–21",
+      "instructions": [
+        "Do the following statements agree with the information given in Reading Passage 2?",
+        "In boxes 18–21 on your answer sheet, write:"
+      ],
+      "legend": [
+        {
+          "value": "TRUE",
+          "meaning": "if the statement agrees with the information"
+        },
+        {
+          "value": "FALSE",
+          "meaning": "if the statement contradicts the information"
+        },
+        {
+          "value": "NOT GIVEN",
+          "meaning": "if there is no information on this"
+        }
+      ],
+      "items": [
+        {
+          "q": 18,
+          "stem": "The attention-residue account suggests that an interruption can affect the activity undertaken immediately afterwards."
+        },
+        {
+          "q": 19,
+          "stem": "Managers are more likely to reward responsiveness in large organisations than in small ones."
+        },
+        {
+          "q": 20,
+          "stem": "Removing electronic communication devices necessarily eliminates interruptions to a worker’s concentration."
+        },
+        {
+          "q": 21,
+          "stem": "The cognitive cost of returning to a routine activity may be smaller than that of returning to a task involving related ideas."
+        }
+      ]
+    },
+    {
+      "id": "q22-26",
+      "passage": 2,
+      "from": 22,
+      "to": 26,
+      "type": "mcq",
+      "heading": "Questions 22–26",
+      "instructions": [
+        "Choose the correct letter, A, B, C or D.",
+        "Write the correct letter in boxes 22–26 on your answer sheet."
+      ],
+      "items": [
+        {
+          "q": 22,
+          "stem": "What is the purpose of the hypothetical experiment described in paragraph C?",
+          "options": {
+            "A": "To identify which type of work is most suited to employees with strong analytical skills.",
+            "B": "To establish whether editing requires more attention than evaluating proposals.",
+            "C": "To illustrate how the circumstances of a task transition might influence performance on a later task.",
+            "D": "To examine whether participants can improve a report by revising it more than once."
+          }
+        },
+        {
+          "q": 23,
+          "stem": "What does the writer suggest about the way productivity is assessed in some organisations?",
+          "options": {
+            "A": "Visible activity may be given greater weight than less immediately apparent achievements.",
+            "B": "Employees who work in silence generally make less progress than their colleagues.",
+            "C": "Managers are unable to recognise any contribution that involves complex thinking.",
+            "D": "The time needed to answer messages provides an accurate measure of collective performance."
+          }
+        },
+        {
+          "q": 24,
+          "stem": "Why does the writer refer to an employee who expects an important message in paragraph F?",
+          "options": {
+            "A": "To explain why important requests should always be answered immediately.",
+            "B": "To demonstrate the disadvantages of agreeing on response times in advance.",
+            "C": "To show that electronic devices are the principal cause of workplace interruptions.",
+            "D": "To illustrate why eliminating external alerts may not be sufficient to protect concentration."
+          }
+        },
+        {
+          "q": 25,
+          "stem": "According to paragraph H, what is one benefit of noting the next step of a task before leaving it?",
+          "options": {
+            "A": "It encourages colleagues to send fewer requests.",
+            "B": "It makes it easier to regain the context of the work later.",
+            "C": "It enables the worker to determine whether the task is urgent.",
+            "D": "It increases the number of activities that can be completed simultaneously."
+          }
+        },
+        {
+          "q": 26,
+          "stem": "Which of the following best summarises the writer’s position?",
+          "options": {
+            "A": "Organisations should establish a single response policy that applies to every kind of work.",
+            "B": "Most interruptions are beneficial provided that employees respond to them rapidly.",
+            "C": "Working arrangements should reflect the competing demands of concentration and accessibility.",
+            "D": "The disadvantages of modern communication technology outweigh all its collaborative benefits."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q27-33",
+      "passage": 3,
+      "from": 27,
+      "to": 33,
+      "type": "notes",
+      "heading": "Questions 27–33",
+      "instructions": [
+        "Complete the sentences below.",
+        "Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "Write your answers in boxes 27–33 on your answer sheet."
+      ],
+      "notes": {
+        "sections": [
+          {
+            "items": [
+              {
+                "parts": [
+                  "The phonautograph produced visible records of sound by moving a stylus across a ",
+                  {
+                    "q": 27
+                  },
+                  "."
+                ]
+              },
+              {
+                "parts": [
+                  "Unlike earlier devices, Edison’s machine could turn recorded impressions back into ",
+                  {
+                    "q": 28
+                  },
+                  "."
+                ]
+              },
+              {
+                "parts": [
+                  "Flat discs were commercially attractive partly because copies could be made by pressing from a ",
+                  {
+                    "q": 29
+                  },
+                  "."
+                ]
+              },
+              {
+                "parts": [
+                  "With acoustic recording, performers sometimes changed their ",
+                  {
+                    "q": 30
+                  },
+                  " to achieve an acceptable balance of sound."
+                ]
+              },
+              {
+                "parts": [
+                  "Electrical recording transferred some responsibility for balancing sound to ",
+                  {
+                    "q": 31
+                  },
+                  "."
+                ]
+              },
+              {
+                "parts": [
+                  "The capacity to cut and join magnetic tape meant that a finished recording need not represent an ",
+                  {
+                    "q": 32
+                  },
+                  " in the studio."
+                ]
+              },
+              {
+                "parts": [
+                  "The continued accessibility of digital sound may be threatened by the disappearance of suitable equipment or ",
+                  {
+                    "q": 33
+                  },
+                  "."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "q34-40",
+      "passage": 3,
+      "from": 34,
+      "to": 40,
+      "type": "summary",
+      "heading": "Questions 34–40",
+      "instructions": [
+        "Complete the summary below.",
+        "Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "Write your answers in boxes 34–40 on your answer sheet."
+      ],
+      "summary": {
+        "title": "Sound recording as historical evidence",
+        "parts": [
+          "Early attempts to record sound were motivated by a desire to examine the characteristics of speech. The phonautograph was thus more similar in function to a scientific ",
+          {
+            "q": 34
+          },
+          " than to a device for listening to recorded speech. Even when playback became possible, the ",
+          {
+            "q": 35
+          },
+          " used for some early recordings were liable to deteriorate if used repeatedly.",
+          " The introduction of editable recording media further complicated the relationship between a recording and the performance it appeared to document. A recording could be assembled from material captured on separate occasions. Consequently, an apparently coherent performance might not be a ",
+          {
+            "q": 36
+          },
+          " of an individual event.",
+          " Preserving digital recordings requires archives to carry out ",
+          {
+            "q": 37
+          },
+          " so that stored information remains accessible. Restoration presents a different problem: removing ",
+          {
+            "q": 38
+          },
+          " may benefit those interested in the content of a speech but may deprive others of useful evidence about recording technology. One recommendation is to keep an ",
+          {
+            "q": 39
+          },
+          " in addition to a restored copy.",
+          " Rather than regarding recording history simply as a series of improvements in ",
+          {
+            "q": 40
+          },
+          ", historians should consider how the technology itself has influenced the material they study."
+        ]
+      }
+    }
+  ]
+}

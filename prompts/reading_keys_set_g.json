@@ -1,0 +1,205 @@
+{
+  "set_id": "set-g",
+  "questions": {
+    "1": {
+      "answer": "iii",
+      "type": "matching_headings",
+      "explanation": "答案 iii。定位 Passage 段落 A。"
+    },
+    "2": {
+      "answer": "vi",
+      "type": "matching_headings",
+      "explanation": "答案 vi。定位 Passage 段落 B。"
+    },
+    "3": {
+      "answer": "iv",
+      "type": "matching_headings",
+      "explanation": "答案 iv。定位 Passage 段落 C。"
+    },
+    "4": {
+      "answer": "i",
+      "type": "matching_headings",
+      "explanation": "答案 i。定位 Passage 段落 D。"
+    },
+    "5": {
+      "answer": "ii",
+      "type": "matching_headings",
+      "explanation": "答案 ii。定位 Passage 段落 E。"
+    },
+    "6": {
+      "answer": "ix",
+      "type": "matching_headings",
+      "explanation": "答案 ix。定位 Passage 段落 F。"
+    },
+    "7": {
+      "answer": "vii",
+      "type": "matching_headings",
+      "explanation": "答案 vii。定位 Passage 段落 G。"
+    },
+    "8": {
+      "answer": "C",
+      "type": "mcq",
+      "explanation": "答案 C。定位 Passage 段落 D。"
+    },
+    "9": {
+      "answer": "A",
+      "type": "mcq",
+      "explanation": "答案 A。定位 Passage 段落 F。"
+    },
+    "10": {
+      "answer": "H",
+      "type": "summary",
+      "explanation": "答案 H。定位 Passage 段落 B。"
+    },
+    "11": {
+      "answer": "D",
+      "type": "summary",
+      "explanation": "答案 D。定位 Passage 段落 C。"
+    },
+    "12": {
+      "answer": "E",
+      "type": "summary",
+      "explanation": "答案 E。定位 Passage 段落 E。"
+    },
+    "13": {
+      "answer": "B",
+      "type": "summary",
+      "explanation": "答案 B。定位 Passage 段落 G。"
+    },
+    "14": {
+      "answer": "B",
+      "type": "matching_features",
+      "explanation": "答案 B。定位 Passage 段落 D。"
+    },
+    "15": {
+      "answer": "A",
+      "type": "matching_features",
+      "explanation": "答案 A。定位 Passage 段落 D。"
+    },
+    "16": {
+      "answer": "C",
+      "type": "matching_features",
+      "explanation": "答案 C。定位 Passage 段落 D。"
+    },
+    "17": {
+      "answer": "A",
+      "type": "matching_features",
+      "explanation": "答案 A。定位 Passage 段落 D。"
+    },
+    "18": {
+      "answer": "TRUE",
+      "type": "tfng",
+      "explanation": "答案 TRUE。定位 Passage 段落 B。"
+    },
+    "19": {
+      "answer": "NOT GIVEN",
+      "type": "tfng",
+      "explanation": "答案 NOT GIVEN。定位 Passage 段落 E。"
+    },
+    "20": {
+      "answer": "FALSE",
+      "type": "tfng",
+      "explanation": "答案 FALSE。定位 Passage 段落 F。"
+    },
+    "21": {
+      "answer": "TRUE",
+      "type": "tfng",
+      "explanation": "答案 TRUE。定位 Passage 段落 G。"
+    },
+    "22": {
+      "answer": "C",
+      "type": "mcq",
+      "explanation": "答案 C。定位 Passage 段落 C。"
+    },
+    "23": {
+      "answer": "A",
+      "type": "mcq",
+      "explanation": "答案 A。定位 Passage 段落 E。"
+    },
+    "24": {
+      "answer": "D",
+      "type": "mcq",
+      "explanation": "答案 D。定位 Passage 段落 F。"
+    },
+    "25": {
+      "answer": "B",
+      "type": "mcq",
+      "explanation": "答案 B。定位 Passage 段落 H。"
+    },
+    "26": {
+      "answer": "C",
+      "type": "mcq",
+      "explanation": "答案 C。定位 Passage 段落 A–H。"
+    },
+    "27": {
+      "answer": "soot-coated surface",
+      "type": "notes",
+      "explanation": "答案 soot-coated surface。定位 Passage 段落 A。"
+    },
+    "28": {
+      "answer": "audible vibrations",
+      "type": "notes",
+      "explanation": "答案 audible vibrations。定位 Passage 段落 B。"
+    },
+    "29": {
+      "answer": "master",
+      "type": "notes",
+      "explanation": "答案 master。定位 Passage 段落 C。"
+    },
+    "30": {
+      "answer": "position",
+      "type": "notes",
+      "explanation": "答案 position。定位 Passage 段落 D。"
+    },
+    "31": {
+      "answer": "technicians",
+      "type": "notes",
+      "explanation": "答案 technicians。定位 Passage 段落 D。 原卷注明 “the technicians” 也可以接受。"
+    },
+    "32": {
+      "answer": "uninterrupted event",
+      "type": "notes",
+      "explanation": "答案 uninterrupted event。定位 Passage 段落 E。"
+    },
+    "33": {
+      "answer": "software",
+      "type": "notes",
+      "explanation": "答案 software。定位 Passage 段落 F。"
+    },
+    "34": {
+      "answer": "measuring instrument",
+      "type": "summary",
+      "explanation": "答案 measuring instrument。定位 Passage 段落 A。"
+    },
+    "35": {
+      "answer": "surfaces",
+      "type": "summary",
+      "explanation": "答案 surfaces。定位 Passage 段落 B。"
+    },
+    "36": {
+      "answer": "literal account",
+      "type": "summary",
+      "explanation": "答案 literal account。定位 Passage 段落 E。"
+    },
+    "37": {
+      "answer": "periodic migration",
+      "type": "summary",
+      "explanation": "答案 periodic migration。定位 Passage 段落 F。"
+    },
+    "38": {
+      "answer": "background noise",
+      "type": "summary",
+      "explanation": "答案 background noise。定位 Passage 段落 G。"
+    },
+    "39": {
+      "answer": "unaltered version",
+      "type": "summary",
+      "explanation": "答案 unaltered version。定位 Passage 段落 G。"
+    },
+    "40": {
+      "answer": "fidelity",
+      "type": "summary",
+      "explanation": "答案 fidelity。定位 Passage 段落 H。"
+    }
+  }
+}

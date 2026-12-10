@@ -290,7 +290,7 @@ class SetFPaperTests(unittest.TestCase):
         self.assertEqual(rr.keys_path_for_set("set-a"), rs.KEYS_PATH)
         self.assertEqual(rr.keys_path_for_set("set-f"), KEYS_PATH)
         ids = [item["id"] for item in rr.list_reading_sets()]
-        self.assertEqual(ids, ["set-a", "set-b", "set-c", "set-d", "set-e", "set-f"])
+        self.assertEqual(ids, ["set-a", "set-b", "set-c", "set-d", "set-e", "set-f", "set-g"])
         html = rr.official_passage_html(paper["passages"][0])
         self.assertIn('class="para-label">A</strong>', html)
         self.assertIn('class="para-label">H</strong>', html)
@@ -410,7 +410,7 @@ class SetFRouteTests(unittest.TestCase):
         listing = self.client.get("/api/reading/sets")
         self.assertEqual(listing.status_code, 200)
         ids = [item["id"] for item in listing.get_json()]
-        self.assertEqual(ids, ["set-a", "set-b", "set-c", "set-d", "set-e", "set-f"])
+        self.assertEqual(ids, ["set-a", "set-b", "set-c", "set-d", "set-e", "set-f", "set-g"])
 
     def test_submit_uses_set_f_keys_and_ranges(self):
         self._start()

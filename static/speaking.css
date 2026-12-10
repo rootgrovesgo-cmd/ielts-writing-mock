@@ -1231,3 +1231,63 @@ body.speaking-page .tip-deck { padding-bottom: 28px; }
 .coach-review-block { margin-top: 10px; }
 .coach-review-block h3 { margin: 0 0 4px; font-size: 14px; font-weight: 500; }
 .coach-review-block p { margin: 0; font-size: 13.5px; color: var(--text-secondary); }
+
+/* 2026-12-10: once a practice session is open, the dock leaves the fixed
+   bottom (where it covered the poker cards) and sits in normal flow under
+   the practice card, right-aligned and quiet. Setup keeps the bottom pill. */
+body.speaking-page:has(#practicePanel:not(.hidden)) .speaking-dock,
+body.speaking-page:has(#scenarioPanel:not(.hidden)) .speaking-dock,
+body.speaking-page:has(#scenarioPickPanel:not(.hidden)) .speaking-dock,
+body.speaking-page:has(#donePanel:not(.hidden)) .speaking-dock {
+  position: static;
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  transform: none;
+  align-self: flex-end;
+  margin: 4px 2px 0;
+  z-index: 1;
+  gap: 0;
+  padding: 2px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+body.speaking-page:has(#practicePanel:not(.hidden)) .speaking-dock .dock-link,
+body.speaking-page:has(#scenarioPanel:not(.hidden)) .speaking-dock .dock-link,
+body.speaking-page:has(#scenarioPickPanel:not(.hidden)) .speaking-dock .dock-link,
+body.speaking-page:has(#donePanel:not(.hidden)) .speaking-dock .dock-link {
+  padding: 4px 7px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.42);
+  gap: 4px;
+}
+body.speaking-page:has(#practicePanel:not(.hidden)) .speaking-dock .dock-link.is-active,
+body.speaking-page:has(#scenarioPanel:not(.hidden)) .speaking-dock .dock-link.is-active,
+body.speaking-page:has(#scenarioPickPanel:not(.hidden)) .speaking-dock .dock-link.is-active {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.68);
+}
+body.speaking-page:has(#practicePanel:not(.hidden)) .speaking-dock .dock-ico,
+body.speaking-page:has(#scenarioPanel:not(.hidden)) .speaking-dock .dock-ico,
+body.speaking-page:has(#scenarioPickPanel:not(.hidden)) .speaking-dock .dock-ico {
+  width: 4px;
+  height: 4px;
+  opacity: 0.4;
+  box-shadow: none;
+}
+body.speaking-page:has(#practicePanel:not(.hidden)) .practice-shell,
+body.speaking-page:has(#scenarioPanel:not(.hidden)) .scenario-shell {
+  padding-bottom: 18px;
+}
+body.speaking-page:has(#practicePanel:not(.hidden)),
+body.speaking-page:has(#scenarioPanel:not(.hidden)),
+body.speaking-page:has(#scenarioPickPanel:not(.hidden)) {
+  /* speaking-app keeps its bottom padding for the old fixed dock; trim it in practice */
+}
+body.speaking-page:has(#practicePanel:not(.hidden)) .speaking-app,
+body.speaking-page:has(#scenarioPanel:not(.hidden)) .speaking-app,
+body.speaking-page:has(#scenarioPickPanel:not(.hidden)) .speaking-app {
+  padding-bottom: 12px;
+}

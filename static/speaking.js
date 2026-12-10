@@ -1597,6 +1597,47 @@
   wirePills("modePills");
   wirePills("scenarioTypePills");
 
+
+  async function openScenarioFromDock() {
+    setTrack("scenario");
+    let loaded = false;
+    try {
+      const res = await fetch("/api/speaking/scenarios", { credentials: "same-origin" });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        scenarios = data;
+        loaded = true;
+      }
+    } catch (_) {
+      loaded = false;
+    }
+    if (!loaded) {
+      resetToSetup();
+      setTrack("scenario");
+      return;
+    }
+    voice.holding = false;
+    setListeningChrome(false);
+    stopVoiceOrb();
+    closeHintSheet();
+    stopTimer();
+    stopRecording(true);
+    session = null;
+    chatHistory = [];
+    chatScene = null;
+    selectedSceneId = "";
+    hide(el.timerWrap);
+    hide(el.practicePanel);
+    hide(el.pickPanel);
+    hide(el.scenarioPanel);
+    hide(el.donePanel);
+    hide(el.setupPanel);
+    hideBanner();
+    show(el.scenarioPickPanel);
+    el.modeLabel.textContent = "Choose a scene";
+    renderScenarioGrid();
+  }
+
   if (el.railBank) {
     el.railBank.addEventListener("click", () => {
       setTrack("bank");
@@ -1605,8 +1646,7 @@
   }
   if (el.railScenario) {
     el.railScenario.addEventListener("click", () => {
-      setTrack("scenario");
-      resetToSetup();
+      openScenarioFromDock();
     });
   }
 

@@ -101,8 +101,9 @@ class SpeakingRouteTests(unittest.TestCase):
         self.assertIn('href="/speaking">口语题库</a>', header)
         self.assertNotIn('href="/admin">Root Login</a>', header)
         after = html.split("<main", 1)[1]
-        self.assertIn('href="/admin">Root Login</a>', after)
-        self.assertIn('footer-admin">Teacher</a>', html)
+        self.assertNotIn('href="/admin">Root Login</a>', after)
+        self.assertIn('footer-admin">root</a>', html)
+        self.assertNotIn('footer-admin">Teacher</a>', html)
         self.assertIn("/writing", html)
         self.assertIn("/reading", html)
 

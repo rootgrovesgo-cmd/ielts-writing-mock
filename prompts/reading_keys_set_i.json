@@ -4,202 +4,202 @@
     "1": {
       "answer": "husks",
       "type": "notes",
-      "explanation": "题干关键词：Questions 1–6\n原文定位：C 段：最早步骤是去残留外壳。\n原文关键词替换：答案文件给出的判定见上句，答案为 husks。\n判定点：C 段：最早步骤是去残留外壳。 答案为 husks。"
+      "explanation": "题干关键词：Remove the remaining ___ from around the seeds\n原文定位：定位 Passage 1 Paragraph C：First the seeds are separated from any remaining husks.\n关键词替换：题干 remaining ___ from around the seeds ↔ 原文 separated from any remaining husks\n判定点：C 段说入库第一步是把种子与残留外壳分开。空格填 husks。"
     },
     "2": {
       "answer": "damaged",
       "type": "notes",
-      "explanation": "题干关键词：Questions 1–6\n原文定位：C 段：剔除损坏样本；注意空格修饰 specimens。\n原文关键词替换：答案文件给出的判定见上句，答案为 damaged。\n判定点：C 段：剔除损坏样本；注意空格修饰 specimens。 答案为 damaged。"
+      "explanation": "题干关键词：Discard ___ specimens\n原文定位：定位 Passage 1 Paragraph C：then damaged specimens are removed.\n关键词替换：题干 Discard ↔ 原文 removed；题干 specimens ↔ 原文 specimens；空格对应 damaged\n判定点：C 段说接着剔除损坏的样本。空格填 damaged。"
     },
     "3": {
       "answer": "humidity",
       "type": "notes",
-      "explanation": "题干关键词：Questions 1–6\n原文定位：C 段：干燥室控制湿度。\n原文关键词替换：答案文件给出的判定见上句，答案为 humidity。\n判定点：C 段：干燥室控制湿度。 答案为 humidity。"
+      "explanation": "题干关键词：Control ___ while the seeds dry\n原文定位：定位 Passage 1 Paragraph C：placed in a drying chamber, where humidity is controlled.\n关键词替换：题干 while the seeds dry ↔ 原文 drying chamber；题干 Control ↔ 原文 is controlled；空格对应 humidity\n判定点：C 段说种子放进干燥室，并控制湿度。空格填 humidity。"
     },
     "4": {
       "answer": "foil",
       "type": "notes",
-      "explanation": "题干关键词：Questions 1–6\n原文定位：C 段：airtight foil。\n原文关键词替换：答案文件给出的判定见上句，答案为 foil。\n判定点：C 段：airtight foil。 答案为 foil。"
+      "explanation": "题干关键词：airtight ___ to package the seeds\n原文定位：定位 Passage 1 Paragraph C：before being packed in airtight foil.\n关键词替换：题干 airtight ↔ 原文 airtight；题干 package ↔ 原文 packed；空格对应 foil\n判定点：C 段说干燥后用密封铝箔包装。空格填 foil。"
     },
     "5": {
       "answer": "cold",
       "type": "notes",
-      "explanation": "题干关键词：Questions 1–6\n原文定位：D 段：有时对第二组做短时低温处理。\n原文关键词替换：答案文件给出的判定见上句，答案为 cold。\n判定点：D 段：有时对第二组做短时低温处理。 答案为 cold。"
+      "explanation": "题干关键词：brief exposure to ___ before planting a second test set\n原文定位：定位 Passage 1 Paragraph D：technicians sometimes expose a second set of seeds to a short period of cold before planting them.\n关键词替换：题干 second test set ↔ 原文 a second set of seeds；题干 brief exposure ↔ 原文 a short period；空格对应 cold\n判定点：D 段说有时让第二组种子在播种前短时间接触低温。空格填 cold。"
     },
     "6": {
       "answer": "cross",
       "type": "notes",
-      "explanation": "题干关键词：Questions 1–6\n原文定位：E 段：原文为 varieties that readily cross with others；动词原形。\n原文关键词替换：答案文件给出的判定见上句，答案为 cross。\n判定点：E 段：原文为 varieties that readily cross with others；动词原形。 答案为 cross。"
+      "explanation": "题干关键词：plots separate; varieties with which they readily ___\n原文定位：定位 Passage 1 Paragraph E：For varieties that readily cross with others, the growing plots must also be sufficiently far apart or otherwise isolated.\n关键词替换：题干 readily ___ ↔ 原文 readily cross；题干 plots separate ↔ 原文 growing plots must also be sufficiently far apart or otherwise isolated\n判定点：E 段说容易与其他品种杂交的品种，种植地块要隔开。空格需要动词原形，填 cross。"
     },
     "7": {
       "answer": "FALSE",
       "type": "tfng",
-      "explanation": "题干关键词：The earliest contributions mainly came from commercial seed suppliers.\n原文定位：A 段：来源是园艺者捐赠，而非商业采购。\n原文关键词替换：答案文件给出的判定见上句，答案为 FALSE。\n判定点：A 段：来源是园艺者捐赠，而非商业采购。 答案为 FALSE。"
+      "explanation": "题干关键词：earliest contributions; commercial seed suppliers\n原文定位：定位 Passage 1 Paragraph A：The earliest collections were built from contributions by gardeners rather than purchases from commercial suppliers.\n关键词替换：题干 earliest contributions ↔ 原文 The earliest collections；题干 commercial seed suppliers ↔ 原文 purchases from commercial suppliers，原文用 rather than 否定\n判定点：A 段说最早的收集来自园艺者捐赠，而不是向商业供应商购买。题干与原文矛盾。答案为 FALSE。"
     },
     "8": {
       "answer": "TRUE",
       "type": "tfng",
-      "explanation": "题干关键词：Both original names remain on record when two contributions are linked.\n原文定位：B 段：neither of the original names was deleted。\n原文关键词替换：答案文件给出的判定见上句，答案为 TRUE。\n判定点：B 段：neither of the original names was deleted。 答案为 TRUE。"
+      "explanation": "题干关键词：Both original names remain on record; two contributions are linked\n原文定位：定位 Passage 1 Paragraph B：Some records were linked later ... Even then, neither of the original names was deleted from the catalogue.\n关键词替换：题干 two contributions are linked ↔ 原文 records were linked；题干 Both original names remain ↔ 原文 neither of the original names was deleted\n判定点：B 段说即使后来把记录关联起来，两个原名也都没有从目录中删掉。题干与原文一致。答案为 TRUE。"
     },
     "9": {
       "answer": "NOT GIVEN",
       "type": "tfng",
-      "explanation": "题干关键词：Early contributors were normally reimbursed for postage.\n原文定位：A 段：有捐赠记录，没有邮费报销信息。\n原文关键词替换：答案文件给出的判定见上句，答案为 NOT GIVEN。\n判定点：A 段：有捐赠记录，没有邮费报销信息。 答案为 NOT GIVEN。"
+      "explanation": "题干关键词：Early contributors; reimbursed for postage\n原文定位：定位 Passage 1 Paragraph A：The earliest collections were built from contributions by gardeners ... a packet arrived with a handwritten note.\n关键词替换：题干 Early contributors ↔ 原文 contributions by gardeners；题干 reimbursed for postage ↔ 原文没有邮费或报销信息\n判定点：A 段写了捐赠来源和随包字条，没有说早期贡献者是否通常获得邮费报销。答案为 NOT GIVEN。"
     },
     "10": {
       "answer": "TRUE",
       "type": "tfng",
-      "explanation": "题干关键词：The staff record the conditions used in a seed test as well as its outcome.\n原文定位：D 段：原始测试条件与结果并列记录。\n原文关键词替换：答案文件给出的判定见上句，答案为 TRUE。\n判定点：D 段：原始测试条件与结果并列记录。 答案为 TRUE。"
+      "explanation": "题干关键词：record the conditions used in a seed test; as well as its outcome\n原文定位：定位 Passage 1 Paragraph D：The original test conditions are recorded beside the result.\n关键词替换：题干 conditions used in a seed test ↔ 原文 The original test conditions；题干 outcome ↔ 原文 the result\n判定点：D 段说原始测试条件记在结果旁边。题干与原文一致。答案为 TRUE。"
     },
     "11": {
       "answer": "FALSE",
       "type": "tfng",
-      "explanation": "题干关键词：When renewing a variety, staff use only plants that flower before the others.\n原文定位：E 段：团队从广泛植株采种，避免只留早开花植株。\n原文关键词替换：答案文件给出的判定见上句，答案为 FALSE。\n判定点：E 段：团队从广泛植株采种，避免只留早开花植株。 答案为 FALSE。"
+      "explanation": "题干关键词：renewing a variety; only plants that flower before the others\n原文定位：定位 Passage 1 Paragraph E：If the growers save seed only from the earliest plants to flower, the next generation may be less representative ... The North Vale team collects from a broad spread of plants.\n关键词替换：题干 only plants that flower before the others ↔ 原文 only from the earliest plants to flower，原文指出这样做会降低代表性；实际做法是 a broad spread of plants\n判定点：E 段说只从最早开花的植株留种会让下一代不够有代表性，团队是从广泛的植株采集。题干与原文矛盾。答案为 FALSE。"
     },
     "12": {
       "answer": "TRUE",
       "type": "tfng",
-      "explanation": "题干关键词：Keeping a reserve elsewhere can protect the collection against a breakdown in refrigeration.\n原文定位：F 段：异地储存能防范长期制冷故障等事故。\n原文关键词替换：答案文件给出的判定见上句，答案为 TRUE。\n判定点：F 段：异地储存能防范长期制冷故障等事故。 答案为 TRUE。"
+      "explanation": "题干关键词：reserve elsewhere; breakdown in refrigeration\n原文定位：定位 Passage 1 Paragraph F：Off-site storage protects against problems such as a prolonged failure of the refrigeration system.\n关键词替换：题干 reserve elsewhere ↔ 原文 Off-site storage；题干 breakdown in refrigeration ↔ 原文 prolonged failure of the refrigeration system\n判定点：F 段说异地储存能防范制冷系统长期故障。题干与原文一致。答案为 TRUE。"
     },
     "13": {
       "answer": "NOT GIVEN",
       "type": "tfng",
-      "explanation": "题干关键词：Villages that receive seeds submit their cultivation reports using a standard online form.\n原文定位：G 段：有报告要求，但未说明是否用统一在线表单。\n原文关键词替换：答案文件给出的判定见上句，答案为 NOT GIVEN。\n判定点：G 段：有报告要求，但未说明是否用统一在线表单。 答案为 NOT GIVEN。"
+      "explanation": "题干关键词：cultivation reports; standard online form\n原文定位：定位 Passage 1 Paragraph G：growers are asked to report when they planted, what difficulties they encountered and which plants set seed.\n关键词替换：题干 cultivation reports ↔ 原文 asked to report；题干 standard online form ↔ 原文只规定报告内容，没有提交方式\n判定点：G 段说明种植者要报告种植时间、遇到的困难和哪些植株结籽，没有说是否用统一在线表单提交。答案为 NOT GIVEN。"
     },
     "14": {
       "answer": "v",
       "type": "matching_headings",
-      "explanation": "题干关键词：Paragraph B\n原文定位：B 段：电车降了背景发动机噪音，金属笼过坡道仍产生显著峰值；段意是改善错过关键源。\n原文关键词替换：答案文件给出的判定见上句，答案为 v。\n判定点：B 段：电车降了背景发动机噪音，金属笼过坡道仍产生显著峰值；段意是改善错过关键源。 答案为 v。"
+      "explanation": "题干关键词：Paragraph B; A reduction that missed a key source of disturbance\n原文定位：定位 Passage 2 Paragraph B：The vans produced less engine noise ... Yet microphones outside flats picked up a series of brief peaks that were almost as high as before. Investigators traced these principally to the movement of metal cages over the ridges of loading ramps.\n关键词替换：题干 reduction ↔ 原文 less engine noise；题干 missed a key source of disturbance ↔ 原文 brief peaks ... metal cages over the ridges of loading ramps\n判定点：B 段说电动车降低了发动机背景噪声，但金属笼经过坡道凸棱的峰值几乎没降。段落重心对应标题 v。"
     },
     "15": {
       "answer": "ii",
       "type": "matching_headings",
-      "explanation": "题干关键词：Paragraph C\n原文定位：C 段：材料仍有效，实际成败取决于有没有人负责复位维护。ix 偷换成材质磨损。\n原文关键词替换：答案文件给出的判定见上句，答案为 ii。\n判定点：C 段：材料仍有效，实际成败取决于有没有人负责复位维护。ix 偷换成材质磨损。 答案为 ii。"
+      "explanation": "题干关键词：Paragraph C; An improvement that depends on who looks after it\n原文定位：定位 Passage 2 Paragraph C：the crew using the same ramp throughout the trial made running repairs without being asked. When drivers were rotated between depots, the problem was more often left for somebody else.\n关键词替换：题干 improvement ↔ 原文 rubber strips；题干 depends on who looks after it ↔ 原文 same ramp ... running repairs / rotated between depots ... left for somebody else\n判定点：C 段说胶条材料本身没有失效，效果取决于是否有人负责把移位的胶条修好。段落重心对应标题 ii。"
     },
     "16": {
       "answer": "iii",
       "type": "matching_headings",
-      "explanation": "题干关键词：Paragraph D\n原文定位：D 段：平均值会掩盖突发，自由峰值会错归因；新指标筛选可归因的卸货声音。\n原文关键词替换：答案文件给出的判定见上句，答案为 iii。\n判定点：D 段：平均值会掩盖突发，自由峰值会错归因；新指标筛选可归因的卸货声音。 答案为 iii。"
+      "explanation": "题干关键词：Paragraph D; Separating the sounds of interest from other noise\n原文定位：定位 Passage 2 Paragraph D：An average ... could conceal a dozen abrupt sounds. A rule based solely on the loudest reading ... could make a delivery company answer for a passing motorbike. The council settled provisionally on counting identifiable unloading sounds above a threshold.\n关键词替换：题干 sounds of interest ↔ 原文 identifiable unloading sounds；题干 from other noise ↔ 原文 passing motorbike / abrupt sounds\n判定点：D 段比较几种测量办法，最后暂定只统计可识别且超过阈值的卸货声。段落重心对应标题 iii。"
     },
     "17": {
       "answer": "viii",
       "type": "matching_headings",
-      "explanation": "题干关键词：Paragraph E\n原文定位：E 段：换房睡揭示投诉数漏掉的个人应对成本。\n原文关键词替换：答案文件给出的判定见上句，答案为 viii。\n判定点：E 段：换房睡揭示投诉数漏掉的个人应对成本。 答案为 viii。"
+      "explanation": "题干关键词：Paragraph E; Ways of coping that complaints fail to reveal\n原文定位：定位 Passage 2 Paragraph E：some households most regularly affected had changed the rooms in which they slept. Complaint records had captured relatively little of that response.\n关键词替换：题干 Ways of coping ↔ 原文 changed the rooms in which they slept；题干 complaints fail to reveal ↔ 原文 Complaint records had captured relatively little\n判定点：E 段说投诉很少，但受影响的住户已经换了睡觉的房间，投诉记录几乎没反映这种应对。段落重心对应标题 viii。"
     },
     "18": {
       "answer": "iv",
       "type": "matching_headings",
-      "explanation": "题干关键词：Paragraph F\n原文定位：F 段：只调夜间冷藏品，少改流程却保留针对高拥堵环节的收益。\n原文关键词替换：答案文件给出的判定见上句，答案为 iv。\n判定点：F 段：只调夜间冷藏品，少改流程却保留针对高拥堵环节的收益。 答案为 iv。"
+      "explanation": "题干关键词：Paragraph F; A modest change that preserves much of the gain\n原文定位：定位 Passage 2 Paragraph F：one of the grocers chose to receive only chilled products late at night ... fewer changes in work patterns than a complete switch, while moving the deliveries for which congestion caused the biggest problems.\n关键词替换：题干 modest change ↔ 原文 receive only chilled products late at night；题干 preserves much of the gain ↔ 原文 moving the deliveries for which congestion caused the biggest problems\n判定点：F 段说只把冷藏品改到夜间，比全面改夜配改动更少，却挪走了拥堵影响最大的那部分配送。段落重心对应标题 iv。"
     },
     "19": {
       "answer": "vi",
       "type": "matching_headings",
-      "explanation": "题干关键词：Paragraph G\n原文定位：G 段：小规模可以临时查问题，扩大后须把监测和维护制度化。\n原文关键词替换：答案文件给出的判定见上句，答案为 vi。\n判定点：G 段：小规模可以临时查问题，扩大后须把监测和维护制度化。 答案为 vi。"
+      "explanation": "题干关键词：Paragraph G; What a trial can manage informally may require a formal system\n原文定位：定位 Passage 2 Paragraph G：On a small trial, the organisers can identify a defective strip or interview a household relatively quickly. At scale, notification and maintenance would need to be routine tasks with named owners.\n关键词替换：题干 trial can manage informally ↔ 原文 On a small trial ... relatively quickly；题干 formal system ↔ 原文 routine tasks with named owners\n判定点：G 段说小规模试验可以很快发现坏胶条或回访住户，扩大后通知和维护必须成为有明确负责人的常规工作。段落重心对应标题 vi。"
     },
     "20": {
       "answer": "E",
       "type": "matching_info",
-      "explanation": "题干关键词：an instance in which people altered where they slept\n原文定位：E 段：changed the rooms in which they slept。\n原文关键词替换：答案文件给出的判定见上句，答案为 E。\n判定点：E 段：changed the rooms in which they slept。 答案为 E。"
+      "explanation": "题干关键词：people altered where they slept\n原文定位：定位 Passage 2 Paragraph E：some households most regularly affected had changed the rooms in which they slept.\n关键词替换：题干 altered where they slept ↔ 原文 changed the rooms in which they slept\n判定点：E 段说一些经常受影响的住户换了睡觉的房间。答案为 E。"
     },
     "21": {
       "answer": "A",
       "type": "matching_info",
-      "explanation": "题干关键词：a calculation that did not allow for effects on residents\n原文定位：A 段：首轮计算假设各地址都可无扰送达。\n原文关键词替换：答案文件给出的判定见上句，答案为 A。\n判定点：A 段：首轮计算假设各地址都可无扰送达。 答案为 A。"
+      "explanation": "题干关键词：calculation that did not allow for effects on residents\n原文定位：定位 Passage 2 Paragraph A：Initial calculations predicted that a typical round would take less time after ten o’clock at night. They were based, however, on the assumption that every address could be served without disturbing nearby residents.\n关键词替换：题干 calculation ↔ 原文 Initial calculations；题干 did not allow for effects on residents ↔ 原文 assumption that every address could be served without disturbing nearby residents\n判定点：A 段说最初的计算假定每个地址都能送达而不打扰附近居民。答案为 A。"
     },
     "22": {
       "answer": "D",
       "type": "matching_info",
-      "explanation": "题干关键词：two measures rejected because one could obscure incidents and the other could blame the wrong source\n原文定位：D 段：平均值掩盖事件；单一最高值可能来自摩托车。\n原文关键词替换：答案文件给出的判定见上句，答案为 D。\n判定点：D 段：平均值掩盖事件；单一最高值可能来自摩托车。 答案为 D。"
+      "explanation": "题干关键词：two measures rejected; obscure incidents; blame the wrong source\n原文定位：定位 Passage 2 Paragraph D：An average ... could conceal a dozen abrupt sounds. A rule based solely on the loudest reading ... could make a delivery company answer for a passing motorbike.\n关键词替换：题干 obscure incidents ↔ 原文 conceal a dozen abrupt sounds；题干 blame the wrong source ↔ 原文 answer for a passing motorbike\n判定点：D 段说明平均值会掩盖突发声，只看最高读数又可能把路过摩托车的声音算到配送公司头上。答案为 D。"
     },
     "23": {
       "answer": "C",
       "type": "matching_info",
-      "explanation": "题干关键词：a comparison between groups differing in whether they continued to work at the same location\n原文定位：C 段：固定工作人员与跨仓轮换司机对照。\n原文关键词替换：答案文件给出的判定见上句，答案为 C。\n判定点：C 段：固定工作人员与跨仓轮换司机对照。 答案为 C。"
+      "explanation": "题干关键词：groups differing in whether they continued to work at the same location\n原文定位：定位 Passage 2 Paragraph C：the crew using the same ramp throughout the trial made running repairs ... When drivers were rotated between depots, the problem was more often left for somebody else.\n关键词替换：题干 continued to work at the same location ↔ 原文 using the same ramp throughout the trial；另一组 ↔ 原文 drivers were rotated between depots\n判定点：C 段对比一直使用同一坡道的班组和在仓库之间轮换的司机。答案为 C。"
     },
     "24": {
       "answer": "ridges",
       "type": "notes",
-      "explanation": "题干关键词：Questions 24–26\n原文定位：B 段：金属笼越过坡道凸棱发声。\n原文关键词替换：答案文件给出的判定见上句，答案为 ridges。\n判定点：B 段：金属笼越过坡道凸棱发声。 答案为 ridges。"
+      "explanation": "题干关键词：noise peaks; cages passing over the ___ on loading ramps\n原文定位：定位 Passage 2 Paragraph B：Investigators traced these principally to the movement of metal cages over the ridges of loading ramps.\n关键词替换：题干 noise peaks ↔ 原文 brief peaks；题干 cages passing over ↔ 原文 metal cages over；空格对应 ridges\n判定点：B 段说这些峰值主要来自金属笼经过装卸坡道的凸棱。空格填 ridges。"
     },
     "25": {
       "answer": "threshold",
       "type": "notes",
-      "explanation": "题干关键词：Questions 24–26\n原文定位：D 段：above a threshold。\n原文关键词替换：答案文件给出的判定见上句，答案为 threshold。\n判定点：D 段：above a threshold。 答案为 threshold。"
+      "explanation": "题干关键词：unloading sounds louder than a particular ___\n原文定位：定位 Passage 2 Paragraph D：counting identifiable unloading sounds above a threshold.\n关键词替换：题干 unloading sounds ↔ 原文 unloading sounds；题干 louder than a particular ___ ↔ 原文 above a threshold\n判定点：D 段说市政暂定统计超过某一阈值的可识别卸货声。空格填 threshold。"
     },
     "26": {
       "answer": "chilled",
       "type": "notes",
-      "explanation": "题干关键词：Questions 24–26\n原文定位：F 段：夜间只收冷藏品。\n原文关键词替换：答案文件给出的判定见上句，答案为 chilled。\n判定点：F 段：夜间只收冷藏品。 答案为 chilled。"
+      "explanation": "题干关键词：night-time slot; ___ products\n原文定位：定位 Passage 2 Paragraph F：one of the grocers chose to receive only chilled products late at night.\n关键词替换：题干 night-time slot ↔ 原文 late at night；空格对应 chilled\n判定点：F 段说这家食品店只在深夜接收冷藏品。空格填 chilled。"
     },
     "27": {
       "answer": "D",
       "type": "matching_features",
-      "explanation": "题干关键词：Several apparently independent reports may amount to a single piece of evidence.\n原文定位：E 段：Lin 将溯源于同一标签的多条转述视为一条证据。\n原文关键词替换：答案文件给出的判定见上句，答案为 D。\n判定点：E 段：Lin 将溯源于同一标签的多条转述视为一条证据。 答案为 D。"
+      "explanation": "题干关键词：Several apparently independent reports; a single piece of evidence\n原文定位：定位 Passage 3 Paragraph E：Many visitors submitted essentially the same accounts ... Lin’s team counted those accounts as one line of evidence, not as a series of confirmations.\n关键词替换：题干 apparently independent reports ↔ 原文 essentially the same accounts；题干 a single piece of evidence ↔ 原文 one line of evidence\n判定点：E 段是 Thomas Lin 的试验：许多 visitor 提交的相同说法被算作一条证据，而不是多次印证。答案为 D。"
     },
     "28": {
       "answer": "A",
       "type": "matching_features",
-      "explanation": "题干关键词：Merely naming a different person can preserve the central assumption of the earlier account.\n原文定位：B 段：替换人名仍保留「一人一刻完成发现」的叙事结构。\n原文关键词替换：答案文件给出的判定见上句，答案为 A。\n判定点：B 段：替换人名仍保留「一人一刻完成发现」的叙事结构。 答案为 A。"
+      "explanation": "题干关键词：naming a different person; preserve the central assumption of the earlier account\n原文定位：定位 Passage 3 Paragraph B：A label that replaces the director’s name with the worker’s may assume, just as the first label did, that discovery is the kind of thing one person does at one identifiable moment.\n关键词替换：题干 naming a different person ↔ 原文 replaces the director’s name with the worker’s；题干 central assumption ↔ 原文 discovery is the kind of thing one person does at one identifiable moment\n判定点：B 段是 Clara Vale 的观点：只换一个人名，仍可能保留“发现由一个人在某一刻完成”的假定。答案为 A。"
     },
     "29": {
       "answer": "C",
       "type": "matching_features",
-      "explanation": "题干关键词：Information can be repositioned without reducing how much detail is available.\n原文定位：D 段：详细生平移到旁边展板，无须压缩原有细节。\n原文关键词替换：答案文件给出的判定见上句，答案为 C。\n判定点：D 段：详细生平移到旁边展板，无须压缩原有细节。 答案为 C。"
+      "explanation": "题干关键词：repositioned without reducing how much detail is available\n原文定位：定位 Passage 3 Paragraph D：moved some of the material about former owners and preparators to a nearby panel. This did not require the biographies to be less detailed.\n关键词替换：题干 repositioned ↔ 原文 moved ... to a nearby panel；题干 without reducing how much detail ↔ 原文 did not require the biographies to be less detailed\n判定点：D 段是 Mina Shah 的做法：把较长的生平移到旁边展板，并不需要减少细节。答案为 C。"
     },
     "30": {
       "answer": "B",
       "type": "matching_features",
-      "explanation": "题干关键词：The reasons why records were created affect what they can tell us about participants.\n原文定位：C 段：付款簿为付款而写，信件可能只因争执罕见而记录；目的决定信息覆盖。\n原文关键词替换：答案文件给出的判定见上句，答案为 B。\n判定点：C 段：付款簿为付款而写，信件可能只因争执罕见而记录；目的决定信息覆盖。 答案为 B。"
+      "explanation": "题干关键词：reasons why records were created; what they can tell us about participants\n原文定位：定位 Passage 3 Paragraph C：much of the surviving material was produced for a different purpose. A payment book may identify the person entitled to be paid without identifying everyone who handled the specimen.\n关键词替换：题干 reasons why records were created ↔ 原文 produced for a different purpose；题干 what they can tell us ↔ 原文 may identify the person entitled to be paid without identifying everyone who handled the specimen\n判定点：C 段是 Jonah Reed 的观点：档案当初为什么被写下来，决定了它能说明哪些参与者。答案为 B。"
     },
     "31": {
       "answer": "A",
       "type": "matching_features",
-      "explanation": "题干关键词：Distinct parts of an achievement can justify recognition for different people.\n原文定位：B 段：识别、保存、判断价值可由不同人完成，各有贡献。\n原文关键词替换：答案文件给出的判定见上句，答案为 A。\n判定点：B 段：识别、保存、判断价值可由不同人完成，各有贡献。 答案为 A。"
+      "explanation": "题干关键词：Distinct parts of an achievement; recognition for different people\n原文定位：定位 Passage 3 Paragraph B：Vale prefers descriptions that separate recognising an unusual object, preserving it and establishing its importance. There is no requirement for the same person to receive credit at every stage.\n关键词替换：题干 Distinct parts of an achievement ↔ 原文 recognising ... preserving ... establishing its importance；题干 different people ↔ 原文 no requirement for the same person to receive credit at every stage\n判定点：B 段是 Clara Vale 的观点：识别、保存和确认重要性可以分开，不必由同一个人获得每一阶段的署名。答案为 A。"
     },
     "32": {
       "answer": "C",
       "type": "mcq",
-      "explanation": "题干关键词：Why does the writer mention that the director supervised the extraction?\n原文定位：A 段：承认馆长主持挖掘是实际贡献，再质疑 discovered by 是否包揽过多工作。D 无时间或工作难度依据。\n原文关键词替换：答案文件给出的判定见上句，答案为 C。\n判定点：A 段：承认馆长主持挖掘是实际贡献，再质疑 discovered by 是否包揽过多工作。D 无时间或工作难度依据。 答案为 C。"
+      "explanation": "题干关键词：director supervised the extraction\n原文定位：定位 Passage 3 Paragraph A：The director supervised the extraction of the rest of the specimen. Nothing in the new evidence made that work less impressive. It did, however, expose how much work the phrase ‘discovered by’ had been asked to do.\n关键词替换：题干 director supervised the extraction ↔ 原文 The director supervised the extraction；承认贡献 ↔ 原文 Nothing ... made that work less impressive；质疑署名范围 ↔ 原文 how much work the phrase ‘discovered by’ had been asked to do\n判定点：A 段提到馆长主持后续挖掘，是承认这项工作本身，同时指出 discovered by 把过多工作都归到这一说法下。答案为 C。"
     },
     "33": {
       "answer": "A",
       "type": "mcq",
-      "explanation": "题干关键词：What is the function of the example of a payment book in paragraph C?\n原文定位：C 段：档案能证明款项归谁，但不能证明完整参与人员；例子用来限定证据能证明的范围。\n原文关键词替换：答案文件给出的判定见上句，答案为 A。\n判定点：C 段：档案能证明款项归谁，但不能证明完整参与人员；例子用来限定证据能证明的范围。 答案为 A。"
+      "explanation": "题干关键词：example of a payment book\n原文定位：定位 Passage 3 Paragraph C：A payment book may identify the person entitled to be paid without identifying everyone who handled the specimen.\n关键词替换：题干 payment book ↔ 原文 A payment book；能证明的一项 ↔ 原文 the person entitled to be paid；不能证明的其他参与 ↔ 原文 without identifying everyone who handled the specimen\n判定点：C 段用付款簿说明，一份来源可以确定谁有权收款，却不能确定所有经手标本的人。答案为 A。"
     },
     "34": {
       "answer": "D",
       "type": "mcq",
-      "explanation": "题干关键词：What can be inferred about Shah’s reasoning?\n原文定位：D 段：过长说明挤占观察标本的机会，故分开呈现；A 把重排误读成删减。\n原文关键词替换：答案文件给出的判定见上句，答案为 D。\n判定点：D 段：过长说明挤占观察标本的机会，故分开呈现；A 把重排误读成删减。 答案为 D。"
+      "explanation": "题干关键词：Shah’s reasoning\n原文定位：定位 Passage 3 Paragraph D：Early visitors ... spent so long working through extended biographies that many had barely looked at the specimens. Shah retained a concise label ... and moved some of the material ... to a nearby panel.\n关键词替换：题干 more detail directly at a case ↔ 原文 extended biographies；题干 another goal ↔ 原文 look closely at the object\n判定点：D 段说早期观众把时间花在长篇生年上，很少看标本，所以 Shah 把详细材料移开，让人先看物件。答案为 D。"
     },
     "35": {
       "answer": "B",
       "type": "mcq",
-      "explanation": "题干关键词：What did the repeated accounts in the digital trial reveal?\n原文定位：E 段：重复来源不独立，数量不等于佐证。\n原文关键词替换：答案文件给出的判定见上句，答案为 B。\n判定点：E 段：重复来源不独立，数量不等于佐证。 答案为 B。"
+      "explanation": "题干关键词：repeated accounts in the digital trial\n原文定位：定位 Passage 3 Paragraph E：Many visitors submitted essentially the same accounts, often copied from a book whose author had relied on the original museum label. Lin’s team counted those accounts as one line of evidence, not as a series of confirmations.\n关键词替换：题干 repeated accounts ↔ 原文 essentially the same accounts；题干 share a source ↔ 原文 copied from a book whose author had relied on the original museum label；题干 need not amount to corroboration ↔ 原文 one line of evidence, not as a series of confirmations\n判定点：E 段说重复出现的说法常常出自同一本书和原来的标签，所以一致并不等于相互佐证。答案为 B。"
     },
     "36": {
       "answer": "C",
       "type": "mcq",
-      "explanation": "题干关键词：What is the writer’s main point in paragraph F?\n原文定位：F 段：集体协商的过程若归给一个人，反会歪曲决策如何形成。\n原文关键词替换：答案文件给出的判定见上句，答案为 C。\n判定点：F 段：集体协商的过程若归给一个人，反会歪曲决策如何形成。 答案为 C。"
+      "explanation": "题干关键词：main point in paragraph F\n原文定位：定位 Passage 3 Paragraph F：attributing the decision to a named individual could misrepresent how it was reached. It is possible to acknowledge a group’s contribution without inventing a spokesperson. Indeed, a collective attribution may be the more precise statement.\n关键词替换：题干 paragraph F ↔ 原文 F 段；Group credit ↔ 原文 a collective attribution；better than selecting one individual ↔ 原文 attributing the decision to a named individual could misrepresent how it was reached\n判定点：F 段说集体决定若归给某一个具名个人，可能歪曲决定是怎样形成的，集体署名有时更准确。答案为 C。"
     },
     "37": {
       "answer": "NO",
       "type": "ynng",
-      "explanation": "题干关键词：If the first person to propose a successful method cannot be identified, the group involved in the decision should go uncredited.\n原文定位：F 段：作者说可以承认集体贡献，无须捏造一名代表，更不应因此不给团队归功。\n原文关键词替换：答案文件给出的判定见上句，答案为 NO。\n判定点：F 段：作者说可以承认集体贡献，无须捏造一名代表，更不应因此不给团队归功。 答案为 NO。"
+      "explanation": "题干关键词：first person ... cannot be identified; group ... should go uncredited\n原文定位：定位 Passage 3 Paragraph F：Nothing identifies who first proposed the successful approach ... It is possible to acknowledge a group’s contribution without inventing a spokesperson.\n关键词替换：题干 cannot be identified ↔ 原文 Nothing identifies who first proposed；题干 should go uncredited ↔ 原文 acknowledge a group’s contribution，作者认为仍可承认集体贡献\n判定点：F 段说找不到首先提出方法的人，仍然可以承认这个群体的贡献。题干说团队就不该被署名，与作者观点相反。答案为 NO。"
     },
     "38": {
       "answer": "YES",
       "type": "ynng",
-      "explanation": "题干关键词：An attribution to a group may remain the more accurate option even when its members can all be identified.\n原文定位：F 段：即使知道所有姓名，集体署名仍可能更精准。\n原文关键词替换：答案文件给出的判定见上句，答案为 YES。\n判定点：F 段：即使知道所有姓名，集体署名仍可能更精准。 答案为 YES。"
+      "explanation": "题干关键词：attribution to a group; more accurate; members can all be identified\n原文定位：定位 Passage 3 Paragraph F：a collective attribution may be the more precise statement even in cases where the names of all the participants are known.\n关键词替换：题干 attribution to a group ↔ 原文 a collective attribution；题干 more accurate ↔ 原文 more precise；题干 members can all be identified ↔ 原文 names of all the participants are known\n判定点：F 段说即使所有参与者的名字都已知，集体署名仍可能更准确。题干与作者观点一致。答案为 YES。"
     },
     "39": {
       "answer": "NOT GIVEN",
       "type": "ynng",
-      "explanation": "题干关键词：Visitors tend to trust a museum more when labels explicitly acknowledge uncertainty.\n原文定位：G 段：作者要求证据、措辞和置信度一致，未评价观众信任是否上升。\n原文关键词替换：答案文件给出的判定见上句，答案为 NOT GIVEN。\n判定点：G 段：作者要求证据、措辞和置信度一致，未评价观众信任是否上升。 答案为 NOT GIVEN。"
+      "explanation": "题干关键词：Visitors tend to trust a museum more; acknowledge uncertainty\n原文定位：定位 Passage 3 Paragraph G：The test is whether such changes bring the certainty, the distribution of the credit and the wording of the claim into closer alignment.\n关键词替换：题干 acknowledge uncertainty ↔ 原文 making clear that further work is needed；题干 trust a museum more ↔ 原文没有谈到观众信任\n判定点：G 段讨论的是确定性、署名分配和措辞是否一致，没有说观众是否会因为标签承认不确定性而更信任博物馆。答案为 NOT GIVEN。"
     },
     "40": {
       "answer": "YES",
       "type": "ynng",
-      "explanation": "题干关键词：A minor change to a label can sometimes improve the match between an attribution and the evidence.\n原文定位：G 段：加日期、换更精确的动词等微调也能改善匹配。\n原文关键词替换：答案文件给出的判定见上句，答案为 YES。\n判定点：G 段：加日期、换更精确的动词等微调也能改善匹配。 答案为 YES。"
+      "explanation": "题干关键词：minor change to a label; match between an attribution and the evidence\n原文定位：定位 Passage 3 Paragraph G：Occasionally the most useful revision may be strikingly small: adding a date, replacing a broad verb with a more exact one ... bring the certainty, the distribution of the credit and the wording of the claim into closer alignment.\n关键词替换：题干 minor change ↔ 原文 strikingly small；题干 match between an attribution and the evidence ↔ 原文 closer alignment\n判定点：G 段说有时很小的修改，例如加上日期或换成更准确的动词，就能让署名与证据更一致。题干与作者观点一致。答案为 YES。"
     }
   }
 }

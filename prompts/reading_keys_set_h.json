@@ -4,202 +4,202 @@
     "1": {
       "answer": "FALSE",
       "type": "tfng",
-      "explanation": "题干关键词：Installing an electric motor would have corrected the position of the north shaft.\n原文定位：A 段：电机能解决一种不规则，却不能纠正轴的偏移。\n原文关键词替换：答案文件给出的判定见上句，答案为 FALSE。\n判定点：A 段：电机能解决一种不规则，却不能纠正轴的偏移。 答案为 FALSE。"
+      "explanation": "题干关键词：Installing an electric motor; corrected the position of the north shaft\n原文定位：定位 Passage 1 Paragraph A：Replacing the original movement would have removed one source of irregularity while leaving the misalignment untouched.\n关键词替换：题干 electric motor ↔ 原文 Replacing the original movement；题干 corrected the position of the north shaft ↔ 原文 leaving the misalignment untouched（轴的偏移并未被纠正）\n判定点：A 段说更换原动机只能去掉一种不规则，北面长轴因建筑移动造成的错位仍然在。题干说电机会纠正北轴位置，与原文矛盾。答案为 FALSE。"
     },
     "2": {
       "answer": "TRUE",
       "type": "tfng",
-      "explanation": "题干关键词：The railway reached Fenwick before the clock was installed.\n原文定位：B 段：the previous decade：铁路线先到，钟后装。\n原文关键词替换：答案文件给出的判定见上句，答案为 TRUE。\n判定点：B 段：the previous decade：铁路线先到，钟后装。 答案为 TRUE。"
+      "explanation": "题干关键词：railway reached Fenwick; before the clock was installed\n原文定位：定位 Passage 1 Paragraph B：the railway had reached Fenwick the previous decade.\n关键词替换：题干 railway reached Fenwick before the clock ↔ 原文 the railway had reached Fenwick the previous decade\n判定点：B 段说铁路在前十年已经到达芬威克，钟是之后才装的。题干与原文一致。答案为 TRUE。"
     },
     "3": {
       "answer": "FALSE",
       "type": "tfng",
-      "explanation": "题干关键词：The original purpose of the clock was to help railway passengers.\n原文定位：B 段：委托书明确是为纺织厂交接班计时。\n原文关键词替换：答案文件给出的判定见上句，答案为 FALSE。\n判定点：B 段：委托书明确是为纺织厂交接班计时。 答案为 FALSE。"
+      "explanation": "题干关键词：original purpose of the clock; help railway passengers\n原文定位：定位 Passage 1 Paragraph B：The clock was not originally installed to help people catch trains ... commissioned to coordinate the start and finish of shifts at the textile works.\n关键词替换：题干 original purpose ↔ 原文 originally installed / commissioned；题干 help railway passengers ↔ 原文 help people catch trains，原文否定这一点，实际用途是纺织厂交接班计时\n判定点：B 段明确说钟最初不是为了帮人赶火车，而是为了协调纺织厂上下班。题干与原文矛盾。答案为 FALSE。"
     },
     "4": {
       "answer": "FALSE",
       "type": "tfng",
-      "explanation": "题干关键词：Only one of the clock faces was eventually provided with gas lighting.\n原文定位：B 段：一面照明仅是建议，最后四面均照明。\n原文关键词替换：答案文件给出的判定见上句，答案为 FALSE。\n判定点：B 段：一面照明仅是建议，最后四面均照明。 答案为 FALSE。"
+      "explanation": "题干关键词：Only one of the clock faces; eventually provided with gas lighting\n原文定位：定位 Passage 1 Paragraph B：factory owners argued that only the south face needed to be illuminated ... In the event, all four faces were lit by gas.\n关键词替换：题干 Only one of the clock faces ↔ 原文 only the south face needed to be illuminated（这只是提议）；题干 eventually ↔ 原文 In the event, all four faces were lit\n判定点：B 段说只照南面是工厂主的主张，最终四面都用煤气照明。题干把提议当成最终结果。答案为 FALSE。"
     },
     "5": {
       "answer": "NOT GIVEN",
       "type": "tfng",
-      "explanation": "题干关键词：A local factory owner paid for the extra lighting.\n原文定位：B 段：额外照明付款人的身份未确定。\n原文关键词替换：答案文件给出的判定见上句，答案为 NOT GIVEN。\n判定点：B 段：额外照明付款人的身份未确定。 答案为 NOT GIVEN。"
+      "explanation": "题干关键词：local factory owner; paid for the extra lighting\n原文定位：定位 Passage 1 Paragraph B：The identity of the person who paid for the extra lighting has not been established.\n关键词替换：题干 paid for the extra lighting ↔ 原文 paid for the extra lighting；题干 local factory owner ↔ 原文 The identity of the person ... has not been established\n判定点：B 段说额外照明由谁付款尚未查明，原文没有说是当地工厂主付的。答案为 NOT GIVEN。"
     },
     "6": {
       "answer": "TRUE",
       "type": "tfng",
-      "explanation": "题干关键词：The steel bearings showed resistance to wear when tested in a laboratory.\n原文定位：C 段：原文确认实验室耐磨；现实中生锈是另一指标。\n原文关键词替换：答案文件给出的判定见上句，答案为 TRUE。\n判定点：C 段：原文确认实验室耐磨；现实中生锈是另一指标。 答案为 TRUE。"
+      "explanation": "题干关键词：steel bearings; resistance to wear; tested in a laboratory\n原文定位：定位 Passage 1 Paragraph C：The new bearings resisted wear in laboratory tests, but they rusted where rain entered the tower.\n关键词替换：题干 steel bearings ↔ 原文 The new bearings；题干 resistance to wear ↔ 原文 resisted wear；题干 tested in a laboratory ↔ 原文 in laboratory tests\n判定点：C 段说新的钢轴承在实验室测试中耐磨，后来生锈是进雨造成的，不否定实验室耐磨。题干与原文一致。答案为 TRUE。"
     },
     "7": {
       "answer": "NOT GIVEN",
       "type": "tfng",
-      "explanation": "题干关键词：Other clock keepers copied the alteration made to the floor.\n原文定位：C 段：笔记未给其他守钟人对改造的反应，更未交代是否仿效。\n原文关键词替换：答案文件给出的判定见上句，答案为 NOT GIVEN。\n判定点：C 段：笔记未给其他守钟人对改造的反应，更未交代是否仿效。 答案为 NOT GIVEN。"
+      "explanation": "题干关键词：Other clock keepers; copied the alteration made to the floor\n原文定位：定位 Passage 1 Paragraph C：The notebook says nothing about what other clock keepers thought of the modification.\n关键词替换：题干 alteration made to the floor ↔ 原文 the modification；题干 Other clock keepers copied ↔ 原文 says nothing about what other clock keepers thought\n判定点：C 段只说笔记没有记载其他守钟人怎么看这次改造，更没有说他们是否仿效。答案为 NOT GIVEN。"
     },
     "8": {
       "answer": "water",
       "type": "notes",
-      "explanation": "题干关键词：Questions 8–13\n原文定位：C 段：孔的作用是排水。\n原文关键词替换：答案文件给出的判定见上句，答案为 water。\n判定点：C 段：孔的作用是排水。 答案为 water。"
+      "explanation": "题干关键词：Small holes under the bearings; allowed ___ to drain\n原文定位：定位 Passage 1 Paragraph C：making small holes in the floor beneath the bearings. These allowed water to drain before it collected around the mechanism.\n关键词替换：题干 Small holes under the bearings ↔ 原文 small holes in the floor beneath the bearings；题干 allowed ... to drain ↔ 原文 allowed water to drain\n判定点：C 段说轴承下方地板上的小孔让水在积到机件周围之前排走。空格填 water。"
     },
     "9": {
       "answer": "pendulum",
       "type": "notes",
-      "explanation": "题干关键词：Questions 8–13\n原文定位：D 段：轮缘标记对应摆长调整。\n原文关键词替换：答案文件给出的判定见上句，答案为 pendulum。\n判定点：D 段：轮缘标记对应摆长调整。 答案为 pendulum。"
+      "explanation": "题干关键词：marks on a wheel; adjustments to the ___\n原文定位：定位 Passage 1 Paragraph D：the spacing of the marks matched entries in the keeper’s notebook, which recorded successive changes to the length of the pendulum.\n关键词替换：题干 marks on a wheel ↔ 原文 the spacing of the marks；题干 adjustments ↔ 原文 successive changes；空格对应 the length of the pendulum\n判定点：D 段说轮缘标记的间距对应笔记里对摆长的连续调整。空格填 pendulum。"
     },
     "10": {
       "answer": "daytime",
       "type": "notes",
-      "explanation": "题干关键词：Questions 8–13\n原文定位：E 段：保留白天敲钟。\n原文关键词替换：答案文件给出的判定见上句，答案为 daytime。\n判定点：E 段：保留白天敲钟。 答案为 daytime。"
+      "explanation": "题干关键词：striking mechanism; ___ schedule\n原文定位：定位 Passage 1 Paragraph E：The council adopted a daytime schedule, retaining the old weekday pattern of strikes within those hours.\n关键词替换：题干 striking mechanism ↔ 原文 pattern of strikes；题干 schedule ↔ 原文 a daytime schedule\n判定点：E 段说居民主要担心夜里被吵醒，市政因此改用白天报时。空格填 daytime。"
     },
     "11": {
       "answer": "sensor",
       "type": "notes",
-      "explanation": "题干关键词：Questions 8–13\n原文定位：F 段：记录摆动间隔的是传感器。\n原文关键词替换：答案文件给出的判定见上句，答案为 sensor。\n判定点：F 段：记录摆动间隔的是传感器。 答案为 sensor。"
+      "explanation": "题干关键词：measures the time between pendulum swings\n原文定位：定位 Passage 1 Paragraph F：the restorers installed a sensor that records the interval between successive swings of the pendulum.\n关键词替换：题干 measures the time between pendulum swings ↔ 原文 records the interval between successive swings of the pendulum\n判定点：F 段说修复者安装的传感器记录钟摆连续摆动之间的间隔。空格填 sensor。"
     },
     "12": {
       "answer": "temperature",
       "type": "notes",
-      "explanation": "题干关键词：Questions 8–13\n原文定位：F 段：温度本身能改变间隔。\n原文关键词替换：答案文件给出的判定见上句，答案为 temperature。\n判定点：F 段：温度本身能改变间隔。 答案为 temperature。"
+      "explanation": "题干关键词：sunny mornings; ___ can cause a change in the measurements\n原文定位：定位 Passage 1 Paragraph F：the tower’s large windows heat the mechanism unevenly on bright mornings, and temperature alone can change the interval.\n关键词替换：题干 sunny mornings ↔ 原文 bright mornings；题干 change in the measurements ↔ 原文 temperature alone can change the interval\n判定点：F 段说晴朗早晨温度本身就能改变摆动间隔，不一定是磨损。空格填 temperature。"
     },
     "13": {
       "answer": "archive",
       "type": "notes",
-      "explanation": "题干关键词：Questions 8–13\n原文定位：F 段：永久存于市镇档案馆。\n原文关键词替换：答案文件给出的判定见上句，答案为 archive。\n判定点：F 段：永久存于市镇档案馆。 答案为 archive。"
+      "explanation": "题干关键词：readings are stored permanently; town ___\n原文定位：定位 Passage 1 Paragraph F：A permanent copy of the readings is kept in the town archive.\n关键词替换：题干 stored permanently ↔ 原文 A permanent copy ... is kept；题干 town ___ ↔ 原文 the town archive\n判定点：F 段说读数的永久副本保存在市镇档案馆。空格填 archive。"
     },
     "14": {
       "answer": "iii",
       "type": "matching_headings",
-      "explanation": "题干关键词：Paragraph A\n原文定位：A 段：旧堤在本地有用，却把更多水送到下游；段落重心是尺度反转。\n原文关键词替换：答案文件给出的判定见上句，答案为 iii。\n判定点：A 段：旧堤在本地有用，却把更多水送到下游；段落重心是尺度反转。 答案为 iii。"
+      "explanation": "题干关键词：Paragraph A; Local protection with consequences elsewhere\n原文定位：定位 Passage 2 Paragraph A：The confinement of the river ... meant that a larger share of its flow passed downstream ... less satisfactory when the valley was treated as one connected system.\n关键词替换：题干 Local protection ↔ 原文 remedy whenever property flooded: they raised the banks；题干 consequences elsewhere ↔ 原文 a larger share of its flow passed downstream\n判定点：A 段说加高河堤保护了当地，却把更多水流送往下游，从整个河谷看未必合适。段落重心对应标题 iii。"
     },
     "15": {
       "answer": "viii",
       "type": "matching_headings",
-      "explanation": "题干关键词：Paragraph B\n原文定位：B 段：开口高度和进水时机均人为设计；反驳「直接归还自然」。\n原文关键词替换：答案文件给出的判定见上句，答案为 viii。\n判定点：B 段：开口高度和进水时机均人为设计；反驳「直接归还自然」。 答案为 viii。"
+      "explanation": "题干关键词：Paragraph B; Deliberate control of a seemingly natural process\n原文定位：定位 Passage 2 Paragraph B：frequently described as a return to nature, a description which its designers find misleading. They did not simply remove the defences ... The shape and height of that opening had to be calculated.\n关键词替换：题干 seemingly natural process ↔ 原文 described as a return to nature；题干 Deliberate control ↔ 原文 opening had to be calculated\n判定点：B 段否定“回归自然”的说法，强调进水开口的形状和高度经过计算。段落重心对应标题 viii。"
     },
     "16": {
       "answer": "vii",
       "type": "matching_headings",
-      "explanation": "题干关键词：Paragraph C\n原文定位：C 段：仪器证据支持洪峰到达推迟，并非水量减少。i 把被否定的结论写成标题。\n原文关键词替换：答案文件给出的判定见上句，答案为 vii。\n判定点：C 段：仪器证据支持洪峰到达推迟，并非水量减少。i 把被否定的结论写成标题。 答案为 vii。"
+      "explanation": "题干关键词：Paragraph C; Changing the arrival of water rather than its quantity\n原文定位：定位 Passage 2 Paragraph C：the highest point of the flood wave took longer to reach the downstream gauge. The project team stressed that the delay should not be confused with a comparable reduction in the amount of water.\n关键词替换：题干 Changing the arrival of water ↔ 原文 took longer to reach the downstream gauge；题干 rather than its quantity ↔ 原文 should not be confused with a comparable reduction in the amount of water\n判定点：C 段说工程推迟了洪峰到达下游的时间，但不是减少了下泄水量。段落重心对应标题 vii。"
     },
     "17": {
       "answer": "ii",
       "type": "matching_headings",
-      "explanation": "题干关键词：Paragraph D\n原文定位：D 段：面积只能计「多少地」，新合同补上「多久不能用」的成本。\n原文关键词替换：答案文件给出的判定见上句，答案为 ii。\n判定点：D 段：面积只能计「多少地」，新合同补上「多久不能用」的成本。 答案为 ii。"
+      "explanation": "题干关键词：Paragraph D; Allowing for a cost that acreage does not measure\n原文定位：定位 Passage 2 Paragraph D：Early contracts paid a fixed annual sum based on area. Negotiators later added a separate payment tied to the number of days the land was out of use.\n关键词替换：题干 acreage ↔ 原文 based on area；题干 a cost that acreage does not measure ↔ 原文 how long particular fields would be unusable / the number of days\n判定点：D 段说按面积付费没有计入土地不能使用的时长，后来合同另加按天数计算的付款。段落重心对应标题 ii。"
     },
     "18": {
       "answer": "iv",
       "type": "matching_headings",
-      "explanation": "题干关键词：Paragraph E\n原文定位：E 段：花粉与旧地图冲突。ix 错在只恢复一种历史生境，团队恰好没这样做。\n原文关键词替换：答案文件给出的判定见上句，答案为 iv。\n判定点：E 段：花粉与旧地图冲突。ix 错在只恢复一种历史生境，团队恰好没这样做。 答案为 iv。"
+      "explanation": "题干关键词：Paragraph E; A historical picture put to the test\n原文定位：定位 Passage 2 Paragraph E：hoped to recreate a landscape shown in an estate map of 1820. When they examined pollen ... they found evidence of open grassland where the drawing appeared to show a large expanse of reeds.\n关键词替换：题干 historical picture ↔ 原文 an estate map of 1820；题干 put to the test ↔ 原文 pollen ... open grassland where the drawing appeared to show ... reeds\n判定点：E 段用花粉检验 1820 年庄园地图，发现地图所示与花粉证据不一致，因此地图不能作为种植的唯一依据。段落重心对应标题 iv。"
     },
     "19": {
       "answer": "v",
       "type": "matching_headings",
-      "explanation": "题干关键词：Paragraph F\n原文定位：F 段：桥区缺蓄水用地；案例不是否定巴顿方法，而是限定其适用条件。\n原文关键词替换：答案文件给出的判定见上句，答案为 v。\n判定点：F 段：桥区缺蓄水用地；案例不是否定巴顿方法，而是限定其适用条件。 答案为 v。"
+      "explanation": "题干关键词：Paragraph F; Where a land-intensive solution is impractical\n原文定位：定位 Passage 2 Paragraph F：a narrow stretch of valley contains a railway and several blocks of flats. There is almost no open land there on which water could be held.\n关键词替换：题干 land-intensive solution ↔ 原文 a method designed around spare land；题干 impractical ↔ 原文 almost no open land\n判定点：F 段说 Miller’s Bridge 一带几乎没有可蓄水的空地，依赖空地的办法在这里不适用。段落重心对应标题 v。"
     },
     "20": {
       "answer": "B",
       "type": "matching_info",
-      "explanation": "题干关键词：an explanation of how an ordinary weather event could limit the value of the scheme during a more serious one\n原文定位：B 段：普通冬雨过早占用蓄水空间，会削弱极端洪水时的蓄水能力。\n原文关键词替换：答案文件给出的判定见上句，答案为 B。\n判定点：B 段：普通冬雨过早占用蓄水空间，会削弱极端洪水时的蓄水能力。 答案为 B。"
+      "explanation": "题干关键词：ordinary weather event; limit the value of the scheme during a more serious one\n原文定位：定位 Passage 2 Paragraph B：if the fields filled during ordinary winter rain, they could offer little temporary storage by the time an exceptional flood arrived.\n关键词替换：题干 ordinary weather event ↔ 原文 ordinary winter rain；题干 more serious one ↔ 原文 an exceptional flood；题干 limit the value ↔ 原文 little temporary storage\n判定点：B 段解释：若普通冬雨就让田地蓄满，特大洪水到来时就几乎没有临时蓄水空间。答案为 B。"
     },
     "21": {
       "answer": "G",
       "type": "matching_info",
-      "explanation": "题干关键词：provision in the budget for continued data collection\n原文定位：G 段：set aside money to keep the gauges operating。\n原文关键词替换：答案文件给出的判定见上句，答案为 G。\n判定点：G 段：set aside money to keep the gauges operating。 答案为 G。"
+      "explanation": "题干关键词：provision in the budget; continued data collection\n原文定位：定位 Passage 2 Paragraph G：The council has therefore set aside money to keep the gauges operating.\n关键词替换：题干 provision in the budget ↔ 原文 set aside money；题干 continued data collection ↔ 原文 keep the gauges operating\n判定点：G 段说市政预留了资金，让水位计继续运行。答案为 G。"
     },
     "22": {
       "answer": "E",
       "type": "matching_info",
-      "explanation": "题干关键词：an example of evidence that contradicted the apparent content of a historical source\n原文定位：E 段：花粉指向草地，地图看起来像芦苇。\n原文关键词替换：答案文件给出的判定见上句，答案为 E。\n判定点：E 段：花粉指向草地，地图看起来像芦苇。 答案为 E。"
+      "explanation": "题干关键词：evidence that contradicted the apparent content of a historical source\n原文定位：定位 Passage 2 Paragraph E：they found evidence of open grassland where the drawing appeared to show a large expanse of reeds.\n关键词替换：题干 historical source ↔ 原文 an estate map of 1820；题干 contradicted the apparent content ↔ 原文 pollen ... open grassland where the drawing appeared to show ... reeds\n判定点：E 段说花粉显示是开阔草地，而地图看起来是大片芦苇。答案为 E。"
     },
     "23": {
       "answer": "C",
       "type": "matching_info",
-      "explanation": "题干关键词：a reason why the order in which flows arrive can be significant\n原文定位：C 段：支流汇入时，到达时间差可和总量同等重要。\n原文关键词替换：答案文件给出的判定见上句，答案为 C。\n判定点：C 段：支流汇入时，到达时间差可和总量同等重要。 答案为 C。"
+      "explanation": "题干关键词：order in which flows arrive; significant\n原文定位：定位 Passage 2 Paragraph C：Where tributaries join the main river, the relative timing of the two flows can matter as much as their combined volume.\n关键词替换：题干 order in which flows arrive ↔ 原文 the relative timing of the two flows；题干 significant ↔ 原文 can matter as much as their combined volume\n判定点：C 段说支流汇入主河时，两股水流的相对到达时间可能和总量一样重要。答案为 C。"
     },
     "24": {
       "answer": "A",
       "type": "matching_info",
-      "explanation": "题干关键词：an example of an easily observed sign that a measure had been taken\n原文定位：A 段：可见的新墙让居民知道采取了行动。\n原文关键词替换：答案文件给出的判定见上句，答案为 A。\n判定点：A 段：可见的新墙让居民知道采取了行动。 答案为 A。"
+      "explanation": "题干关键词：easily observed sign; a measure had been taken\n原文定位：定位 Passage 2 Paragraph A：A new wall could be measured against a design height, and its completion gave residents a visible sign of action.\n关键词替换：题干 easily observed sign ↔ 原文 a visible sign of action；题干 a measure had been taken ↔ 原文 its completion\n判定点：A 段说新墙完工后，居民能看见已经采取了行动。答案为 A。"
     },
     "25": {
       "answer": "days",
       "type": "notes",
-      "explanation": "题干关键词：Questions 25–26\n原文定位：D 段：number of days the land was out of use。\n原文关键词替换：答案文件给出的判定见上句，答案为 days。\n判定点：D 段：number of days the land was out of use。 答案为 days。"
+      "explanation": "题干关键词：payment system; how many ___ the land remained unusable\n原文定位：定位 Passage 2 Paragraph D：Negotiators later added a separate payment tied to the number of days the land was out of use.\n关键词替换：题干 payment system was changed ↔ 原文 later added a separate payment；题干 land remained unusable ↔ 原文 the land was out of use；空格对应 number of days\n判定点：D 段说后来的付款与土地不能使用的天数挂钩。空格填 days。"
     },
     "26": {
       "answer": "railway",
       "type": "notes",
-      "explanation": "题干关键词：Questions 25–26\n原文定位：F 段：a railway and several blocks of flats。\n原文关键词替换：答案文件给出的判定见上句，答案为 railway。\n判定点：F 段：a railway and several blocks of flats。 答案为 railway。"
+      "explanation": "题干关键词：Miller’s Bridge; a ___ and residential buildings\n原文定位：定位 Passage 2 Paragraph F：a narrow stretch of valley contains a railway and several blocks of flats.\n关键词替换：题干 residential buildings ↔ 原文 several blocks of flats；空格对应 a railway\n判定点：F 段说桥区狭窄河谷里已有铁路和几栋公寓，因此几乎没有可蓄水的空地。空格填 railway。"
     },
     "27": {
       "answer": "B",
       "type": "mcq",
-      "explanation": "题干关键词：Why does the writer mention trees that may produce fruit again?\n原文定位：A 段：果树以后可能再结果，是对「忽略旧信息」的限定，不是证明可准确预测。\n原文关键词替换：答案文件给出的判定见上句，答案为 B。\n判定点：A 段：果树以后可能再结果，是对「忽略旧信息」的限定，不是证明可准确预测。 答案为 B。"
+      "explanation": "题干关键词：trees that may produce fruit again\n原文定位：定位 Passage 3 Paragraph A：Yet it would be a mistake to conclude that an animal in a seasonal forest ought simply to ignore the past. The trees could produce fruit again.\n关键词替换：题干 trees that may produce fruit again ↔ 原文 The trees could produce fruit again；作用是限定前文，不能 simply ignore the past\n判定点：A 段用果树可能再次结果，说明不能据此认为动物就该忽略过去的信息。答案为 B。"
     },
     "28": {
       "answer": "C",
       "type": "mcq",
-      "explanation": "题干关键词：What does the language-learning example illustrate?\n原文定位：B 段：说不出但见字可认：测试情境改变，入口改变；并不证明细节全保留。\n原文关键词替换：答案文件给出的判定见上句，答案为 C。\n判定点：B 段：说不出但见字可认：测试情境改变，入口改变；并不证明细节全保留。 答案为 C。"
+      "explanation": "题干关键词：language-learning example\n原文定位：定位 Passage 3 Paragraph B：Somebody may temporarily be unable to produce a word when speaking, yet recognise it within seconds when it appears in print.\n关键词替换：题干 language-learning example ↔ 原文 language learning；说明的是提取情境变了，记忆仍可能被取出：unable to produce a word ... yet recognise it\n判定点：B 段用这个例子说明，一次说不出来，不等于换一种测试就取不出来。答案为 C。"
     },
     "29": {
       "answer": "A",
       "type": "mcq",
-      "explanation": "题干关键词：What can be inferred from the comparison of the maps?\n原文定位：C 段：原地图不含站点，但能激活旧学习情境并引发干扰。B 把短期表现升级为永久删除。\n原文关键词替换：答案文件给出的判定见上句，答案为 A。\n判定点：C 段：原地图不含站点，但能激活旧学习情境并引发干扰。B 把短期表现升级为永久删除。 答案为 A。"
+      "explanation": "题干关键词：comparison of the maps\n原文定位：定位 Passage 3 Paragraph C：Participants were more likely to confuse old and new stops in the first condition. The maps supplied no information about where the buses stopped. Their effect came from the association between the original layout and the previous learning episode.\n关键词替换：题干 comparison of the maps ↔ 原文 the original city map or a visually different map；题干 without giving the answers ↔ 原文 The maps supplied no information about where the buses stopped；旧情境引发混淆 ↔ 原文 association between the original layout and the previous learning episode\n判定点：C 段说地图本身不含站点信息，但原来的地图会唤起先前的学习情境，使新旧站点更容易混淆。答案为 A。"
     },
     "30": {
       "answer": "D",
       "type": "mcq",
-      "explanation": "题干关键词：What is the writer doing in paragraph E?\n原文定位：E 段：同一行为可由记忆变化或探索策略变化解释；没有独立记忆测试，无法区分。\n原文关键词替换：答案文件给出的判定见上句，答案为 D。\n判定点：E 段：同一行为可由记忆变化或探索策略变化解释；没有独立记忆测试，无法区分。 答案为 D。"
+      "explanation": "题干关键词：writer doing in paragraph E\n原文定位：定位 Passage 3 Paragraph E：their reluctance to revisit old locations could equally have resulted from a decision to explore unfamiliar ones. Since the experiment did not include a separate test of what they remembered, it cannot distinguish between a change in memory and a change in strategy.\n关键词替换：题干 paragraph E ↔ 原文 E 段；两种解释 ↔ 原文 a change in memory and a change in strategy；无法区分 ↔ 原文 cannot distinguish\n判定点：E 段指出，较少回到旧位置，既可能是记忆变了，也可能是探索策略变了，实验没有独立的记忆测验，分不开这两种解释。答案为 D。"
     },
     "31": {
       "answer": "B",
       "type": "mcq",
-      "explanation": "题干关键词：Why does the writer contrast a train timetable with a maintenance routine?\n原文定位：F 段：时刻表偏好最新版本，年度维护可能用较旧记录；对照用来限制「越新越相关」规则。\n原文关键词替换：答案文件给出的判定见上句，答案为 B。\n判定点：F 段：时刻表偏好最新版本，年度维护可能用较旧记录；对照用来限制「越新越相关」规则。 答案为 B。"
+      "explanation": "题干关键词：train timetable; maintenance routine\n原文定位：定位 Passage 3 Paragraph F：A system that always presents the most recent entry might work well for a changing train timetable and less well for an annual maintenance routine.\n关键词替换：题干 train timetable ↔ 原文 changing train timetable；题干 maintenance routine ↔ 原文 annual maintenance routine；对照说明新旧程度不能一律代表是否相关\n判定点：F 段用时刻表和年度维护对照，说明总是优先显示最新记录，并不总是符合当前需要。答案为 B。"
     },
     "32": {
       "answer": "C",
       "type": "mcq",
-      "explanation": "题干关键词：Which statement best captures the point of the final paragraph?\n原文定位：G 段：评价系统要看信息在需要时是否可取，尤其是价值后来变化的情况。\n原文关键词替换：答案文件给出的判定见上句，答案为 C。\n判定点：G 段：评价系统要看信息在需要时是否可取，尤其是价值后来变化的情况。 答案为 C。"
+      "explanation": "题干关键词：point of the final paragraph\n原文定位：定位 Passage 3 Paragraph G：evaluate a memory system by asking whether it delivers useful material at the right moment ... The measure of success should include cases in which a seemingly irrelevant detail later becomes worth recovering.\n关键词替换：题干 final paragraph ↔ 原文 G 段；relevance changes ↔ 原文 a seemingly irrelevant detail later becomes worth recovering；retrieve ↔ 原文 delivers useful material / worth recovering\n判定点：G 段主张用“是否在需要时给出有用材料”来评价记忆系统，并包括后来重新变得有用的细节。答案为 C。"
     },
     "33": {
       "answer": "NO",
       "type": "ynng",
-      "explanation": "题干关键词：Failure to recall an item in a particular test is sufficient to show it no longer exists in memory.\n原文定位：B 段：作者明确说一次测试不能判定信息消失。\n原文关键词替换：答案文件给出的判定见上句，答案为 NO。\n判定点：B 段：作者明确说一次测试不能判定信息消失。 答案为 NO。"
+      "explanation": "题干关键词：Failure to recall; sufficient to show it no longer exists in memory\n原文定位：定位 Passage 3 Paragraph B：failure on a single test cannot settle whether the relevant information has been lost.\n关键词替换：题干 Failure to recall ... in a particular test ↔ 原文 failure on a single test；题干 no longer exists in memory ↔ 原文 whether the relevant information has been lost\n判定点：B 段明确说，单次测试失败不能断定相关信息已经丢失。题干与作者观点相反。答案为 NO。"
     },
     "34": {
       "answer": "NO",
       "type": "ynng",
-      "explanation": "题干关键词：The bus-route experiments establish that the effects found would still hold several years later.\n原文定位：D 段：作者明确限定：实验未设计来检验数月或数年后是否仍成立。\n原文关键词替换：答案文件给出的判定见上句，答案为 NO。\n判定点：D 段：作者明确限定：实验未设计来检验数月或数年后是否仍成立。 答案为 NO。"
+      "explanation": "题干关键词：bus-route experiments; still hold several years later\n原文定位：定位 Passage 3 Paragraph D：the experiment was not designed to establish whether the same relationship held after months or years.\n关键词替换：题干 bus-route experiments ↔ 原文 the experiment；题干 several years later ↔ 原文 after months or years\n判定点：D 段限定这个实验并不是用来证明同样的关系在数月或数年后仍然成立。题干与作者观点相反。答案为 NO。"
     },
     "35": {
       "answer": "YES",
       "type": "ynng",
-      "explanation": "题干关键词：Changes in a person’s behaviour could be due to a different search strategy even if their memory remained intact.\n原文定位：E 段：换一种搜索策略，也可产生同样的不回访行为。\n原文关键词替换：答案文件给出的判定见上句，答案为 YES。\n判定点：E 段：换一种搜索策略，也可产生同样的不回访行为。 答案为 YES。"
+      "explanation": "题干关键词：different search strategy; memory remained intact\n原文定位：定位 Passage 3 Paragraph E：their reluctance to revisit old locations could equally have resulted from a decision to explore unfamiliar ones.\n关键词替换：题干 different search strategy ↔ 原文 a decision to explore unfamiliar ones；题干 Changes in a person’s behaviour ↔ 原文 reluctance to revisit old locations\n判定点：E 段说不愿回到旧位置，也可以是决定去探索不熟悉的位置，而不必是记忆本身变了。题干与作者观点一致。答案为 YES。"
     },
     "36": {
       "answer": "NOT GIVEN",
       "type": "ynng",
-      "explanation": "题干关键词：Electronic notebooks that adapt what they display are likely to be more expensive than those that present recent items first.\n原文定位：F–G 段：文章讨论注意力成本和错误显示，没有比较设备价格。\n原文关键词替换：答案文件给出的判定见上句，答案为 NOT GIVEN。\n判定点：F–G 段：文章讨论注意力成本和错误显示，没有比较设备价格。 答案为 NOT GIVEN。"
+      "explanation": "题干关键词：adapt what they display; more expensive\n原文定位：定位 Passage 3 Paragraph F–G：文章讨论的是保存记录与反复展示的注意力成本，以及显示错误任务的风险，没有比较设备价格。\n关键词替换：题干 adapt what they display ↔ 原文 adapting what they show；题干 more expensive ↔ 原文未出现价格比较\n判定点：F、G 段没有谈到自适应显示的电子笔记是否比优先显示新条目的设备更贵。答案为 NOT GIVEN。"
     },
     "37": {
       "answer": "A",
       "type": "summary",
-      "explanation": "题干关键词：Questions 37–40\n原文定位：F 段：keeping a record → storage。\n原文关键词替换：答案文件给出的判定见上句，答案为 A。\n判定点：F 段：keeping a record → storage。 答案为 A。"
+      "explanation": "题干关键词：Greater capacity; ___ and repeatedly showing an entry have different costs\n原文定位：定位 Passage 3 Paragraph F：Building a single ranking for every entry confuses the cost of keeping a record with the cost of repeatedly bringing it to a user’s attention.\n关键词替换：题干 repeatedly showing ↔ 原文 repeatedly bringing it to a user’s attention；空格与 keeping a record 相对，对应 storage\n判定点：F 段区分保存记录的成本和反复展示的成本。词表中对应 storage，答案为 A。"
     },
     "38": {
       "answer": "C",
       "type": "summary",
-      "explanation": "题干关键词：Questions 37–40\n原文定位：F 段：显示出来竞争的是注意力，不是存储空间。\n原文关键词替换：答案文件给出的判定见上句，答案为 C。\n判定点：F 段：显示出来竞争的是注意力，不是存储空间。 答案为 C。"
+      "explanation": "题干关键词：showing it competes for a reader’s ___\n原文定位：定位 Passage 3 Paragraph F：displaying a record makes it a candidate for attention.\n关键词替换：题干 showing it ↔ 原文 displaying a record；题干 competes for ↔ 原文 makes it a candidate for；空格对应 attention\n判定点：F 段说把记录显示出来，它就会成为注意的对象。词表中对应 attention，答案为 C。"
     },
     "39": {
       "answer": "D",
       "type": "summary",
-      "explanation": "题干关键词：Questions 37–40\n原文定位：F 段：kind of activity → task。\n原文关键词替换：答案文件给出的判定见上句，答案为 D。\n判定点：F 段：kind of activity → task。 答案为 D。"
+      "explanation": "题干关键词：vary the display according to the current ___\n原文定位：定位 Passage 3 Paragraph F：adapting what they show to the kind of activity a user is engaged in.\n关键词替换：题干 vary the display ↔ 原文 adapting what they show；题干 current ___ ↔ 原文 the kind of activity\n判定点：F 段说系统可以按用户正在进行的活动调整显示内容。词表中对应 task，答案为 D。"
     },
     "40": {
       "answer": "F",
       "type": "summary",
-      "explanation": "题干关键词：Questions 37–40\n原文定位：G 段：becomes worth recovering → recovery。\n原文关键词替换：答案文件给出的判定见上句，答案为 F。\n判定点：G 段：becomes worth recovering → recovery。 答案为 F。"
+      "explanation": "题干关键词：___ of details that cease to be relevant and become useful again later\n原文定位：定位 Passage 3 Paragraph G：cases in which a seemingly irrelevant detail later becomes worth recovering.\n关键词替换：题干 become useful again later ↔ 原文 later becomes worth recovering；空格对应 recovering 的名词 recovery\n判定点：G 段说成功的标准应包括看似无关的细节后来又值得找回的情况。词表中对应 recovery，答案为 F。"
     }
   }
 }

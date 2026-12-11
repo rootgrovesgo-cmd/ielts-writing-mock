@@ -1,0 +1,488 @@
+{
+  "id": "set-h",
+  "title": "Set H · 修复说明文 · 河流解决文 · 记忆论证文",
+  "subtitle": "Academic Reading · Mock Test 02",
+  "instructions": {
+    "time": "1 hour",
+    "to_candidates": [
+      "Answer all the questions.",
+      "You may write on this question paper.",
+      "You must write your answers clearly.",
+      "In a real test you would transfer your answers to an answer sheet within the time allowed."
+    ],
+    "information": [
+      "There are 40 questions on this question paper.",
+      "Each question carries one mark."
+    ]
+  },
+  "passages": [
+    {
+      "id": 1,
+      "label": "READING PASSAGE 1",
+      "time_guidance": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 below.",
+      "title": "A second life for the town clock",
+      "lettered": true,
+      "paragraphs": [
+        "When the town of Fenwick began repairing its nineteenth-century clock, the council expected a straightforward job. The hands frequently stopped, and a new electric motor could have made the four faces agree to within a second. Yet when the tower was opened, the problem proved less simple than a fault in a single machine. Each face was driven from the same movement by a separate shaft, and the long shaft serving the north face had settled a little as the building moved. Replacing the original movement would have removed one source of irregularity while leaving the misalignment untouched.",
+        "The clock was not originally installed to help people catch trains, although the railway had reached Fenwick the previous decade. The surviving contract states that it was commissioned to coordinate the start and finish of shifts at the textile works. At first, factory owners argued that only the south face needed to be illuminated, since it overlooked the mills. In the event, all four faces were lit by gas. The identity of the person who paid for the extra lighting has not been established.",
+        "One recurring problem resulted from an apparently sensible repair. In the 1930s the exposed brass bearings were replaced with steel ones. The new bearings resisted wear in laboratory tests, but they rusted where rain entered the tower through gaps around the shafts. A private notebook discovered during the restoration showed that the keeper had responded by making small holes in the floor beneath the bearings. These allowed water to drain before it collected around the mechanism. The notebook says nothing about what other clock keepers thought of the modification.",
+        "Another discovery was a cluster of thin marks on the rim of a large wheel. Initial inspection suggested that they were accidental scratches made while removing it. But the spacing of the marks matched entries in the keeper’s notebook, which recorded successive changes to the length of the pendulum. The marks were therefore more likely to have been reference points for adjustment. The restorers left them visible, although polishing the wheel would have produced a surface closer to what visitors generally expect from a restored clock.",
+        "The original striking system also survived, but there was no intention to return it to exactly the same pattern of use. Local people who complained about the proposed restoration were chiefly concerned about being woken at night. Tests showed that the bell could be heard surprisingly far away under certain weather conditions, even after defects in the striking system had been corrected. The council adopted a daytime schedule, retaining the old weekday pattern of strikes within those hours. The arrangement was based on when the sound was acceptable, rather than on an attempt to find a uniform volume.",
+        "To make the clock easier to maintain, the restorers installed a sensor that records the interval between successive swings of the pendulum. It does not operate the hands or alter the speed. A shift in the readings can warn staff of wear long before the public notices a difference. Nevertheless, the figures must be interpreted with care: the tower’s large windows heat the mechanism unevenly on bright mornings, and temperature alone can change the interval. A permanent copy of the readings is kept in the town archive.",
+        "The finished project has prompted other councils to ask whether their clocks should be treated in the same way. Fenwick’s restorers are reluctant to recommend a fixed procedure. Some restored clocks stand in dry, heated rooms; others must operate above streets under conditions that are scarcely more favourable than they were a century ago. What the team does recommend is documenting each change separately. That way, a future keeper can assess which problems were addressed by a particular intervention, rather than treating the entire restoration as a single success or failure."
+      ]
+    },
+    {
+      "id": 2,
+      "label": "READING PASSAGE 2",
+      "time_guidance": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.",
+      "title": "Giving a river room",
+      "lettered": true,
+      "paragraphs": [
+        "For much of the twentieth century, engineers working on the Lenton used the same remedy whenever property flooded: they raised the banks. This had a clear advantage. A new wall could be measured against a design height, and its completion gave residents a visible sign of action. The confinement of the river, however, also meant that a larger share of its flow passed downstream without spreading over fields. A decision that made sense when a single town was considered could be less satisfactory when the valley was treated as one connected system.",
+        "The project at Barton is frequently described as a return to nature, a description which its designers find misleading. They did not simply remove the defences and allow the river to choose its course. They kept a raised barrier beside the village and excavated a shallow route behind it so that water would enter the fields progressively through a low opening. The shape and height of that opening had to be calculated: if the fields filled during ordinary winter rain, they could offer little temporary storage by the time an exceptional flood arrived.",
+        "Evidence that the work had changed the river’s behaviour came from a series of modest floods. Gauges on either side of the site showed that when the fields filled, the highest point of the flood wave took longer to reach the downstream gauge. The project team stressed that the delay should not be confused with a comparable reduction in the amount of water travelling down the valley. The water held in the fields was released later. Where tributaries join the main river, the relative timing of the two flows can matter as much as their combined volume.",
+        "For the farmers, the clearest difficulty was neither the frequency of flooding nor the number of hectares affected. They had always expected some low-lying ground to be inundated. The difficulty arose because they could not specify in advance how long particular fields would be unusable after an event. Early contracts paid a fixed annual sum based on area. Negotiators later added a separate payment tied to the number of days the land was out of use. The change reflected a cost that the original payment formula had failed to capture.",
+        "Ecologists had hoped to recreate a landscape shown in an estate map of 1820. When they examined pollen preserved in deposits from that period, however, they found evidence of open grassland where the drawing appeared to show a large expanse of reeds. The discrepancy did not make the map useless; it made it unsuitable as the only basis for planting decisions. The team instead established a range of surface heights and allowed plants to colonise by themselves. Annual surveys recorded which communities persisted as the pattern of flooding varied.",
+        "News coverage of Barton often contrasted it with the raised walls at Miller’s Bridge, where a narrow stretch of valley contains a railway and several blocks of flats. There is almost no open land there on which water could be held without moving buildings or essential infrastructure. The same engineers who promoted storage at Barton recommended stronger conventional defences at the bridge. Their position was consistent: a method designed around spare land cannot be appraised independently of what occupies the land.",
+        "A completed earthwork can be signed off as soon as it meets its engineering specification. Judging the Barton scheme requires a longer commitment. A single season may offer no suitable floods for evaluating its effect; an unusually wet one might reveal features a model failed to predict. The council has therefore set aside money to keep the gauges operating and to revisit both the opening design and the contracts. In this case, handing over the project did not mean that the main decisions had all been settled."
+      ]
+    },
+    {
+      "id": 3,
+      "label": "READING PASSAGE 3",
+      "time_guidance": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.",
+      "title": "When forgetting helps",
+      "lettered": true,
+      "paragraphs": [
+        "The better a memory system preserves information, the better it serves its owner: the proposition has intuitive appeal. But it quietly assumes that what was useful at the moment of learning will remain useful later. An animal that returned indefinitely to every location in which it had once found fruit would spend much of its time inspecting empty branches. Yet it would be a mistake to conclude that an animal in a seasonal forest ought simply to ignore the past. The trees could produce fruit again. The problem is choosing what to make available now without throwing away information that may become useful again.",
+        "One way researchers have approached the problem is by distinguishing a stored memory from its accessibility. A familiar illustration comes from language learning. Somebody may temporarily be unable to produce a word when speaking, yet recognise it within seconds when it appears in print. Recognition does not prove that every detail of the original learning experience survives. It does, however, show why failure on a single test cannot settle whether the relevant information has been lost. The important difference is between an item’s absence and the absence of a route to it under the circumstances of the test. In practice, these possibilities are difficult to separate, because the tools available to researchers are themselves routes to the information. An experimenter cannot inspect the contents of memory independently of any attempt to elicit a response. The design of a test therefore matters as much as the final score.",
+        "That distinction helps explain a curious result obtained in an experiment with fictional bus routes. Participants first learnt where each bus stopped and later studied a revised set of routes. The researchers did not assess performance immediately after the second set was learnt. They waited two days and presented the new routes in the context of either the original city map or a visually different map. Participants were more likely to confuse old and new stops in the first condition. The maps supplied no information about where the buses stopped. Their effect came from the association between the original layout and the previous learning episode.",
+        "The researchers then offered part of the initial information again, this time as a set of street names printed against a neutral background. Some participants who had performed poorly when asked about the earlier routes could now recover specific old stops. The researchers interpreted the result as evidence that at least part of the apparent forgetting was reversible. An elaborate theory in which the new information systematically removed the old was not necessary to explain this particular pattern. But the experiment was not designed to establish whether the same relationship held after months or years.",
+        "The opposite concern is that merely weakening access to the past may be insufficient. In a constantly changing setting, it might matter to remove some associations altogether. A study of a laboratory task in which rewards moved to unpredictable locations supported that intuition: participants who were slow to revisit formerly rewarded locations performed better. Unfortunately, their reluctance to revisit old locations could equally have resulted from a decision to explore unfamiliar ones. Since the experiment did not include a separate test of what they remembered, it cannot distinguish between a change in memory and a change in strategy.",
+        "What follows for the design of aids to memory? An electronic notebook can store notes with scarcely any pressure to delete them, but displaying a record makes it a candidate for attention. A system that always presents the most recent entry might work well for a changing train timetable and less well for an annual maintenance routine. Building a single ranking for every entry confuses the cost of keeping a record with the cost of repeatedly bringing it to a user’s attention. Devices could instead keep a broad record while adapting what they show to the kind of activity a user is engaged in. A machine might, for instance, display a current schedule by default but reveal an older set of instructions when the user returns to equipment last serviced the previous spring. The old instructions would have been less conspicuous during the intervening months, without having become less complete.",
+        "Such a design would not settle the question of how biological memory actually works. Nor would it guarantee good outcomes: a notebook that guessed the wrong task could make valuable records harder to get at. Its attraction is narrower. It invites us to evaluate a memory system by asking whether it delivers useful material at the right moment, rather than whether it maximises visible information at all times. The measure of success should include cases in which a seemingly irrelevant detail later becomes worth recovering."
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "q1-7",
+      "passage": 1,
+      "from": 1,
+      "to": 7,
+      "type": "tfng",
+      "heading": "Questions 1–7",
+      "instructions": [
+        "Do the following statements agree with the information given in Reading Passage 1?",
+        "Write TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if there is no information on this."
+      ],
+      "legend": [
+        {
+          "value": "TRUE",
+          "meaning": "if the statement agrees with the information"
+        },
+        {
+          "value": "FALSE",
+          "meaning": "if the statement contradicts the information"
+        },
+        {
+          "value": "NOT GIVEN",
+          "meaning": "if there is no information on this"
+        }
+      ],
+      "items": [
+        {
+          "q": 1,
+          "stem": "Installing an electric motor would have corrected the position of the north shaft."
+        },
+        {
+          "q": 2,
+          "stem": "The railway reached Fenwick before the clock was installed."
+        },
+        {
+          "q": 3,
+          "stem": "The original purpose of the clock was to help railway passengers."
+        },
+        {
+          "q": 4,
+          "stem": "Only one of the clock faces was eventually provided with gas lighting."
+        },
+        {
+          "q": 5,
+          "stem": "A local factory owner paid for the extra lighting."
+        },
+        {
+          "q": 6,
+          "stem": "The steel bearings showed resistance to wear when tested in a laboratory."
+        },
+        {
+          "q": 7,
+          "stem": "Other clock keepers copied the alteration made to the floor."
+        }
+      ]
+    },
+    {
+      "id": "q8-13",
+      "passage": 1,
+      "from": 8,
+      "to": 13,
+      "type": "notes",
+      "heading": "Questions 8–13",
+      "instructions": [
+        "Complete the notes below.",
+        "Choose ONE WORD ONLY from the passage for each answer.",
+        "Write your answers in boxes 8–13 on your answer sheet."
+      ],
+      "notes": {
+        "title": "Restoring and maintaining the Fenwick clock",
+        "sections": [
+          {
+            "items": [
+              {
+                "parts": [
+                  "Small holes under the bearings allowed ",
+                  {
+                    "q": 8
+                  },
+                  " to drain."
+                ]
+              },
+              {
+                "parts": [
+                  "The marks on a wheel corresponded to records of adjustments to the ",
+                  {
+                    "q": 9
+                  },
+                  "."
+                ]
+              },
+              {
+                "parts": [
+                  "To accommodate residents, the council put the striking mechanism on a ",
+                  {
+                    "q": 10
+                  },
+                  " schedule."
+                ]
+              },
+              {
+                "parts": [
+                  "A ",
+                  {
+                    "q": 11
+                  },
+                  " measures the time between pendulum swings."
+                ]
+              },
+              {
+                "parts": [
+                  "On sunny mornings, ",
+                  {
+                    "q": 12
+                  },
+                  " can cause a change in the measurements even when it is not due to wear."
+                ]
+              },
+              {
+                "parts": [
+                  "The readings are stored permanently in the town ",
+                  {
+                    "q": 13
+                  },
+                  "."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "q14-19",
+      "passage": 2,
+      "from": 14,
+      "to": 19,
+      "type": "matching_headings",
+      "heading": "Questions 14–19",
+      "instructions": [
+        "Choose the correct heading for paragraphs A–F from the list below.",
+        "Write the correct number, i–ix, in boxes 14–19 on your answer sheet."
+      ],
+      "box_title": "List of Headings",
+      "options": {
+        "i": "Why the amount of floodwater declined",
+        "ii": "Allowing for a cost that acreage does not measure",
+        "iii": "Local protection with consequences elsewhere",
+        "iv": "A historical picture put to the test",
+        "v": "Where a land-intensive solution is impractical",
+        "vi": "An intervention whose merit is still to be established",
+        "vii": "Changing the arrival of water rather than its quantity",
+        "viii": "Deliberate control of a seemingly natural process",
+        "ix": "The benefits of restoring a single historical habitat"
+      },
+      "items": [
+        {
+          "q": 14,
+          "stem": "Paragraph A"
+        },
+        {
+          "q": 15,
+          "stem": "Paragraph B"
+        },
+        {
+          "q": 16,
+          "stem": "Paragraph C"
+        },
+        {
+          "q": 17,
+          "stem": "Paragraph D"
+        },
+        {
+          "q": 18,
+          "stem": "Paragraph E"
+        },
+        {
+          "q": 19,
+          "stem": "Paragraph F"
+        }
+      ]
+    },
+    {
+      "id": "q20-24",
+      "passage": 2,
+      "from": 20,
+      "to": 24,
+      "type": "matching_info",
+      "heading": "Questions 20–24",
+      "instructions": [
+        "Which paragraph contains the following information?",
+        "Write the correct letter, A–G, in boxes 20–24 on your answer sheet.",
+        "NB You may use any letter more than once."
+      ],
+      "items": [
+        {
+          "q": 20,
+          "stem": "an explanation of how an ordinary weather event could limit the value of the scheme during a more serious one"
+        },
+        {
+          "q": 21,
+          "stem": "provision in the budget for continued data collection"
+        },
+        {
+          "q": 22,
+          "stem": "an example of evidence that contradicted the apparent content of a historical source"
+        },
+        {
+          "q": 23,
+          "stem": "a reason why the order in which flows arrive can be significant"
+        },
+        {
+          "q": 24,
+          "stem": "an example of an easily observed sign that a measure had been taken"
+        }
+      ]
+    },
+    {
+      "id": "q25-26",
+      "passage": 2,
+      "from": 25,
+      "to": 26,
+      "type": "notes",
+      "heading": "Questions 25–26",
+      "instructions": [
+        "Complete the sentences below.",
+        "Choose ONE WORD ONLY from the passage for each answer.",
+        "Write your answers in boxes 25–26 on your answer sheet."
+      ],
+      "notes": {
+        "sections": [
+          {
+            "items": [
+              {
+                "parts": [
+                  "At Barton, the payment system was changed to take account of how many ",
+                  {
+                    "q": 25
+                  },
+                  " the land remained unusable."
+                ]
+              },
+              {
+                "parts": [
+                  "At Miller’s Bridge, stronger defences were preferred partly because a ",
+                  {
+                    "q": 26
+                  },
+                  " and residential buildings already occupy the valley."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "q27-32",
+      "passage": 3,
+      "from": 27,
+      "to": 32,
+      "type": "mcq",
+      "heading": "Questions 27–32",
+      "instructions": [
+        "Choose the correct letter, A, B, C or D.",
+        "Write the correct letter in boxes 27–32 on your answer sheet."
+      ],
+      "items": [
+        {
+          "q": 27,
+          "stem": "Why does the writer mention trees that may produce fruit again?",
+          "options": {
+            "A": "To explain why animals return to the same trees each day",
+            "B": "To qualify the argument for ignoring previously useful information",
+            "C": "To contrast two species with different feeding habits",
+            "D": "To show that seasonal resources can be predicted precisely"
+          }
+        },
+        {
+          "q": 28,
+          "stem": "What does the language-learning example illustrate?",
+          "options": {
+            "A": "Recognition reconstructs every detail of an old memory.",
+            "B": "Written language is generally easier to learn than spoken language.",
+            "C": "Memories that cannot be accessed in one situation may be accessed in another.",
+            "D": "A delay is usually necessary before recognition becomes possible."
+          }
+        },
+        {
+          "q": 29,
+          "stem": "What can be inferred from the comparison of the maps?",
+          "options": {
+            "A": "The original setting could trigger competing information even without giving the answers.",
+            "B": "A visually different map permanently removed memories of earlier stops.",
+            "C": "Participants used the newer map to infer the positions of new stops.",
+            "D": "The old routes were easier to learn because the map was more familiar."
+          }
+        },
+        {
+          "q": 30,
+          "stem": "What is the writer doing in paragraph E?",
+          "options": {
+            "A": "Showing that an earlier experimental finding could not be replicated",
+            "B": "Introducing a practical application of the previous experiment",
+            "C": "Arguing that exploration and memory loss are the same process",
+            "D": "Identifying two explanations that the reported result cannot separate"
+          }
+        },
+        {
+          "q": 31,
+          "stem": "Why does the writer contrast a train timetable with a maintenance routine?",
+          "options": {
+            "A": "To demonstrate that electronic notebooks should keep fewer records",
+            "B": "To illustrate why recency is an uneven guide to relevance",
+            "C": "To argue that recurring tasks place greater demands on memory",
+            "D": "To identify the easiest records for a system to store"
+          }
+        },
+        {
+          "q": 32,
+          "stem": "Which statement best captures the point of the final paragraph?",
+          "options": {
+            "A": "A system is useful only if its decisions resemble human memory.",
+            "B": "Old records should remain visible until their value can be determined.",
+            "C": "A system should be judged partly by its ability to retrieve information whose relevance changes.",
+            "D": "More work on memory is needed before electronic notebooks can be useful."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q33-36",
+      "passage": 3,
+      "from": 33,
+      "to": 36,
+      "type": "ynng",
+      "heading": "Questions 33–36",
+      "instructions": [
+        "Do the following statements agree with the views of the writer?",
+        "Write YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this."
+      ],
+      "legend": [
+        {
+          "value": "YES",
+          "meaning": "if the statement agrees with the claims of the writer"
+        },
+        {
+          "value": "NO",
+          "meaning": "if the statement contradicts the claims of the writer"
+        },
+        {
+          "value": "NOT GIVEN",
+          "meaning": "if it is impossible to say what the writer thinks about this"
+        }
+      ],
+      "items": [
+        {
+          "q": 33,
+          "stem": "Failure to recall an item in a particular test is sufficient to show it no longer exists in memory."
+        },
+        {
+          "q": 34,
+          "stem": "The bus-route experiments establish that the effects found would still hold several years later."
+        },
+        {
+          "q": 35,
+          "stem": "Changes in a person’s behaviour could be due to a different search strategy even if their memory remained intact."
+        },
+        {
+          "q": 36,
+          "stem": "Electronic notebooks that adapt what they display are likely to be more expensive than those that present recent items first."
+        }
+      ]
+    },
+    {
+      "id": "q37-40",
+      "passage": 3,
+      "from": 37,
+      "to": 40,
+      "type": "summary",
+      "heading": "Questions 37–40",
+      "instructions": [
+        "Complete the summary using the list of words, A–G, below.",
+        "Write the correct letter, A–G, in boxes 37–40 on your answer sheet."
+      ],
+      "box_title": "List of words",
+      "options": {
+        "A": "storage",
+        "B": "delay",
+        "C": "attention",
+        "D": "task",
+        "E": "reliability",
+        "F": "recovery",
+        "G": "removal"
+      },
+      "summary": {
+        "title": "Designing a memory aid",
+        "parts": [
+          "Greater capacity reduces the practical pressure to delete notes. However, ",
+          {
+            "q": 37
+          },
+          " and repeatedly showing an entry have different costs: showing it competes for a reader’s ",
+          {
+            "q": 38
+          },
+          ". A better system might vary the display according to the current ",
+          {
+            "q": 39
+          },
+          ". Its evaluation should also test the ",
+          {
+            "q": 40
+          },
+          " of details that cease to be relevant and become useful again later."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "id": "set-i",
+  "title": "Set I · 种子说明文 · 配送试验文 · 多人议论文",
+  "subtitle": "Academic Reading · Mock Test 03",
+  "instructions": {
+    "time": "1 hour",
+    "to_candidates": [
+      "Answer all the questions.",
+      "You may write on this question paper.",
+      "You must write your answers clearly.",
+      "In a real test you would transfer your answers to an answer sheet within the time allowed."
+    ],
+    "information": [
+      "There are 40 questions on this question paper.",
+      "Each question carries one mark."
+    ]
+  },
+  "passages": [
+    {
+      "id": 1,
+      "label": "READING PASSAGE 1",
+      "time_guidance": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 below.",
+      "title": "Keeping seeds alive",
+      "lettered": true,
+      "paragraphs": [
+        "At the edge of a former market garden, a small building houses the North Vale Seed Collection. Its purpose is to conserve plant varieties that were once grown locally and to make viable seed available for research and cultivation. The earliest collections were built from contributions by gardeners rather than purchases from commercial suppliers. In many cases a packet arrived with a handwritten note about the taste, colour or preferred growing conditions of the plants, but with no dependable date for the last harvest.",
+        "The staff soon discovered that the names on packets were an unreliable guide to what was inside. A bean called ‘Miller’s White’ in one village could be the same as a bean called ‘Baker’s Cream’ in another; conversely, two apparently identical names might refer to plants with quite different habits. Rather than merge packets on the basis of names, the team assigned each contribution a separate record. Some records were linked later on the basis of trials comparing the height, flowering time and shape of the pods. Even then, neither of the original names was deleted from the catalogue.",
+        "A routine begins as soon as a packet arrives. First the seeds are separated from any remaining husks; then damaged specimens are removed. The selected seeds are placed in a drying chamber, where humidity is controlled, before being packed in airtight foil. A small portion of each batch is kept apart for testing. If staff repeatedly opened the main packet to withdraw seeds for tests, its contents would be exposed to fluctuating moisture levels, precisely what the packaging is intended to prevent.",
+        "Seeds can remain alive in storage long after they lose the ability to germinate readily under ordinary conditions. To distinguish a shipment in poor health from one that is merely dormant, technicians sometimes expose a second set of seeds to a short period of cold before planting them. If germination improves, there is no immediate reason to replace the whole collection. The protocol is adjusted for individual species; treatment that produces a useful response in one plant can be ineffective in another. The original test conditions are recorded beside the result so that later staff will know what was measured.",
+        "Eventually, a stored variety may need to be grown so that fresh seed can be harvested. Replacing a collection is not equivalent to making a photocopy. If the growers save seed only from the earliest plants to flower, the next generation may be less representative of the material they originally received. The North Vale team collects from a broad spread of plants, including specimens that would be considered unremarkable in a commercial crop. For varieties that readily cross with others, the growing plots must also be sufficiently far apart or otherwise isolated.",
+        "The collection keeps a reserve at a partner institution outside the valley. It is prepared from the same batches as the working stock but is not regularly distributed. Off-site storage protects against problems such as a prolonged failure of the refrigeration system or damage to the main building. It does little to protect against mistakes made before the batches were divided. If a name was recorded incorrectly during intake, for example, creating a reserve with the same label only reproduces the mistake.",
+        "The collection has recently begun sending seed back to some of the villages from which it came. There is no requirement to reproduce historical cultivation methods. Instead, growers are asked to report when they planted, what difficulties they encountered and which plants set seed. The responses are attached to the catalogue entries. They cannot take the place of controlled trials, but they give future users a better starting point than a name and a photograph alone."
+      ]
+    },
+    {
+      "id": 2,
+      "label": "READING PASSAGE 2",
+      "time_guidance": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.",
+      "title": "The uses of a quiet delivery",
+      "lettered": true,
+      "paragraphs": [
+        "As shops in the city of Merrow took more orders online, vans increasingly arrived in the early evening, when other traffic was heaviest. An obvious response was to move deliveries into the hours when streets were less busy. Initial calculations predicted that a typical round would take less time after ten o’clock at night. They were based, however, on the assumption that every address could be served without disturbing nearby residents. The problem was unusual for a transport programme: the capacity that mattered was not simply the amount of road space available, but the amount of noise a neighbourhood could reasonably absorb.",
+        "A pilot project invited operators to use newer electric vehicles on four streets. The vans produced less engine noise than the diesel models they replaced, particularly when setting off from rest. Yet microphones outside flats picked up a series of brief peaks that were almost as high as before. Investigators traced these principally to the movement of metal cages over the ridges of loading ramps. A vehicle technology had changed the level of background noise, leaving almost intact the kind of sound that residents were most likely to remember.",
+        "The project subsequently tested rubber strips on the ramps. These made a substantial difference on the first night, but after several weeks some strips had shifted or come away. Notably, the crew using the same ramp throughout the trial made running repairs without being asked. When drivers were rotated between depots, the problem was more often left for somebody else. The strips had not become less effective as a material; what had changed was the likelihood that they were still in the right place when needed.",
+        "Measuring noise was itself contentious. An average taken over an eight-hour period was easy to compare across streets but could conceal a dozen abrupt sounds. A rule based solely on the loudest reading, on the other hand, could make a delivery company answer for a passing motorbike. The council settled provisionally on counting identifiable unloading sounds above a threshold. This made attribution more defensible, although it still said little about how residents on different floors experienced the same event.",
+        "A survey seemed at first to confirm that the trial had been accepted. Only a small proportion of people living on the four streets had filed complaints, and many respondents said deliveries were less troublesome than they had expected. A follow-up interviewer, however, found that some households most regularly affected had changed the rooms in which they slept. Complaint records had captured relatively little of that response. The absence of a complaint, the researchers noted, could coexist with a sizeable private effort to avoid the noise.",
+        "When the arrangements were extended, one of the grocers chose to receive only chilled products late at night. Other goods could still arrive in daylight without interfering with the restocking timetable. This was originally presented as a temporary compromise. It became a useful model because it called for fewer changes in work patterns than a complete switch, while moving the deliveries for which congestion caused the biggest problems. A citywide target for the percentage of deliveries moved to night-time would not have captured the benefit of that choice.",
+        "Experience in Merrow has not settled whether quiet deliveries can be operated on a large scale. On a small trial, the organisers can identify a defective strip or interview a household relatively quickly. At scale, notification and maintenance would need to be routine tasks with named owners. It is tempting to ask which technology enabled the trial, but there is an equally pressing question about who notices when an arrangement that once worked has begun to fail."
+      ]
+    },
+    {
+      "id": 3,
+      "label": "READING PASSAGE 3",
+      "time_guidance": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.",
+      "title": "Who gets credit for a discovery?",
+      "lettered": true,
+      "paragraphs": [
+        "At the entrance to a geological museum, a label once described an exceptionally complete fossil as ‘discovered by’ its former director. Visitors had little reason to question the wording. Examination of the museum’s accounts, however, showed that a quarry worker had been paid for taking the first fragments to a local collector, who then introduced the director to the site. The director supervised the extraction of the rest of the specimen. Nothing in the new evidence made that work less impressive. It did, however, expose how much work the phrase ‘discovered by’ had been asked to do.",
+        "The usual remedy is to add an omitted name, and in many cases this is a reasonable first step. Historian Clara Vale argues that it can still leave the structure of the account intact. A label that replaces the director’s name with the worker’s may assume, just as the first label did, that discovery is the kind of thing one person does at one identifiable moment. Vale prefers descriptions that separate recognising an unusual object, preserving it and establishing its importance. There is no requirement for the same person to receive credit at every stage. In a field where fragments may sit on shelves for decades before their significance is understood, this approach also allows historians to distinguish discovery from its later public announcement. An older report can remain important even if its author did not recognise the feature for which the specimen is now famous.",
+        "For collections manager Jonah Reed, the larger difficulty is that much of the surviving material was produced for a different purpose. A payment book may identify the person entitled to be paid without identifying everyone who handled the specimen. A letter may record an argument precisely because it was exceptional, leaving ordinary cooperation undocumented. Reed cautions against drawing up a list of contributors in which an entry supported by one kind of document appears to have the same evidential status as an entry supported by another. Where the evidence runs out, a record of the gap is more informative than a confident-sounding guess.",
+        "Exhibition designer Mina Shah has approached the issue as a matter of deciding what information belongs where. Early visitors to one of her galleries spent so long working through extended biographies that many had barely looked at the specimens. Shah retained a concise label at each case and moved some of the material about former owners and preparators to a nearby panel. This did not require the biographies to be less detailed. Rather, placing them at a different point gave visitors an opportunity to look closely at the object before deciding whether to follow the longer account of its origins.",
+        "Some museums now supplement labels with digital records that can be changed without reprinting an exhibition. In a trial devised by records specialist Thomas Lin, staff added attributions suggested by visitors only after comparing the submissions with existing records or consulting independent sources. Many visitors submitted essentially the same accounts, often copied from a book whose author had relied on the original museum label. Lin’s team counted those accounts as one line of evidence, not as a series of confirmations. One brief submission, by contrast, pointed the team towards an overlooked accession register. Its value did not lie in what the visitor remembered, but in enabling staff to trace a claim beyond the sources already used. The responses were valuable for finding claims to investigate, but the number of responses was a poor guide to the strength of a claim.",
+        "There are limits to what a record designed around individual credit can recover. In one collection, correspondence describes several quarry workers having to agree when to stop removing stone around a large fossil. Nothing identifies who first proposed the successful approach, and attributing the decision to a named individual could misrepresent how it was reached. It is possible to acknowledge a group’s contribution without inventing a spokesperson. Indeed, a collective attribution may be the more precise statement even in cases where the names of all the participants are known.",
+        "The ambition of an improved label is not to turn every visitor into an archival researcher. A well-written account can remain readable while separating a conclusion from the evidence for it. Occasionally the most useful revision may be strikingly small: adding a date, replacing a broad verb with a more exact one, or making clear that further work is needed. The test is whether such changes bring the certainty, the distribution of the credit and the wording of the claim into closer alignment."
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "q1-6",
+      "passage": 1,
+      "from": 1,
+      "to": 6,
+      "type": "notes",
+      "heading": "Questions 1–6",
+      "instructions": [
+        "Complete the flow chart below.",
+        "Choose ONE WORD ONLY from the passage for each answer.",
+        "Write your answers in boxes 1–6 on your answer sheet."
+      ],
+      "notes": {
+        "title": "From a donated packet to a stored batch",
+        "sections": [
+          {
+            "items": [
+              {
+                "parts": [
+                  "Remove the remaining ",
+                  {
+                    "q": 1
+                  },
+                  " from around the seeds."
+                ]
+              },
+              {
+                "parts": [
+                  "Discard ",
+                  {
+                    "q": 2
+                  },
+                  " specimens."
+                ]
+              },
+              {
+                "parts": [
+                  "Control ",
+                  {
+                    "q": 3
+                  },
+                  " while the seeds dry."
+                ]
+              },
+              {
+                "parts": [
+                  "Use airtight ",
+                  {
+                    "q": 4
+                  },
+                  " to package the seeds, keeping a separate portion for tests."
+                ]
+              },
+              {
+                "parts": [
+                  "For some varieties, use a brief exposure to ",
+                  {
+                    "q": 5
+                  },
+                  " before planting a second test set."
+                ]
+              },
+              {
+                "parts": [
+                  "If replacement seed has to be grown, keep certain plots separate to prevent plants from mixing with varieties with which they readily ",
+                  {
+                    "q": 6
+                  },
+                  "."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7-13",
+      "passage": 1,
+      "from": 7,
+      "to": 13,
+      "type": "tfng",
+      "heading": "Questions 7–13",
+      "instructions": [
+        "Do the following statements agree with the information given in Reading Passage 1?",
+        "Write TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if there is no information on this."
+      ],
+      "legend": [
+        {
+          "value": "TRUE",
+          "meaning": "if the statement agrees with the information"
+        },
+        {
+          "value": "FALSE",
+          "meaning": "if the statement contradicts the information"
+        },
+        {
+          "value": "NOT GIVEN",
+          "meaning": "if there is no information on this"
+        }
+      ],
+      "items": [
+        {
+          "q": 7,
+          "stem": "The earliest contributions mainly came from commercial seed suppliers."
+        },
+        {
+          "q": 8,
+          "stem": "Both original names remain on record when two contributions are linked."
+        },
+        {
+          "q": 9,
+          "stem": "Early contributors were normally reimbursed for postage."
+        },
+        {
+          "q": 10,
+          "stem": "The staff record the conditions used in a seed test as well as its outcome."
+        },
+        {
+          "q": 11,
+          "stem": "When renewing a variety, staff use only plants that flower before the others."
+        },
+        {
+          "q": 12,
+          "stem": "Keeping a reserve elsewhere can protect the collection against a breakdown in refrigeration."
+        },
+        {
+          "q": 13,
+          "stem": "Villages that receive seeds submit their cultivation reports using a standard online form."
+        }
+      ]
+    },
+    {
+      "id": "q14-19",
+      "passage": 2,
+      "from": 14,
+      "to": 19,
+      "type": "matching_headings",
+      "heading": "Questions 14–19",
+      "instructions": [
+        "Choose the correct heading for paragraphs B–G from the list of headings below.",
+        "Write the correct number, i–ix, in boxes 14–19 on your answer sheet."
+      ],
+      "box_title": "List of Headings",
+      "options": {
+        "i": "The appeal of applying one measure to all deliveries",
+        "ii": "An improvement that depends on who looks after it",
+        "iii": "Separating the sounds of interest from other noise",
+        "iv": "A modest change that preserves much of the gain",
+        "v": "A reduction that missed a key source of disturbance",
+        "vi": "What a trial can manage informally may require a formal system",
+        "vii": "Quiet streets as a sign of improved traffic flow",
+        "viii": "Ways of coping that complaints fail to reveal",
+        "ix": "How a design failed because its material wore out"
+      },
+      "items": [
+        {
+          "q": 14,
+          "stem": "Paragraph B"
+        },
+        {
+          "q": 15,
+          "stem": "Paragraph C"
+        },
+        {
+          "q": 16,
+          "stem": "Paragraph D"
+        },
+        {
+          "q": 17,
+          "stem": "Paragraph E"
+        },
+        {
+          "q": 18,
+          "stem": "Paragraph F"
+        },
+        {
+          "q": 19,
+          "stem": "Paragraph G"
+        }
+      ]
+    },
+    {
+      "id": "q20-23",
+      "passage": 2,
+      "from": 20,
+      "to": 23,
+      "type": "matching_info",
+      "heading": "Questions 20–23",
+      "instructions": [
+        "Which paragraph contains the following information?",
+        "Write the correct letter, A–G, in boxes 20–23 on your answer sheet.",
+        "NB You may use any letter more than once."
+      ],
+      "items": [
+        {
+          "q": 20,
+          "stem": "an instance in which people altered where they slept"
+        },
+        {
+          "q": 21,
+          "stem": "a calculation that did not allow for effects on residents"
+        },
+        {
+          "q": 22,
+          "stem": "two measures rejected because one could obscure incidents and the other could blame the wrong source"
+        },
+        {
+          "q": 23,
+          "stem": "a comparison between groups differing in whether they continued to work at the same location"
+        }
+      ]
+    },
+    {
+      "id": "q24-26",
+      "passage": 2,
+      "from": 24,
+      "to": 26,
+      "type": "notes",
+      "heading": "Questions 24–26",
+      "instructions": [
+        "Complete the sentences below.",
+        "Choose ONE WORD ONLY from the passage for each answer.",
+        "Write your answers in boxes 24–26 on your answer sheet."
+      ],
+      "notes": {
+        "sections": [
+          {
+            "items": [
+              {
+                "parts": [
+                  "Investigators found that noise peaks mainly came from cages passing over the ",
+                  {
+                    "q": 24
+                  },
+                  " on loading ramps."
+                ]
+              },
+              {
+                "parts": [
+                  "In the provisional rule, the council counted unloading sounds louder than a particular ",
+                  {
+                    "q": 25
+                  },
+                  "."
+                ]
+              },
+              {
+                "parts": [
+                  "The grocer reserved the night-time slot for ",
+                  {
+                    "q": 26
+                  },
+                  " products."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "q27-31",
+      "passage": 3,
+      "from": 27,
+      "to": 31,
+      "type": "matching_features",
+      "heading": "Questions 27–31",
+      "instructions": [
+        "Look at the following statements and the list of people below.",
+        "Match each statement with the correct person, A–D.",
+        "Write the correct letter, A–D, in boxes 27–31 on your answer sheet.",
+        "NB You may use any letter more than once."
+      ],
+      "box_title": "List of people",
+      "options": {
+        "A": "Clara Vale",
+        "B": "Jonah Reed",
+        "C": "Mina Shah",
+        "D": "Thomas Lin"
+      },
+      "items": [
+        {
+          "q": 27,
+          "stem": "Several apparently independent reports may amount to a single piece of evidence."
+        },
+        {
+          "q": 28,
+          "stem": "Merely naming a different person can preserve the central assumption of the earlier account."
+        },
+        {
+          "q": 29,
+          "stem": "Information can be repositioned without reducing how much detail is available."
+        },
+        {
+          "q": 30,
+          "stem": "The reasons why records were created affect what they can tell us about participants."
+        },
+        {
+          "q": 31,
+          "stem": "Distinct parts of an achievement can justify recognition for different people."
+        }
+      ]
+    },
+    {
+      "id": "q32-36",
+      "passage": 3,
+      "from": 32,
+      "to": 36,
+      "type": "mcq",
+      "heading": "Questions 32–36",
+      "instructions": [
+        "Choose the correct letter, A, B, C or D.",
+        "Write the correct letter in boxes 32–36 on your answer sheet."
+      ],
+      "items": [
+        {
+          "q": 32,
+          "stem": "Why does the writer mention that the director supervised the extraction?",
+          "options": {
+            "A": "To suggest that he could not have known of the earlier discovery",
+            "B": "To show that the accounts are less reliable than the museum label",
+            "C": "To acknowledge a real contribution while questioning the breadth of the original credit",
+            "D": "To indicate that the most demanding work was done after the fossil left the quarry"
+          }
+        },
+        {
+          "q": 33,
+          "stem": "What is the function of the example of a payment book in paragraph C?",
+          "options": {
+            "A": "It demonstrates why a source may establish one fact about participation without establishing others.",
+            "B": "It proves that the person receiving money was not present when the fossil was handled.",
+            "C": "It shows that sources produced for administrative purposes are generally unusable.",
+            "D": "It explains how teams decided which of their members would be paid."
+          }
+        },
+        {
+          "q": 34,
+          "stem": "What can be inferred about Shah’s reasoning?",
+          "options": {
+            "A": "Visitors would value the biographies more if they were reduced to a standard length.",
+            "B": "Visitors learn most about origins when every case follows the same order.",
+            "C": "The choice of display technique depends primarily on the value of the specimen.",
+            "D": "Providing more detail directly at a case can work against another goal of the exhibition."
+          }
+        },
+        {
+          "q": 35,
+          "stem": "What did the repeated accounts in the digital trial reveal?",
+          "options": {
+            "A": "Visitors were less interested in controversial attributions than staff had expected.",
+            "B": "Agreement between accounts need not amount to corroboration if they share a source.",
+            "C": "Independent research was more effective when carried out exclusively by museum staff.",
+            "D": "Digital records meant visitors were unlikely to consult the printed literature."
+          }
+        },
+        {
+          "q": 36,
+          "stem": "What is the writer’s main point in paragraph F?",
+          "options": {
+            "A": "The people in a group cannot be credited unless all their names are available.",
+            "B": "Individual attributions should be used when a group decision took a long time.",
+            "C": "Group credit can fit the way a decision was reached better than selecting one individual.",
+            "D": "Missing names should be supplied from correspondence wherever possible."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q37-40",
+      "passage": 3,
+      "from": 37,
+      "to": 40,
+      "type": "ynng",
+      "heading": "Questions 37–40",
+      "instructions": [
+        "Do the following statements agree with the views of the writer?",
+        "Write YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this."
+      ],
+      "legend": [
+        {
+          "value": "YES",
+          "meaning": "if the statement agrees with the claims of the writer"
+        },
+        {
+          "value": "NO",
+          "meaning": "if the statement contradicts the claims of the writer"
+        },
+        {
+          "value": "NOT GIVEN",
+          "meaning": "if it is impossible to say what the writer thinks about this"
+        }
+      ],
+      "items": [
+        {
+          "q": 37,
+          "stem": "If the first person to propose a successful method cannot be identified, the group involved in the decision should go uncredited."
+        },
+        {
+          "q": 38,
+          "stem": "An attribution to a group may remain the more accurate option even when its members can all be identified."
+        },
+        {
+          "q": 39,
+          "stem": "Visitors tend to trust a museum more when labels explicitly acknowledge uncertainty."
+        },
+        {
+          "q": 40,
+          "stem": "A minor change to a label can sometimes improve the match between an attribution and the evidence."
+        }
+      ]
+    }
+  ]
+}

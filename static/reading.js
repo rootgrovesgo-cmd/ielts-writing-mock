@@ -30,6 +30,8 @@
     "set-e": { full: [1, 40], passage1: [1, 13], passage2: [14, 26], passage3: [27, 40] },
     "set-f": { full: [1, 40], passage1: [1, 13], passage2: [14, 26], passage3: [27, 40] },
     "set-g": { full: [1, 40], passage1: [1, 13], passage2: [14, 26], passage3: [27, 40] },
+    "set-h": { full: [1, 40], passage1: [1, 13], passage2: [14, 26], passage3: [27, 40] },
+    "set-i": { full: [1, 40], passage1: [1, 13], passage2: [14, 26], passage3: [27, 40] },
   };
   const THEME_CLASS = "reading-theme-c";
   const SET_C_ID = "set-c";

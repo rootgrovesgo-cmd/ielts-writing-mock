@@ -180,5 +180,57 @@
         "structure_detail": "按留声技术的发展顺序写记录与回放的区别、介质竞争、声学到电子录音、磁带剪辑和数字迁移，最后讨论录音作为历史证据时技术本身如何改变了“原件”。"
       }
     }
+  },
+  "set-h": {
+    "title": "Set H · 修复说明文 · 河流解决文 · 记忆论证文",
+    "passages": {
+      "1": {
+        "title": "A second life for the town clock",
+        "topic": "芬威克钟楼修复：原用途、机件磨损与日常维护记录",
+        "genre": "说明文（建筑 / 钟表修复）",
+        "structure": "说明型",
+        "structure_detail": "从钟楼修复写到原用途、照明、轴承进水和轮缘标记，再写报时安排和传感器记录。"
+      },
+      "2": {
+        "title": "Giving a river room",
+        "topic": "伦顿河在巴顿让出蓄洪空间：控水、付款与长期评估",
+        "genre": "说明文（河流 / 洪水管理）",
+        "structure": "问题－解决",
+        "structure_detail": "从加高河堤写到主动控水、洪水波延迟、按淹没天数付款，以及历史地图和长期监测。"
+      },
+      "3": {
+        "title": "When forgetting helps",
+        "topic": "遗忘是否有用：记忆与可及性的区分，以及记忆辅助工具的设计",
+        "genre": "议论文（记忆 / 认知）",
+        "structure": "论证型",
+        "structure_detail": "讨论记忆内容与提取路径的区别、公交路线实验，以及电子笔记应按当前任务决定展示什么。"
+      }
+    }
+  },
+  "set-i": {
+    "title": "Set I · 种子说明文 · 配送试验文 · 多人议论文",
+    "passages": {
+      "1": {
+        "title": "Keeping seeds alive",
+        "topic": "北谷种子库如何保存地方品种并更新种子",
+        "genre": "说明文（种子保存）",
+        "structure": "说明型",
+        "structure_detail": "从收集来源和命名问题写到干燥包装、发芽测试、更新种植和异地备份。"
+      },
+      "2": {
+        "title": "The uses of a quiet delivery",
+        "topic": "梅罗夜间静音配送试验：噪声来源、测量与居民反应",
+        "genre": "说明文（城市配送）",
+        "structure": "问题－解决",
+        "structure_detail": "从夜间配送设想写到电动车、坡道噪声、测量规则、投诉之外的应对，以及只在夜间配送冷藏品。"
+      },
+      "3": {
+        "title": "Who gets credit for a discovery?",
+        "topic": "博物馆标签如何分配发现的署名",
+        "genre": "议论文（博物馆 / 科学史）",
+        "structure": "多方观点",
+        "structure_detail": "通过 Vale、Reed、Shah 和 Lin 的观点，讨论署名、证据来源、展陈位置和集体贡献。"
+      }
+    }
   }
 }

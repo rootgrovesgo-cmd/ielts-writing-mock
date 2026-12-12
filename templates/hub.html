@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="AXON is a motion research studio: an open logbook of real-time rendering studies in particles, fluids and signed surfaces." />
-<title>AXON..</title>
+<meta name="description" content="Rosette 雅思训练网站。" />
+<title>Rosette</title>
 <style>
 :root {
   --accent: #aa88ff;
@@ -14,6 +14,13 @@
   --line: #2a2a2a;
 }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 0;
+  background: #000 url("{{ url_for('static', filename='rosette/galaxy-ring.jpg') }}") center center / cover no-repeat;
+  pointer-events: none;
+}
+canvas#bg { background: transparent; }
 body {
   color: var(--text);
   font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
@@ -22,8 +29,9 @@ body {
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
-canvas#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
-.ui { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+canvas#bg { display: none; }
+canvas#flow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; pointer-events: none; }
+.ui { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
 .brand {
   position: absolute; top: 24px; left: 24px;
   display: flex; flex-direction: row; gap: 14px; align-items: center;
@@ -64,7 +72,7 @@ canvas#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; di
 }
 .meta .l { color: #fff; white-space: pre-line; }
 .meta .r { color: var(--muted); text-align: right; white-space: pre-line; }
-.about {
+.about { display: none; 
   position: absolute; right: 90px; top: 50%; transform: translateY(-50%);
   width: 380px;
   mix-blend-mode: plus-lighter;
@@ -87,11 +95,66 @@ canvas#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; di
   }
   .about p { text-align: left; }
 }
+
+.entries {
+  position: absolute; top: 250px; left: 24px; width: 320px;
+  pointer-events: auto;
+}
+.entry {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 16px 0; border-top: 1px solid var(--line);
+  color: #fff; text-decoration: none;
+  mix-blend-mode: plus-lighter;
+  background: none; border-left: 0; border-right: 0; border-bottom: 0;
+  width: 100%; text-align: left; cursor: pointer;
+  font: inherit; letter-spacing: 0.02em;
+}
+.entry .num { color: var(--muted); font-size: 12px; }
+.entry .label { font-size: 15px; }
+.entry .hint { color: var(--muted); font-size: 11px; }
+.entry:hover .label { color: var(--accent); }
+.chooser {
+  display: none; margin: 0 0 8px; padding: 4px 0 10px 28px;
+}
+.chooser.open { display: block; }
+.chooser a {
+  display: block; color: #dddddd; text-decoration: none;
+  padding: 7px 0; font-size: 13px;
+}
+.chooser a:hover { color: var(--accent); }
+.records {
+  position: absolute; top: 36px; right: 84px;
+  color: #dddddd; text-decoration: none; font-size: 12px;
+  pointer-events: auto; mix-blend-mode: plus-lighter;
+}
+.records:hover { opacity: .7; }
+@media (max-width: 760px) {
+  .entries {
+    display: block;
+    left: 24px; right: 24px; bottom: 28px; top: auto;
+    width: auto;
+  }
+  .about { display: none; }
+  .entry { padding: 12px 0; }
+  .records { right: 78px; top: 34px; }
+}
+
+
+.entry, .records, .brand { mix-blend-mode: normal; }
+.entry .label { color: #fff; text-shadow: 0 1px 6px #000, 0 0 10px #000; }
+.entry .num, .entry .hint { color: #e8e8e8; text-shadow: 0 1px 6px #000; }
+.records { color: #fff; text-shadow: 0 1px 6px #000; }
+
+
+.entries { background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.18) 80%, transparent); }
+.entry .label { color: #fff; }
+
 </style>
 <script src="{{ url_for('static', filename='axon/vendor/three.min.js') }}"></script>
 </head>
 <body>
 <canvas id="bg"></canvas>
+<canvas id="flow"></canvas>
 <div class="ui">
   <div class="brand">
     <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -99,63 +162,54 @@ canvas#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; di
       <polygon points="20,6.5 22.2,16.2 31.2,12.2 24.6,19.2 33.5,22.4 23.6,22.8 26.2,32.4 20,24.8 13.8,32.4 16.4,22.8 6.5,22.4 15.4,19.2 8.8,12.2 17.8,16.2" fill="#fff" />
     </svg>
     <div>
-      <div class="name">AXON</div>
-      <div class="sub">Motion research</div>
+      <div class="name">Rosette</div>
+      <div class="sub">IELTS Academic</div>
     </div>
   </div>
   <div class="counter">07</div>
   <div class="tags">
     <span class="on">All</span><span>Light</span><span>Physics</span><span>Fluids</span><span>Grid</span><span>Audio</span><span>Volumes</span><span>Particles</span><span>Capture</span><span>Render</span>
   </div>
-  <div class="list">
-    <article class="card">
-      <div class="thumb"><video autoplay muted loop playsinline preload="metadata" src="{{ url_for('static', filename='axon/media/oraciteslArea.mp4') }}"></video></div>
-      <div class="meta"><div class="l">Lattices
-zone</div><div class="r">Ambient light
-study</div></div>
-    </article>
-    <article class="card">
-      <div class="thumb"><video autoplay muted loop playsinline preload="metadata" src="{{ url_for('static', filename='axon/media/facet-glass-hero.mp4') }}"></video></div>
-      <div class="meta"><div class="l">Prism
-shell</div><div class="r">Dispersion hero
-render</div></div>
-    </article>
-    <article class="card">
-      <div class="thumb"><video autoplay muted loop playsinline preload="metadata" src="{{ url_for('static', filename='axon/media/stellarmind-hero.mp4') }}"></video></div>
-      <div class="meta"><div class="l">Nebular
-loop</div><div class="r">Procedural hero
-sequence</div></div>
-    </article>
-    <article class="card">
-      <div class="thumb"><video autoplay muted loop playsinline preload="metadata" src="{{ url_for('static', filename='axon/media/thedropthroughArea.mp4') }}"></video></div>
-      <div class="meta"><div class="l">Fall
-forward</div><div class="r">Dolly track
-study</div></div>
-    </article>
-  </div>
+  <a class="records" href="/me">我的记录</a>
+  <nav class="entries" aria-label="训练入口">
+    <button class="entry" type="button" id="examBtn" aria-expanded="false">
+      <span class="num">01</span>
+      <span class="label">模拟考试训练</span>
+      <span class="hint">写作 · 阅读 · 听力</span>
+    </button>
+    <div class="chooser" id="chooser">
+      <a href="/writing">写作模考</a>
+      <a href="/reading">阅读模考</a>
+      <a href="/listening">听力模考</a>
+    </div>
+    <a class="entry" href="/dictation">
+      <span class="num">02</span>
+      <span class="label">听写训练</span>
+      <span class="hint">进入</span>
+    </a>
+    <span class="entry" aria-disabled="true">
+      <span class="num">03</span>
+      <span class="label">外刊速读</span>
+      <span class="hint">即将开放</span>
+    </span>
+    <a class="entry" href="/speaking">
+      <span class="num">04</span>
+      <span class="label">口语训练</span>
+      <span class="hint">进入</span>
+    </a>
+  </nav>
   <div class="about">
     <section>
-      <h2>[info]</h2>
-      <p>Studies are published as they are built and may not run on every device.</p>
+      <h2>[训练]</h2>
+      <p>Rosette 雅思训练。从左侧进入模拟考试训练、听写训练、外刊速读和口语训练。</p>
     </section>
     <section>
-      <h2>[aims]</h2>
-      <p>An open logbook of real-time rendering research: surfaces, fluids, fields, and the little tools we build to shape them.</p>
-      <p>It is here to keep the work in view and to give each new project a place to grow.</p>
+      <h2>[模考]</h2>
+      <p>模拟考试训练包含写作、阅读和听力。点开这一项后选择要进入的科目。</p>
     </section>
     <section>
-      <h2>[exploring]</h2>
-      <ul>
-        <li>Signed surfaces</li>
-        <li>Cursor turbulence</li>
-        <li>Compute passes</li>
-        <li>Type in 3D space</li>
-      </ul>
-    </section>
-    <section>
-      <h2>[connect]</h2>
-      <a href="#">Index -&gt; AXON</a>
-      <a href="mailto:hello@axonlab.dev">Mail -&gt; hello@axonlab.dev</a>
+      <h2>[记录]</h2>
+      <a href="/me">我的记录</a>
     </section>
   </div>
 </div>
@@ -164,10 +218,10 @@ study</div></div>
 const MATCAP = "data:image/png;base64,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";
 const canvas = document.getElementById('bg');
 const mobile = innerWidth < 760;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 renderer.setSize(innerWidth, innerHeight, false);
-renderer.setClearColor(0x000000, 1);
+renderer.setClearColor(0x000000, 0);
 renderer.autoClear = true;
 
 const SIM = mobile ? 256 : 512;
@@ -572,5 +626,106 @@ function frame() {
 requestAnimationFrame(frame);
 window.__axon = { three: THREE.REVISION, count: COUNT, sim: SIM };
 </script>
+
+<script>
+const examBtn = document.getElementById('examBtn');
+const chooser = document.getElementById('chooser');
+examBtn.addEventListener('click', () => {
+  const open = chooser.classList.toggle('open');
+  examBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+</script>
+
+
+<script>
+(() => {
+  const canvas = document.getElementById('flow');
+  const ctx = canvas.getContext('2d');
+  const IW = 1280, IH = 2781;
+  // Inner bright rim of the original galaxy ring, in image pixels.
+  const rim = [
+    [860, 1040], [820, 1080], [743, 1120], [604, 1180], [549, 1240],
+    [520, 1300], [510, 1360], [564, 1420], [600, 1480], [664, 1540],
+    [755, 1600], [819, 1660], [920, 1720], [1067, 1780], [1161, 1840],
+    [1240, 1900], [1270, 1960]
+  ];
+  function curve(t) {
+    const n = rim.length - 1;
+    const x = Math.min(n - 1e-6, Math.max(0, t * n));
+    const i = Math.floor(x);
+    const f = x - i;
+    const p0 = rim[Math.max(0, i - 1)];
+    const p1 = rim[i];
+    const p2 = rim[Math.min(n, i + 1)];
+    const p3 = rim[Math.min(n, i + 2)];
+    const cr = (a, b, c, d, u) => 0.5 * ((2*b) + (-a+c)*u + (2*a-5*b+4*c-d)*u*u + (-a+3*b-3*c+d)*u*u*u);
+    return [cr(p0[0], p1[0], p2[0], p3[0], f), cr(p0[1], p1[1], p2[1], p3[1], f)];
+  }
+  function tangent(t) {
+    const a = curve(Math.max(0, t - 0.01));
+    const b = curve(Math.min(1, t + 0.01));
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const len = Math.hypot(dx, dy) || 1;
+    return [dx / len, dy / len];
+  }
+  const N = 280;
+  const parts = [];
+  for (let i = 0; i < N; i++) {
+    const band = (Math.random() - 0.35);
+    parts.push({
+      t: Math.random(),
+      off: band * (40 + Math.random() * 150),
+      speed: 0.012 + Math.random() * 0.018,
+      size: 0.7 + Math.random() * 0.8,
+      alpha: 0.22 + Math.random() * 0.28,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener('resize', resize);
+  resize();
+  let last = performance.now();
+  function draw(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const vw = innerWidth, vh = innerHeight;
+    const scale = Math.max(vw / IW, vh / IH);
+    const ox = (vw - IW * scale) / 2;
+    const oy = (vh - IH * scale) / 2;
+    ctx.clearRect(0, 0, vw, vh);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of parts) {
+      p.t += p.speed * dt;
+      if (p.t > 1) p.t -= 1;
+      const [x, y] = curve(p.t);
+      const [tx, ty] = tangent(p.t);
+      const nx = -ty, ny = tx;
+      const ix = x + nx * p.off;
+      const iy = y + ny * p.off;
+      const sx = ox + ix * scale;
+      const sy = oy + iy * scale;
+      const twinkle = 0.75 + 0.25 * Math.sin(now / 1800 + p.phase);
+      const edge = Math.sin(Math.PI * p.t);
+      const a = p.alpha * twinkle * (0.35 + 0.65 * edge);
+      const len = (7 + p.size * 6) * scale;
+      ctx.strokeStyle = `rgba(232,236,246,${a.toFixed(3)})`;
+      ctx.lineWidth = Math.max(0.6, p.size * scale * 0.7);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(sx - tx * len * scale * 0.0 - tx * len, sy - ty * len);
+      ctx.lineTo(sx + tx * len * 0.35, sy + ty * len * 0.35);
+      ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
 </body>
 </html>

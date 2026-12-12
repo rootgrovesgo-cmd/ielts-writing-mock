@@ -1,165 +1,113 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Rosette 雅思训练网站。" />
 <title>Rosette</title>
 <style>
-:root {
-  --accent: #aa88ff;
-  --text: #dddddd;
-  --muted: #8a8a8a;
-  --chip: #1c1c1c;
-  --line: #2a2a2a;
-}
-html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
-body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: 0;
-  background: #000 url("{{ url_for('static', filename='rosette/galaxy-ring.jpg') }}") center center / cover no-repeat;
-  pointer-events: none;
-}
-canvas#bg { background: transparent; }
-body {
-  color: var(--text);
-  font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
-  font-size: 13px;
-  line-height: 1.35;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-canvas#bg { display: none; }
-canvas#flow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; pointer-events: none; }
-.ui { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
-.brand {
-  position: absolute; top: 24px; left: 24px;
-  display: flex; flex-direction: row; gap: 14px; align-items: center;
-  mix-blend-mode: plus-lighter;
-}
-.brand svg { width: 40px; height: 40px; display: block; }
-.brand .name { font-size: 20px; color: #fff; letter-spacing: 0.02em; text-transform: none; }
-.brand .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-.counter {
-  position: absolute; top: 24px; right: 24px;
-  width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--line); background: #0a0a0a;
-  display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 14px;
-  mix-blend-mode: plus-lighter;
-}
-.tags {
-  position: absolute; top: 120px; left: 24px; width: 320px;
-  display: flex; flex-wrap: wrap; gap: 6px;
-  pointer-events: auto;
-}
-.tags span {
-  background: var(--chip); padding: 5px 9px; font-size: 11px; color: #cfcfcf;
-}
-.tags span.on { background: #e6e6e6; color: #000; }
-.list {
-  position: absolute; top: 250px; left: 24px; bottom: 0; width: 320px;
-  overflow-y: auto; pointer-events: auto;
-  scrollbar-width: none;
-}
-.list::-webkit-scrollbar { display: none; }
-.card { padding: 18px 0; border-top: 1px solid var(--line); }
-.thumb { height: 160px; border-radius: 2px; background: #0a0a0a; overflow: hidden; }
-.thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.meta {
-  display: flex; justify-content: space-between; gap: 16px;
-  margin-top: 10px; font-size: 12px;
-}
-.meta .l { color: #fff; white-space: pre-line; }
-.meta .r { color: var(--muted); text-align: right; white-space: pre-line; }
-.about { display: none; 
-  position: absolute; right: 90px; top: 50%; transform: translateY(-50%);
-  width: 380px;
-  mix-blend-mode: plus-lighter;
-  pointer-events: auto;
-}
-.about section + section { margin-top: 2.2em; }
-.about h2 { font-size: 13px; color: var(--accent); margin: 0 0 1em; font-weight: 400; }
-.about p { text-align: justify; margin: 0 0 1em; }
-.about ul { list-style: inside; margin: 0; padding: 0; }
-.about a { display: block; text-decoration: underline; margin: 4px 0; color: inherit; transition: opacity 300ms; }
-.about a:hover { opacity: .7; }
-@media (max-width: 1100px) {
-  .about { right: 24px; width: 320px; }
-}
-@media (max-width: 760px) {
-  .list, .tags { display: none; }
-  .about {
-    left: 24px; right: 24px; bottom: 24px; top: auto;
-    width: auto; transform: none;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #f7f7f5; color: #111; }
+  body { font-family: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  canvas#dots { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+  .ui { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+  .brand { position: absolute; top: 28px; left: 28px; display: flex; align-items: center; gap: 14px; }
+  .brand svg { width: 40px; height: 40px; }
+  .brand .name { font-size: 20px; letter-spacing: .02em; }
+  .brand .sub { margin-top: 2px; font-size: 11px; color: #6d6d6d; letter-spacing: .08em; }
+  .records { position: absolute; top: 38px; right: 88px; color: #111; text-decoration: none; font-size: 12px; pointer-events: auto; }
+  .counter {
+    position: absolute; top: 24px; right: 24px; width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(17,17,17,.18);
+    background: rgba(255,255,255,.42);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    display: flex; align-items: center; justify-content: center;
   }
-  .about p { text-align: left; }
-}
-
-.entries {
-  position: absolute; top: 250px; left: 24px; width: 320px;
-  pointer-events: auto;
-}
-.entry {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-  padding: 16px 0; border-top: 1px solid var(--line);
-  color: #fff; text-decoration: none;
-  mix-blend-mode: plus-lighter;
-  background: none; border-left: 0; border-right: 0; border-bottom: 0;
-  width: 100%; text-align: left; cursor: pointer;
-  font: inherit; letter-spacing: 0.02em;
-}
-.entry .num { color: var(--muted); font-size: 12px; }
-.entry .label { font-size: 15px; }
-.entry .hint { color: var(--muted); font-size: 11px; }
-.entry:hover .label { color: var(--accent); }
-.chooser {
-  display: none; margin: 0 0 8px; padding: 4px 0 10px 28px;
-}
-.chooser.open { display: block; }
-.chooser a {
-  display: block; color: #dddddd; text-decoration: none;
-  padding: 7px 0; font-size: 13px;
-}
-.chooser a:hover { color: var(--accent); }
-.records {
-  position: absolute; top: 36px; right: 84px;
-  color: #dddddd; text-decoration: none; font-size: 12px;
-  pointer-events: auto; mix-blend-mode: plus-lighter;
-}
-.records:hover { opacity: .7; }
-@media (max-width: 760px) {
   .entries {
-    display: block;
-    left: 24px; right: 24px; bottom: 28px; top: auto;
-    width: auto;
+    position: absolute; inset: 0; pointer-events: none;
+    background: none; border: 0; box-shadow: none; padding: 0;
   }
-  .about { display: none; }
-  .entry { padding: 12px 0; }
-  .records { right: 78px; top: 34px; }
-}
-
-
-.entry, .records, .brand { mix-blend-mode: normal; }
-.entry .label { color: #fff; text-shadow: 0 1px 6px #000, 0 0 10px #000; }
-.entry .num, .entry .hint { color: #e8e8e8; text-shadow: 0 1px 6px #000; }
-.records { color: #fff; text-shadow: 0 1px 6px #000; }
-
-
-.entries { background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.18) 80%, transparent); }
-.entry .label { color: #fff; }
-
+  .entries::before { display: none; }
+  .float {
+    position: absolute; pointer-events: auto;
+    animation: drift 8s ease-in-out infinite;
+  }
+  .chip, .entry {
+    position: relative;
+    display: flex; align-items: baseline; gap: 12px;
+    border: 1px solid rgba(255,255,255,.78);
+    background: linear-gradient(155deg, rgba(255,255,255,.72), rgba(255,255,255,.28));
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 10px 28px rgba(17,17,17,.08);
+    color: #111; text-decoration: none; font: inherit; cursor: pointer;
+    overflow: hidden;
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .chip::after, .entry::after {
+    content: ""; position: absolute; inset: -50% -40%;
+    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.8) 50%, transparent 60%);
+    animation: sheen 6.5s ease-in-out infinite; pointer-events: none;
+  }
+  .entry:hover, .chip:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 #fff, 0 16px 32px rgba(17,17,17,.12); }
+  @keyframes sheen {
+    0%, 20% { transform: translateX(-70%); opacity: 0; }
+    38% { opacity: .85; }
+    62% { transform: translateX(70%); opacity: .4; }
+    78%, 100% { transform: translateX(85%); opacity: 0; }
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(var(--dx, 6px), var(--dy, -8px)); }
+  }
+  .f1 { left: 5%; bottom: 16%; --dx: 8px; --dy: -10px; animation-duration: 7.2s; }
+  .f2 { left: 34%; bottom: 7%; --dx: -7px; --dy: -12px; animation-duration: 8.6s; animation-delay: -2s; }
+  .f3 { left: 56%; bottom: 18%; --dx: 6px; --dy: 9px; animation-duration: 9.4s; animation-delay: -4s; }
+  .f4 { right: 6%; bottom: 8%; --dx: -9px; --dy: -7px; animation-duration: 7.8s; animation-delay: -1.4s; }
+  .entry {
+    width: auto; min-width: 230px; padding: 16px 20px; border-radius: 999px;
+    border-top: 1px solid rgba(255,255,255,.78);
+    justify-content: flex-start;
+  }
+  .f1 .entry { min-width: 280px; border-radius: 28px 28px 28px 10px; }
+  .f3 .entry { border-radius: 10px 28px 28px 28px; }
+  .entry .num { color: #6a6a6a; font-size: 12px; width: auto; }
+  .entry .label { flex: 0 1 auto; font-size: 16px; }
+  .entry .hint { color: #5c5c5c; font-size: 12px; margin-left: auto; }
+  .chooser { display: none; position: absolute; left: 18px; top: calc(100% + 10px); gap: 8px; }
+  .chooser.open { display: flex; }
+  .chooser a {
+    display: block; color: #222; text-decoration: none;
+    padding: 8px 14px; font-size: 13px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.8);
+    background: rgba(255,255,255,.5);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    white-space: nowrap;
+    animation: drift 6.8s ease-in-out infinite;
+  }
+  .chooser a:nth-child(2) { transform: translateY(10px); animation-delay: -1.5s; }
+  .chooser a:nth-child(3) { transform: translateY(-4px); animation-delay: -3s; }
+  @media (max-width: 760px) {
+    .brand { top: 18px; left: 16px; }
+    .records { right: 74px; top: 32px; }
+    .counter { top: 18px; right: 16px; }
+    .entry { min-width: 0; padding: 13px 16px; }
+    .f1 { left: 5%; bottom: 34%; }
+    .f1 .entry { min-width: 0; }
+    .f2 { left: auto; right: 6%; bottom: 24%; }
+    .f3 { left: 8%; bottom: 14%; }
+    .f4 { right: 7%; bottom: 5%; }
+    .chooser { left: 0; flex-wrap: wrap; width: 250px; }
+    .chooser a:nth-child(2), .chooser a:nth-child(3) { transform: none; }
+  }
 </style>
-<script src="{{ url_for('static', filename='axon/vendor/three.min.js') }}"></script>
 </head>
 <body>
-<canvas id="bg"></canvas>
-<canvas id="flow"></canvas>
+<canvas id="dots"></canvas>
 <div class="ui">
   <div class="brand">
     <svg viewBox="0 0 40 40" aria-hidden="true">
-      <circle cx="20" cy="20" r="18.5" fill="none" stroke="#fff" stroke-width="1.6" />
-      <polygon points="20,6.5 22.2,16.2 31.2,12.2 24.6,19.2 33.5,22.4 23.6,22.8 26.2,32.4 20,24.8 13.8,32.4 16.4,22.8 6.5,22.4 15.4,19.2 8.8,12.2 17.8,16.2" fill="#fff" />
+      <circle cx="20" cy="20" r="18.5" fill="none" stroke="#111" stroke-width="1.6" />
+      <polygon points="20,6.5 22.2,16.2 31.2,12.2 24.6,19.2 33.5,22.4 23.6,22.8 26.2,32.4 20,24.8 13.8,32.4 16.4,22.8 6.5,22.4 15.4,19.2 8.8,12.2 17.8,16.2" fill="#111" />
     </svg>
     <div>
       <div class="name">Rosette</div>
@@ -167,565 +115,166 @@ canvas#flow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; 
     </div>
   </div>
   <div class="counter">07</div>
-  <div class="tags">
-    <span class="on">All</span><span>Light</span><span>Physics</span><span>Fluids</span><span>Grid</span><span>Audio</span><span>Volumes</span><span>Particles</span><span>Capture</span><span>Render</span>
-  </div>
   <a class="records" href="/me">我的记录</a>
   <nav class="entries" aria-label="训练入口">
-    <button class="entry" type="button" id="examBtn" aria-expanded="false">
-      <span class="num">01</span>
-      <span class="label">模拟考试训练</span>
-      <span class="hint">写作 · 阅读 · 听力</span>
-    </button>
-    <div class="chooser" id="chooser">
-      <a href="/writing">写作模考</a>
-      <a href="/reading">阅读模考</a>
-      <a href="/listening">听力模考</a>
+    <div class="float f1">
+      <button class="entry" type="button" id="examBtn" aria-expanded="true">
+        <span class="num">01</span>
+        <span class="label">模拟考试训练</span>
+        <span class="hint">写作 · 阅读 · 听力</span>
+      </button>
+      <div class="chooser open" id="chooser">
+        <a href="/writing">写作模考</a>
+        <a href="/reading">阅读模考</a>
+        <a href="/listening">听力模考</a>
+      </div>
     </div>
-    <a class="entry" href="/dictation">
-      <span class="num">02</span>
-      <span class="label">听写训练</span>
-      <span class="hint">进入</span>
-    </a>
-    <span class="entry" aria-disabled="true">
-      <span class="num">03</span>
-      <span class="label">外刊速读</span>
-      <span class="hint">即将开放</span>
-    </span>
-    <a class="entry" href="/speaking">
-      <span class="num">04</span>
-      <span class="label">口语训练</span>
-      <span class="hint">进入</span>
-    </a>
+    <div class="float f2"><a class="entry" href="/dictation"><span class="num">02</span><span class="label">听写训练</span><span class="hint">进入</span></a></div>
+    <div class="float f3"><span class="entry" aria-disabled="true"><span class="num">03</span><span class="label">外刊速读</span><span class="hint">即将开放</span></span></div>
+    <div class="float f4"><a class="entry" href="/speaking"><span class="num">04</span><span class="label">口语训练</span><span class="hint">进入</span></a></div>
   </nav>
-  <div class="about">
-    <section>
-      <h2>[训练]</h2>
-      <p>Rosette 雅思训练。从左侧进入模拟考试训练、听写训练、外刊速读和口语训练。</p>
-    </section>
-    <section>
-      <h2>[模考]</h2>
-      <p>模拟考试训练包含写作、阅读和听力。点开这一项后选择要进入的科目。</p>
-    </section>
-    <section>
-      <h2>[记录]</h2>
-      <a href="/me">我的记录</a>
-    </section>
-  </div>
 </div>
-
 <script>
-const MATCAP = "data:image/png;base64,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";
-const canvas = document.getElementById('bg');
-const mobile = innerWidth < 760;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-renderer.setSize(innerWidth, innerHeight, false);
-renderer.setClearColor(0x000000, 0);
-renderer.autoClear = true;
-
-const SIM = mobile ? 256 : 512;
-const COUNT = SIM * SIM;
-const F = 128;
-
-function rt(w, h) {
-  const t = new THREE.WebGLRenderTarget(w, h, {
-    type: THREE.FloatType,
-    format: THREE.RGBAFormat,
-    minFilter: THREE.NearestFilter,
-    magFilter: THREE.NearestFilter,
-    depthBuffer: false,
-    stencilBuffer: false
-  });
-  return t;
-}
-function dataTex(w, h, data) {
-  const t = new THREE.DataTexture(data, w, h, THREE.RGBAFormat, THREE.FloatType);
-  t.minFilter = THREE.NearestFilter;
-  t.magFilter = THREE.NearestFilter;
-  t.needsUpdate = true;
-  return t;
-}
-
-const originData = new Float32Array(COUNT * 4);
-for (let i = 0; i < COUNT; i++) {
-  originData[i*4] = Math.random() * 2 - 1;
-  originData[i*4+1] = Math.random() * 2 - 1;
-  originData[i*4+2] = Math.random() * 2 - 1;
-  originData[i*4+3] = 1;
-}
-const originTex = dataTex(SIM, SIM, originData);
-let posA = rt(SIM, SIM);
-let posB = rt(SIM, SIM);
-
-const zero = new Float32Array(F * F * 4);
-let velA = rt(F, F), velB = rt(F, F);
-let denA = rt(F, F), denB = rt(F, F);
-let prsA = rt(F, F), prsB = rt(F, F);
-let divT = rt(F, F);
-
-const quadScene = new THREE.Scene();
-const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-const quadGeo = new THREE.PlaneGeometry(2, 2);
-const quadMesh = new THREE.Mesh(quadGeo);
-quadScene.add(quadMesh);
-
-function passMat(fs, uniforms) {
-  return new THREE.ShaderMaterial({
-    uniforms,
-    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
-    fragmentShader: fs,
-    depthTest: false,
-    depthWrite: false
-  });
-}
-
-const simMat = passMat(`
-precision highp float;
-varying vec2 vUv;
-uniform sampler2D uPos;
-uniform sampler2D uOrigin;
-uniform sampler2D uVel;
-uniform sampler2D uDen;
-uniform float uTime;
-uniform float uHZ;
-uniform mat4 uProj;
-uniform mat4 uModel;
-uniform mat4 uView;
-vec3 curlNoise(vec3 p) {
-  vec3 c = vec3(
-    sin(p.y * 2.1 + p.z * 1.3) + sin(p.z * 3.3 - p.x),
-    sin(p.z * 2.4 + p.x * 1.7) + sin(p.x * 3.1 - p.y),
-    sin(p.x * 2.2 + p.y * 1.9) + sin(p.y * 2.8 - p.z)
-  );
-  return normalize(c + 0.0001);
-}
-vec3 qrot(vec4 q, vec3 v) {
-  return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v);
-}
-float sdTorus(vec3 p, vec2 t) {
-  vec2 q = vec2(length(p.xz) - t.x, p.y);
-  return length(q) - t.y;
-}
-float sdfShape(vec3 p) {
-  p.z = sqrt(p.z * p.z + 0.0215) - sqrt(0.012);
-  p = qrot(vec4(0.5, 0.5, 0.5, 0.5), p);
-  if (length(p) > 0.8) return length(p) - 0.7;
-  p.y += sin(p.x * 2.4) * 0.10;
-  p.x += sin(p.y * 1.7) * 0.05;
-  float ring = sdTorus(p, vec2(0.46, 0.20));
-  float lobe = length(p - vec3(0.18, 0.16, 0.02)) - 0.34;
-  return min(ring, lobe * 0.85 + 0.04);
-}
-vec3 sdfNormal(vec3 p) {
-  float e = 0.001;
-  return normalize(vec3(
-    sdfShape(p + vec3(e,0,0)) - sdfShape(p - vec3(e,0,0)),
-    sdfShape(p + vec3(0,e,0)) - sdfShape(p - vec3(0,e,0)),
-    sdfShape(p + vec3(0,0,e)) - sdfShape(p - vec3(0,0,e))
-  ));
-}
-void main() {
-  vec3 pos = texture2D(uPos, vUv).xyz;
-  vec3 origin = texture2D(uOrigin, vUv).xyz;
-  if (length(pos) > 0.7) pos /= 2.0;
-  pos += curlNoise(pos * 0.1 + uTime * 0.05) * 0.0002 * uHZ;
-  vec3 gradient = sdfNormal(pos);
-  float sdf = sdfShape(pos);
-  pos += cross(normalize(pos + 0.0001), normalize(gradient)) * 0.0005;
-  pos += -gradient * sdf * 0.08;
-  pos += (origin - pos) * 0.0002 * uHZ;
-  vec4 clip = uProj * uView * uModel * vec4(pos, 1.0);
-  vec2 screenUV = clip.xy / max(clip.w, 0.0001) * 0.5 + 0.5;
-  vec3 flow = vec3(texture2D(uVel, screenUV).xy, 0.0);
-  pos += flow * 0.0001 * uHZ * 0.4 * texture2D(uDen, screenUV).r * 18.0;
-  gl_FragColor = vec4(pos, 1.0);
-}`, {
-  uPos: { value: null }, uOrigin: { value: originTex }, uVel: { value: null }, uDen: { value: null },
-  uTime: { value: 0 }, uHZ: { value: 1 },
-  uProj: { value: new THREE.Matrix4() }, uModel: { value: new THREE.Matrix4() }, uView: { value: new THREE.Matrix4() }
+document.getElementById('examBtn').addEventListener('click', () => {
+  const c = document.getElementById('chooser');
+  const open = c.classList.toggle('open');
+  document.getElementById('examBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
 });
 
-const advMat = passMat(`
-precision highp float;
-varying vec2 vUv;
-uniform sampler2D uSrc;
-uniform sampler2D uVel;
-uniform float uDt;
-uniform float uDiss;
-void main() {
-  vec2 vel = texture2D(uVel, vUv).xy;
-  vec2 uv = vUv - vel * uDt;
-  gl_FragColor = texture2D(uSrc, uv) * uDiss;
-}`, { uSrc:{value:null}, uVel:{value:null}, uDt:{value:0.016}, uDiss:{value:0.98} });
+const canvas = document.getElementById('dots');
+const ctx = canvas.getContext('2d');
+const SRC = {
+  LA: [0, .06, .47, .40],
+  RA: [.53, .06, .47, .40],
+  LB: [0, .55, .47, .40],
+  RB: [.53, .55, .47, .40],
+};
+const tiles = {};
+const img = new Image();
+img.src = "{{ url_for('static', filename='rosette/hands-sheet.webp') }}";
 
-const splatMat = passMat(`
-precision highp float;
-varying vec2 vUv;
-uniform sampler2D uSrc;
-uniform vec2 uPoint;
-uniform vec3 uValue;
-uniform float uRadius;
-uniform float uAspect;
-void main() {
-  vec2 p = vUv - uPoint;
-  p.x *= uAspect;
-  float d = exp(-dot(p, p) / uRadius);
-  vec4 base = texture2D(uSrc, vUv);
-  gl_FragColor = vec4(base.xyz + uValue * d, 1.0);
-}`, { uSrc:{value:null}, uPoint:{value:new THREE.Vector2(0.5,0.5)}, uValue:{value:new THREE.Vector3()}, uRadius:{value:0.0025}, uAspect:{value:1} });
-
-const divMat = passMat(`
-precision highp float;
-varying vec2 vUv;
-uniform sampler2D uVel;
-uniform vec2 uTexel;
-void main() {
-  float l = texture2D(uVel, vUv - vec2(uTexel.x, 0.0)).x;
-  float r = texture2D(uVel, vUv + vec2(uTexel.x, 0.0)).x;
-  float b = texture2D(uVel, vUv - vec2(0.0, uTexel.y)).y;
-  float t = texture2D(uVel, vUv + vec2(0.0, uTexel.y)).y;
-  gl_FragColor = vec4(0.5 * (r - l + t - b), 0.0, 0.0, 1.0);
-}`, { uVel:{value:null}, uTexel:{value:new THREE.Vector2(1/F, 1/F)} });
-
-const prsMat = passMat(`
-precision highp float;
-varying vec2 vUv;
-uniform sampler2D uPrs;
-uniform sampler2D uDiv;
-uniform vec2 uTexel;
-void main() {
-  float l = texture2D(uPrs, vUv - vec2(uTexel.x, 0.0)).x;
-  float r = texture2D(uPrs, vUv + vec2(uTexel.x, 0.0)).x;
-  float b = texture2D(uPrs, vUv - vec2(0.0, uTexel.y)).x;
-  float t = texture2D(uPrs, vUv + vec2(0.0, uTexel.y)).x;
-  float div = texture2D(uDiv, vUv).x;
-  gl_FragColor = vec4((l + r + b + t - div) * 0.25, 0.0, 0.0, 1.0);
-}`, { uPrs:{value:null}, uDiv:{value:null}, uTexel:{value:new THREE.Vector2(1/F, 1/F)} });
-
-const gradMat = passMat(`
-precision highp float;
-varying vec2 vUv;
-uniform sampler2D uPrs;
-uniform sampler2D uVel;
-uniform vec2 uTexel;
-void main() {
-  float l = texture2D(uPrs, vUv - vec2(uTexel.x, 0.0)).x;
-  float r = texture2D(uPrs, vUv + vec2(uTexel.x, 0.0)).x;
-  float b = texture2D(uPrs, vUv - vec2(0.0, uTexel.y)).x;
-  float t = texture2D(uPrs, vUv + vec2(0.0, uTexel.y)).x;
-  vec2 vel = texture2D(uVel, vUv).xy - vec2(r - l, t - b) * 0.5;
-  gl_FragColor = vec4(vel, 0.0, 1.0);
-}`, { uPrs:{value:null}, uVel:{value:null}, uTexel:{value:new THREE.Vector2(1/F, 1/F)} });
-
-function blit(mat, target) {
-  quadMesh.material = mat;
-  renderer.setRenderTarget(target);
-  renderer.render(quadScene, quadCam);
+function hash(a, b) {
+  const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+  return n - Math.floor(n);
 }
 
-// seed positions
-const copyMat = passMat(`
-precision highp float;
-varying vec2 vUv;
-uniform sampler2D uSrc;
-void main(){ gl_FragColor = texture2D(uSrc, vUv); }
-`, { uSrc: { value: originTex } });
-blit(copyMat, posA);
-blit(copyMat, posB);
-const clearMat = passMat(`
-precision highp float;
-varying vec2 vUv;
-void main(){ gl_FragColor = vec4(0.0); }
-`, {});
-[velA, velB, denA, denB, prsA, prsB, divT].forEach(t => blit(clearMat, t));
+function makeTile(rect) {
+  const sx = rect[0] * img.width, sy = rect[1] * img.height;
+  const sw = rect[2] * img.width, sh = rect[3] * img.height;
+  const c = document.createElement('canvas');
+  c.width = 420;
+  c.height = Math.round(420 * sh / sw);
+  const g = c.getContext('2d');
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  return c;
+}
 
-const uvs = new Float32Array(COUNT * 3);
-const rnd = new Float32Array(COUNT * 4);
-for (let y = 0; y < SIM; y++) {
-  for (let x = 0; x < SIM; x++) {
-    const i = y * SIM + x;
-    uvs[i*3] = (x + 0.5) / SIM;
-    uvs[i*3+1] = (y + 0.5) / SIM;
-    uvs[i*3+2] = 0;
-    rnd[i*4] = Math.random();
-    rnd[i*4+1] = Math.random();
-    rnd[i*4+2] = Math.random();
-    rnd[i*4+3] = Math.random();
+img.onload = () => {
+  for (const k of Object.keys(SRC)) tiles[k] = makeTile(SRC[k]);
+  requestAnimationFrame(frame);
+};
+// debug hook
+window.__tiles = tiles;
+
+
+function poseMix(t) {
+  const u = ((t % 20) + 20) % 20;
+  // hold A, dissolve to B, hold B, dissolve back
+  if (u < 6) return 0;
+  if (u < 9) return (u - 6) / 3;
+  if (u < 15) return 1;
+  if (u < 18) return 1 - (u - 15) / 3;
+  return 0;
+}
+
+function drawHand(g, tile, x, y, w, h, rot, scale, step, rowStep) {
+  g.save();
+  const cx = (x + w / 2) / step;
+  const cy = (y + h / 2) / rowStep;
+  g.translate(cx, cy);
+  g.rotate(rot);
+  g.scale(scale, scale);
+  g.drawImage(tile, -(w / 2) / step, -(h / 2) / rowStep, w / step, h / rowStep);
+  g.restore();
+}
+
+function frame(now) {
+  const forced = new URLSearchParams(location.search).get('t');
+  const t = forced !== null ? Number(forced) : now / 1000;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const W = innerWidth, H = innerHeight;
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const mobile = W <= 760;
+  const step = Math.max(5, W / 205);
+  const rowStep = step * 1.45;
+  const cols = Math.ceil(W / step);
+  const rows = Math.ceil(H / rowStep);
+
+  const LOOP = 20;
+  const a = 2 * Math.PI * t / LOOP;
+  const hw = W * (mobile ? .72 : .50);
+  const hh = hw * (.40 * 1520) / (.47 * 2688);
+  const cy = H * (mobile ? .27 : .40);
+  const mix = poseMix(t);
+
+  const fA = document.createElement('canvas');
+  const fB = document.createElement('canvas');
+  fA.width = fB.width = cols;
+  fA.height = fB.height = rows;
+  const gA = fA.getContext('2d', { willReadFrequently: true });
+  const gB = fB.getContext('2d', { willReadFrequently: true });
+  gA.fillStyle = gB.fillStyle = '#fff';
+  gA.fillRect(0, 0, cols, rows);
+  gB.fillRect(0, 0, cols, rows);
+
+  function place(g, leftKey, rightKey) {
+    for (const side of [0, 1]) {
+      const ph = side === 0 ? 0 : Math.PI;
+      const reach = (.035 * Math.sin(a + ph) + .012 * Math.sin(2 * a + 1.3 + ph)) * W;
+      const scale = 1 + .07 * Math.sin(a + .9 + ph);
+      const rot = .045 * Math.sin(a * .8 + ph) + .018 * Math.sin(2 * a + ph);
+      let x, key;
+      if (side === 0) { x = reach - W * (mobile ? .16 : .02); key = leftKey; }
+      else { x = W - hw + W * (mobile ? .16 : .02) - reach; key = rightKey; }
+      const y = cy - hh / 2;
+      drawHand(g, tiles[key], x, y, hw, hh, rot * (side === 0 ? 1 : -1), scale, step, rowStep);
+    }
   }
-}
-const geo = new THREE.BufferGeometry();
-geo.setAttribute('position', new THREE.BufferAttribute(uvs, 3));
-geo.setAttribute('aRand', new THREE.BufferAttribute(rnd, 4));
+  place(gA, 'LA', 'RA');
+  place(gB, 'LB', 'RB');
+  const A = gA.getImageData(0, 0, cols, rows).data;
+  const B = gB.getImageData(0, 0, cols, rows).data;
 
-const matcap = new THREE.TextureLoader().load(MATCAP);
-matcap.minFilter = THREE.LinearFilter;
-matcap.magFilter = THREE.LinearFilter;
+  ctx.fillStyle = '#f7f7f5';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#0d0d0d';
 
-const pointsMat = new THREE.ShaderMaterial({
-  uniforms: {
-    uPos: { value: null },
-    uMatcap: { value: matcap },
-    uDpr: { value: Math.min(devicePixelRatio || 1, 2) },
-    uTime: { value: 0 },
-    uMobile: { value: mobile ? 1 : 0 }
-  },
-  vertexShader: `
-  attribute vec4 aRand;
-  uniform sampler2D uPos;
-  uniform float uDpr;
-  uniform float uMobile;
-  varying float vRandX;
-  varying float vRandY;
-  varying float vRandZ;
-  varying float vScale;
-  void main() {
-    vec3 pos = texture2D(uPos, position.xy).xyz;
-    pos *= mix(1.0, 1.5, pow(aRand.y, 150.0));
-    vec4 mv = modelViewMatrix * vec4(pos, 1.0);
-    float dist = length(mv.xyz);
-    float scale = smoothstep(3.0, 15.0, dist) * mix(0.5, 1.0, aRand.z);
-    gl_Position = projectionMatrix * mv;
-    gl_PointSize = 0.04 * uDpr * 2.0 * scale * (1000.0 / max(dist, 0.001)) * (uMobile > 0.5 ? 1.25 : 1.0);
-    vRandX = aRand.x; vRandY = aRand.y; vRandZ = aRand.z; vScale = scale;
-  }`,
-  fragmentShader: `
-  precision highp float;
-  uniform sampler2D uMatcap;
-  uniform float uTime;
-  varying float vRandX;
-  varying float vRandY;
-  varying float vRandZ;
-  varying float vScale;
-  void main() {
-    vec2 q = gl_PointCoord - 0.5;
-    if (dot(q, q) > 0.25) discard;
-    if (vScale < 0.1) discard;
-    vec3 col = vec3(mix(0.0, 0.2, vRandX));
-    col = mix(col, vec3(0.6, 0.45, 1.0), pow(vRandZ, 100.0));
-    float spark = 0.5 + (0.4 + sin(uTime * 4.0 + vRandY * 20.0)) * pow(vRandZ, 10.0) * 2.5;
-    float ang = sin(uTime + vRandZ * 20.0) * 0.5 + 1.0;
-    float ca = cos(ang), sa = sin(ang);
-    vec2 uv = gl_PointCoord - 0.5;
-    uv = vec2(ca * uv.x - sa * uv.y, sa * uv.x + ca * uv.y) + 0.5;
-    vec3 mc = texture2D(uMatcap, uv).rgb;
-    col = mix(col, col * mc * 2.2, 0.55);
-    gl_FragColor = vec4(col * spark, 1.0);
-  }`,
-  transparent: true,
-  depthTest: true,
-  depthWrite: false,
-  blending: THREE.AdditiveBlending
-});
-
-const points = new THREE.Points(geo, pointsMat);
-points.frustumCulled = false;
-const group = new THREE.Group();
-group.add(points);
-group.position.set(0.343, mobile ? 0.85 : 0.16, -1);
-group.rotation.set(-28.4 * Math.PI/180, 390 * Math.PI/180, 4.92 * Math.PI/180);
-if (mobile) group.scale.set(1.35, 1.35, 1.6);
-else group.scale.set(2.15, 2.15, 2.55);
-
-const scene = new THREE.Scene();
-scene.add(group);
-const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 1000);
-camera.position.set(-1.17, 0, 6);
-camera.lookAt(0, 0, 0);
-
-let mx = 0.5, my = 0.5, pmx = 0.5, pmy = 0.5;
-addEventListener('pointermove', (e) => {
-  mx = e.clientX / innerWidth;
-  my = 1 - e.clientY / innerHeight;
-});
-addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight, false);
-});
-
-const clock = new THREE.Clock();
-function frame() {
-  const dt = Math.min(0.033, clock.getDelta());
-  const time = clock.elapsedTime;
-  const hz = dt * 60;
-  const aspect = innerWidth / innerHeight;
-  const ndcX = mx * 2 - 1;
-  const ndcY = my * 2 - 1;
-  const tx = -1.17 + ndcX * -1;
-  const ty = ndcY * 2;
-  camera.position.x += (tx - camera.position.x) * 0.05;
-  camera.position.y += (ty - camera.position.y) * 0.05;
-  camera.lookAt(0, 0, 0);
-  camera.updateMatrixWorld();
-  group.updateMatrixWorld();
-
-  const dx = mx - pmx, dy = my - pmy;
-  splatMat.uniforms.uSrc.value = velA.texture;
-  splatMat.uniforms.uPoint.value.set(mx, my);
-  splatMat.uniforms.uValue.value.set(dx * 28, dy * 28, 0);
-  splatMat.uniforms.uRadius.value = 0.004;
-  splatMat.uniforms.uAspect.value = aspect;
-  blit(splatMat, velB);
-  [velA, velB] = [velB, velA];
-
-  splatMat.uniforms.uSrc.value = denA.texture;
-  splatMat.uniforms.uValue.value.set(Math.min(1.5, Math.hypot(dx, dy) * 55), 0, 0);
-  splatMat.uniforms.uRadius.value = 0.0045;
-  blit(splatMat, denB);
-  [denA, denB] = [denB, denA];
-
-  advMat.uniforms.uSrc.value = velA.texture;
-  advMat.uniforms.uVel.value = velA.texture;
-  advMat.uniforms.uDt.value = dt * 0.8;
-  advMat.uniforms.uDiss.value = 0.985;
-  blit(advMat, velB);
-  [velA, velB] = [velB, velA];
-
-  advMat.uniforms.uSrc.value = denA.texture;
-  advMat.uniforms.uVel.value = velA.texture;
-  advMat.uniforms.uDiss.value = 0.97;
-  blit(advMat, denB);
-  [denA, denB] = [denB, denA];
-
-  divMat.uniforms.uVel.value = velA.texture;
-  blit(divMat, divT);
-
-  for (let i = 0; i < 8; i++) {
-    prsMat.uniforms.uPrs.value = prsA.texture;
-    prsMat.uniforms.uDiv.value = divT.texture;
-    blit(prsMat, prsB);
-    [prsA, prsB] = [prsB, prsA];
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const seed = .55 * hash(i, j) + .45 * hash(j * 3.1, 7.7);
+      const useB = mix > seed;
+      const px = (j * cols + i) * 4;
+      const src = useB ? B : A;
+      const lum = (src[px] * .3 + src[px + 1] * .59 + src[px + 2] * .11) / 255;
+      let ink = Math.pow(Math.max(0, 1 - lum), .62);
+      if (ink < .08) continue;
+      const switching = mix > 0.02 && mix < 0.98 && Math.abs(mix - seed) < .08;
+      const glitch = switching ? (hash(i + j, Math.floor(t * 8)) - .5) * step * 1.6 : 0;
+      const breath = 0.92 + 0.08 * Math.sin(t * .7 + j * .15);
+      const r = step * .46 * Math.min(1, Math.pow(ink, .75) * 1.2) * breath;
+      if (r < .3) continue;
+      ctx.beginPath();
+      ctx.arc((i + .5) * step + glitch, (j + .5) * rowStep, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
-  gradMat.uniforms.uPrs.value = prsA.texture;
-  gradMat.uniforms.uVel.value = velA.texture;
-  blit(gradMat, velB);
-  [velA, velB] = [velB, velA];
-
-  const projView = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-  simMat.uniforms.uPos.value = posA.texture;
-  simMat.uniforms.uVel.value = velA.texture;
-  simMat.uniforms.uDen.value = denA.texture;
-  simMat.uniforms.uTime.value = time;
-  simMat.uniforms.uHZ.value = hz;
-  simMat.uniforms.uProj.value.copy(camera.projectionMatrix);
-  simMat.uniforms.uView.value.copy(camera.matrixWorldInverse);
-  simMat.uniforms.uModel.value.copy(group.matrixWorld);
-  blit(simMat, posB);
-  [posA, posB] = [posB, posA];
-
-  pointsMat.uniforms.uPos.value = posA.texture;
-  pointsMat.uniforms.uTime.value = time;
-  renderer.setRenderTarget(null);
-  renderer.render(scene, camera);
-
-  pmx += (mx - pmx) * 0.15;
-  pmy += (my - pmy) * 0.15;
   requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
-window.__axon = { three: THREE.REVISION, count: COUNT, sim: SIM };
 </script>
-
-<script>
-const examBtn = document.getElementById('examBtn');
-const chooser = document.getElementById('chooser');
-examBtn.addEventListener('click', () => {
-  const open = chooser.classList.toggle('open');
-  examBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-});
-</script>
-
-
-<script>
-(() => {
-  const canvas = document.getElementById('flow');
-  const ctx = canvas.getContext('2d');
-  const IW = 1280, IH = 2781;
-  // Inner bright rim of the original galaxy ring, in image pixels.
-  const rim = [
-    [860, 1040], [820, 1080], [743, 1120], [604, 1180], [549, 1240],
-    [520, 1300], [510, 1360], [564, 1420], [600, 1480], [664, 1540],
-    [755, 1600], [819, 1660], [920, 1720], [1067, 1780], [1161, 1840],
-    [1240, 1900], [1270, 1960]
-  ];
-  function curve(t) {
-    const n = rim.length - 1;
-    const x = Math.min(n - 1e-6, Math.max(0, t * n));
-    const i = Math.floor(x);
-    const f = x - i;
-    const p0 = rim[Math.max(0, i - 1)];
-    const p1 = rim[i];
-    const p2 = rim[Math.min(n, i + 1)];
-    const p3 = rim[Math.min(n, i + 2)];
-    const cr = (a, b, c, d, u) => 0.5 * ((2*b) + (-a+c)*u + (2*a-5*b+4*c-d)*u*u + (-a+3*b-3*c+d)*u*u*u);
-    return [cr(p0[0], p1[0], p2[0], p3[0], f), cr(p0[1], p1[1], p2[1], p3[1], f)];
-  }
-  function tangent(t) {
-    const a = curve(Math.max(0, t - 0.01));
-    const b = curve(Math.min(1, t + 0.01));
-    const dx = b[0] - a[0], dy = b[1] - a[1];
-    const len = Math.hypot(dx, dy) || 1;
-    return [dx / len, dy / len];
-  }
-  const N = 280;
-  const parts = [];
-  for (let i = 0; i < N; i++) {
-    const band = (Math.random() - 0.35);
-    parts.push({
-      t: Math.random(),
-      off: band * (40 + Math.random() * 150),
-      speed: 0.012 + Math.random() * 0.018,
-      size: 0.7 + Math.random() * 0.8,
-      alpha: 0.22 + Math.random() * 0.28,
-      phase: Math.random() * Math.PI * 2
-    });
-  }
-  function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(innerWidth * dpr);
-    canvas.height = Math.round(innerHeight * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  addEventListener('resize', resize);
-  resize();
-  let last = performance.now();
-  function draw(now) {
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
-    const vw = innerWidth, vh = innerHeight;
-    const scale = Math.max(vw / IW, vh / IH);
-    const ox = (vw - IW * scale) / 2;
-    const oy = (vh - IH * scale) / 2;
-    ctx.clearRect(0, 0, vw, vh);
-    ctx.globalCompositeOperation = 'lighter';
-    for (const p of parts) {
-      p.t += p.speed * dt;
-      if (p.t > 1) p.t -= 1;
-      const [x, y] = curve(p.t);
-      const [tx, ty] = tangent(p.t);
-      const nx = -ty, ny = tx;
-      const ix = x + nx * p.off;
-      const iy = y + ny * p.off;
-      const sx = ox + ix * scale;
-      const sy = oy + iy * scale;
-      const twinkle = 0.75 + 0.25 * Math.sin(now / 1800 + p.phase);
-      const edge = Math.sin(Math.PI * p.t);
-      const a = p.alpha * twinkle * (0.35 + 0.65 * edge);
-      const len = (7 + p.size * 6) * scale;
-      ctx.strokeStyle = `rgba(232,236,246,${a.toFixed(3)})`;
-      ctx.lineWidth = Math.max(0.6, p.size * scale * 0.7);
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(sx - tx * len * scale * 0.0 - tx * len, sy - ty * len);
-      ctx.lineTo(sx + tx * len * 0.35, sy + ty * len * 0.35);
-      ctx.stroke();
-    }
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-})();
-</script>
-
 </body>
 </html>

@@ -23,82 +23,132 @@
     display: flex; align-items: center; justify-content: center;
   }
   .entries {
-    position: absolute; inset: 0; pointer-events: none;
-    background: none; border: 0; box-shadow: none; padding: 0;
-  }
-  .entries::before { display: none; }
-  .float {
-    position: absolute; pointer-events: auto;
-    animation: drift 8s ease-in-out infinite;
-  }
-  .chip, .entry {
-    position: relative;
-    display: flex; align-items: baseline; gap: 12px;
-    border: 1px solid rgba(255,255,255,.78);
-    background: linear-gradient(155deg, rgba(255,255,255,.72), rgba(255,255,255,.28));
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 10px 28px rgba(17,17,17,.08);
-    color: #111; text-decoration: none; font: inherit; cursor: pointer;
+    position: absolute; left: 28px; bottom: 24px; top: auto; transform: none;
+    width: 320px; pointer-events: auto;
+    padding: 8px 18px 10px; border-radius: 22px;
+    border: 1px solid rgba(255,255,255,.7);
+    background: linear-gradient(160deg, rgba(255,255,255,.62), rgba(255,255,255,.28));
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 40px rgba(17,17,17,.08);
     overflow: hidden;
-    transition: transform .35s ease, box-shadow .35s ease;
   }
-  .chip::after, .entry::after {
-    content: ""; position: absolute; inset: -50% -40%;
-    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.8) 50%, transparent 60%);
-    animation: sheen 6.5s ease-in-out infinite; pointer-events: none;
+  .entries::before {
+    content: ""; position: absolute; inset: -40% -30%;
+    background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.75) 50%, transparent 62%);
+    animation: sheen 7.5s ease-in-out infinite; pointer-events: none;
   }
-  .entry:hover, .chip:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 #fff, 0 16px 32px rgba(17,17,17,.12); }
   @keyframes sheen {
-    0%, 20% { transform: translateX(-70%); opacity: 0; }
-    38% { opacity: .85; }
-    62% { transform: translateX(70%); opacity: .4; }
-    78%, 100% { transform: translateX(85%); opacity: 0; }
+    0%, 16% { transform: translateX(-60%); opacity: 0; }
+    30% { opacity: .9; }
+    58% { transform: translateX(60%); opacity: .55; }
+    74%, 100% { transform: translateX(75%); opacity: 0; }
   }
-  @keyframes drift {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(var(--dx, 6px), var(--dy, -8px)); }
-  }
-  .f1 { left: 5%; bottom: 16%; --dx: 8px; --dy: -10px; animation-duration: 7.2s; }
-  .f2 { left: 34%; bottom: 7%; --dx: -7px; --dy: -12px; animation-duration: 8.6s; animation-delay: -2s; }
-  .f3 { left: 56%; bottom: 18%; --dx: 6px; --dy: 9px; animation-duration: 9.4s; animation-delay: -4s; }
-  .f4 { right: 6%; bottom: 8%; --dx: -9px; --dy: -7px; animation-duration: 7.8s; animation-delay: -1.4s; }
   .entry {
-    width: auto; min-width: 230px; padding: 16px 20px; border-radius: 999px;
-    border-top: 1px solid rgba(255,255,255,.78);
-    justify-content: flex-start;
+    position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    width: 100%; padding: 14px 4px; border: 0; border-top: 1px solid rgba(17,17,17,.1);
+    background: none; color: #111; text-decoration: none; text-align: left; font: inherit; cursor: pointer;
   }
-  .f1 .entry { min-width: 280px; border-radius: 28px 28px 28px 10px; }
-  .f3 .entry { border-radius: 10px 28px 28px 28px; }
-  .entry .num { color: #6a6a6a; font-size: 12px; width: auto; }
-  .entry .label { flex: 0 1 auto; font-size: 16px; }
-  .entry .hint { color: #5c5c5c; font-size: 12px; margin-left: auto; }
-  .chooser { display: none; position: absolute; left: 18px; top: calc(100% + 10px); gap: 8px; }
-  .chooser.open { display: flex; }
-  .chooser a {
-    display: block; color: #222; text-decoration: none;
-    padding: 8px 14px; font-size: 13px; border-radius: 999px;
-    border: 1px solid rgba(255,255,255,.8);
-    background: rgba(255,255,255,.5);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    white-space: nowrap;
-    animation: drift 6.8s ease-in-out infinite;
-  }
-  .chooser a:nth-child(2) { transform: translateY(10px); animation-delay: -1.5s; }
-  .chooser a:nth-child(3) { transform: translateY(-4px); animation-delay: -3s; }
+  .entry:first-of-type { border-top: 0; }
+  .entry .num { color: #6a6a6a; font-size: 12px; width: 28px; }
+  .entry .label { flex: 1; font-size: 16px; }
+  .entry .hint { color: #5c5c5c; font-size: 12px; }
+  .chooser { display: none; padding: 0 4px 8px 32px; position: relative; }
+  .chooser.open { display: block; }
+  .chooser a { display: block; color: #222; text-decoration: none; padding: 7px 0; font-size: 14px; }
   @media (max-width: 760px) {
+    .entries { left: 16px; right: 16px; width: auto; top: auto; bottom: 16px; transform: none; }
     .brand { top: 18px; left: 16px; }
     .records { right: 74px; top: 32px; }
     .counter { top: 18px; right: 16px; }
-    .entry { min-width: 0; padding: 13px 16px; }
-    .f1 { left: 5%; bottom: 34%; }
-    .f1 .entry { min-width: 0; }
-    .f2 { left: auto; right: 6%; bottom: 24%; }
-    .f3 { left: 8%; bottom: 14%; }
-    .f4 { right: 7%; bottom: 5%; }
-    .chooser { left: 0; flex-wrap: wrap; width: 250px; }
-    .chooser a:nth-child(2), .chooser a:nth-child(3) { transform: none; }
   }
+
+  .entries {
+    left: 50%; right: auto; bottom: 36px; transform: translateX(-50%);
+    width: min(920px, calc(100vw - 48px));
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    overflow: visible;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 18px;
+  }
+  .entries::before { display: none; }
+  .slot { position: relative; pointer-events: auto; }
+  .slot:nth-child(1) { margin-bottom: 18px; }
+  .slot:nth-child(2) { margin-bottom: 0; }
+  .slot:nth-child(3) { margin-bottom: 28px; }
+  .slot:nth-child(4) { margin-bottom: 8px; }
+  .pill {
+    position: relative;
+    display: flex; align-items: center; gap: 10px;
+    min-width: 168px;
+    padding: 14px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.78);
+    background: linear-gradient(150deg, rgba(255,255,255,.72), rgba(255,255,255,.34));
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 14px 34px rgba(17,17,17,.08);
+    color: #111; text-decoration: none; font: inherit; cursor: pointer;
+    overflow: hidden;
+    animation: floaty 5.6s ease-in-out infinite;
+  }
+  .pill::before {
+    content: ""; position: absolute; inset: -60% -40%;
+    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.8) 50%, transparent 60%);
+    animation: sheen 6.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .slot:nth-child(1) .pill { animation-delay: 0s; }
+  .slot:nth-child(2) .pill { animation-delay: -1.4s; }
+  .slot:nth-child(3) .pill { animation-delay: -2.6s; }
+  .slot:nth-child(4) .pill { animation-delay: -3.8s; }
+  .slot:nth-child(2) .pill::before { animation-delay: -1.6s; }
+  .slot:nth-child(3) .pill::before { animation-delay: -3.1s; }
+  .slot:nth-child(4) .pill::before { animation-delay: -4.4s; }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  .pill .num { color: #7a7a7a; font-size: 11px; position: relative; }
+  .pill .label { font-size: 15px; position: relative; white-space: nowrap; }
+  .pill:hover { transform: translateY(-10px); }
+  .subs {
+    position: absolute; left: 50%; bottom: calc(100% + 10px);
+    transform: translateX(-50%);
+    display: flex; gap: 8px;
+    white-space: nowrap;
+  }
+  .subs a {
+    pointer-events: auto;
+    padding: 8px 12px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.8);
+    background: rgba(255,255,255,.82); border-color: rgba(17,17,17,.08);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    color: #222; text-decoration: none; font-size: 12px;
+    animation: floaty 4.8s ease-in-out infinite;
+  }
+  .subs a:nth-child(2) { animation-delay: -.8s; }
+  .subs a:nth-child(3) { animation-delay: -1.6s; }
+  @media (max-width: 760px) {
+    .entries {
+      left: 16px; right: 16px; bottom: 16px; transform: none; width: auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px;
+      align-items: end;
+    }
+    .slot:nth-child(1) { margin-bottom: 0; grid-column: 1 / -1; }
+    .slot:nth-child(3) { margin-bottom: 10px; }
+    .pill { min-width: 0; width: 100%; justify-content: center; padding: 12px 12px; }
+    .subs { position: static; transform: none; justify-content: center; margin-bottom: 8px; }
+    .slot:nth-child(1) { display: flex; flex-direction: column; align-items: center; }
+  }
+
 </style>
 </head>
 <body>
@@ -117,29 +167,21 @@
   <div class="counter">07</div>
   <a class="records" href="/me">我的记录</a>
   <nav class="entries" aria-label="训练入口">
-    <div class="float f1">
-      <button class="entry" type="button" id="examBtn" aria-expanded="true">
-        <span class="num">01</span>
-        <span class="label">模拟考试训练</span>
-        <span class="hint">写作 · 阅读 · 听力</span>
-      </button>
-      <div class="chooser open" id="chooser">
+    <div class="slot">
+      <div class="subs">
         <a href="/writing">写作模考</a>
         <a href="/reading">阅读模考</a>
         <a href="/listening">听力模考</a>
       </div>
+      <button class="pill" type="button"><span class="num">01</span><span class="label">模拟考试训练</span></button>
     </div>
-    <div class="float f2"><a class="entry" href="/dictation"><span class="num">02</span><span class="label">听写训练</span><span class="hint">进入</span></a></div>
-    <div class="float f3"><span class="entry" aria-disabled="true"><span class="num">03</span><span class="label">外刊速读</span><span class="hint">即将开放</span></span></div>
-    <div class="float f4"><a class="entry" href="/speaking"><span class="num">04</span><span class="label">口语训练</span><span class="hint">进入</span></a></div>
+    <div class="slot"><a class="pill" href="/dictation"><span class="num">02</span><span class="label">听写训练</span></a></div>
+    <div class="slot"><span class="pill"><span class="num">03</span><span class="label">外刊速读</span></span></div>
+    <div class="slot"><a class="pill" href="/speaking"><span class="num">04</span><span class="label">口语训练</span></a></div>
   </nav>
 </div>
 <script>
-document.getElementById('examBtn').addEventListener('click', () => {
-  const c = document.getElementById('chooser');
-  const open = c.classList.toggle('open');
-  document.getElementById('examBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
-});
+
 
 const canvas = document.getElementById('dots');
 const ctx = canvas.getContext('2d');

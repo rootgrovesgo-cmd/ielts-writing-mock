@@ -1,322 +1,234 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Rosette</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; background: #f7f7f5; color: #111; }
-  body { font-family: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
-  canvas#dots { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
-  .ui { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
-  .brand { position: absolute; top: 28px; left: 28px; display: flex; align-items: center; gap: 14px; }
-  .brand svg { width: 40px; height: 40px; }
-  .brand .name { font-size: 20px; letter-spacing: .02em; }
-  .brand .sub { margin-top: 2px; font-size: 11px; color: #6d6d6d; letter-spacing: .08em; }
-  .records { position: absolute; top: 38px; right: 88px; color: #111; text-decoration: none; font-size: 12px; pointer-events: auto; }
-  .counter {
-    position: absolute; top: 24px; right: 24px; width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid rgba(17,17,17,.18);
-    background: rgba(255,255,255,.42);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .entries {
-    position: absolute; left: 28px; bottom: 24px; top: auto; transform: none;
-    width: 320px; pointer-events: auto;
-    padding: 8px 18px 10px; border-radius: 22px;
-    border: 1px solid rgba(255,255,255,.7);
-    background: linear-gradient(160deg, rgba(255,255,255,.62), rgba(255,255,255,.28));
-    backdrop-filter: blur(22px) saturate(140%);
-    -webkit-backdrop-filter: blur(22px) saturate(140%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 40px rgba(17,17,17,.08);
-    overflow: hidden;
-  }
-  .entries::before {
-    content: ""; position: absolute; inset: -40% -30%;
-    background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.75) 50%, transparent 62%);
-    animation: sheen 7.5s ease-in-out infinite; pointer-events: none;
-  }
-  @keyframes sheen {
-    0%, 16% { transform: translateX(-60%); opacity: 0; }
-    30% { opacity: .9; }
-    58% { transform: translateX(60%); opacity: .55; }
-    74%, 100% { transform: translateX(75%); opacity: 0; }
-  }
-  .entry {
-    position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-    width: 100%; padding: 14px 4px; border: 0; border-top: 1px solid rgba(17,17,17,.1);
-    background: none; color: #111; text-decoration: none; text-align: left; font: inherit; cursor: pointer;
-  }
-  .entry:first-of-type { border-top: 0; }
-  .entry .num { color: #6a6a6a; font-size: 12px; width: 28px; }
-  .entry .label { flex: 1; font-size: 16px; }
-  .entry .hint { color: #5c5c5c; font-size: 12px; }
-  .chooser { display: none; padding: 0 4px 8px 32px; position: relative; }
-  .chooser.open { display: block; }
-  .chooser a { display: block; color: #222; text-decoration: none; padding: 7px 0; font-size: 14px; }
-  @media (max-width: 760px) {
-    .entries { left: 16px; right: 16px; width: auto; top: auto; bottom: 16px; transform: none; }
-    .brand { top: 18px; left: 16px; }
-    .records { right: 74px; top: 32px; }
-    .counter { top: 18px; right: 16px; }
-  }
-
-  .entries {
-    left: 50%; right: auto; bottom: 36px; transform: translateX(-50%);
-    width: min(920px, calc(100vw - 48px));
-    padding: 0;
-    border: 0;
-    background: none;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    overflow: visible;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 18px;
-  }
-  .entries::before { display: none; }
-  .slot { position: relative; pointer-events: auto; }
-  .slot:nth-child(1) { margin-bottom: 18px; }
-  .slot:nth-child(2) { margin-bottom: 0; }
-  .slot:nth-child(3) { margin-bottom: 28px; }
-  .slot:nth-child(4) { margin-bottom: 8px; }
-  .pill {
-    position: relative;
-    display: flex; align-items: center; gap: 10px;
-    min-width: 168px;
-    padding: 14px 18px;
-    border-radius: 999px;
-    border: 1px solid rgba(255,255,255,.78);
-    background: linear-gradient(150deg, rgba(255,255,255,.72), rgba(255,255,255,.34));
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 14px 34px rgba(17,17,17,.08);
-    color: #111; text-decoration: none; font: inherit; cursor: pointer;
-    overflow: hidden;
-    animation: floaty 5.6s ease-in-out infinite;
-  }
-  .pill::before {
-    content: ""; position: absolute; inset: -60% -40%;
-    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.8) 50%, transparent 60%);
-    animation: sheen 6.8s ease-in-out infinite;
-    pointer-events: none;
-  }
-  .slot:nth-child(1) .pill { animation-delay: 0s; }
-  .slot:nth-child(2) .pill { animation-delay: -1.4s; }
-  .slot:nth-child(3) .pill { animation-delay: -2.6s; }
-  .slot:nth-child(4) .pill { animation-delay: -3.8s; }
-  .slot:nth-child(2) .pill::before { animation-delay: -1.6s; }
-  .slot:nth-child(3) .pill::before { animation-delay: -3.1s; }
-  .slot:nth-child(4) .pill::before { animation-delay: -4.4s; }
-  @keyframes floaty {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-  }
-  .pill .num { color: #7a7a7a; font-size: 11px; position: relative; }
-  .pill .label { font-size: 15px; position: relative; white-space: nowrap; }
-  .pill:hover { transform: translateY(-10px); }
-  .subs {
-    position: absolute; left: 50%; bottom: calc(100% + 10px);
-    transform: translateX(-50%);
-    display: flex; gap: 8px;
-    white-space: nowrap;
-  }
-  .subs a {
-    pointer-events: auto;
-    padding: 8px 12px; border-radius: 999px;
-    border: 1px solid rgba(255,255,255,.8);
-    background: rgba(255,255,255,.82); border-color: rgba(17,17,17,.08);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    color: #222; text-decoration: none; font-size: 12px;
-    animation: floaty 4.8s ease-in-out infinite;
-  }
-  .subs a:nth-child(2) { animation-delay: -.8s; }
-  .subs a:nth-child(3) { animation-delay: -1.6s; }
-  @media (max-width: 760px) {
-    .entries {
-      left: 16px; right: 16px; bottom: 16px; transform: none; width: auto;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px;
-      align-items: end;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rosette IELTS 雅思学术类机考模考、口语与听写专项训练。">
+  <meta name="theme-color" content="#fafafa">
+  <title>Rosette IELTS · 雅思模考与专项训练</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fafafa;
+      --text: #1d1d1f;
+      --muted: #626266;
+      --line: #dddde2;
+      --accent: #254fa7;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    .slot:nth-child(1) { margin-bottom: 0; grid-column: 1 / -1; }
-    .slot:nth-child(3) { margin-bottom: 10px; }
-    .pill { min-width: 0; width: 100%; justify-content: center; padding: 12px 12px; }
-    .subs { position: static; transform: none; justify-content: center; margin-bottom: 8px; }
-    .slot:nth-child(1) { display: flex; flex-direction: column; align-items: center; }
-  }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body { margin: 0; color: var(--text); background: var(--paper); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .container { width: min(100% - 48px, 1100px); margin-inline: auto; }
 
-</style>
+    .masthead { border-bottom: 1px solid #e8e8eb; }
+    .masthead-inner { display: flex; min-height: 63px; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 680; letter-spacing: -.055em; }
+    .brand-mark { position: relative; width: 20px; height: 20px; }
+    .brand-mark i { position: absolute; inset: 1px 5px; border: 1px solid currentColor; border-radius: 50%; }
+    .brand-mark i:nth-child(2) { transform: rotate(60deg); }
+    .brand-mark i:nth-child(3) { transform: rotate(120deg); }
+    .site-nav { display: flex; align-items: center; gap: clamp(18px, 3.9vw, 42px); }
+    .site-nav a, .records { display: inline-flex; min-height: 44px; align-items: center; font-size: .875rem; }
+    .site-nav a { color: #525258; }
+    .site-nav a:hover, .records:hover { color: var(--accent); }
+    .records { font-weight: 600; white-space: nowrap; }
+
+    .hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; }
+    .hero-copy { position: relative; z-index: 1; width: min(100% - 40px, 950px); margin-inline: auto; padding-top: clamp(64px, 7.6vw, 112px); }
+    .eyebrow { margin: 0 0 14px; color: #53535a; font-size: .875rem; font-weight: 650; letter-spacing: .13em; }
+    h1 { margin: 0; font-size: clamp(2.9rem, 5.45vw, 5.1rem); font-weight: 680; line-height: 1.08; letter-spacing: -.07em; }
+    .description { margin: 21px auto 27px; color: var(--muted); font-size: clamp(1rem, 1.65vw, 1.25rem); line-height: 1.65; }
+    .primary {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: var(--text);
+      color: #fff;
+      font-size: .9375rem;
+      font-weight: 600;
+      transition: background-color .2s, transform .35s var(--ease);
+    }
+    .primary::before {
+      position: absolute;
+      z-index: -1;
+      inset: auto 18% -3px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #80a4ff, #c9aaff 58%, #f4bba9);
+      filter: blur(8px);
+      opacity: .62;
+      content: "";
+    }
+    .primary:hover { transform: translateY(-2px); background: #353539; }
+    .primary:active { transform: translateY(1px); }
+
+    .art-stage { position: relative; width: min(100%, 1370px); margin: -9px auto 0; }
+    .hero-art { position: relative; height: clamp(245px, 27vw, 370px); }
+    .hero-art canvas { display: block; width: 100%; height: 100%; }
+    .motion-toggle {
+      position: absolute;
+      z-index: 2;
+      right: max(22px, calc((100% - 1100px) / 2));
+      bottom: 16px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid #dcdce0;
+      border-radius: 50%;
+      color: #35353a;
+      background: #fafafaf5;
+      cursor: pointer;
+    }
+    .motion-toggle[hidden] { display: none; }
+    .motion-toggle:hover { background: #eeeeF0; }
+    .motion-toggle span { width: 10px; height: 12px; border-inline: 2px solid currentColor; }
+    .motion-toggle[aria-pressed="true"] span { width: 0; height: 0; border: 6px solid transparent; border-right: 0; border-left: 9px solid currentColor; }
+
+    .training { padding: clamp(32px, 4.6vw, 60px) 0 clamp(50px, 7vw, 93px); border-top: 1px solid #e7e7ea; }
+    .training h2 { margin: 0 0 20px; font-size: clamp(1.5rem, 2.8vw, 2.3rem); font-weight: 670; letter-spacing: -.055em; }
+    .paths { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .path {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 185px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+    }
+    .path:first-child { background: #f2f2f5; }
+    .path h3 { margin: 0; font-size: 1.26rem; letter-spacing: -.035em; }
+    .path p { margin: 8px 0 20px; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+    .subject-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: auto 0 0; padding: 0; list-style: none; }
+    .subject-links a {
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border: 1px solid #d8d8df;
+      border-radius: 9px;
+      background: #fff;
+      font-size: .875rem;
+      font-weight: 620;
+      transition: border-color .2s, color .2s;
+    }
+    .subject-links a:hover { border-color: #a7b9df; color: var(--accent); }
+    a.path { transition: border-color .2s, transform .4s var(--ease); }
+    a.path:hover { border-color: #b7bfce; transform: translateY(-2px); }
+    a.path:active { transform: translateY(1px); }
+    .path-action { margin-top: auto; font-size: .875rem; font-weight: 620; color: var(--accent); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .hero-copy { animation: settle .75s var(--ease) both; }
+      @keyframes settle { from { translate: 0 10px; } to { translate: 0 0; } }
+    }
+    @media (max-width: 780px) {
+      .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .path:first-child { grid-column: 1 / -1; }
+      .path { min-height: 156px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 36px); }
+      .masthead-inner { min-height: 54px; }
+      .site-nav { display: none; }
+      .hero-copy { padding-top: 54px; }
+      h1 { font-size: clamp(2.65rem, 10.5vw, 3.5rem); letter-spacing: -.065em; }
+      h1 span { display: block; }
+      .description { margin: 16px auto 21px; }
+      .art-stage { margin-top: 0; }
+      .hero-art { height: clamp(195px, 55vw, 254px); }
+      .motion-toggle { right: 15px; bottom: 8px; }
+      .path { padding: 16px; border-radius: 16px; }
+      .path h3 { font-size: 1.125rem; }
+      .path p { font-size: .875rem; }
+    }
+    @media (max-width: 340px) {
+      .paths { grid-template-columns: 1fr; }
+      .path:first-child { grid-column: auto; }
+      a.path { min-height: 124px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .primary, a.path, .subject-links a { transition: none; }
+      .primary:hover, .primary:active, a.path:hover, a.path:active { transform: none; }
+    }
+  </style>
+  <script src="{{ url_for('static', filename='rosette/hands-motion.js') }}" defer></script>
 </head>
 <body>
-<canvas id="dots"></canvas>
-<div class="ui">
-  <div class="brand">
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <circle cx="20" cy="20" r="18.5" fill="none" stroke="#111" stroke-width="1.6" />
-      <polygon points="20,6.5 22.2,16.2 31.2,12.2 24.6,19.2 33.5,22.4 23.6,22.8 26.2,32.4 20,24.8 13.8,32.4 16.4,22.8 6.5,22.4 15.4,19.2 8.8,12.2 17.8,16.2" fill="#111" />
-    </svg>
-    <div>
-      <div class="name">Rosette</div>
-      <div class="sub">IELTS Academic</div>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="/" aria-label="Rosette 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span lang="en">Rosette</span>
+      </a>
+      <nav class="site-nav" aria-label="训练导航">
+        <a href="#mock">模考</a>
+        <a href="/speaking">口语</a>
+        <a href="/dictation">听写</a>
+      </nav>
+      <a class="records" href="/me">我的记录</a>
     </div>
-  </div>
-  <div class="counter">07</div>
-  <a class="records" href="/me">我的记录</a>
-  <nav class="entries" aria-label="训练入口">
-    <div class="slot">
-      <div class="subs">
-        <a href="/writing">写作模考</a>
-        <a href="/reading">阅读模考</a>
-        <a href="/listening">听力模考</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow" lang="en">IELTS ACADEMIC</p>
+        <h1 id="page-title">雅思模考<span>与专项训练</span></h1>
+        <p class="description">听力、阅读、写作模考，口语与听写专项练习。</p>
+        <a class="primary" href="#training">选择训练</a>
       </div>
-      <button class="pill" type="button"><span class="num">01</span><span class="label">模拟考试训练</span></button>
-    </div>
-    <div class="slot"><a class="pill" href="/dictation"><span class="num">02</span><span class="label">听写训练</span></a></div>
-    <div class="slot"><span class="pill"><span class="num">03</span><span class="label">外刊速读</span></span></div>
-    <div class="slot"><a class="pill" href="/speaking"><span class="num">04</span><span class="label">口语训练</span></a></div>
-  </nav>
-</div>
-<script>
+      <div class="art-stage">
+        <div class="hero-art" aria-hidden="true">
+          <canvas id="hands-canvas" data-source="{{ url_for('static', filename='rosette/hands-sheet.webp') }}"
+                  data-paw="{{ url_for('static', filename='rosette/cat-paw.webp') }}"></canvas>
+        </div>
+        <button class="motion-toggle" id="motion-toggle" type="button" aria-label="暂停背景动效" aria-pressed="false" hidden>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
 
-
-const canvas = document.getElementById('dots');
-const ctx = canvas.getContext('2d');
-const SRC = {
-  LA: [0, .06, .47, .40],
-  RA: [.53, .06, .47, .40],
-  LB: [0, .55, .47, .40],
-  RB: [.53, .55, .47, .40],
-};
-const tiles = {};
-const img = new Image();
-img.src = "{{ url_for('static', filename='rosette/hands-sheet.webp') }}";
-
-function hash(a, b) {
-  const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
-  return n - Math.floor(n);
-}
-
-function makeTile(rect) {
-  const sx = rect[0] * img.width, sy = rect[1] * img.height;
-  const sw = rect[2] * img.width, sh = rect[3] * img.height;
-  const c = document.createElement('canvas');
-  c.width = 420;
-  c.height = Math.round(420 * sh / sw);
-  const g = c.getContext('2d');
-  g.imageSmoothingEnabled = true;
-  g.imageSmoothingQuality = 'high';
-  g.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
-  return c;
-}
-
-img.onload = () => {
-  for (const k of Object.keys(SRC)) tiles[k] = makeTile(SRC[k]);
-  requestAnimationFrame(frame);
-};
-// debug hook
-window.__tiles = tiles;
-
-
-function poseMix(t) {
-  const u = ((t % 20) + 20) % 20;
-  // hold A, dissolve to B, hold B, dissolve back
-  if (u < 6) return 0;
-  if (u < 9) return (u - 6) / 3;
-  if (u < 15) return 1;
-  if (u < 18) return 1 - (u - 15) / 3;
-  return 0;
-}
-
-function drawHand(g, tile, x, y, w, h, rot, scale, step, rowStep) {
-  g.save();
-  const cx = (x + w / 2) / step;
-  const cy = (y + h / 2) / rowStep;
-  g.translate(cx, cy);
-  g.rotate(rot);
-  g.scale(scale, scale);
-  g.drawImage(tile, -(w / 2) / step, -(h / 2) / rowStep, w / step, h / rowStep);
-  g.restore();
-}
-
-function frame(now) {
-  const forced = new URLSearchParams(location.search).get('t');
-  const t = forced !== null ? Number(forced) : now / 1000;
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  const W = innerWidth, H = innerHeight;
-  canvas.width = Math.round(W * dpr);
-  canvas.height = Math.round(H * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  const mobile = W <= 760;
-  const step = Math.max(5, W / 205);
-  const rowStep = step * 1.45;
-  const cols = Math.ceil(W / step);
-  const rows = Math.ceil(H / rowStep);
-
-  const LOOP = 20;
-  const a = 2 * Math.PI * t / LOOP;
-  const hw = W * (mobile ? .72 : .50);
-  const hh = hw * (.40 * 1520) / (.47 * 2688);
-  const cy = H * (mobile ? .27 : .40);
-  const mix = poseMix(t);
-
-  const fA = document.createElement('canvas');
-  const fB = document.createElement('canvas');
-  fA.width = fB.width = cols;
-  fA.height = fB.height = rows;
-  const gA = fA.getContext('2d', { willReadFrequently: true });
-  const gB = fB.getContext('2d', { willReadFrequently: true });
-  gA.fillStyle = gB.fillStyle = '#fff';
-  gA.fillRect(0, 0, cols, rows);
-  gB.fillRect(0, 0, cols, rows);
-
-  function place(g, leftKey, rightKey) {
-    for (const side of [0, 1]) {
-      const ph = side === 0 ? 0 : Math.PI;
-      const reach = (.035 * Math.sin(a + ph) + .012 * Math.sin(2 * a + 1.3 + ph)) * W;
-      const scale = 1 + .07 * Math.sin(a + .9 + ph);
-      const rot = .045 * Math.sin(a * .8 + ph) + .018 * Math.sin(2 * a + ph);
-      let x, key;
-      if (side === 0) { x = reach - W * (mobile ? .16 : .02); key = leftKey; }
-      else { x = W - hw + W * (mobile ? .16 : .02) - reach; key = rightKey; }
-      const y = cy - hh / 2;
-      drawHand(g, tiles[key], x, y, hw, hh, rot * (side === 0 ? 1 : -1), scale, step, rowStep);
-    }
-  }
-  place(gA, 'LA', 'RA');
-  place(gB, 'LB', 'RB');
-  const A = gA.getImageData(0, 0, cols, rows).data;
-  const B = gB.getImageData(0, 0, cols, rows).data;
-
-  ctx.fillStyle = '#f7f7f5';
-  ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#0d0d0d';
-
-  for (let j = 0; j < rows; j++) {
-    for (let i = 0; i < cols; i++) {
-      const seed = .55 * hash(i, j) + .45 * hash(j * 3.1, 7.7);
-      const useB = mix > seed;
-      const px = (j * cols + i) * 4;
-      const src = useB ? B : A;
-      const lum = (src[px] * .3 + src[px + 1] * .59 + src[px + 2] * .11) / 255;
-      let ink = Math.pow(Math.max(0, 1 - lum), .62);
-      if (ink < .08) continue;
-      const switching = mix > 0.02 && mix < 0.98 && Math.abs(mix - seed) < .08;
-      const glitch = switching ? (hash(i + j, Math.floor(t * 8)) - .5) * step * 1.6 : 0;
-      const breath = 0.92 + 0.08 * Math.sin(t * .7 + j * .15);
-      const r = step * .46 * Math.min(1, Math.pow(ink, .75) * 1.2) * breath;
-      if (r < .3) continue;
-      ctx.beginPath();
-      ctx.arc((i + .5) * step + glitch, (j + .5) * rowStep, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-  requestAnimationFrame(frame);
-}
-</script>
+    <section id="training" class="container training" aria-labelledby="training-title">
+      <h2 id="training-title">训练入口</h2>
+      <div class="paths">
+        <section id="mock" class="path" aria-labelledby="mock-title">
+          <h3 id="mock-title">模考训练</h3>
+          <p>按科目进入机考模拟</p>
+          <ul class="subject-links">
+            <li><a href="/listening">听力模考</a></li>
+            <li><a href="/reading">阅读模考</a></li>
+            <li><a href="/writing">写作模考</a></li>
+          </ul>
+        </section>
+        <a class="path" href="/speaking" aria-labelledby="speaking-title" aria-describedby="speaking-description">
+          <h3 id="speaking-title">口语训练</h3>
+          <p id="speaking-description">题库练习与情景对话</p>
+          <span class="path-action" aria-hidden="true">进入口语</span>
+        </a>
+        <a class="path" href="/dictation" aria-labelledby="dictation-title" aria-describedby="dictation-description">
+          <h3 id="dictation-title">听写训练</h3>
+          <p id="dictation-description">高频答案词与错题复练</p>
+          <span class="path-action" aria-hidden="true">进入听写</span>
+        </a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

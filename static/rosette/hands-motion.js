@@ -8,17 +8,14 @@
   if (!context) return;
 
   const image = new Image();
-  const paw = new Image();
+  const cat = new Image();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const tiles = [
-    [[0, .06, .47, .40], [.53, .06, .47, .40]],
-    [[0, .55, .47, .40], [.53, .55, .47, .40]],
-  ];
+  const handCrops = [[.53, .06, .47, .40], [.53, .55, .47, .40]];
   const sampler = document.createElement('canvas');
   const samplerContext = sampler.getContext('2d', { willReadFrequently: true });
   if (!samplerContext) return;
 
-  const poses = tiles.map(() => document.createElement('canvas'));
+  const poses = handCrops.map(() => document.createElement('canvas'));
   const opacities = [.26, .43, .59, .74, .87];
   const shadesPerColor = opacities.length;
   const inkColors = ['24, 24, 24', '192, 88, 116'].flatMap((color) =>
@@ -37,7 +34,7 @@
   let lastFrame = null;
   let elapsed = 0;
 
-  function samplePose(crops, columns, rows) {
+  function samplePose([x, y, cropWidth, cropHeight], columns, rows, poseIndex) {
     sampler.width = columns;
     sampler.height = rows;
     samplerContext.fillStyle = '#fff';
@@ -45,28 +42,24 @@
     samplerContext.imageSmoothingEnabled = true;
     samplerContext.imageSmoothingQuality = 'high';
 
-    const sourceAspect = (image.naturalHeight * .40) / (image.naturalWidth * .47);
-    const sampleAspect = sourceAspect * (width / columns) / (height / rows);
-    const gap = Math.max(2, columns * .034);
-    const tileWidth = Math.min((columns * .94 - gap) / 2, rows * .86 / sampleAspect);
-    const tileHeight = tileWidth * sampleAspect;
-    const left = (columns - 2 * tileWidth - gap) / 2;
-    const top = (rows - tileHeight) / 2;
+    const pixelAspect = (width / columns) / (height / rows);
+    const handAspect = (image.naturalHeight * cropHeight) / (image.naturalWidth * cropWidth) * pixelAspect;
+    const handWidth = Math.min(columns * .49, rows * .81 / handAspect);
+    const handHeight = handWidth * handAspect;
+    const handTop = Math.max(0, (rows - handHeight) / 2 - rows * .14);
+    samplerContext.drawImage(
+      image, x * image.naturalWidth, y * image.naturalHeight,
+      cropWidth * image.naturalWidth, cropHeight * image.naturalHeight,
+      columns * .965 - handWidth, handTop, handWidth, handHeight,
+    );
 
-    for (const [index, [x, y, cropWidth, cropHeight]] of crops.entries()) {
-      const tileLeft = left + index * (tileWidth + gap);
-      if (index === 1 && paw.naturalWidth) {
-        const aspect = (paw.naturalHeight / paw.naturalWidth) * (width / columns) / (height / rows);
-        const pawWidth = Math.min(tileWidth, tileHeight / aspect);
-        const pawHeight = pawWidth * aspect;
-        samplerContext.drawImage(paw, tileLeft + (tileWidth - pawWidth) / 2, (rows - pawHeight) / 2, pawWidth, pawHeight);
-        continue;
-      }
-      samplerContext.drawImage(
-        image, x * image.naturalWidth, y * image.naturalHeight,
-        cropWidth * image.naturalWidth, cropHeight * image.naturalHeight,
-        tileLeft, top, tileWidth, tileHeight,
-      );
+    if (cat.naturalWidth) {
+      const catAspect = (cat.naturalHeight / cat.naturalWidth) * pixelAspect;
+      const catHeight = Math.min(rows * .94, columns * .39 * catAspect);
+      const catWidth = catHeight / catAspect;
+      const catLeft = columns * (.503 - poseIndex * .01) - catWidth;
+      const catTop = (rows - catHeight) * .56 + poseIndex * rows * .018;
+      samplerContext.drawImage(cat, catLeft, catTop, catWidth, catHeight);
     }
 
     return samplerContext.getImageData(0, 0, columns, rows).data;
@@ -97,7 +90,7 @@
       if (ink >= .055) {
         const intensity = Math.min(shadesPerColor - 1, Math.floor(ink * shadesPerColor));
         const shade = (dot.pink ? shadesPerColor : 0) + intensity;
-        shades[shade].push([dot, pitch * (.09 + ink * .35)]);
+        shades[shade].push([dot, pitch * (.075 + ink * .33) * dot.scale]);
       }
     }
     for (const [shade, points] of shades.entries()) {
@@ -152,7 +145,7 @@
     const verticalPitch = pitch * 1.22;
     const columns = Math.max(2, Math.floor(width / pitch));
     const rows = Math.max(2, Math.floor(height / verticalPitch));
-    const [first, second] = tiles.map((pose) => samplePose(pose, columns, rows));
+    const [first, second] = handCrops.map((crop, poseIndex) => samplePose(crop, columns, rows, poseIndex));
     dots.length = 0;
     for (let row = 0; row < rows; row++) {
       for (let column = 0; column < columns; column++) {
@@ -164,12 +157,13 @@
         const scrambled = (grain ^ (grain >>> 13)) >>> 0;
         const threshold = .14 + .72 * (scrambled % 997) / 996;
         dots.push({
-          x: (column + .5) * width / columns,
-          y: (row + .5) * height / rows,
+          x: (column + .5) * width / columns + ((scrambled % 29) / 28 - .5) * pitch * .30,
+          y: (row + .5) * height / rows + (((scrambled >>> 8) % 31) / 30 - .5) * pitch * .32,
           first: firstInk.density,
           second: secondInk.density,
           pink: firstInk.pink || secondInk.pink,
           threshold,
+          scale: .76 + ((scrambled >>> 16) % 41) / 100,
         });
       }
     }
@@ -248,7 +242,7 @@
     });
   }
 
-  Promise.all([loadImage(image, canvas.dataset.source), loadImage(paw, canvas.dataset.paw)]).then(([handLoaded]) => {
+  Promise.all([loadImage(image, canvas.dataset.source), loadImage(cat, canvas.dataset.cat)]).then(([handLoaded]) => {
     if (!handLoaded) return;
     resize();
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(art);

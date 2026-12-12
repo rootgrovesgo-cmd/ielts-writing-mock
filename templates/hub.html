@@ -1,85 +1,576 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Rosette Exclusive Mock Exam</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='apple-motion.css') }}" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="AXON is a motion research studio: an open logbook of real-time rendering studies in particles, fluids and signed surfaces." />
+<title>AXON..</title>
+<style>
+:root {
+  --accent: #aa88ff;
+  --text: #dddddd;
+  --muted: #8a8a8a;
+  --chip: #1c1c1c;
+  --line: #2a2a2a;
+}
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+body {
+  color: var(--text);
+  font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+canvas#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+.ui { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.brand {
+  position: absolute; top: 24px; left: 24px;
+  display: flex; flex-direction: row; gap: 14px; align-items: center;
+  mix-blend-mode: plus-lighter;
+}
+.brand svg { width: 40px; height: 40px; display: block; }
+.brand .name { font-size: 20px; color: #fff; letter-spacing: 0.02em; text-transform: none; }
+.brand .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.counter {
+  position: absolute; top: 24px; right: 24px;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: #0a0a0a;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 14px;
+  mix-blend-mode: plus-lighter;
+}
+.tags {
+  position: absolute; top: 120px; left: 24px; width: 320px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+  pointer-events: auto;
+}
+.tags span {
+  background: var(--chip); padding: 5px 9px; font-size: 11px; color: #cfcfcf;
+}
+.tags span.on { background: #e6e6e6; color: #000; }
+.list {
+  position: absolute; top: 250px; left: 24px; bottom: 0; width: 320px;
+  overflow-y: auto; pointer-events: auto;
+  scrollbar-width: none;
+}
+.list::-webkit-scrollbar { display: none; }
+.card { padding: 18px 0; border-top: 1px solid var(--line); }
+.thumb { height: 160px; border-radius: 2px; background: #0a0a0a; overflow: hidden; }
+.thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.meta {
+  display: flex; justify-content: space-between; gap: 16px;
+  margin-top: 10px; font-size: 12px;
+}
+.meta .l { color: #fff; white-space: pre-line; }
+.meta .r { color: var(--muted); text-align: right; white-space: pre-line; }
+.about {
+  position: absolute; right: 90px; top: 50%; transform: translateY(-50%);
+  width: 380px;
+  mix-blend-mode: plus-lighter;
+  pointer-events: auto;
+}
+.about section + section { margin-top: 2.2em; }
+.about h2 { font-size: 13px; color: var(--accent); margin: 0 0 1em; font-weight: 400; }
+.about p { text-align: justify; margin: 0 0 1em; }
+.about ul { list-style: inside; margin: 0; padding: 0; }
+.about a { display: block; text-decoration: underline; margin: 4px 0; color: inherit; transition: opacity 300ms; }
+.about a:hover { opacity: .7; }
+@media (max-width: 1100px) {
+  .about { right: 24px; width: 320px; }
+}
+@media (max-width: 760px) {
+  .list, .tags { display: none; }
+  .about {
+    left: 24px; right: 24px; bottom: 24px; top: auto;
+    width: auto; transform: none;
+  }
+  .about p { text-align: left; }
+}
+</style>
+<script src="{{ url_for('static', filename='axon/vendor/three.min.js') }}"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand-block">
-      <div class="brand">Rosette Exclusive Mock Exam</div>
-      <div class="brand-sub">IELTS Academic · Computer-delivered style</div>
+<canvas id="bg"></canvas>
+<div class="ui">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="18.5" fill="none" stroke="#fff" stroke-width="1.6" />
+      <polygon points="20,6.5 22.2,16.2 31.2,12.2 24.6,19.2 33.5,22.4 23.6,22.8 26.2,32.4 20,24.8 13.8,32.4 16.4,22.8 6.5,22.4 15.4,19.2 8.8,12.2 17.8,16.2" fill="#fff" />
+    </svg>
+    <div>
+      <div class="name">AXON</div>
+      <div class="sub">Motion research</div>
     </div>
-    <div class="meta">
-      {% if student_logged_in %}
-      <span class="student-chip">{{ student_name }}</span>
-      {% endif %}
-      <a class="btn secondary sm" href="/speaking">口语题库</a>
-      <a class="btn secondary sm" href="/me">我的记录</a>
-      {% if student_logged_in %}
-      <a class="btn secondary sm" href="{{ url_for('student_logout') }}">退出</a>
-      {% endif %}
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="card setup-card hub-hero">
-      <p class="eyebrow">Candidate check-in</p>
-      <h1>选择要参加的模考</h1>
-      <p class="muted lead">界面仿照雅思机考。填写姓名和邀请码后计时作答，到点自动交卷。</p>
+  </div>
+  <div class="counter">07</div>
+  <div class="tags">
+    <span class="on">All</span><span>Light</span><span>Physics</span><span>Fluids</span><span>Grid</span><span>Audio</span><span>Volumes</span><span>Particles</span><span>Capture</span><span>Render</span>
+  </div>
+  <div class="list">
+    <article class="card">
+      <div class="thumb"><video autoplay muted loop playsinline preload="metadata" src="{{ url_for('static', filename='axon/media/oraciteslArea.mp4') }}"></video></div>
+      <div class="meta"><div class="l">Lattices
+zone</div><div class="r">Ambient light
+study</div></div>
+    </article>
+    <article class="card">
+      <div class="thumb"><video autoplay muted loop playsinline preload="metadata" src="{{ url_for('static', filename='axon/media/facet-glass-hero.mp4') }}"></video></div>
+      <div class="meta"><div class="l">Prism
+shell</div><div class="r">Dispersion hero
+render</div></div>
+    </article>
+    <article class="card">
+      <div class="thumb"><video autoplay muted loop playsinline preload="metadata" src="{{ url_for('static', filename='axon/media/stellarmind-hero.mp4') }}"></video></div>
+      <div class="meta"><div class="l">Nebular
+loop</div><div class="r">Procedural hero
+sequence</div></div>
+    </article>
+    <article class="card">
+      <div class="thumb"><video autoplay muted loop playsinline preload="metadata" src="{{ url_for('static', filename='axon/media/thedropthroughArea.mp4') }}"></video></div>
+      <div class="meta"><div class="l">Fall
+forward</div><div class="r">Dolly track
+study</div></div>
+    </article>
+  </div>
+  <div class="about">
+    <section>
+      <h2>[info]</h2>
+      <p>Studies are published as they are built and may not run on every device.</p>
     </section>
+    <section>
+      <h2>[aims]</h2>
+      <p>An open logbook of real-time rendering research: surfaces, fluids, fields, and the little tools we build to shape them.</p>
+      <p>It is here to keep the work in view and to give each new project a place to grow.</p>
+    </section>
+    <section>
+      <h2>[exploring]</h2>
+      <ul>
+        <li>Signed surfaces</li>
+        <li>Cursor turbulence</li>
+        <li>Compute passes</li>
+        <li>Type in 3D space</li>
+      </ul>
+    </section>
+    <section>
+      <h2>[connect]</h2>
+      <a href="#">Index -&gt; AXON</a>
+      <a href="mailto:hello@axonlab.dev">Mail -&gt; hello@axonlab.dev</a>
+    </section>
+  </div>
+</div>
 
-    <div class="hub-grid">
-      <a class="hub-card" href="/writing">
-        <p class="eyebrow">Academic Writing</p>
-        <h2>写作模考</h2>
-        <p class="muted">Task 1 + Task 2 · 完整测试 60 分钟，也可只考一篇。</p>
-        <ul class="hub-points">
-          <li>左侧题目，右侧答题区</li>
-          <li>词数统计 · 倒计时 · 自动交卷</li>
-        </ul>
-        <span class="btn btn-start hub-cta">进入写作</span>
-      </a>
-      <a class="hub-card" href="/reading">
-        <p class="eyebrow">Academic Reading</p>
-        <h2>阅读模考</h2>
-        <p class="muted">三篇短文 · 40 题 · 完整测试 60 分钟，也可按篇计时。</p>
-        <ul class="hub-points">
-          <li>左文右题 · 题号面板 · 标记复查</li>
-          <li>高亮与笔记 · 倒计时 · 自动交卷</li>
-        </ul>
-        <span class="btn btn-start hub-cta">进入阅读</span>
-      </a>
-      <a class="hub-card" href="/listening">
-        <p class="eyebrow">Academic Listening</p>
-        <h2>听力模考</h2>
-        <p class="muted">四部分 · 40 题 · 完整测试约 30 分钟听音 + 2 分钟检查，也可按部分练习。</p>
-        <ul class="hub-points">
-          <li>机考界面 · 音量控制 · 题号面板</li>
-          <li>倒计时 · 自动交卷</li>
-        </ul>
-        <span class="btn btn-start hub-cta">进入听力</span>
-      </a>
-      <a class="hub-card" href="/dictation">
-        <p class="eyebrow">Academic Listening</p>
-        <h2>听写训练</h2>
-        <p class="muted">点选 Part 与分数档模块练习高频答案词，也可练近期高频答案词的选择和整句填空；可重播，当场判断对错。</p>
-        <ul class="hub-points">
-          <li>短音频 · 即时键入 · 可重播</li>
-          <li>答错的词自动进入错题本</li>
-        </ul>
-        <span class="btn btn-start hub-cta">进入听写</span>
-      </a>
-    </div>
+<script>
+const MATCAP = "data:image/png;base64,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";
+const canvas = document.getElementById('bg');
+const mobile = innerWidth < 760;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setSize(innerWidth, innerHeight, false);
+renderer.setClearColor(0x000000, 1);
+renderer.autoClear = true;
 
-  </main>
+const SIM = mobile ? 256 : 512;
+const COUNT = SIM * SIM;
+const F = 128;
 
-  <footer class="site-footer">
-    <span>Rosette Exclusive Mock Exam</span>
-    <a href="/admin" class="footer-admin">root</a>
-  </footer>
+function rt(w, h) {
+  const t = new THREE.WebGLRenderTarget(w, h, {
+    type: THREE.FloatType,
+    format: THREE.RGBAFormat,
+    minFilter: THREE.NearestFilter,
+    magFilter: THREE.NearestFilter,
+    depthBuffer: false,
+    stencilBuffer: false
+  });
+  return t;
+}
+function dataTex(w, h, data) {
+  const t = new THREE.DataTexture(data, w, h, THREE.RGBAFormat, THREE.FloatType);
+  t.minFilter = THREE.NearestFilter;
+  t.magFilter = THREE.NearestFilter;
+  t.needsUpdate = true;
+  return t;
+}
+
+const originData = new Float32Array(COUNT * 4);
+for (let i = 0; i < COUNT; i++) {
+  originData[i*4] = Math.random() * 2 - 1;
+  originData[i*4+1] = Math.random() * 2 - 1;
+  originData[i*4+2] = Math.random() * 2 - 1;
+  originData[i*4+3] = 1;
+}
+const originTex = dataTex(SIM, SIM, originData);
+let posA = rt(SIM, SIM);
+let posB = rt(SIM, SIM);
+
+const zero = new Float32Array(F * F * 4);
+let velA = rt(F, F), velB = rt(F, F);
+let denA = rt(F, F), denB = rt(F, F);
+let prsA = rt(F, F), prsB = rt(F, F);
+let divT = rt(F, F);
+
+const quadScene = new THREE.Scene();
+const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const quadGeo = new THREE.PlaneGeometry(2, 2);
+const quadMesh = new THREE.Mesh(quadGeo);
+quadScene.add(quadMesh);
+
+function passMat(fs, uniforms) {
+  return new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: fs,
+    depthTest: false,
+    depthWrite: false
+  });
+}
+
+const simMat = passMat(`
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uPos;
+uniform sampler2D uOrigin;
+uniform sampler2D uVel;
+uniform sampler2D uDen;
+uniform float uTime;
+uniform float uHZ;
+uniform mat4 uProj;
+uniform mat4 uModel;
+uniform mat4 uView;
+vec3 curlNoise(vec3 p) {
+  vec3 c = vec3(
+    sin(p.y * 2.1 + p.z * 1.3) + sin(p.z * 3.3 - p.x),
+    sin(p.z * 2.4 + p.x * 1.7) + sin(p.x * 3.1 - p.y),
+    sin(p.x * 2.2 + p.y * 1.9) + sin(p.y * 2.8 - p.z)
+  );
+  return normalize(c + 0.0001);
+}
+vec3 qrot(vec4 q, vec3 v) {
+  return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v);
+}
+float sdTorus(vec3 p, vec2 t) {
+  vec2 q = vec2(length(p.xz) - t.x, p.y);
+  return length(q) - t.y;
+}
+float sdfShape(vec3 p) {
+  p.z = sqrt(p.z * p.z + 0.0215) - sqrt(0.012);
+  p = qrot(vec4(0.5, 0.5, 0.5, 0.5), p);
+  if (length(p) > 0.8) return length(p) - 0.7;
+  p.y += sin(p.x * 2.4) * 0.10;
+  p.x += sin(p.y * 1.7) * 0.05;
+  float ring = sdTorus(p, vec2(0.46, 0.20));
+  float lobe = length(p - vec3(0.18, 0.16, 0.02)) - 0.34;
+  return min(ring, lobe * 0.85 + 0.04);
+}
+vec3 sdfNormal(vec3 p) {
+  float e = 0.001;
+  return normalize(vec3(
+    sdfShape(p + vec3(e,0,0)) - sdfShape(p - vec3(e,0,0)),
+    sdfShape(p + vec3(0,e,0)) - sdfShape(p - vec3(0,e,0)),
+    sdfShape(p + vec3(0,0,e)) - sdfShape(p - vec3(0,0,e))
+  ));
+}
+void main() {
+  vec3 pos = texture2D(uPos, vUv).xyz;
+  vec3 origin = texture2D(uOrigin, vUv).xyz;
+  if (length(pos) > 0.7) pos /= 2.0;
+  pos += curlNoise(pos * 0.1 + uTime * 0.05) * 0.0002 * uHZ;
+  vec3 gradient = sdfNormal(pos);
+  float sdf = sdfShape(pos);
+  pos += cross(normalize(pos + 0.0001), normalize(gradient)) * 0.0005;
+  pos += -gradient * sdf * 0.08;
+  pos += (origin - pos) * 0.0002 * uHZ;
+  vec4 clip = uProj * uView * uModel * vec4(pos, 1.0);
+  vec2 screenUV = clip.xy / max(clip.w, 0.0001) * 0.5 + 0.5;
+  vec3 flow = vec3(texture2D(uVel, screenUV).xy, 0.0);
+  pos += flow * 0.0001 * uHZ * 0.4 * texture2D(uDen, screenUV).r * 18.0;
+  gl_FragColor = vec4(pos, 1.0);
+}`, {
+  uPos: { value: null }, uOrigin: { value: originTex }, uVel: { value: null }, uDen: { value: null },
+  uTime: { value: 0 }, uHZ: { value: 1 },
+  uProj: { value: new THREE.Matrix4() }, uModel: { value: new THREE.Matrix4() }, uView: { value: new THREE.Matrix4() }
+});
+
+const advMat = passMat(`
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uSrc;
+uniform sampler2D uVel;
+uniform float uDt;
+uniform float uDiss;
+void main() {
+  vec2 vel = texture2D(uVel, vUv).xy;
+  vec2 uv = vUv - vel * uDt;
+  gl_FragColor = texture2D(uSrc, uv) * uDiss;
+}`, { uSrc:{value:null}, uVel:{value:null}, uDt:{value:0.016}, uDiss:{value:0.98} });
+
+const splatMat = passMat(`
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uSrc;
+uniform vec2 uPoint;
+uniform vec3 uValue;
+uniform float uRadius;
+uniform float uAspect;
+void main() {
+  vec2 p = vUv - uPoint;
+  p.x *= uAspect;
+  float d = exp(-dot(p, p) / uRadius);
+  vec4 base = texture2D(uSrc, vUv);
+  gl_FragColor = vec4(base.xyz + uValue * d, 1.0);
+}`, { uSrc:{value:null}, uPoint:{value:new THREE.Vector2(0.5,0.5)}, uValue:{value:new THREE.Vector3()}, uRadius:{value:0.0025}, uAspect:{value:1} });
+
+const divMat = passMat(`
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uVel;
+uniform vec2 uTexel;
+void main() {
+  float l = texture2D(uVel, vUv - vec2(uTexel.x, 0.0)).x;
+  float r = texture2D(uVel, vUv + vec2(uTexel.x, 0.0)).x;
+  float b = texture2D(uVel, vUv - vec2(0.0, uTexel.y)).y;
+  float t = texture2D(uVel, vUv + vec2(0.0, uTexel.y)).y;
+  gl_FragColor = vec4(0.5 * (r - l + t - b), 0.0, 0.0, 1.0);
+}`, { uVel:{value:null}, uTexel:{value:new THREE.Vector2(1/F, 1/F)} });
+
+const prsMat = passMat(`
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uPrs;
+uniform sampler2D uDiv;
+uniform vec2 uTexel;
+void main() {
+  float l = texture2D(uPrs, vUv - vec2(uTexel.x, 0.0)).x;
+  float r = texture2D(uPrs, vUv + vec2(uTexel.x, 0.0)).x;
+  float b = texture2D(uPrs, vUv - vec2(0.0, uTexel.y)).x;
+  float t = texture2D(uPrs, vUv + vec2(0.0, uTexel.y)).x;
+  float div = texture2D(uDiv, vUv).x;
+  gl_FragColor = vec4((l + r + b + t - div) * 0.25, 0.0, 0.0, 1.0);
+}`, { uPrs:{value:null}, uDiv:{value:null}, uTexel:{value:new THREE.Vector2(1/F, 1/F)} });
+
+const gradMat = passMat(`
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uPrs;
+uniform sampler2D uVel;
+uniform vec2 uTexel;
+void main() {
+  float l = texture2D(uPrs, vUv - vec2(uTexel.x, 0.0)).x;
+  float r = texture2D(uPrs, vUv + vec2(uTexel.x, 0.0)).x;
+  float b = texture2D(uPrs, vUv - vec2(0.0, uTexel.y)).x;
+  float t = texture2D(uPrs, vUv + vec2(0.0, uTexel.y)).x;
+  vec2 vel = texture2D(uVel, vUv).xy - vec2(r - l, t - b) * 0.5;
+  gl_FragColor = vec4(vel, 0.0, 1.0);
+}`, { uPrs:{value:null}, uVel:{value:null}, uTexel:{value:new THREE.Vector2(1/F, 1/F)} });
+
+function blit(mat, target) {
+  quadMesh.material = mat;
+  renderer.setRenderTarget(target);
+  renderer.render(quadScene, quadCam);
+}
+
+// seed positions
+const copyMat = passMat(`
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uSrc;
+void main(){ gl_FragColor = texture2D(uSrc, vUv); }
+`, { uSrc: { value: originTex } });
+blit(copyMat, posA);
+blit(copyMat, posB);
+const clearMat = passMat(`
+precision highp float;
+varying vec2 vUv;
+void main(){ gl_FragColor = vec4(0.0); }
+`, {});
+[velA, velB, denA, denB, prsA, prsB, divT].forEach(t => blit(clearMat, t));
+
+const uvs = new Float32Array(COUNT * 3);
+const rnd = new Float32Array(COUNT * 4);
+for (let y = 0; y < SIM; y++) {
+  for (let x = 0; x < SIM; x++) {
+    const i = y * SIM + x;
+    uvs[i*3] = (x + 0.5) / SIM;
+    uvs[i*3+1] = (y + 0.5) / SIM;
+    uvs[i*3+2] = 0;
+    rnd[i*4] = Math.random();
+    rnd[i*4+1] = Math.random();
+    rnd[i*4+2] = Math.random();
+    rnd[i*4+3] = Math.random();
+  }
+}
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(uvs, 3));
+geo.setAttribute('aRand', new THREE.BufferAttribute(rnd, 4));
+
+const matcap = new THREE.TextureLoader().load(MATCAP);
+matcap.minFilter = THREE.LinearFilter;
+matcap.magFilter = THREE.LinearFilter;
+
+const pointsMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uPos: { value: null },
+    uMatcap: { value: matcap },
+    uDpr: { value: Math.min(devicePixelRatio || 1, 2) },
+    uTime: { value: 0 },
+    uMobile: { value: mobile ? 1 : 0 }
+  },
+  vertexShader: `
+  attribute vec4 aRand;
+  uniform sampler2D uPos;
+  uniform float uDpr;
+  uniform float uMobile;
+  varying float vRandX;
+  varying float vRandY;
+  varying float vRandZ;
+  varying float vScale;
+  void main() {
+    vec3 pos = texture2D(uPos, position.xy).xyz;
+    pos *= mix(1.0, 1.5, pow(aRand.y, 150.0));
+    vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+    float dist = length(mv.xyz);
+    float scale = smoothstep(3.0, 15.0, dist) * mix(0.5, 1.0, aRand.z);
+    gl_Position = projectionMatrix * mv;
+    gl_PointSize = 0.04 * uDpr * 2.0 * scale * (1000.0 / max(dist, 0.001)) * (uMobile > 0.5 ? 1.25 : 1.0);
+    vRandX = aRand.x; vRandY = aRand.y; vRandZ = aRand.z; vScale = scale;
+  }`,
+  fragmentShader: `
+  precision highp float;
+  uniform sampler2D uMatcap;
+  uniform float uTime;
+  varying float vRandX;
+  varying float vRandY;
+  varying float vRandZ;
+  varying float vScale;
+  void main() {
+    vec2 q = gl_PointCoord - 0.5;
+    if (dot(q, q) > 0.25) discard;
+    if (vScale < 0.1) discard;
+    vec3 col = vec3(mix(0.0, 0.2, vRandX));
+    col = mix(col, vec3(0.6, 0.45, 1.0), pow(vRandZ, 100.0));
+    float spark = 0.5 + (0.4 + sin(uTime * 4.0 + vRandY * 20.0)) * pow(vRandZ, 10.0) * 2.5;
+    float ang = sin(uTime + vRandZ * 20.0) * 0.5 + 1.0;
+    float ca = cos(ang), sa = sin(ang);
+    vec2 uv = gl_PointCoord - 0.5;
+    uv = vec2(ca * uv.x - sa * uv.y, sa * uv.x + ca * uv.y) + 0.5;
+    vec3 mc = texture2D(uMatcap, uv).rgb;
+    col = mix(col, col * mc * 2.2, 0.55);
+    gl_FragColor = vec4(col * spark, 1.0);
+  }`,
+  transparent: true,
+  depthTest: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending
+});
+
+const points = new THREE.Points(geo, pointsMat);
+points.frustumCulled = false;
+const group = new THREE.Group();
+group.add(points);
+group.position.set(0.343, mobile ? 0.85 : 0.16, -1);
+group.rotation.set(-28.4 * Math.PI/180, 390 * Math.PI/180, 4.92 * Math.PI/180);
+if (mobile) group.scale.set(1.35, 1.35, 1.6);
+else group.scale.set(2.15, 2.15, 2.55);
+
+const scene = new THREE.Scene();
+scene.add(group);
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 1000);
+camera.position.set(-1.17, 0, 6);
+camera.lookAt(0, 0, 0);
+
+let mx = 0.5, my = 0.5, pmx = 0.5, pmy = 0.5;
+addEventListener('pointermove', (e) => {
+  mx = e.clientX / innerWidth;
+  my = 1 - e.clientY / innerHeight;
+});
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight, false);
+});
+
+const clock = new THREE.Clock();
+function frame() {
+  const dt = Math.min(0.033, clock.getDelta());
+  const time = clock.elapsedTime;
+  const hz = dt * 60;
+  const aspect = innerWidth / innerHeight;
+  const ndcX = mx * 2 - 1;
+  const ndcY = my * 2 - 1;
+  const tx = -1.17 + ndcX * -1;
+  const ty = ndcY * 2;
+  camera.position.x += (tx - camera.position.x) * 0.05;
+  camera.position.y += (ty - camera.position.y) * 0.05;
+  camera.lookAt(0, 0, 0);
+  camera.updateMatrixWorld();
+  group.updateMatrixWorld();
+
+  const dx = mx - pmx, dy = my - pmy;
+  splatMat.uniforms.uSrc.value = velA.texture;
+  splatMat.uniforms.uPoint.value.set(mx, my);
+  splatMat.uniforms.uValue.value.set(dx * 28, dy * 28, 0);
+  splatMat.uniforms.uRadius.value = 0.004;
+  splatMat.uniforms.uAspect.value = aspect;
+  blit(splatMat, velB);
+  [velA, velB] = [velB, velA];
+
+  splatMat.uniforms.uSrc.value = denA.texture;
+  splatMat.uniforms.uValue.value.set(Math.min(1.5, Math.hypot(dx, dy) * 55), 0, 0);
+  splatMat.uniforms.uRadius.value = 0.0045;
+  blit(splatMat, denB);
+  [denA, denB] = [denB, denA];
+
+  advMat.uniforms.uSrc.value = velA.texture;
+  advMat.uniforms.uVel.value = velA.texture;
+  advMat.uniforms.uDt.value = dt * 0.8;
+  advMat.uniforms.uDiss.value = 0.985;
+  blit(advMat, velB);
+  [velA, velB] = [velB, velA];
+
+  advMat.uniforms.uSrc.value = denA.texture;
+  advMat.uniforms.uVel.value = velA.texture;
+  advMat.uniforms.uDiss.value = 0.97;
+  blit(advMat, denB);
+  [denA, denB] = [denB, denA];
+
+  divMat.uniforms.uVel.value = velA.texture;
+  blit(divMat, divT);
+
+  for (let i = 0; i < 8; i++) {
+    prsMat.uniforms.uPrs.value = prsA.texture;
+    prsMat.uniforms.uDiv.value = divT.texture;
+    blit(prsMat, prsB);
+    [prsA, prsB] = [prsB, prsA];
+  }
+  gradMat.uniforms.uPrs.value = prsA.texture;
+  gradMat.uniforms.uVel.value = velA.texture;
+  blit(gradMat, velB);
+  [velA, velB] = [velB, velA];
+
+  const projView = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+  simMat.uniforms.uPos.value = posA.texture;
+  simMat.uniforms.uVel.value = velA.texture;
+  simMat.uniforms.uDen.value = denA.texture;
+  simMat.uniforms.uTime.value = time;
+  simMat.uniforms.uHZ.value = hz;
+  simMat.uniforms.uProj.value.copy(camera.projectionMatrix);
+  simMat.uniforms.uView.value.copy(camera.matrixWorldInverse);
+  simMat.uniforms.uModel.value.copy(group.matrixWorld);
+  blit(simMat, posB);
+  [posA, posB] = [posB, posA];
+
+  pointsMat.uniforms.uPos.value = posA.texture;
+  pointsMat.uniforms.uTime.value = time;
+  renderer.setRenderTarget(null);
+  renderer.render(scene, camera);
+
+  pmx += (mx - pmx) * 0.15;
+  pmy += (my - pmy) * 0.15;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__axon = { three: THREE.REVISION, count: COUNT, sim: SIM };
+</script>
 </body>
 </html>
